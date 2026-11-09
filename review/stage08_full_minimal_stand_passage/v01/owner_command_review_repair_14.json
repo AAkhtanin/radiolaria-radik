@@ -1,0 +1,180 @@
+{
+  "ACK_reapplied_this_passage": false,
+  "AUTH_refresh_allowed": {
+    "before_owner_reservation": true,
+    "maximum_refresh_attempts": 2,
+    "maximum_refresh_seconds": 60,
+    "operation_clock_mode": "ELAPSED_ONLY",
+    "policy_ref": {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_policy_successor_14.json",
+      "sha256": "72ce3c181680de39e155bdfc46ccd46d73626e09c64b9f95fd142ebbb8ec6122",
+      "size_bytes": 564
+    },
+    "shared_parent_child_allowance": true,
+    "within_existing_operation_deadline": false
+  },
+  "accepted_AUTH_sequence_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_13/auth_sequence_actual_independent_review_13.json",
+    "sha256": "d3c3bb0056126e6fca54a31395039dfd4f8343bad30b1c88fd46cb4fbb100e78",
+    "size_bytes": 19881
+  },
+  "ack_consent": null,
+  "ack_mode": "ALREADY_ACKNOWLEDGED",
+  "ack_proposal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/console_ACK_proposal_13.json",
+    "sha256": "b5b9e883188ca2cabddbdfc97bf67ed3e2f33b5fa5483dcb647d7d91c1b30bd4",
+    "size_bytes": 219513
+  },
+  "ack_receipt_ref": {
+    "path": "state/console_continuations/394c4d77d5d04590bbff91f24ce2a80a.json",
+    "sha256": "25b3aa5625c530a7c6b67e8830b9f1fb362ce5add290124151ec15e39ea7df7f",
+    "size_bytes": 2205
+  },
+  "ack_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/console_ACK_review_13.json",
+    "sha256": "3a0a9bd74be8e1440591da0cccfe3e062e345fbbcd985256c95750d0cf0a4ad8",
+    "size_bytes": 616
+  },
+  "ack_selected_attempt_id": "radik-call:394c4d77d5d04590bbff91f24ce2a80a",
+  "actual_failure_independent_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_14/actual_failure_independent_review_14.json",
+    "sha256": "2c10816889634adf9290169df3da82fc540969b0fbf7eb37873e654e4c9dbd96",
+    "size_bytes": 9963
+  },
+  "admission_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_14.json",
+  "auth_only_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_only_source_review_14.json",
+    "sha256": "a91c04d017c8360328f8766a5241987417532cf44f1f278ff895b5729f82981b",
+    "size_bytes": 7672
+  },
+  "auth_source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_source_review_repair_14.json",
+    "sha256": "116dd410e54b92f494cd4e88770d9e63fa5a337dfe5d2b58bc8f8eafc92b8fe5",
+    "size_bytes": 52186
+  },
+  "author": "/root",
+  "automatic_retry": false,
+  "baseline_task_state_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_14/preserved_state/before_dynamic_tasks.json",
+    "sha256": "00413811e3b6a866ad5dd4c3ac4a3577e90ecc5e404ff2613a77a8e6538208f0",
+    "size_bytes": 104581
+  },
+  "control_state_at_command_source_review": "CATALOG_TAIL_AND_POST_ACK_PREPARE_CONTROLS_PENDING",
+  "existing_ACK_present": true,
+  "final_handoff_requires_independent_controls": true,
+  "findings": [
+    "Fresh operation3b0b7d12 binds source27/profile14 and fresh SAVE/refresh consents. Exact historical proposal13/review13/receipt25b3 are evidence of already-completed local occupancy release, never a new grant or old allowance for operation14.",
+    "The preceding AUTH-only --recover-auth command binds fresh independent review14; no --preflight-only. Unchanged genuine final eligibility must permit exit0 before shell&& invokes the owner command. No current real grant is inspected or claimed during preparation.",
+    "Genuine parent load validates the exact current post-ACK ledger/task baseline and immutable existing receipt, then checks AUTH and existing ACK again under lock before a new reservation. Repeated ACK flags are prohibited and apply_owner_ack rejects this mode.",
+    "The source27 child checks the same existing receipt and current successor admission. Historical profile13 permits metadata validation only; its source activation and operation allowance cannot authorize the successor. The predecessor6fe2 normal operation is genuinely closed.",
+    "All79 attempt rows and sixUNKNOWN outcomes/usage remain unchanged, active local occupancy stays null. Current issuer/result/source/pendingSAVE checks and9roles/E1/SAVE1 remain. Operation/native/early-checkpoint/semantic-idle stops remain absent.",
+    "Focused catalog network/local validation, safe RETURN diagnostic and real parent/child already-ACKed preparation controls remain required before final handoff. Accepted12 unchanged downstream and13 AUTH-only conditional sequence evidence is credited with its original scope; no production ACK/private AUTH/model/Work/E/SAVE/owner actual is executed by this review."
+  ],
+  "historical_ACK_independent_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_13/ACK_proposal_independent_review_13.json",
+    "sha256": "bdec50bc5b6a1b1fb9176a670fffba238a01bdc2e84d4c26872b4e6d628e4b9f",
+    "size_bytes": 6028
+  },
+  "historical_operation_allowance_reused": false,
+  "limits": {
+    "cleanup_seconds": 30,
+    "clock_mode": "ELAPSED_ONLY",
+    "early_checkpoint_seconds": null,
+    "model_seconds": 600,
+    "native_seconds": null,
+    "operation_seconds": null,
+    "semantic_idle_seconds": null
+  },
+  "max_E": 1,
+  "max_model_attempts": 9,
+  "max_successful_SAVE": 1,
+  "measured_review_ns": 12149417,
+  "owner_admission_binding_sha256": "4bf79ab7a0e4119b5d2f8f9df677ed0e2bef287d06a1fa27e11057d6d88c3f5a",
+  "owner_operation_id": "3b0b7d12-41d5-433b-8cff-a6ad5acac51c",
+  "predecessor_normal_closed_ref": {
+    "path": "state/normal_operations/6fe2d1296c314d54b9f8f6bd2c944a79.json.closed",
+    "sha256": "f71c4c1b76abffcd8dcbdd40745eb2962454c2dd70afe302b175d3e9d9df5129",
+    "size_bytes": 446
+  },
+  "prior_downstream_control_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_12/owner_chain_actual_independent_review_12.json",
+      "sha256": "985d830ce553b32bcf390825a2e40eb529af8dd2124c3db4e41acc0c6167ce75",
+      "size_bytes": 21766
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_12/canonical_state_actual_independent_review_12.json",
+      "sha256": "31db32c85e9e57b3b9ae5f801ded4299acb1f77639047c13faa6f2d1c6a29de4",
+      "size_bytes": 3946
+    }
+  ],
+  "production_ACK_during_preparation_allowed": false,
+  "profile_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_14.json",
+    "sha256": "8c9032fb57fb59991ae949620f81ed3512cfbdb6d3c30316ceb279aad2a18b63",
+    "size_bytes": 128953
+  },
+  "prohibited_owner_arguments": [
+    "--ack-unknown",
+    "--ack-consent"
+  ],
+  "record_author": "/root/stage07_recovery_reviewer",
+  "refresh_consent": "72ce3c181680de39e155bdfc46ccd46d73626e09c64b9f95fd142ebbb8ec6122",
+  "refresh_policy_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_policy_successor_14.json",
+    "sha256": "72ce3c181680de39e155bdfc46ccd46d73626e09c64b9f95fd142ebbb8ec6122",
+    "size_bytes": 564
+  },
+  "required_preceding_auth_argv": [
+    "/Users/admin/Projects/RadiolariaRadik/.venv-plan/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout/config/plan_auth_only.py",
+    "--review-sha256",
+    "a91c04d017c8360328f8766a5241987417532cf44f1f278ff895b5729f82981b",
+    "--recover-auth"
+  ],
+  "required_shell_condition": "AUTH_EXIT_ZERO_THEN_OWNER_COMMAND",
+  "return_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_return_review_repair_14.json",
+    "sha256": "ddd413e1ac13e00f97dd52073558efe7f0ccc10ad4eb242aa70be67839652e84",
+    "size_bytes": 62514
+  },
+  "reviewed_child_source_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/config/launch.py",
+    "sha256": "f49e3febae5b8382678c7f1c44130dbfff85209dd9ff2bbb6bfb9441be2c58fb",
+    "size_bytes": 18010
+  },
+  "reviewed_parent_source_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py",
+    "sha256": "c558a511cd3dbd03d576689a8940ebc2da7075fbbd6d0a4cbfd6db88afc4623b",
+    "size_bytes": 63250
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "save_consent": "a9ec0565a4d442240418b1825e5281814e37fbb63cf7a413a493ec1af16f680e",
+  "save_scope_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/save_scope_successor_14.json",
+    "sha256": "a9ec0565a4d442240418b1825e5281814e37fbb63cf7a413a493ec1af16f680e",
+    "size_bytes": 684
+  },
+  "schema": "radik.stage08.owner_command_review.v02",
+  "source_change_independent_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_14/preinventory_source_independent_review_14.json",
+    "sha256": "0da173cda826121ecf6f731d143b143f8021114511f0021302f066e2bf3b4df1",
+    "size_bytes": 9883
+  },
+  "source_preparation_executes_owner": false,
+  "source_preparation_real_AUTH_model_Work_E_SAVE_allowed": false,
+  "source_proposal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_proposal_27.json",
+    "sha256": "46404e9402c05763ebc68bad12772d8e2a740edbb920852c476eb9176fe86919",
+    "size_bytes": 81494
+  },
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_repair_14.json",
+    "sha256": "411e58f4558ff70094fbbadbf0295f600474eabfe809f9b9cee6844151f656ac",
+    "size_bytes": 108001
+  },
+  "status": "STAGE08_OWNER_COMMAND_SOURCE_READY"
+}

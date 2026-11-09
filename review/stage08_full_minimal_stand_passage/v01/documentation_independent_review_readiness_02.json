@@ -1,0 +1,92 @@
+{
+  "FULL_MINIMAL_STAND": false,
+  "XML_paths_checked": 32,
+  "accounting_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_accounting_independent_review_readiness_02.json",
+    "sha256": "2cc6d114660d4941e599163cd16bf6ad0b708e0a4967f97eb56b595a19e17c65",
+    "size_bytes": 3299
+  },
+  "author": "/root",
+  "command_actual_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_command_check_review_02.json",
+    "sha256": "20533855eeb040bbab5f9ab81ebb17603d6836a1b3aaf27923c31eaba1ca0141",
+    "size_bytes": 6716
+  },
+  "document_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/README.md",
+      "sha256": "e0f149c7774371ceccd51b2a6adeb0e656a0a3d8d46250956a3bc5ea684ce692",
+      "size_bytes": 16733
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/README.md",
+      "sha256": "3f22ca25332b69bc2448eeb02a5e7325ebf2ddbc6af0147ec0d2f4bd675ec4e5",
+      "size_bytes": 11605
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/READ_RADIK_STAGE08.xml",
+      "sha256": "b4fa962e4040abf264805ce5b28be88517eac917be5104e994d586f68bc5979b",
+      "size_bytes": 15376
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/AUDIT_LOG.md",
+      "sha256": "2965765a2340d7a84ec23531604404b69fe3152ecd168b70e6379f3bbd0c4ac9",
+      "size_bytes": 20502
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_status.json",
+      "sha256": "a5a204bf4a57cd9551b29676310185053789ebbe3dc2bc92fd28c4b44f9f3f43",
+      "size_bytes": 28092
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/SUPERVISION.md",
+      "sha256": "c21eb37a1eac3bd2d4b1e47d439cbacb66be90e1a5f9b95b4645c2ea9f11a00e",
+      "size_bytes": 7451
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/REGULAR_USAGE.md",
+      "sha256": "5b5b320a0967fe50f0661c0b3b0fbb19a7e754ea784b5b85f5140744f825a896",
+      "size_bytes": 10494
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/SCENARIO.md",
+      "sha256": "4152cad918217569b81fce41d90f1a7c35727fbaf67e1231d6d1fccc0c7d4c55",
+      "size_bytes": 4423
+    }
+  ],
+  "evidence_copy_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/evidence_copy_readback_01.json",
+    "sha256": "318a5be03b3538c1cfa9ac6696d762a844a14f2a9f9a17514a294c3c434714d9",
+    "size_bytes": 19914
+  },
+  "exact_copy_pairs_checked": 46,
+  "exact_status_reference_objects_checked": 50,
+  "final_closed_checks": 21,
+  "findings": [
+    "All three corrections are tied to scoped source and actual evidence; four new bounded checks passed without native/model/AUTH/E/production SAVE/owner calls.",
+    "Historical18 Work and one isolated SAVE remain credited only within their previous scopes. Synthetic command handlers and supervisor protocol data are labelled.",
+    "Native3600 is supported by retained P30 measurement2483.051726499; other limits and exact SAVE scope remain unchanged.",
+    "The one exact exam command matches COMMAND02; existing private grant remains an unchecked future prerequisite with no refresh.",
+    "Regular CLI is prepared but its actual acceptance, fresh catalog, operation, quota, scope and independent admission remain unissued.",
+    "Original900-second accounting and all failed history remain intact;25-second finalization allowance is conservative, not falsely measured passage duration.",
+    "Candidate Git copy policy and SOURCE archive selection are distinct; only the actual final manifest establishes inclusion of primary raw streams.",
+    "No current commit SHA or archive self-delivery reference is fabricated. Final local commit and verified RETURN remain separate review steps."
+  ],
+  "markdown_local_links_checked": 87,
+  "owner_actual": false,
+  "owner_command_exact": true,
+  "preservation_snapshot_checks": 20,
+  "prior_README_outside_Stage08_block_unchanged": true,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "regular_authority_issued": false,
+  "review_preparation_correction": "A read-only comparison initially used BEGIN instead of the existing START marker. It failed before review creation; the actual START/END pair and exact unchanged remainder were then checked. No document or evidence change was needed.",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_documentation_review.v01",
+  "source_or_runtime_execution": false,
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_readiness_02_final.json",
+    "sha256": "cd2de644e0fe46138d4e3b3054f8a40aa873cb56669b6f430790047b32a344e4",
+    "size_bytes": 101382
+  },
+  "status": "ACCEPTED_READINESS_CORRECTION_SOURCE_DOSSIER"
+}

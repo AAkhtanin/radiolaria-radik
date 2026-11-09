@@ -1,0 +1,149 @@
+{
+  "AUTH_refresh_allowed": {
+    "maximum_refresh_attempts": 2,
+    "maximum_refresh_seconds": 60,
+    "policy_ref": {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_policy_successor_06.json",
+      "sha256": "113a97d0411939174ec0620cab07f7e34e9de3947519542559995a8cd498fa06",
+      "size_bytes": 479
+    },
+    "within_existing_operation_deadline": true
+  },
+  "FULL_MINIMAL_STAND": false,
+  "admission_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_06.json",
+  "agent_owner_execution_authorized": false,
+  "auth_only_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_only_source_review_06.json",
+    "sha256": "a9a6504683fa07bd50617ee5642e78ff9c23b380b5644f6b3eaa02d0d11d1b91",
+    "size_bytes": 7628
+  },
+  "auth_source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_source_review_repair_06_02.json",
+    "sha256": "49719750c38aaf60b4732d3ee8a997663eafcfe36a1ecb5cf98c297adec33413",
+    "size_bytes": 48284
+  },
+  "author": "/root",
+  "automatic_retry": false,
+  "binding_rule": "SHA256 of canonical admission with only command_review_ref omitted. The separately admitted final owner-chain controls must verify unchanged complete admission and source bytes before handoff.",
+  "command_helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_06/check_owner_prepare.py",
+    "sha256": "e353056f73cb7bbc1a6a29585aa641b4e7ae4d1f0eab2ab7b6e351b09aaa335c",
+    "size_bytes": 24989
+  },
+  "conditions": [
+    "Canonical owner_operation_id only; all three old consumed identities, original actual bytes, completed/UNKNOWN model history and prior reviews remain unchanged.",
+    "Owner CLI must explicitly provide the exact refresh-policy SHA as --refresh-consent and exact SAVE-scope SHA as --save-consent.",
+    "Initial current bound grant needs required scopes and at least 120 seconds. Preflight never refreshes or authorizes. A later expiry permits only the exact two-attempt/sixty-second policy inside the original deadline.",
+    "Shared PlanAuth/controller preserves connection/host/client/subject, validates rotated credentials, and refreshes catalog after token change before model reservation. Controlled fake HTTP/store evidence is not a real AUTH success claim.",
+    "Any failure/uncertainty is terminal without automatic retry or resend. Immutable refresh attempts and cumulative debit survive reconstruction.",
+    "Nine finite model attempts, native3600, model600, wall7800, cleanup30, one E and one SAVE remain unchanged. Refresh creates no extra wall or model allowance.",
+    "Real child rechecks clock, inherited lock, matching RESERVED record, current state and exact policy. Parent prechecks before reservation.",
+    "Future semantic Stage08 acceptance and regular-route authority remain unissued; the prepared regular route remains no-refresh.",
+    "The exact original ordinary accepted decomposed result remains historical evidence. Required nested routing is now a typed task/context/schema/early-validator and pure-consumer constraint, with no model answer supplied.",
+    "Normal logical closure is a separately accepted current recovery of the prior failed operation, not a backdated original closure. Future child-origin primary failure permits at most two seconds cooperative closure inside the original cleanup deadline.",
+    "Accepted source18 controls remain credited within their explicit scope; the sole source19 consumer change has four separate real pure-function controls. No old native or refresh series is repeated."
+  ],
+  "control_state_at_source_review": "FOCUSED_REPAIR_AND_LOGICAL_CLOSE_ACCEPTED_FINAL_PARENT_CHILD_AND_LIVE_GRANT_PENDING",
+  "final_handoff_requires_independent_controls": true,
+  "limits": {
+    "cleanup_seconds": 30,
+    "model_seconds": 600,
+    "native_seconds": 3600,
+    "operation_seconds": 7800
+  },
+  "live_preflight_helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_06/check_live_preflight.py",
+    "sha256": "e30d409e6ec7903c2e564f08c254fd446fa13deb14ed68052aa7989536f10753",
+    "size_bytes": 8822
+  },
+  "max_E": 1,
+  "max_model_attempts": 9,
+  "max_successful_SAVE": 1,
+  "owner_admission_binding_sha256": "3489d2404b2faf2e96366b913ca4851b5527f014f6c71d97300c2e85bed0f1d7",
+  "owner_argv_prefix": [
+    "/Users/admin/Projects/RadiolariaRadik/.venv-plan/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py"
+  ],
+  "owner_operation_id": "7cfd1cdf-b9db-4735-a5d0-23e507339e8d",
+  "owner_terminal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py",
+    "sha256": "841e0bd21c840f220de0dde475d5d3eb320e67bd31ef67ff95ce0c4c2389d153",
+    "size_bytes": 48415
+  },
+  "predecessor_owner_terminal_attempts_executed": true,
+  "previous_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_command_review_refresh_05.json",
+    "sha256": "08e8e5dcd3896996424d00ed879710703ecc56a461d6bb833899f2635282f2c2",
+    "size_bytes": 7272
+  },
+  "private_grant_usability_checked_at_review": false,
+  "profile_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_06.json",
+    "sha256": "b887d9cd9511e5a7b90ed0fb2e6c1ad93e89ab040349551a359982c4268ede49",
+    "size_bytes": 128553
+  },
+  "record_author": "/root/stage07_recovery_reviewer",
+  "refresh_consent": "113a97d0411939174ec0620cab07f7e34e9de3947519542559995a8cd498fa06",
+  "refresh_control_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_control_actual_review_05.json",
+    "sha256": "c6c1db61535ca612e86e6ec3c27f75c6592928dba49832e41b77b1d1d860e9a7",
+    "size_bytes": 12899
+  },
+  "refresh_policy_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_policy_successor_06.json",
+    "sha256": "113a97d0411939174ec0620cab07f7e34e9de3947519542559995a8cd498fa06",
+    "size_bytes": 479
+  },
+  "regular_authority_issued": false,
+  "repair_control_review_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_06/result_selection_actual_review_06.json",
+      "sha256": "141df58a18722464985a3c7cb5c6b1918d829503227c79c767fe06e3bce5fb13",
+      "size_bytes": 3366
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_06/cooperative_cleanup_actual_review_06.json",
+      "sha256": "740d8c1430efb0bbe4e5cffacf0c1cfe493897f68996315624cf662f83375dd9",
+      "size_bytes": 4088
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_06/structural_route_actual_review_06.json",
+      "sha256": "b00b4607853e776cf3a4a50580260788b99292d7e486ed780c6206d90ce3b9fc",
+      "size_bytes": 4492
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_06/pure_route_boundary_actual_review_06.json",
+      "sha256": "97c0d163f3084ada26650585ceea28d66d40b0b9bbc4d2aab5746bf57c740408",
+      "size_bytes": 2697
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_06/normal_recovery_actual_review_06.json",
+      "sha256": "fe0fb929bc51c3de343695b0ac1a54b2a66ccdbcb3eb25e4c1d81957c68be953",
+      "size_bytes": 3554
+    }
+  ],
+  "required_before_publishing_command": "Accepted real parent load/current no-refresh grant check and genuine isolated launch->prepare->require_eligible positive plus missing/wrong refresh-consent refusals. No owner actual execution is authorized for the agent.",
+  "return_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_return_review_repair_06.json",
+    "sha256": "35cabfcd8f7010d57b2ba179ab7f32aef96ad73ca58e9f11590e1a6bb31f03e2",
+    "size_bytes": 60661
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "save_consent": "ed36b030891df718dc7a06247680c6f3d3d3250741e5d6df05dd5eabc4f612ac",
+  "save_scope_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/save_scope_successor_06.json",
+    "sha256": "ed36b030891df718dc7a06247680c6f3d3d3250741e5d6df05dd5eabc4f612ac",
+    "size_bytes": 653
+  },
+  "schema": "radik.stage08.owner_command_review.v02",
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_repair_06_02.json",
+    "sha256": "a0fc327abe79f60592604419dbdd75aa684de8ad2869656c475593ef4861239d",
+    "size_bytes": 101271
+  },
+  "status": "STAGE08_OWNER_COMMAND_SOURCE_READY",
+  "successor_owner_actual_executed_at_review": false
+}

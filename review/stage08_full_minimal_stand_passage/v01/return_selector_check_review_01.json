@@ -1,0 +1,54 @@
+{
+  "actual_AUTH_model_Work_E_SAVE_calls": 0,
+  "actual_publisher_calls": 0,
+  "author": "/root",
+  "charged_seconds": 0.716628291,
+  "check_id": "RETURN_SELECTOR_01",
+  "current_preserved_reference": {
+    "path": "workspace/owner_documents/state/dynamic_tasks.json",
+    "sha256": "128a724ba379c5a97297a859b495ce5179a9db2c11e01a62040d10579a54b9b0",
+    "size_bytes": 78191
+  },
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/RETURN_SELECTOR_01/execution.json",
+    "sha256": "f0fdb6de5f762f874892f5eb77af13eef8eeeeed565fa9c7c3f176a694feee04",
+    "size_bytes": 1137
+  },
+  "findings": [
+    "The real selector processed nested references in immutable historical scenario source as if they were current actual evidence, first reaching an absent mirror-only historical consumer support file.",
+    "A bounded source-only support closure then found a historical original TaskStore reference whose hash correctly differs from current preserved state. Copying historical live state into the mirror would conceal a real selector defect and was rejected before any support record or second grant.",
+    "All142 retained actual fixture bodies have zero followable workspace/normal-operation references under the exact selector rule. The nine reached references occur only in two code-pinned historical source/configuration JSON files."
+  ],
+  "full_owner_tail_executed": false,
+  "historical_reference": {
+    "path": "workspace/owner_documents/state/dynamic_tasks.json",
+    "sha256": "a8c83e7ce554810e9fc0634ac635cab438740efa423e20e45cf717c38ed9216f",
+    "size_bytes": 71466
+  },
+  "historical_reference_pointer": "/predecessor_state/tasks/original_ref",
+  "historical_source_ref": {
+    "path": "review/stage05_qualified_experience_passage/v09/integration/predecessor_install_state.json",
+    "sha256": "ed94e5afd3632382b99a61e212005170cfc60a496d920577fa3ed199966871d3",
+    "size_bytes": 43142
+  },
+  "measured_seconds": 0.616628291,
+  "owner_actual": false,
+  "raw_stream_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/RETURN_SELECTOR_01/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/RETURN_SELECTOR_01/stderr.raw",
+      "sha256": "073c7d3e8883561196fd6366946ff4bc8560e8c1da6c64b5a0c3020d5d4a5df2",
+      "size_bytes": 2342
+    }
+  ],
+  "record_author": "/root/stage07_recovery_reviewer",
+  "required_correction": "Continue exact source hash/privacy/archive verification but distinguish code-pinned source literals from actual causal references. Preserve identical exact traversal for actual evidence, current observations, receipts and their dependencies; prove no historical TaskStore substitution.",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_check_review.v01",
+  "status": "FAILED_HISTORICAL_SOURCE_REFERENCE_TRAVERSAL_CLOSED_AND_ACCOUNTED",
+  "support_closure_attempt": "FAILED_CLOSED_BEFORE_WRITE_ON_HISTORICAL_CURRENT_HASH_DIFFERENCE"
+}

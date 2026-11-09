@@ -1,0 +1,122 @@
+{
+  "FULL_MINIMAL_STAND": false,
+  "agent_browser_AUTH_HTTP_refresh_execution_allowed": false,
+  "agent_existing_grant_inspection_requires_separate_bounded_grant": true,
+  "author": "/root",
+  "automatic_refresh_allowed": false,
+  "coverage_basis": "Conservative maximum7800 + cleanup30 + existing no-refresh threshold120; not a measured requirement or guarantee about issuer token lifetime.",
+  "exam_or_model_execution_allowed": false,
+  "explicit_owner_initial_authorization_entry_prepared": true,
+  "explicit_owner_recovery_allowed": true,
+  "failed_actual_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/auth_repair_04/failed_auth_actual_independent_review.json",
+    "sha256": "5deec3a10d3876fcad790b2aa05e428147165b051fc773a426a71112ed3f3b11",
+    "size_bytes": 4525
+  },
+  "findings": [
+    "All seven exact modules are pinned before candidate imports; absent namespace initializers/startup hooks are enforced. A fresh absent process-local pycache prefix prevents reuse of candidate bytecode caches under-I-S-B. Module origins and absence of Stage08 context are checked.",
+    "PlanAuth diagnostic changes add only three safe facts after the existing record validation and perform no extra private read. Authorization, scope, expiry, identity, registration and refresh predicates remain unchanged. Unknown facts stay null.",
+    "The installed profile eligibility gate is called unchanged, with no fake OWNER context or replaced predicate. Default inspection uses no JWT site dependencies or HTTP operation.",
+    "Manual initial authorization and recovery are distinct flags. Their preflight checks actual safe registration/grant presence before reporting the selected branch reachable; no blanket recovery promise is made when registration is absent.",
+    "The parent precheck is source-reviewed under owner lock after load and consumed-identity refusal, before reservation/evidence creation. It binds this exact independent review and helper source; refusal preserves the primary exception while attempting lock release.",
+    "Current consumed admissions are not rebound. New owner source/identity admission remains a separate future action. No actual existing-grant diagnosis or focused control success is claimed by this source review."
+  ],
+  "independent": true,
+  "interpreter_config_ref": {
+    "path": ".venv-plan/pyvenv.cfg",
+    "sha256": "7928f2c487aa85b492ea9f8c37d865ead2af5e77e4930e36ababf1c018670654",
+    "size_bytes": 429
+  },
+  "interpreter_ref": {
+    "path": ".venv-plan/bin/python",
+    "sha256": "2477b47fa3ae65b9574eb18a15edb364e96948eaa1875ad3f1c80d780efc9c12",
+    "size_bytes": 52448
+  },
+  "io_contract": {
+    "default_check": "One PlanAuth(project,allow_refresh=False).connection_receipt through the real installed-profile eligibility gate; no Stage08 context.",
+    "default_network_or_subprocess": false,
+    "explicit_manual_authorization": "Only a separately owner-invoked --authorize or --recover-auth without --preflight-only may call authorize_owner; it ends with a no-refresh inspection and never starts a scenario.",
+    "forbidden_output": "No connection identity, tokens, JWT, raw scopes list, private record, authorization URL or arbitrary exception message.",
+    "owner_preflight": "Explicit selected mode additionally verifies pinned installed JWT dependencies and native pending-registration eligibility; stops before browser/authorization HTTP.",
+    "permitted_store_bookkeeping": "Existing grant.lock may be opened/created at mode0600 and locked; a validated registration may fsync the directory. No credential record replacement occurs during inspection.",
+    "private_reads": "Only the existing PlanAuth store API reads registration.json,connection.json,host.json under its own lock and validates existing record fields.",
+    "public_projection_fields": [
+      "status",
+      "operation",
+      "grant_present",
+      "required_scopes_present",
+      "expires_at",
+      "observed_at",
+      "remaining_seconds",
+      "minimum_validity_seconds",
+      "owner_window_covered",
+      "eligible"
+    ]
+  },
+  "minimum_future_owner_window_seconds": 7950,
+  "new_owner_admission_issued": false,
+  "old_consumed_owner_identity_reusable": false,
+  "parent_precheck_source_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py",
+    "sha256": "7352b76239c7dde89515ed9a74fa04160185abda999c04f32ef2f4101686ab20",
+    "size_bytes": 46699
+  },
+  "pins": {
+    "app/__init__.py": "82c5060447b21d1a62b62d82e98655ffdc4963c700eca249a758a6b6c9b68e76",
+    "app/plan_auth.py": "18b2385fd050c9c37d482de62a8b0c46b88c4b4760e27946a70753c1756510ff",
+    "config/application_profile_gate.py": "0b7c6e00b2d8be705af9ec69c3f8c1d508f306023d4d6d37d608790378ad9848",
+    "config/plan_auth_only.py": "01e90847f4c90d7170bcb7a399ea089bc822fb70c22b18b723d0826530416da3",
+    "config/stage08_profile.py": "95f6dedd469ac5047c43182506a2eb90d1c9f45c7a8cba3b521ef2d63b62be83",
+    "review/transport/direct_plan_gate.py": "05f2d0eec79b401f89f0bca38c43b778474980c8e6bff7aef45929537bc2c035",
+    "review/transport/plan_dependencies.py": "740eda10b97c2e080e5b967c623bba54e3e6b8770aba9b559175aedf2ead3caa"
+  },
+  "project_root": "/Users/admin/Projects/RadiolariaRadik",
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.auth_only.source_review.v01",
+  "source_control_state_at_review": "PENDING_BOUNDED_DIAGNOSTIC_AND_FOCUSED_CONTROLS",
+  "source_proposal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/auth_repair_04/auth_only_source_proposal.json",
+    "sha256": "e7fb2f316dc0b3b1e873cdd5d0107647a30c5000ada80818b887565819e5c9ad",
+    "size_bytes": 1370
+  },
+  "source_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/config/plan_auth_only.py",
+      "sha256": "01e90847f4c90d7170bcb7a399ea089bc822fb70c22b18b723d0826530416da3",
+      "size_bytes": 10297
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/app/__init__.py",
+      "sha256": "82c5060447b21d1a62b62d82e98655ffdc4963c700eca249a758a6b6c9b68e76",
+      "size_bytes": 85
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/app/plan_auth.py",
+      "sha256": "18b2385fd050c9c37d482de62a8b0c46b88c4b4760e27946a70753c1756510ff",
+      "size_bytes": 52229
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/config/application_profile_gate.py",
+      "sha256": "0b7c6e00b2d8be705af9ec69c3f8c1d508f306023d4d6d37d608790378ad9848",
+      "size_bytes": 16068
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/config/stage08_profile.py",
+      "sha256": "95f6dedd469ac5047c43182506a2eb90d1c9f45c7a8cba3b521ef2d63b62be83",
+      "size_bytes": 25829
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/transport/plan_dependencies.py",
+      "sha256": "740eda10b97c2e080e5b967c623bba54e3e6b8770aba9b559175aedf2ead3caa",
+      "size_bytes": 23311
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/transport/direct_plan_gate.py",
+      "sha256": "05f2d0eec79b401f89f0bca38c43b778474980c8e6bff7aef45929537bc2c035",
+      "size_bytes": 33575
+    }
+  ],
+  "source_root": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout",
+  "status": "ACCEPTED_AUTH_ONLY_NO_EXAM"
+}

@@ -1,0 +1,291 @@
+{
+  "all_checks_reaped": true,
+  "all_groups_closed": true,
+  "all_raw_tails_complete": true,
+  "allowance_refunded": false,
+  "before_budget_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/engineering_budget_before.json",
+    "sha256": "439339ba2aac8ce9076124fefff6d2cc724a1be65444733f7fa64c66d0f346a6",
+    "size_bytes": 41629
+  },
+  "budget_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/engineering_budget_final.json",
+    "sha256": "f31b37db9238233f1812364bcaa6f0e6ed8086d63c5c6b35c9386397ce63ba6e",
+    "size_bytes": 49883
+  },
+  "charged_seconds": 447.048786501,
+  "check_count": 23,
+  "check_runs": [
+    {
+      "check_id": "EFFECT_01",
+      "elapsed_seconds": 1.03272675,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_01/execution.json",
+        "sha256": "7d879b52335ca2eb00c30b75191d83a96ef143e7a9561a27243f22932c8aa456",
+        "size_bytes": 1170
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "EFFECT_02",
+      "elapsed_seconds": 5.999361708,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_02/execution.json",
+        "sha256": "f864f8cdadd18ab187e923b554e7cb1470cc958353db14721500f8124685e16a",
+        "size_bytes": 1147
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "PEER_01",
+      "elapsed_seconds": 4.107457583,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/PEER_01/execution.json",
+        "sha256": "a3704f5c24c0dac79e5b24fd2d25b8b2e36fba50f955b40e4d46fbaf627dfc40",
+        "size_bytes": 1141
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "U3_01",
+      "elapsed_seconds": 3.793852625,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/U3_01/execution.json",
+        "sha256": "9ccd1d8619b4d8ed5615ac0c9097b6f6c37565b67f03d0a2f9ce1447b1fb19ff",
+        "size_bytes": 1135
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "REPLAY_01",
+      "elapsed_seconds": 1.5167185,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/REPLAY_01/execution.json",
+        "sha256": "ffdf2ec0ae0dbd90bc6ffab99f9d6cb75dd85be547b349de7e440720dd51a072",
+        "size_bytes": 1168
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "ROUTE_01",
+      "elapsed_seconds": 3.559616,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/ROUTE_01/execution.json",
+        "sha256": "3e1dbfdb577231a7134cb3f0b4f819e96f27f43be362684bf15bc42826651fb1",
+        "size_bytes": 1140
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "REPLAY_02",
+      "elapsed_seconds": 1.642566625,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/REPLAY_02/execution.json",
+        "sha256": "d98c9f936ebad3d3e10db5784c9785a27e9f46fa7647a53cbf7209d0b0708dc0",
+        "size_bytes": 1146
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "SOURCE_01",
+      "elapsed_seconds": 2.399341458,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_01/execution.json",
+        "sha256": "7b74a6019f6cba5e0fd7af8961f8866008333953011a457ea862902261060131",
+        "size_bytes": 1178
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "SOURCE_02",
+      "elapsed_seconds": 3.367747,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_02/execution.json",
+        "sha256": "ae0edda3c253a65cb43dfbe69c5cb8b10a716d16da20448aee8c79f328b873ad",
+        "size_bytes": 1175
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "SOURCE_04",
+      "elapsed_seconds": 3.7562115,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_04/execution.json",
+        "sha256": "6000aa51a4b2292722b9ba157c8bc0be61df5329af60cee634c0c6e153b2862f",
+        "size_bytes": 1176
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "SOURCE_05",
+      "elapsed_seconds": 3.90872475,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_05/execution.json",
+        "sha256": "11b6d3ef737702d4884e649dd52a30782dd309bba7651d3d80bde9e1e35cfbc2",
+        "size_bytes": 1177
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "SOURCE_06",
+      "elapsed_seconds": 4.399754917,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_06/execution.json",
+        "sha256": "3055be3fa28f5b1e1c2f52f216fddf27aa745db6c5d7c5e2ccecfedddeea1eab",
+        "size_bytes": 1178
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "SOURCE_07",
+      "elapsed_seconds": 24.976068208,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_07/execution.json",
+        "sha256": "c60595712d8a568c809ebb61146d961d4a659efff913a84431a6d9138ef8f541",
+        "size_bytes": 1179
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "SOURCE_08",
+      "elapsed_seconds": 24.933255959,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_08/execution.json",
+        "sha256": "fcc2e9b0fa958c2fb6ba50cbb60406a24ebb49747ea80c360eed38e1024a87ee",
+        "size_bytes": 1155
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "RETURN_SELECTOR_01",
+      "elapsed_seconds": 0.616628291,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/RETURN_SELECTOR_01/execution.json",
+        "sha256": "f0fdb6de5f762f874892f5eb77af13eef8eeeeed565fa9c7c3f176a694feee04",
+        "size_bytes": 1137
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "RETURN_SELECTOR_02",
+      "elapsed_seconds": 1.628932041,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/RETURN_SELECTOR_02/execution.json",
+        "sha256": "3280c410872250d1a64e0a826911339b98285fd9615b9c27a6cd3532252105fc",
+        "size_bytes": 1113
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "COMMAND_01",
+      "elapsed_seconds": 0.323753333,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMAND_01/execution.json",
+        "sha256": "fec46d5ba6d673c7eb8e111dcea022e701fbca92cafa88ac47f888360535bf50",
+        "size_bytes": 1099
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "SUPERVISOR_01",
+      "elapsed_seconds": 0.902310042,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SUPERVISOR_01/execution.json",
+        "sha256": "92917ec47cfb40baa471e3e82f8852bf1c0d96b97c9f6e307dd81107c5eec8ce",
+        "size_bytes": 1023
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "COMMANDS_01",
+      "elapsed_seconds": 0.0530425,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMANDS_01/execution.json",
+        "sha256": "a577deb6b39d9de997e67e3611607f0ec89555fc2c7822213751224d26edfa13",
+        "size_bytes": 1014
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "SOURCE_09",
+      "elapsed_seconds": 25.02601025,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_09/execution.json",
+        "sha256": "a71b11499e53d4e3c914a111d45e4aa98c46026b29d4677e8c6c964b89068b86",
+        "size_bytes": 1155
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "COMMAND_02",
+      "elapsed_seconds": 0.582508,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMAND_02/execution.json",
+        "sha256": "ea4e3b411accc7004bd5735cf69dbfe11c2b490d3c4367bd877c137d01a314e3",
+        "size_bytes": 1096
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "CLEANUP_03",
+      "elapsed_seconds": 0.358996667,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/CLEANUP_03/execution.json",
+        "sha256": "557dd35a5dc3afe8607dc5fc83444c149e26eb87ead4956b3b2fcffae8208be5",
+        "size_bytes": 1009
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "OWNER_PREPARE_03",
+      "elapsed_seconds": 7.166991041,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/OWNER_PREPARE_03/execution.json",
+        "sha256": "245d9b42b0728b89b758523179f64ad36d4f2028af785d5c931f03e4f20edba8",
+        "size_bytes": 1022
+      },
+      "exit_code": 0,
+      "failure": null
+    }
+  ],
+  "conservative_seconds": 226.2,
+  "elapsed_seconds": 0.007865875,
+  "finalization_allowance_seconds": 25,
+  "ledger_entries": 173,
+  "ledger_prefix_entries_unchanged": 138,
+  "measured_seconds": 220.848786501,
+  "open_engineering_reservations": 0,
+  "owner_actual_successor_executed": false,
+  "packaging_separate": true,
+  "prior_actual_not_retroactively_reaped": true,
+  "prior_owner_actual_executed": true,
+  "remaining_seconds": 452.951213499,
+  "repair_charged_seconds": 63.619703753,
+  "repair_model_AUTH_Work_E_production_SAVE_calls": 0,
+  "retained_closed_failures": 9,
+  "schema": "radik.stage08.repair_accounting_closure.v01",
+  "status": "CLOSED",
+  "successful_checks": 14
+}

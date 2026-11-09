@@ -1,0 +1,284 @@
+{
+  "actual_native_Work_replayed": 0,
+  "author": "/root",
+  "captured_partial_positive": {
+    "SAVE_calls": 0,
+    "causal_edges_checked": 4,
+    "checked_files": [
+      {
+        "path": "captured_composition.json",
+        "sha256": "f1f5b591084eae5063d245498ef7e72b3a84c38c49da3be8fed6efab06cc51ac",
+        "size_bytes": 263969
+      },
+      {
+        "path": "captured_composition_seal.json",
+        "sha256": "868388ee01dc5a5a7ca8a1a00e68e4f998dd024663a089495c8ccc071ea002be",
+        "size_bytes": 2193
+      }
+    ],
+    "currentness_recreated": false,
+    "executed_E": 0,
+    "executed_Work": 0,
+    "files_checked": 2,
+    "integrity_seal_replay": {
+      "action_commit_packet_created_count": 0,
+      "action_created_count": 0,
+      "artifact_count": 1,
+      "authority_classes_verified": true,
+      "authority_created_count": 0,
+      "continuity_verified": true,
+      "corridor_rerun_count": 0,
+      "crypto_recollection_count": 0,
+      "dependency_edge_count": 0,
+      "evidence_classes_verified": true,
+      "final_output_created_count": 0,
+      "integrity_verified": true,
+      "ledger_recollection_count": 0,
+      "manifest_hash": "6fbb22e8b54e30e48028b7607d61cbcc47a968957adf4f14aab29f7e14210731",
+      "manifest_verification_status": "PASS",
+      "network_call_count": 0,
+      "permission_created_count": 0,
+      "provider_call_count": 0,
+      "real_world_effects_count": 0,
+      "receipt_created_count": 0,
+      "reconstructed_artifact_ids": [
+        "stage08:evidence:0000:f1f5b591084eae5063d245498ef7e72b3a84c38c49da3be8fed6efab06cc51ac"
+      ],
+      "reconstructed_artifact_types": [
+        "EvidenceReceipt"
+      ],
+      "reconstructed_dependency_counts": [
+        0
+      ],
+      "reconstructed_dependency_edges": [],
+      "reconstructed_owner_root_ids": [
+        "root:stage08:replay_fixture"
+      ],
+      "replay_errors": [],
+      "replay_id": "bd5b805ab410ca1eb2497e437a52ad3b4b9341126615e70451412674b8a4dbbe",
+      "replay_status": "PASS",
+      "root_decision_created_count": 0,
+      "root_ownership_verified": true,
+      "semantic_rerun_count": 0,
+      "transaction_rerun_count": 0
+    },
+    "model_calls": 0,
+    "records_checked": 1,
+    "schema": "radik.stage08.offline_replay.v01",
+    "semantic_actual_acceptance": false,
+    "status": "PASS_SEALED_RECORDS_PARTIAL_CAUSAL_SCOPE",
+    "upstream_value_edges_checked": 0
+  },
+  "charged_seconds": 1.742566625,
+  "check_id": "REPLAY_02",
+  "exact_refusal_controls": [
+    {
+      "case": "seal_required",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_seal_required"
+    },
+    {
+      "case": "changed_invocation_copy",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_invocation_equivocation"
+    },
+    {
+      "case": "changed_consumed_field",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_exact_value_edge"
+    },
+    {
+      "case": "changed_seal_hash",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_seal_or_payload_changed"
+    },
+    {
+      "case": "missing_native_child",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_missing_child_result"
+    },
+    {
+      "case": "changed_raw_bytes_binding",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_exact_bytes"
+    },
+    {
+      "case": "synthetic_document_producer_mismatch",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_document_input"
+    },
+    {
+      "case": "synthetic_document_producer_missing",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_document_input"
+    },
+    {
+      "case": "synthetic_document_edge_missing",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_connected_edges_required"
+    },
+    {
+      "case": "synthetic_peer_producer_mismatch",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_peer_input"
+    },
+    {
+      "case": "synthetic_peer_producer_missing",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_upstream_result"
+    },
+    {
+      "case": "synthetic_peer_edge_missing",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_connected_edges_required"
+    },
+    {
+      "case": "synthetic_pure_producer_mismatch",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_pure_input"
+    },
+    {
+      "case": "synthetic_pure_producer_missing",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_upstream_result"
+    },
+    {
+      "case": "synthetic_pure_edge_missing",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_connected_edges_required"
+    },
+    {
+      "case": "synthetic_retained_child_producer_mismatch",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_retained_input"
+    },
+    {
+      "case": "synthetic_retained_child_producer_missing",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_upstream_result"
+    },
+    {
+      "case": "synthetic_retained_child_edge_missing",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_connected_edges_required"
+    },
+    {
+      "case": "synthetic_pure_encoded_input_mismatch",
+      "disposition": "REFUSED",
+      "reason": "stage08_replay_pure_input"
+    }
+  ],
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/REPLAY_02/execution.json",
+    "sha256": "d98c9f936ebad3d3e10db5784c9785a27e9f46fa7647a53cbf7209d0b0708dc0",
+    "size_bytes": 1146
+  },
+  "limits": [
+    "The actual composition witness is a sealed partial-upstream fixture with four native captured edges.",
+    "The complete four-upstream branch uses wholly synthetic producer/result records with fresh fixture identities; its success proves parser wiring only.",
+    "No execution, authority, currentness, live semantic acceptance, SAVE, E, model or Host is recreated."
+  ],
+  "measured_seconds": 1.642566625,
+  "owner_actual": false,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "result_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/REPLAY_02/result.json",
+    "sha256": "1f6eb7067d94989de2f896efed14987fec3eeff3e2e894bf918551cc9554712b",
+    "size_bytes": 6845
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "reviewer_readback_correction": "One auxiliary readback initially resolved a report-relative file against the project root. It failed without edits; successful readback uses the fixture root.",
+  "schema": "radik.stage08.independent_check_review.v01",
+  "source_composition_copied_exactly": true,
+  "source_composition_ref": {
+    "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/evidence/0002_composition_actual.json",
+    "sha256": "f1f5b591084eae5063d245498ef7e72b3a84c38c49da3be8fed6efab06cc51ac",
+    "size_bytes": 263969
+  },
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_04.json",
+    "sha256": "87bb9983aec69735d008dbdaf580a4796031501f6db8005470c839c4c2b5422f",
+    "size_bytes": 100763
+  },
+  "status": "ACCEPTED_OFFLINE_REPLAY_AND_SYNTHETIC_COMPLETE_PARSER_SCOPE",
+  "synthetic_complete_branch": {
+    "classification": "SYNTHETIC_UPSTREAM_PRODUCER_RECORDS",
+    "native_execution": false,
+    "positive": {
+      "SAVE_calls": 0,
+      "causal_edges_checked": 4,
+      "checked_files": [
+        {
+          "path": "synthetic_complete_records.json",
+          "sha256": "15a1e99c2246f9845266bd909af2eb3efb25d3ab0bafe1ce195d963968384d96",
+          "size_bytes": 9873
+        },
+        {
+          "path": "synthetic_complete_records_seal.json",
+          "sha256": "86e8900654f6051348b8ae2d3f1e94255f82fbcffd002a651d4357abd16c2b12",
+          "size_bytes": 2233
+        }
+      ],
+      "currentness_recreated": false,
+      "executed_E": 0,
+      "executed_Work": 0,
+      "files_checked": 2,
+      "integrity_seal_replay": {
+        "action_commit_packet_created_count": 0,
+        "action_created_count": 0,
+        "artifact_count": 1,
+        "authority_classes_verified": true,
+        "authority_created_count": 0,
+        "continuity_verified": true,
+        "corridor_rerun_count": 0,
+        "crypto_recollection_count": 0,
+        "dependency_edge_count": 0,
+        "evidence_classes_verified": true,
+        "final_output_created_count": 0,
+        "integrity_verified": true,
+        "ledger_recollection_count": 0,
+        "manifest_hash": "7384e54914eacf396161444d38e8128bc99b6398ca99fd655ae892efddc5d4bb",
+        "manifest_verification_status": "PASS",
+        "network_call_count": 0,
+        "permission_created_count": 0,
+        "provider_call_count": 0,
+        "real_world_effects_count": 0,
+        "receipt_created_count": 0,
+        "reconstructed_artifact_ids": [
+          "stage08:evidence:0000:15a1e99c2246f9845266bd909af2eb3efb25d3ab0bafe1ce195d963968384d96"
+        ],
+        "reconstructed_artifact_types": [
+          "EvidenceReceipt"
+        ],
+        "reconstructed_dependency_counts": [
+          0
+        ],
+        "reconstructed_dependency_edges": [],
+        "reconstructed_owner_root_ids": [
+          "root:stage08:replay_fixture"
+        ],
+        "replay_errors": [],
+        "replay_id": "abd6c287584a518b228ec6f14bc277c7d529d0b49f4a3ea3e801fcb60a8ad4d3",
+        "replay_status": "PASS",
+        "root_decision_created_count": 0,
+        "root_ownership_verified": true,
+        "semantic_rerun_count": 0,
+        "transaction_rerun_count": 0
+      },
+      "model_calls": 0,
+      "records_checked": 1,
+      "schema": "radik.stage08.offline_replay.v01",
+      "semantic_actual_acceptance": false,
+      "status": "PASS_RAW_BYTE_SEAL_AND_CAPTURED_LINK_SCOPE",
+      "upstream_value_edges_checked": 4
+    },
+    "records_ref": {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/REPLAY_02/synthetic_complete_records.json",
+      "sha256": "15a1e99c2246f9845266bd909af2eb3efb25d3ab0bafe1ce195d963968384d96",
+      "size_bytes": 9873
+    },
+    "require_complete": true,
+    "scope": "STRUCTURAL_PARSER_BRANCH_ONLY",
+    "stage08_actual": false
+  }
+}

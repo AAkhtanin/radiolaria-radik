@@ -1,0 +1,125 @@
+{
+  "actual_child_positive_boundary": "AFTER_PREPARE_AND_REQUIRE_ELIGIBLE_BEFORE_SITE_AND_APP",
+  "actual_parent_load": true,
+  "all_copy_pairs_rehashed": 3543,
+  "author": "/root",
+  "candidate_application_AUTH_model_native_Work_E_SAVE_calls": 0,
+  "cases": [
+    {
+      "case": "POSITIVE",
+      "child_pid": 41959,
+      "child_reason": null,
+      "copy_count": 1181,
+      "copy_readback_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_06_02/POSITIVE/copy_readback.json",
+        "sha256": "592d800c97792a2a2182aafa0cf388d5faf44ae52c69ef8f18ba206c61a7f4f8",
+        "size_bytes": 659900
+      },
+      "lock_released": true,
+      "outcomes_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_06_02/POSITIVE/prepare_outcomes.json",
+        "sha256": "932d7c24d88fb9d53044e29089e26af122a1ef6045c1c9a5a9efbeac7b66de51",
+        "size_bytes": 276
+      },
+      "parent_reason": null,
+      "reaped": true,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_06_02/POSITIVE/case_result.json",
+        "sha256": "80fba8b1317a87c57446a06552e2952159d9a1a7f6e42f827808011f28f85ce3",
+        "size_bytes": 2750
+      }
+    },
+    {
+      "case": "MISSING_CONSENT",
+      "child_pid": 41996,
+      "child_reason": "stage08_explicit_refresh_consent_required",
+      "copy_count": 1181,
+      "copy_readback_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_06_02/MISSING_CONSENT/copy_readback.json",
+        "sha256": "5165d87e3857050c44e6a9252b2330756d6bdf7c42316a948e5e3ad19c206223",
+        "size_bytes": 668223
+      },
+      "lock_released": true,
+      "outcomes_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_06_02/MISSING_CONSENT/prepare_outcomes.json",
+        "sha256": "82c29cedfcb395d6d4b60c664269063c0f1de9b06480535c2167f76a70ac20db",
+        "size_bytes": 371
+      },
+      "parent_reason": "stage08_explicit_refresh_consent_required",
+      "reaped": true,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_06_02/MISSING_CONSENT/case_result.json",
+        "sha256": "d6169572e4f7208aac0006861e4905d1c3bdcfe993e616a590e9c0173429c6fa",
+        "size_bytes": 2152
+      }
+    },
+    {
+      "case": "WRONG_CONSENT",
+      "child_pid": 42044,
+      "child_reason": "stage08_explicit_refresh_consent_required",
+      "copy_count": 1181,
+      "copy_readback_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_06_02/WRONG_CONSENT/copy_readback.json",
+        "sha256": "99c6518ae7dfb83dc77e71e5185e352432d02ba64741e9f121da97e77b604660",
+        "size_bytes": 665845
+      },
+      "lock_released": true,
+      "outcomes_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_06_02/WRONG_CONSENT/prepare_outcomes.json",
+        "sha256": "82c29cedfcb395d6d4b60c664269063c0f1de9b06480535c2167f76a70ac20db",
+        "size_bytes": 371
+      },
+      "parent_reason": "stage08_explicit_refresh_consent_required",
+      "reaped": true,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_06_02/WRONG_CONSENT/case_result.json",
+        "sha256": "3a12c8be7f24c309c85b83a7f391cec97ddbb88b3bdc161b0dba730d18c7f670",
+        "size_bytes": 2140
+      }
+    }
+  ],
+  "closure": {
+    "elapsed_seconds": 8.407093167,
+    "exit_code": 0,
+    "process_group_closed": true,
+    "raw_tail_complete": true,
+    "reaped": true
+  },
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/OWNER_PREPARE_06_02/execution.json",
+    "sha256": "be16da223e846934e327393b316e6b6a728148a8efce6fde5a39ce86e3fa647f",
+    "size_bytes": 1034
+  },
+  "failed_predecessor_control_preserved_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_06/owner_prepare_failure_review_06.json",
+    "sha256": "ea24eec0620237f2bc8f2d40fb41dda1a90b6ddafccd0c72dbae78fa239f5a15",
+    "size_bytes": 3165
+  },
+  "owner_command": "/Users/admin/Projects/RadiolariaRadik/.venv-plan/bin/python -I -S -B /Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py --admission review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_06.json --sha256 d0da8aa9d56d6a45e01e431aaa9f1fd7a6944dfdc662a6093d17aa3f71d71ff3 --save-consent ed36b030891df718dc7a06247680c6f3d3d3250741e5d6df05dd5eabc4f612ac --refresh-consent 113a97d0411939174ec0620cab07f7e34e9de3947519542559995a8cd498fa06",
+  "production_admission_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_06.json",
+    "sha256": "d0da8aa9d56d6a45e01e431aaa9f1fd7a6944dfdc662a6093d17aa3f71d71ff3",
+    "size_bytes": 16979
+  },
+  "production_owner_actual_executed": false,
+  "production_readback_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_06_02/production_command_result.json",
+    "sha256": "a99bf9ce59f4130ff09264c841869208e01220c2cd2067f1cbc2fa5ab5020db8",
+    "size_bytes": 4323
+  },
+  "projection_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_06/owner_prepare_projection_review_06_02.json",
+    "sha256": "7703d5184e6ebd4b0d6ed37ecff4c5099aa5faf768c156fc5e6bd7b80a2868e4",
+    "size_bytes": 3467
+  },
+  "record_author": "/root/stage07_recovery_reviewer",
+  "result_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_06_02/result.json",
+    "sha256": "1019b87eb2ebf84b3277aa87cedf73e10c020a40627784271b4c7a8d4d1b1c42",
+    "size_bytes": 4657
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.owner_prepare_independent_actual_review.v01",
+  "status": "ACCEPTED_EXACT_SOURCE20_REAL_OWNER_PREPARE_BOUNDARY",
+  "synthetic_mirror_authority_only": true
+}

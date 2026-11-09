@@ -1,0 +1,736 @@
+{
+  "AFTER_MINIMAL_STAND": 13,
+  "FULL_MINIMAL_STAND": false,
+  "accepted_within_prior_profiles": 6,
+  "auth_only_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_only_source_review_05.json",
+    "sha256": "e91f160e456f4b4d57146289b162c0ff2400c998ecd205d021b50af610a9d724",
+    "size_bytes": 7458
+  },
+  "auth_source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_source_review_refresh_05.json",
+    "sha256": "6248c2f8b2b3a84bbdf0123d20653266adcecdbc00069cdae189a06bdcb12a05",
+    "size_bytes": 48758
+  },
+  "baseline_commit": "d67375e9a7801419251e10088285766a2f52f703",
+  "changed_effective_status_count": 0,
+  "checks": [
+    {
+      "elapsed_seconds": 0.509431666,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/REFRESH_05/execution.json",
+        "sha256": "47b71bd8ed09f12a82a4ef82a59354b8b555f19082f43763ecd8366f76c3905e",
+        "size_bytes": 1044
+      },
+      "id": "REFRESH_05",
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/result.json",
+        "sha256": "517c2a28ffa78acdf3c258f8a49d31b2d2b73fec44ee2e6d96e5020a402f63ba",
+        "size_bytes": 3684
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_control_actual_review_05.json",
+        "sha256": "c6c1db61535ca612e86e6ec3c27f75c6592928dba49832e41b77b1d1d860e9a7",
+        "size_bytes": 12899
+      },
+      "status": "INDEPENDENTLY_ACCEPTED_BOUNDED_CONTROL"
+    },
+    {
+      "elapsed_seconds": 0.754131208,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/LIVE_PREFLIGHT_05/execution.json",
+        "sha256": "c0b11cc34274bbae0488b99f87a413b0b3f12fcd42f2c6cb11cef6024a7d65be",
+        "size_bytes": 899
+      },
+      "id": "LIVE_PREFLIGHT_05",
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/LIVE_PREFLIGHT_05.json",
+        "sha256": "05acbf39b9466848f082f4cab24bceb86e31ab01946f55358813346c98fdfcf9",
+        "size_bytes": 1841
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/live_preflight_actual_review_05.json",
+        "sha256": "603938b4dae9ee134d82a76d3798da30c0bd16e74afd1ddb2cb9b5e5e1e04f7b",
+        "size_bytes": 13516
+      },
+      "status": "INDEPENDENTLY_ACCEPTED_BOUNDED_CONTROL"
+    },
+    {
+      "elapsed_seconds": 8.653986875,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/OWNER_PREPARE_05/execution.json",
+        "sha256": "05de5a323ed3a78c5cb85705b0ffee7e1c252bce40b5f1f030662e4d727ce778",
+        "size_bytes": 1025
+      },
+      "id": "OWNER_PREPARE_05",
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_05/result.json",
+        "sha256": "d3b0f1292a04f3a7431ef22d03eeffc737f33dc6851297ad3a83177a6a2a7ca2",
+        "size_bytes": 4618
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_prepare_actual_review_05.json",
+        "sha256": "3ff2f127a7340353e5852cf5e4f575556aea0a0bf80fbd7ef6f025fa21213fff",
+        "size_bytes": 8044
+      },
+      "status": "INDEPENDENTLY_ACCEPTED_BOUNDED_CONTROL"
+    }
+  ],
+  "command_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_command_review_refresh_05.json",
+    "sha256": "08e8e5dcd3896996424d00ed879710703ecc56a461d6bb833899f2635282f2c2",
+    "size_bytes": 7272
+  },
+  "current_check_closure": {
+    "admitted_checks": 3,
+    "all_groups_closed": true,
+    "all_raw_tails_complete": true,
+    "all_reaped": true,
+    "open_check_reservations": 0
+  },
+  "current_pass_calls": {
+    "E": 0,
+    "Work": 0,
+    "local_existing_grant_inspections": 1,
+    "model": 0,
+    "owner_actual": 0,
+    "production_SAVE": 0,
+    "real_AUTH_HTTP": 0
+  },
+  "direction_basis_ref": {
+    "path": "review/stage07_pure_capability_passage/v01/actual_acceptance_01/stage07_claims_addendum.json",
+    "sha256": "b2e7da535fb7482a8a4b2d69746ff5190565bd6a98d3de99c82721dfd957f00a",
+    "size_bytes": 17554
+  },
+  "direction_count": 21,
+  "direction_interpretation": "All original requirement text, scope, dependencies and closure criteria remain those of direction_basis_ref. This index changes no effective status and grants no closure. Stage08 source progress is separate from actual acceptance.",
+  "directions": [
+    {
+      "effective_status": "deferred",
+      "id": "DEFER-REF-N1-18",
+      "target_stage": "AFTER_MINIMAL_STAND"
+    },
+    {
+      "effective_status": "deferred",
+      "id": "DEFER-REF-N1-19",
+      "target_stage": "AFTER_MINIMAL_STAND"
+    },
+    {
+      "effective_status": "deferred",
+      "id": "DEFER-REF-N4-12",
+      "target_stage": "AFTER_MINIMAL_STAND"
+    },
+    {
+      "effective_status": "deferred",
+      "id": "DEFER-REF-N4-13",
+      "target_stage": "AFTER_MINIMAL_STAND"
+    },
+    {
+      "effective_status": "accepted_within_stage05_profile",
+      "id": "DEFER-S5-FEEDBACK",
+      "target_stage": "RADIK-STAGE-05"
+    },
+    {
+      "effective_status": "accepted_within_stage05_profile",
+      "id": "DEFER-S5-TEMPORAL-CONFLICT",
+      "target_stage": "RADIK-STAGE-05"
+    },
+    {
+      "effective_status": "accepted_within_stage05_profile",
+      "id": "DEFER-S5-LESSON-CONSUMER",
+      "target_stage": "RADIK-STAGE-05"
+    },
+    {
+      "effective_status": "accepted_within_stage05_profile",
+      "id": "DEFER-S5-FINITE-STRATEGY",
+      "target_stage": "RADIK-STAGE-05"
+    },
+    {
+      "effective_status": "accepted_within_stage06_local_two_peer_informational_profile",
+      "id": "DEFER-S6-EXTERNAL-DRS",
+      "target_stage": "RADIK-STAGE-06"
+    },
+    {
+      "effective_status": "accepted_within_stage07_controlled_finite_pure_u3_profile",
+      "id": "DEFER-S7-PURE-CAPABILITY",
+      "target_stage": "RADIK-STAGE-07"
+    },
+    {
+      "actual_acceptance": "PENDING",
+      "effective_status": "deferred",
+      "id": "DEFER-S8-CURRENT-EFFECT-LIFECYCLE",
+      "source_progress": "SOURCE_READY",
+      "target_stage": "RADIK-STAGE-08"
+    },
+    {
+      "actual_acceptance": "PENDING",
+      "effective_status": "deferred",
+      "id": "DEFER-S8-INTEGRATION",
+      "source_progress": "SOURCE_READY",
+      "target_stage": "RADIK-STAGE-08"
+    },
+    {
+      "effective_status": "deferred",
+      "id": "DEFER-COGNITIVE-NEEDLES",
+      "target_stage": "AFTER_MINIMAL_STAND"
+    },
+    {
+      "effective_status": "deferred",
+      "id": "DEFER-FULL-G4-MATH",
+      "target_stage": "AFTER_MINIMAL_STAND"
+    },
+    {
+      "effective_status": "deferred",
+      "id": "DEFER-FULLAVF-STRONGGT",
+      "target_stage": "AFTER_MINIMAL_STAND"
+    },
+    {
+      "effective_status": "deferred",
+      "id": "DEFER-GLOBAL-FEDERATION",
+      "target_stage": "AFTER_MINIMAL_STAND"
+    },
+    {
+      "effective_status": "deferred",
+      "id": "DEFER-UNIVERSAL-AUTHORING",
+      "target_stage": "AFTER_MINIMAL_STAND"
+    },
+    {
+      "effective_status": "deferred",
+      "id": "DEFER-PRODUCTION-RECOVERY",
+      "target_stage": "AFTER_MINIMAL_STAND"
+    },
+    {
+      "effective_status": "deferred",
+      "id": "DEFER-SELF-MODIFICATION",
+      "target_stage": "AFTER_MINIMAL_STAND"
+    },
+    {
+      "effective_status": "deferred",
+      "id": "DEFER-UNBOUNDED-RECURSION",
+      "target_stage": "AFTER_MINIMAL_STAND"
+    },
+    {
+      "effective_status": "deferred",
+      "id": "DEFER-DOMAIN-EXPANSION",
+      "target_stage": "AFTER_MINIMAL_STAND"
+    }
+  ],
+  "engineering_budget": {
+    "before_ref": {
+      "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/engineering_budget_before.json",
+      "sha256": "ca3cd60f135ebf7290f7ea6363e7d1f2eb93c822d196d6957c54162a92a45eae",
+      "size_bytes": 53737
+    },
+    "budget_resets_permitted": false,
+    "ceiling_seconds": 900,
+    "earlier_entries_preserved": 188,
+    "final_budget_ref": {
+      "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/engineering_budget_final.json",
+      "sha256": "a56870b2dd4ca64575207057a15d8ac4331c2787a3986c0f27090a33441b9279",
+      "size_bytes": 57544
+    },
+    "final_remaining_seconds": 346.616582041,
+    "final_spend_seconds": 553.383417959,
+    "includes_all_controls_failures_and_nonrefunded_allowances": true,
+    "packaging_separate": true,
+    "this_passage_seconds": 69.017644624
+  },
+  "evidence_copy_policy": "References identify authoritative owned-project bytes. Only the final archive manifest establishes membership; projected mirror source trees and private records are excluded.",
+  "evidence_path_base": "/Users/admin/Projects/RadiolariaRadik",
+  "failed_AUTH_owner_actual_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/ee00a10e6b764e0e9512da353cd87523/receipt.json",
+    "sha256": "1c7680d2440ffaeb191f0ce4915d71a3e66b52ff0c14889f2eb68ceb88b1b3b4",
+    "size_bytes": 6631
+  },
+  "failed_AUTH_owner_reservation_ref": {
+    "path": "state/stage08_operations/ee00a10e6b764e0e9512da353cd87523.json",
+    "sha256": "d9b413cd5e36606fc1b8987a8d29bfb3f0e7c6ded654d2ef19d8e48e86b52199",
+    "size_bytes": 778
+  },
+  "failed_history_note": "All failed preparations and checks remain in the original cumulative ledger. CLOSED accounting is not PASS; grant sequence numbers alone prove no execution.",
+  "failed_owner_actual_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/71a8e4d5a6b2478e94b57d9c103f0821/receipt.json",
+    "sha256": "45a92bb86a20f7240a8d492eeacc12af017ba915b110c7968a91d4c85e3d0dc3",
+    "size_bytes": 2864
+  },
+  "failed_owner_reservation_ref": {
+    "path": "state/stage08_operations/71a8e4d5a6b2478e94b57d9c103f0821.json",
+    "sha256": "08744c560ac62719bc2515611dbaef0161240d024558b76de4315ded0a12a5b7",
+    "size_bytes": 764
+  },
+  "final_owner_readiness_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_owner_readiness_review_05.json",
+    "sha256": "2c9d1ab77ffe27c7164f0709c917b674a30314ce6ce9f81874ff94aa8a12db00",
+    "size_bytes": 5818
+  },
+  "focused_results_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_owner_readiness_review_05.json",
+    "sha256": "2c9d1ab77ffe27c7164f0709c917b674a30314ce6ce9f81874ff94aa8a12db00",
+    "size_bytes": 5818
+  },
+  "frozen_reference_commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+  "grant_observation_scope": "One real local PlanAuth(False) inspection; only safe status/scopes/expiry projection retained. Currentness is not renewed by packaging.",
+  "historical_AUTH_repair_status_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/preimages/review/stage08_full_minimal_stand_passage/v01/source_status.json",
+    "sha256": "a3ed067a5da563247dfc6f69c731a2aa3177716509efb93a56a1e7eb83292734",
+    "size_bytes": 38450
+  },
+  "independent_reviewer": "/root/stage07_recovery_reviewer",
+  "local_candidate_commit": null,
+  "local_candidate_commit_location": "The publication basis identifies Git HEAD; exact selected pins identify the reviewed working-tree bytes.",
+  "owner_actual_accepted": false,
+  "owner_actual_executed": true,
+  "owner_actual_refresh_successor_executed": false,
+  "owner_actual_successor_executed": true,
+  "owner_admission_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_05.json",
+    "sha256": "733a433fa67e60490b71534a94b8d4c6b4222ab7571caff33ce5ba951ab1fd20",
+    "size_bytes": 14067
+  },
+  "owner_readiness_condition": "Exact source17, bounded-refresh controls and the real final parent/child admission are independently accepted. The parent rechecks current local grant and all pinned state before a one-use owner reservation. This is SOURCE readiness, not actual acceptance.",
+  "owner_ready": true,
+  "owner_return_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_return_review_refresh_05.json",
+    "sha256": "c89f4c106d78a8921eba10af7acb5b2b16f3328e051d6a9f98ea0b7b581a6229",
+    "size_bytes": 56995
+  },
+  "pre_grant_invocation_failure_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/invocation_path_failure_01.json",
+    "sha256": "dc709c29407a2865513c4533bb20e4d0ae2e7b66c755642cd71e7e11e692b62a",
+    "size_bytes": 568
+  },
+  "prepared_by": "/root",
+  "preservation_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/preservation_after.json",
+    "sha256": "7d87e09bd85234e78468b0b89e033d9bf405d05e2107590049543f435e386d47",
+    "size_bytes": 2259
+  },
+  "preserved_baseline": {
+    "UNKNOWN_records_are_distinct": true,
+    "accepted_stages": [
+      "Stage04",
+      "Stage05",
+      "Stage06",
+      "Stage07"
+    ],
+    "automatic_UNKNOWN_acknowledgement": false,
+    "baseline_restore_allowed": false,
+    "console_UNKNOWN": 5,
+    "console_attempts": 59,
+    "legacy_UNKNOWN": 5,
+    "legacy_exam_attempts": 16,
+    "old_SAVE_quota": "CLOSED",
+    "reservation_reset_allowed": false
+  },
+  "process_closure_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_owner_readiness_review_05.json",
+    "sha256": "2c9d1ab77ffe27c7164f0709c917b674a30314ce6ce9f81874ff94aa8a12db00",
+    "size_bytes": 5818
+  },
+  "production_profile_activated": false,
+  "profile_id": "stage08_connected_finite_minimal_stand_v01",
+  "proposed_owner_scope": {
+    "automatic_retry": false,
+    "command": "/Users/admin/Projects/RadiolariaRadik/.venv-plan/bin/python -I -S -B /Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py --admission review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_05.json --sha256 733a433fa67e60490b71534a94b8d4c6b4222ab7571caff33ce5ba951ab1fd20 --save-consent 627f973c6744862b98f8abbc7347627774dfd73458312db94c8b21d05e3dffa3 --refresh-consent cf0225be3e0bf317ac55476c3c4accc5b1523b2440efa2d80af795ce1b5389fa",
+    "command_actual_review_ref": {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_owner_readiness_review_05.json",
+      "sha256": "2c9d1ab77ffe27c7164f0709c917b674a30314ce6ce9f81874ff94aa8a12db00",
+      "size_bytes": 5818
+    },
+    "command_executed": false,
+    "command_result_ref": {
+      "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/LIVE_PREFLIGHT_05.json",
+      "sha256": "05acbf39b9466848f082f4cab24bceb86e31ab01946f55358813346c98fdfcf9",
+      "size_bytes": 1841
+    },
+    "command_status": "EXACT_FINAL_PREFLIGHT_ACCEPTED_RUNTIME_CURRENTNESS_REQUIRED",
+    "limits": {
+      "cleanup_seconds": 30,
+      "model_seconds": 600,
+      "native_seconds": 3600,
+      "operation_seconds": 7800
+    },
+    "max_fresh_role_attempts": 9,
+    "max_new_E": 1,
+    "max_successful_SAVE": 1,
+    "maximum_refresh_attempts": 2,
+    "maximum_refresh_seconds": 60,
+    "owner_operation_id": "440f097f-234b-4a0d-bbb4-81a17a693a2d",
+    "refresh_consent": "cf0225be3e0bf317ac55476c3c4accc5b1523b2440efa2d80af795ce1b5389fa",
+    "refresh_policy_ref": {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_policy_successor_05.json",
+      "sha256": "cf0225be3e0bf317ac55476c3c4accc5b1523b2440efa2d80af795ce1b5389fa",
+      "size_bytes": 479
+    },
+    "regular_authority_issued": false,
+    "save_consent": "627f973c6744862b98f8abbc7347627774dfd73458312db94c8b21d05e3dffa3",
+    "save_scope_ref": {
+      "path": "review/stage08_full_minimal_stand_passage/v01/save_scope_successor_05.json",
+      "sha256": "627f973c6744862b98f8abbc7347627774dfd73458312db94c8b21d05e3dffa3",
+      "size_bytes": 653
+    }
+  },
+  "public_push_release_tag_authorized": false,
+  "retained_failed_check_ids": [
+    "EFFECT_01",
+    "REPLAY_01",
+    "SOURCE_01",
+    "SOURCE_02",
+    "SOURCE_04",
+    "SOURCE_05",
+    "SOURCE_06",
+    "SOURCE_07",
+    "RETURN_SELECTOR_01"
+  ],
+  "retained_prior_checks": [
+    {
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_02/execution.json",
+        "sha256": "f864f8cdadd18ab187e923b554e7cb1470cc958353db14721500f8124685e16a",
+        "size_bytes": 1147
+      },
+      "id": "EFFECT_02",
+      "measured_seconds": 5.999361708,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/result.json",
+        "sha256": "ab62bfcae300d9f2d1e354db1a8af19d39115c0ad3644bd222db4b363e314b8e",
+        "size_bytes": 2743
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/effect_check_review_02.json",
+        "sha256": "ab5bdc78a13909544a372bd616896276e99c3b2d48234d005b1346e15d127364",
+        "size_bytes": 8253
+      },
+      "status": "ACCEPTED_ISOLATED_EFFECT_COMPOSITION_SEAM"
+    },
+    {
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/PEER_01/execution.json",
+        "sha256": "a3704f5c24c0dac79e5b24fd2d25b8b2e36fba50f955b40e4d46fbaf627dfc40",
+        "size_bytes": 1141
+      },
+      "id": "PEER_01",
+      "measured_seconds": 4.107457583,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/result.json",
+        "sha256": "965ef61a64fffaec2e6c42e8b3c8b01f51c6aee9355d513c0a00d6526daca056",
+        "size_bytes": 20149
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/peer_check_review_01.json",
+        "sha256": "39f46b8a21772db3e9f862637e64b4d763786ea5572b3ffeffef6cbef5935353",
+        "size_bytes": 11191
+      },
+      "status": "ACCEPTED_ISOLATED_PEER_COMPOSITION_SEAM"
+    },
+    {
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/U3_01/execution.json",
+        "sha256": "9ccd1d8619b4d8ed5615ac0c9097b6f6c37565b67f03d0a2f9ce1447b1fb19ff",
+        "size_bytes": 1135
+      },
+      "id": "U3_01",
+      "measured_seconds": 3.793852625,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/result.json",
+        "sha256": "6d21c9a6d0a4ef971da0bcc56be11643f8a63f83df16582b695e049614c6c96d",
+        "size_bytes": 2870
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/u3_check_review_01.json",
+        "sha256": "91fa0042975a10bb4a2cd3e11b5041eb5223f19bedc3e878f064f402f8a7766c",
+        "size_bytes": 8118
+      },
+      "status": "ACCEPTED_ISOLATED_U3_LOADING_WORKER_CONSUMER_SEAM"
+    },
+    {
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/REPLAY_02/execution.json",
+        "sha256": "d98c9f936ebad3d3e10db5784c9785a27e9f46fa7647a53cbf7209d0b0708dc0",
+        "size_bytes": 1146
+      },
+      "id": "REPLAY_02",
+      "measured_seconds": 1.642566625,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/REPLAY_02/result.json",
+        "sha256": "1f6eb7067d94989de2f896efed14987fec3eeff3e2e894bf918551cc9554712b",
+        "size_bytes": 6845
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/replay_check_review_02.json",
+        "sha256": "a12ccf46e1d38ec81eef4d8e9b35df7b3facdccfee559d13f9f7a35659a9adff",
+        "size_bytes": 10159
+      },
+      "status": "ACCEPTED_OFFLINE_REPLAY_AND_SYNTHETIC_COMPLETE_PARSER_SCOPE"
+    },
+    {
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/ROUTE_01/execution.json",
+        "sha256": "3e1dbfdb577231a7134cb3f0b4f819e96f27f43be362684bf15bc42826651fb1",
+        "size_bytes": 1140
+      },
+      "id": "ROUTE_01",
+      "measured_seconds": 3.559616,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/ROUTE_01/result.json",
+        "sha256": "cd015b303e9ea36e33d03f22b4f6a1ae32e6bc95b033180ac88bbfc0bd1953ef",
+        "size_bytes": 5342
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/route_check_review_01.json",
+        "sha256": "719e9d49fb7ea64774a5fd8b902fe80016c1b399a4cd5dfca9925c48559696fc",
+        "size_bytes": 8488
+      },
+      "status": "ACCEPTED_MECHANICAL_ROUTE_REPORT_SELECTOR_CLEANUP_SCOPE"
+    },
+    {
+      "actual_AUTH_model_Work_E_SAVE_calls": 0,
+      "current_applicability": "Preserved historical source/command bytes; superseded by SOURCE_09 or COMMAND_02 for the current candidate.",
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_08/execution.json",
+        "sha256": "fcc2e9b0fa958c2fb6ba50cbb60406a24ebb49747ea80c360eed38e1024a87ee",
+        "size_bytes": 1155
+      },
+      "id": "SOURCE_08",
+      "independent_acceptance": "PASS_ORDINARY_SOURCE_ROUTE_TO_AUTH_BOUNDARY",
+      "measured_seconds": 24.933255959,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_08/stage08_source_route_boundary_7eb181cdaca9cef4a0e901b6696ddd7ece5e949ffe17ae3b6e10053849ecffe5.json",
+        "sha256": "7eb181cdaca9cef4a0e901b6696ddd7ece5e949ffe17ae3b6e10053849ecffe5",
+        "size_bytes": 1132
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_route_check_review_08.json",
+        "sha256": "1171eca2a790ac634b31b333c22dae2d2fa221e35888f48e764cdb7103392120",
+        "size_bytes": 4063
+      },
+      "status": "PASS_SOURCE_ROUTE_TO_AUTH_BOUNDARY",
+      "stop_boundary": "BEFORE_PLAN_AUTH_CONSTRUCTOR"
+    },
+    {
+      "AUTH_model_Work_E_SAVE_calls": 0,
+      "actual_publisher_calls": 0,
+      "actual_reference_verification_retained": true,
+      "app_native_imports": 0,
+      "complete_code_pins": 258,
+      "current_TaskStore_bytes_unchanged": true,
+      "exact_negative_controls": 4,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/RETURN_SELECTOR_02/execution.json",
+        "sha256": "3280c410872250d1a64e0a826911339b98285fd9615b9c27a6cd3532252105fc",
+        "size_bytes": 1113
+      },
+      "full_owner_tail_subprocess_executed": false,
+      "future_actual_RETURN_schema_definition_bodies_omitted": 5,
+      "historical_TaskStore_absent_from_mirror_and_payload": true,
+      "id": "RETURN_SELECTOR_02",
+      "measured_seconds": 1.628932041,
+      "mock_dispatches": 1,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/SELECTOR_02/result.json",
+        "sha256": "fa6550dc858a37cdc27bfdb7f410dfdfcc2064003637c717ac4db0b88f826c9b",
+        "size_bytes": 237611
+      },
+      "retained_historical_JSON_bodies": 142,
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/return_selector_check_review_02.json",
+        "sha256": "581c675d61b93dcab0729d7c1cf3cd297482c5aef6857d0ec44230777245a8ca",
+        "size_bytes": 7819
+      },
+      "round_companion_scope": "Only the exact .closed companion of an actually referenced 32-hex round grant; record presence/hash or absence without directory crawl.",
+      "selected_bytes": 14904096,
+      "selected_entries": 408,
+      "source_JSON_nested_references_are_not_current_actual_edges": true,
+      "state_support_files": 4,
+      "status": "PASS_FULL_SOURCE_AND_RETAINED_EVIDENCE_SELECTOR",
+      "two_field_reference_prefixes": [
+        "state/normal_operations/",
+        "state/normal_rounds/",
+        "workspace/owner_documents/state/source_successors/"
+      ]
+    },
+    {
+      "AUTH_model_Work_E_SAVE_calls": 0,
+      "current_applicability": "Preserved historical source/command bytes; superseded by SOURCE_09 or COMMAND_02 for the current candidate.",
+      "early_return_review_negative": "Changed RETURN-review bytes refused before owner reservation or child; persisted admission unchanged.",
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMAND_01/execution.json",
+        "sha256": "fec46d5ba6d673c7eb8e111dcea022e701fbca92cafa88ac47f888360535bf50",
+        "size_bytes": 1099
+      },
+      "full_child_and_tail_executed": false,
+      "id": "COMMAND_01",
+      "independent_acceptance": "PASS_EXACT_OWNER_COMMAND_SOURCE_READBACK",
+      "measured_seconds": 0.323753333,
+      "owner_reservation_created": false,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/COMMAND_01/result.json",
+        "sha256": "8f6ca2ada6d37b462691d8d7dec0ff472a9c4bf8d5fa26ab8b28d8d474426378",
+        "size_bytes": 4583
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_command_check_review_01.json",
+        "sha256": "d7c9d37aa67b196cae519ca9cf7d61746d4405dbe27c7fdcda0fc0f4fa442a96",
+        "size_bytes": 5580
+      },
+      "status": "PASS_FINAL_COMMAND_SOURCE_READBACK",
+      "synthetic_clock_lock_runbinding_and_future_receipt": true
+    },
+    {
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SUPERVISOR_01/execution.json",
+        "sha256": "92917ec47cfb40baa471e3e82f8852bf1c0d96b97c9f6e307dd81107c5eec8ce",
+        "size_bytes": 1023
+      },
+      "id": "SUPERVISOR_01",
+      "measured_seconds": 0.902310042,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/result.json",
+        "sha256": "f58d5818be48f82850d0aa166ca4c6e206c567ae91582939a22be68e5b46318b",
+        "size_bytes": 5167
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/terminal_actual_review_01.json",
+        "sha256": "efca230437a3a80987a2d8b4a7199d7553fe3f1db2eddceb623e4aaf30b99fac",
+        "size_bytes": 8909
+      },
+      "status": "ACCEPTED_REAL_STDLIB_LIVE_SUPERVISOR_SUCCESS_AND_FAILURE_CONTROL"
+    },
+    {
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMANDS_01/execution.json",
+        "sha256": "a577deb6b39d9de997e67e3611607f0ec89555fc2c7822213751224d26edfa13",
+        "size_bytes": 1014
+      },
+      "id": "COMMANDS_01",
+      "measured_seconds": 0.0530425,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/COMMANDS_01/result.json",
+        "sha256": "85324ab5df621bdc3c38527183d01d7952a634ab243ca0a92735bfd5821bd668",
+        "size_bytes": 3396
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/shared_command_actual_review_01.json",
+        "sha256": "f82cf1515bce63c5da26cb45aa1d39e9ae1a13f0f9f72a00aa91e99302a54b10",
+        "size_bytes": 5787
+      },
+      "status": "ACCEPTED_SOURCE_ONLY_SHARED_DISPATCH_AND_FRESH_AUTHORITY_CONTROL"
+    },
+    {
+      "coverage_limit": "Historical prepare_source route; not evidence for actual owner prepare.",
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_09/execution.json",
+        "sha256": "a71b11499e53d4e3c914a111d45e4aa98c46026b29d4677e8c6c964b89068b86",
+        "size_bytes": 1155
+      },
+      "id": "SOURCE_09",
+      "measured_seconds": 25.02601025,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_09/stage08_source_route_boundary_4b49122f2041236c3d3f09df6b0fa4530e78dba46bf453884b6058541c1a2958.json",
+        "sha256": "4b49122f2041236c3d3f09df6b0fa4530e78dba46bf453884b6058541c1a2958",
+        "size_bytes": 1132
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_route_check_review_09.json",
+        "sha256": "268b241e28c28b12b38bc64c1f32775781bedf5269f45d6b54afe0e3bdea2400",
+        "size_bytes": 6873
+      },
+      "status": "ACCEPTED_SOURCE_ROUTE_TO_AUTH_BOUNDARY"
+    },
+    {
+      "coverage_limit": "Historical parent load and argv only; did not exercise actual owner prepare and did not detect the identity mismatch.",
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMAND_02/execution.json",
+        "sha256": "ea4e3b411accc7004bd5735cf69dbfe11c2b490d3c4367bd877c137d01a314e3",
+        "size_bytes": 1096
+      },
+      "id": "COMMAND_02",
+      "measured_seconds": 0.582508,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/COMMAND_02/result.json",
+        "sha256": "70b581234f30a71e89a7c918d2ed2b312d512774d07bc8ce141b1fd63a7e178d",
+        "size_bytes": 4609
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_command_check_review_02.json",
+        "sha256": "20533855eeb040bbab5f9ab81ebb17603d6836a1b3aaf27923c31eaba1ca0141",
+        "size_bytes": 6716
+      },
+      "status": "PASS_EXACT_OWNER_COMMAND_SOURCE_READBACK"
+    },
+    {
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/CLEANUP_03/execution.json",
+        "sha256": "557dd35a5dc3afe8607dc5fc83444c149e26eb87ead4956b3b2fcffae8208be5",
+        "size_bytes": 1009
+      },
+      "id": "CLEANUP_03",
+      "measured_seconds": 0.358996667,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/SECONDARY_CLEANUP_03/result.json",
+        "sha256": "2fda384e14007fe539222135b8f1c13f99e27119720020dd0d1286afb922b21b",
+        "size_bytes": 3185
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/secondary_cleanup_actual_review_03.json",
+        "sha256": "2da1d87196129bd618552aea1021a7bbb18e455bf573cbba00a0e6420da2639f",
+        "size_bytes": 4847
+      },
+      "status": "INDEPENDENTLY_ACCEPTED"
+    },
+    {
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/OWNER_PREPARE_03/execution.json",
+        "sha256": "245d9b42b0728b89b758523179f64ad36d4f2028af785d5c931f03e4f20edba8",
+        "size_bytes": 1022
+      },
+      "id": "OWNER_PREPARE_03",
+      "measured_seconds": 7.166991041,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_03/result.json",
+        "sha256": "551ce633153d2e25d837aa45ab070c1c7db3a350b4e38e370a1ff899f595494c",
+        "size_bytes": 4398
+      },
+      "review_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_prepare_actual_review_03.json",
+        "sha256": "9b7d0d256cab06e376aba606b9f4ee3f34848d39bd4a5c49ef3384bec12a9f4b",
+        "size_bytes": 9782
+      },
+      "status": "INDEPENDENTLY_ACCEPTED"
+    }
+  ],
+  "return_readback_location": "Delivery verification is recorded after the immutable archive is built and is not claimed as an archive member.",
+  "return_readback_ref": null,
+  "safe_grant_observation": {
+    "current_grant_usable": true,
+    "eligible": true,
+    "expires_at": 1792787868,
+    "grant_present": true,
+    "minimum_validity_seconds": 120,
+    "observed_at": 1792786154,
+    "operation": "grant",
+    "remaining_seconds": 1714,
+    "required_scopes_present": true,
+    "status": "OWN_PLAN_GRANT_VERIFIED"
+  },
+  "schema": "radik.stage08.source_status.v01",
+  "source_inventory_counts": {
+    "code_pins": 263,
+    "immutable_files": 1732,
+    "importable_native_modules": 62,
+    "native_files": 96
+  },
+  "source_inventory_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_inventory_17.json",
+    "sha256": "aa62556d171e4f4a547181de1ef27fcbf84e4355b179e013bf5427b328d3746a",
+    "size_bytes": 563835
+  },
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_refresh_05_01.json",
+    "sha256": "56020650cd22fde37cd5b249428b37ad9fd67490214530756b575d5c3130df1c",
+    "size_bytes": 100894
+  },
+  "source_scope": "Finite Stage08 SOURCE refresh lifecycle repair only. No new owner, real AUTH HTTP, model, Work, E or production SAVE execution.",
+  "stage08_pending": 2,
+  "status": "SOURCE_READY_FOR_EXPLICIT_BOUNDED_REFRESH_OWNER_ACTUAL"
+}

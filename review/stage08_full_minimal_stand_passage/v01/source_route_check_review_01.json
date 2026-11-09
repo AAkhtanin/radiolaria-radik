@@ -1,0 +1,30 @@
+{
+  "AUTH_model_Work_E_SAVE_calls": 0,
+  "author": "/root",
+  "charged_seconds": 2.499341458,
+  "check_id": "SOURCE_01",
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_01/execution.json",
+    "sha256": "7b74a6019f6cba5e0fd7af8961f8866008333953011a457ea862902261060131",
+    "size_bytes": 1178
+  },
+  "finding": "The exact SOURCE fence refused the accepted dependency verifier opening its base executable, absent from the grant read set. The complete read-only bootstrap/wheel resource set and one exact ensurepip alias require admission. No production dependency verifier change or policy relaxation.",
+  "measured_seconds": 2.399341458,
+  "owner_actual": false,
+  "raw_stream_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_01/stdout.raw",
+      "sha256": "acaed4747bf502e2523181651759f6a6af2224f2e4c0167a9082d98441ec59ef",
+      "size_bytes": 2458
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_01/stderr.raw",
+      "sha256": "49750a16715beafd035ac2141cb07f8651f9b4078f962df8c1f79ba7cbb2291e",
+      "size_bytes": 2911
+    }
+  ],
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_check_review.v01",
+  "status": "FAILED_DECLARED_READSET_CLOSED_AND_ACCOUNTED"
+}

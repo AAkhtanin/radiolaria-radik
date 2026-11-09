@@ -1,0 +1,16 @@
+{
+  "allow_interactive_authorization": false,
+  "authorization_phases": [
+    "BEFORE_OWNER_RESERVATION",
+    "OWNER_SESSION"
+  ],
+  "automatic_retry": false,
+  "connection_binding": "KEEP_EXISTING_CONNECTION_HOST_CLIENT_SUBJECT",
+  "ledger_path": "state/stage08_refresh_operations/c0dbc946ae2d4e2194e106b422f15d0e.json",
+  "maximum_refresh_attempts": 2,
+  "maximum_refresh_seconds": 60,
+  "operation_seconds": null,
+  "owner_operation_id": "c0dbc946-ae2d-4e21-94e1-06b422f15d0e",
+  "refresh_on_expiry_only": true,
+  "schema": "radik.stage08.refresh_policy.v02"
+}

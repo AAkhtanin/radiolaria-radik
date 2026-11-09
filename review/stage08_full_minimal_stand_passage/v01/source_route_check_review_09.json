@@ -1,0 +1,127 @@
+{
+  "actual_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_09/native_report_writer_preflight/preflight_result.json",
+      "sha256": "45057171c647d31571ca6fd18b6f4876c6991695b6ffa16a3f5f5754cac7709e",
+      "size_bytes": 19197
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_09/native_report_writer_preflight/public_reports/d_cell_proposal_report_child.json",
+      "sha256": "079315cf2163912ac5c8fb258166111f7174930c1f82ac33de1943a934533a68",
+      "size_bytes": 704
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_09/ordinary_loader_schema_callback_origins_368925a1d0d6515cd770c9c9cb016865f427008d4ba7603a137493770c0654bc.json",
+      "sha256": "368925a1d0d6515cd770c9c9cb016865f427008d4ba7603a137493770c0654bc",
+      "size_bytes": 1203219
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_09/stage08_native_report_writer_preflight_8c33243e1f9e491f4edc4e91c46b37c96b32b90bfa7f1d470c9da0f541478ade.json",
+      "sha256": "8c33243e1f9e491f4edc4e91c46b37c96b32b90bfa7f1d470c9da0f541478ade",
+      "size_bytes": 307
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_09/stage08_source_boundary_28a087bd983bb2defa040c207fd94891f2336bfa279e87ac969c273c326854e2.json",
+      "sha256": "28a087bd983bb2defa040c207fd94891f2336bfa279e87ac969c273c326854e2",
+      "size_bytes": 138062
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_09/stage08_source_route_boundary_4b49122f2041236c3d3f09df6b0fa4530e78dba46bf453884b6058541c1a2958.json",
+      "sha256": "4b49122f2041236c3d3f09df6b0fa4530e78dba46bf453884b6058541c1a2958",
+      "size_bytes": 1132
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_09/execution.json",
+      "sha256": "a71b11499e53d4e3c914a111d45e4aa98c46026b29d4677e8c6c964b89068b86",
+      "size_bytes": 1155
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_09/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_09/stdout.raw",
+      "sha256": "122209f0d7d8cf772b61e70e051d5d6faf5691c2638c238ed89b3ccc9997b9a6",
+      "size_bytes": 4406
+    }
+  ],
+  "author": "/root",
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_09/execution.json",
+    "sha256": "a71b11499e53d4e3c914a111d45e4aa98c46026b29d4677e8c6c964b89068b86",
+    "size_bytes": 1155
+  },
+  "facts": {
+    "AUTH_model_Work_E_SAVE_calls": 0,
+    "console_and_TaskStore_bytes_unchanged": true,
+    "current_console_count": 59,
+    "exact_source_pins": 261,
+    "legacy_exam_count": 16,
+    "loaded_callbacks": 40,
+    "loaded_native_modules": 51,
+    "observation_stage": "ENTRY",
+    "operation_created": false,
+    "outer_elapsed_seconds": 25.02601025,
+    "owner_actual": false,
+    "owner_paths_absent": [
+      "review/stage08_full_minimal_stand_passage/v01/owner_actual/71a8e4d5a6b2478e94b57d9c103f0821",
+      "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/71a8e4d5a6b2478e94b57d9c103f0821",
+      "state/stage08_operations/71a8e4d5a6b2478e94b57d9c103f0821.json",
+      "state/stage08_save_operations/71a8e4d5a6b2478e94b57d9c103f0821",
+      "workspace/stage08_71a8e4d5a6b2478e94b57d9c103f0821"
+    ],
+    "passive_helpers": 3,
+    "passive_report_status": "FAIL_DELIBERATELY_NOT_A_NATIVE_VALIDATION_RESULT",
+    "passive_writer_nominal_modules": 26,
+    "process_group_absent_at_review": true,
+    "schema_resources": 33,
+    "stop_boundary": "BEFORE_PLAN_AUTH_CONSTRUCTOR"
+  },
+  "final_boundary_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_09/stage08_source_route_boundary_4b49122f2041236c3d3f09df6b0fa4530e78dba46bf453884b6058541c1a2958.json",
+    "sha256": "4b49122f2041236c3d3f09df6b0fa4530e78dba46bf453884b6058541c1a2958",
+    "size_bytes": 1132
+  },
+  "findings": [
+    "Changed common-command imports and entry/profile closure loaded through the ordinary SOURCE route under exact pin-before-import and read/write/network/process fences.",
+    "All261 observed source identities match proposal13;51native origins,40callback source bodies and33schema resources match admitted current bytes.",
+    "The passive writer exercised report I/O with a deliberately FAIL nominal report, zero validator/native/Work/E calls, and no semantic result claim.",
+    "Seven ordered child events finish at the exact source boundary; all readback identities and outer raw closure match.",
+    "No owner operation, regular authority, model call, AUTH refresh, E or production SAVE was created."
+  ],
+  "grant_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_route_grant_09.json",
+    "sha256": "0b4792c483d3e867d53b940e5378482685f56d9837146fdaf1f344aa1ebb3201",
+    "size_bytes": 1037601
+  },
+  "limitations": [
+    "Existing private grant usability remains untested.",
+    "This addresses changed SOURCE wiring only; actual connected owner actions remain pending.",
+    "Pre-final metadata hashes are historical to this execution; later exact source-ready metadata retains these superseded bytes and requires final command readback."
+  ],
+  "loaded_origin_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_09/ordinary_loader_schema_callback_origins_368925a1d0d6515cd770c9c9cb016865f427008d4ba7603a137493770c0654bc.json",
+    "sha256": "368925a1d0d6515cd770c9c9cb016865f427008d4ba7603a137493770c0654bc",
+    "size_bytes": 1203219
+  },
+  "passive_writer_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_09/native_report_writer_preflight/preflight_result.json",
+    "sha256": "45057171c647d31571ca6fd18b6f4876c6991695b6ffa16a3f5f5754cac7709e",
+    "size_bytes": 19197
+  },
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.isolated_source_route_review.v01",
+  "source_boundary_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_09/stage08_source_boundary_28a087bd983bb2defa040c207fd94891f2336bfa279e87ac969c273c326854e2.json",
+    "sha256": "28a087bd983bb2defa040c207fd94891f2336bfa279e87ac969c273c326854e2",
+    "size_bytes": 138062
+  },
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_readiness_02_01.json",
+    "sha256": "9870e73f955cd57906264c3f1b7b107384b76c974cbc29b7c15a3163393315cc",
+    "size_bytes": 100626
+  },
+  "status": "ACCEPTED_SOURCE_ROUTE_TO_AUTH_BOUNDARY"
+}

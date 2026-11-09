@@ -1,0 +1,128 @@
+{
+  "actual_AUTH_failure_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_13/AUTH_failure_independent_review_13.json",
+    "sha256": "c73cdd02630b0705f07461213de94a972f06c648d57a5734a834796311b39fd3",
+    "size_bytes": 7847
+  },
+  "agent_browser_AUTH_HTTP_refresh_execution_allowed": false,
+  "agent_existing_grant_inspection_requires_separate_grant": true,
+  "author": "/root",
+  "automatic_refresh_allowed": false,
+  "binding_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_13/binding_source_independent_review_13.json",
+    "sha256": "5b30793c88aed9aae47374f09eb0a7087d0c6703f301dca3a03e8c55efbf4781",
+    "size_bytes": 6856
+  },
+  "control_state_at_source_review": "SOURCE26_LITERAL_SUCCESSOR_ACCEPTED_OFFLINE_AUTH_SEQUENCE_PENDING",
+  "exam_or_model_execution_allowed": false,
+  "explicit_owner_initial_authorization_entry_prepared": true,
+  "explicit_owner_pre_reservation_refresh_allowed": true,
+  "explicit_owner_recovery_allowed": true,
+  "final_handoff_requires_independent_controls": true,
+  "findings": [
+    "Same exact nine-module closure and accepted AUTH/ACK predicates; only profile/admission/review operation literals change.",
+    "The explicit --recover-auth owner entry rechecks connection_receipt and120-second eligibility after authorize_owner when needed; exit0 without --preflight-only is necessary before && permits the next command. A currently eligible existing grant skips interactive recovery.",
+    "Parent independently rechecks source, before-state and AUTH eligibility under lock before production ACK. Existing2attempt/60second owner refresh allowance remains shared with child, with no automatic retry or reset of failed3512.",
+    "No agent real AUTH/browser/private grant inspection or production ACK is authorized here; exact offline sequence execution requires its own independent grant."
+  ],
+  "independent": true,
+  "io_contract": {
+    "default_check": "PlanAuth(allow_refresh=False).connection_receipt; real installed eligibility gate, no fabricated Stage08 context, no HTTP.",
+    "explicit_owner_phase": "Exact source-admitted new operation, explicit SAVE and v02 refresh consent, held owner lock and absent exam reservation permit only existing bound grant refresh before reservation. Parent and child use one started_ns and one durable ledger, two attempts and sixty cumulative seconds; no automatic retry or interactive authorization.",
+    "pre_auth_failure_evidence": "One exclusive public state/stage08_refresh_operations/<operation>/preflight_failure.json containing curated exception code/class and validated cleanup or UNKNOWN; no token/private value or exam reservation.",
+    "private_reads": "Only existing PlanAuth store APIs under their lock; no public private-record or token output.",
+    "public_projection_fields": [
+      "status",
+      "operation",
+      "grant_present",
+      "required_scopes_present",
+      "expires_at",
+      "observed_at",
+      "remaining_seconds",
+      "minimum_validity_seconds",
+      "current_grant_usable",
+      "eligible"
+    ]
+  },
+  "minimum_current_grant_validity_seconds": 120,
+  "parent_precheck_source_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py",
+    "sha256": "45f29017e2ff91fdfb5289cb205dee590ca441ddcf8fcda45bdb641a06057c51",
+    "size_bytes": 57345
+  },
+  "pins": {
+    "app/__init__.py": "82c5060447b21d1a62b62d82e98655ffdc4963c700eca249a758a6b6c9b68e76",
+    "app/console_continuation.py": "78b90443b9a25a768826c7797d875d248e478a8c6fd17fbced89c2b26ef991ab",
+    "app/plan_auth.py": "d98473675f5aade6d995044d626e231225c72e7ccdc2df60968e4738b6086ba4",
+    "config/application_profile_gate.py": "325979113b02d9f597b90c7bc9b26231ffcfad2ccabd5977a290b9ef20fc08f3",
+    "config/plan_auth_only.py": "0c12bd9ee9023f5adfaa1eab9dc78fba59cd3dbdac252035de808abde5092897",
+    "config/stage08_profile.py": "ad3166b2f5b067b8ff2431d9c3acd0a3114649392f33f210df47808fc9ccbf97",
+    "config/stage08_refresh.py": "03758af8db7520ed3d80a3f1f44bbe88c8813c57bf20482f8f16c8a6eb66dc87",
+    "review/transport/direct_plan_gate.py": "05f2d0eec79b401f89f0bca38c43b778474980c8e6bff7aef45929537bc2c035",
+    "review/transport/plan_dependencies.py": "740eda10b97c2e080e5b967c623bba54e3e6b8770aba9b559175aedf2ead3caa"
+  },
+  "previous_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_only_source_review_12.json",
+    "sha256": "569176d24d81763f340d542c4f004e50ac1a4375baad83b18526dc366a59a97e",
+    "size_bytes": 6845
+  },
+  "production_ACK_authorized": false,
+  "project_root": "/Users/admin/Projects/RadiolariaRadik",
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.auth_only.source_review.v01",
+  "source_proposal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_proposal_26.json",
+    "sha256": "42e79796b19d7b2f7f922482deaf8b6a33b61644b58d7d5e451cd9d7f00ad7b8",
+    "size_bytes": 81494
+  },
+  "source_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/config/plan_auth_only.py",
+      "sha256": "0c12bd9ee9023f5adfaa1eab9dc78fba59cd3dbdac252035de808abde5092897",
+      "size_bytes": 11453
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/app/__init__.py",
+      "sha256": "82c5060447b21d1a62b62d82e98655ffdc4963c700eca249a758a6b6c9b68e76",
+      "size_bytes": 85
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/app/plan_auth.py",
+      "sha256": "d98473675f5aade6d995044d626e231225c72e7ccdc2df60968e4738b6086ba4",
+      "size_bytes": 62762
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/config/application_profile_gate.py",
+      "sha256": "325979113b02d9f597b90c7bc9b26231ffcfad2ccabd5977a290b9ef20fc08f3",
+      "size_bytes": 16122
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/config/stage08_profile.py",
+      "sha256": "ad3166b2f5b067b8ff2431d9c3acd0a3114649392f33f210df47808fc9ccbf97",
+      "size_bytes": 34844
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/config/stage08_refresh.py",
+      "sha256": "03758af8db7520ed3d80a3f1f44bbe88c8813c57bf20482f8f16c8a6eb66dc87",
+      "size_bytes": 21767
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/app/console_continuation.py",
+      "sha256": "78b90443b9a25a768826c7797d875d248e478a8c6fd17fbced89c2b26ef991ab",
+      "size_bytes": 127794
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/transport/plan_dependencies.py",
+      "sha256": "740eda10b97c2e080e5b967c623bba54e3e6b8770aba9b559175aedf2ead3caa",
+      "size_bytes": 23311
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/transport/direct_plan_gate.py",
+      "sha256": "05f2d0eec79b401f89f0bca38c43b778474980c8e6bff7aef45929537bc2c035",
+      "size_bytes": 33575
+    }
+  ],
+  "source_root": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout",
+  "status": "ACCEPTED_AUTH_ONLY_NO_EXAM"
+}

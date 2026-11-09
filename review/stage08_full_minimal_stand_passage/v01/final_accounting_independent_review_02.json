@@ -1,0 +1,50 @@
+{
+  "accepted_isolated_SAVE_dispatches": 1,
+  "accepted_isolated_native_Work_calls": 18,
+  "additional_charge_scope": "Measured parent readback of exact staged Git blobs. The existing five-second conservative allowance remains charged; no refund/reset or check replay.",
+  "additional_exact_charge_seconds": "10.872975833",
+  "all_checks_reaped": true,
+  "all_process_groups_closed": true,
+  "all_raw_tails_complete": true,
+  "author": "/root",
+  "budget_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/engineering_budget_final_02.json",
+    "sha256": "de5ab4daf3d1def6b5874ccfdb34465f274edad8ad61b0c1b53412aad3a21d42",
+    "size_bytes": 30287
+  },
+  "budget_reset": false,
+  "ceiling_seconds": "900.000000000",
+  "charged_seconds": "303.959095826",
+  "closure_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/final_accounting_and_closure_02.json",
+    "sha256": "11132e708fa1cf160d4d08fdbed1531251f47f4431f46e298c5566aa1d48333a",
+    "size_bytes": 8464
+  },
+  "completed_checks": 17,
+  "conservative_charges_and_allowances_seconds": "139.400000000",
+  "failed_closed_checks": 9,
+  "failures_retained_and_charged": true,
+  "final_review_readback_covered_by_reserved_allowance": true,
+  "ledger_entries": 96,
+  "measured_check_and_preparation_seconds": "164.559095826",
+  "model_provider_AUTH_full_E_production_SAVE_calls": 0,
+  "no_open_or_UNKNOWN_engineering_reservation": true,
+  "owner_actual": false,
+  "owner_reservation_quota_workspace_and_terminal_paths_absent": true,
+  "packaging_accounting_separate": true,
+  "previous_independent_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_accounting_independent_review.json",
+    "sha256": "7c9410de147bbee4715efccf0e6ef8898e5f403cc3c7fff111627a5510b7014e",
+    "size_bytes": 1977
+  },
+  "prior_95_entries_byte_semantics_preserved": true,
+  "prior_stage07_budget_separate_and_preserved": true,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "remaining_seconds": "596.040904174",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_final_accounting_review.v01",
+  "scope": "This is engineering SOURCE accounting and closure only, not owner actual acceptance. Measured preparation is distinguished from conservative allowances; reasoning/editorial wall time is not falsely described as directly metered.",
+  "status": "PASS_PRESERVED_CUMULATIVE_SOURCE_BUDGET_AND_CHECK_CLOSURE",
+  "successful_scoped_checks": 8,
+  "unexecuted_SOURCE03_grant_preserved": true
+}

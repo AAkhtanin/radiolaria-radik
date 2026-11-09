@@ -1,0 +1,75 @@
+{
+  "author": "/root",
+  "budget_before_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/engineering_budget_before.json",
+    "sha256": "ca3cd60f135ebf7290f7ea6363e7d1f2eb93c822d196d6957c54162a92a45eae",
+    "size_bytes": 53737
+  },
+  "budget_final_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/engineering_budget_final.json",
+    "sha256": "a56870b2dd4ca64575207057a15d8ac4331c2787a3986c0f27090a33441b9279",
+    "size_bytes": 57544
+  },
+  "charged_seconds": 553.383417959,
+  "checks_closed": 3,
+  "closure_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/final_accounting_and_closure.json",
+    "sha256": "df7b0348d360a8d6cf84dc242cf3ec6bba7088b1ca319b4b8dce0594adb017fa",
+    "size_bytes": 5353
+  },
+  "conservative_passage_seconds": 50.4,
+  "current_call_counts": {
+    "E": 0,
+    "Work": 0,
+    "local_existing_grant_inspections": 1,
+    "model": 0,
+    "owner_actual": 0,
+    "production_SAVE": 0,
+    "real_AUTH_HTTP": 0
+  },
+  "measured_passage_seconds": 18.617644624,
+  "new_entries": 10,
+  "new_production_owner_or_refresh_reservation": false,
+  "nonrefundable_finalization_allowance_seconds": 15,
+  "nonrefundable_preparation_allowance_seconds": 35,
+  "old_archives_independently_rehashed": [
+    {
+      "path": "/Users/admin/Downloads/Radik/RADIK_RETURN_20261023T182650.510283Z.tar.gz",
+      "sha256": "551a738a23cb06da34ed83f1a36cc9e669d2ea5d01b9757dbc1842f598112b72",
+      "size_bytes": 2680374
+    },
+    {
+      "path": "/Users/admin/Downloads/Radik/RADIK_RETURN_20261023T190629.479557Z.tar.gz",
+      "sha256": "5cea78814346f246867e948b738be652e7e4969e11e47d905e18a25fc04920d1",
+      "size_bytes": 174829
+    },
+    {
+      "path": "/Users/admin/Downloads/Radik/RADIK_RETURN_20261023T181731.872270Z.tar.gz",
+      "sha256": "f3d2e2b91ae5d5f8784aba50a03d30da6e709a3210e170c79431f158025ccd68",
+      "size_bytes": 28381630
+    }
+  ],
+  "old_entries_preserved": 188,
+  "original_ceiling_seconds": 900,
+  "packaging_separate": true,
+  "preservation_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/preservation_after.json",
+    "sha256": "7d87e09bd85234e78468b0b89e033d9bf405d05e2107590049543f435e386d47",
+    "size_bytes": 2259
+  },
+  "prior_source_packaging_seconds": 112.261833587,
+  "public_guards_independently_rehashed": 40,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "remaining_seconds": 346.616582041,
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.refresh05.final_accounting_independent_review.v01",
+  "scope_limits": [
+    "CLOSED accounting is not semantic acceptance; prior failed rows and both actual owner failures retain their original authors/bytes/status.",
+    "All decimal totals are reconciled to nanosecond precision; original float encodings are not rewritten.",
+    "The current real grant check is local inspection only. No real AUTH HTTP/refresh/model/native call is claimed.",
+    "The 35s and15s allowances are charged conservative bounds, not measured editorial or model-reasoning duration; no refund or double charge is applied.",
+    "Reference clean/installed-source observations retain their exact root observation record; no historical native campaign was repeated."
+  ],
+  "status": "ACCEPTED_APPEND_ONLY_SOURCE_ACCOUNTING_AND_CLOSURE",
+  "this_passage_seconds": 69.017644624
+}

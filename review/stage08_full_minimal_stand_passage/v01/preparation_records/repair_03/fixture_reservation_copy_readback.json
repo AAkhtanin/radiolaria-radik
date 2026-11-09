@@ -1,0 +1,45 @@
+{
+  "pairs": [
+    {
+      "classification": "SYNTHETIC_OWNER_PREPARE_NO_AUTHORITY",
+      "copy_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/fixture_reservations/POSITIVE.json",
+        "sha256": "fc2cc1cfdf76bb4f37f33cac43d0ce4cc2c25213b490c18b9b4ad88448a9861c",
+        "size_bytes": 547
+      },
+      "original_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_03/POSITIVE/owned_simulated_project/state/stage08_operations/ee00a10e6b764e0e9512da353cd87523.json",
+        "sha256": "fc2cc1cfdf76bb4f37f33cac43d0ce4cc2c25213b490c18b9b4ad88448a9861c",
+        "size_bytes": 547
+      }
+    },
+    {
+      "classification": "SYNTHETIC_OWNER_PREPARE_NO_AUTHORITY",
+      "copy_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/fixture_reservations/MISSING_ID.json",
+        "sha256": "383ab8aa3796121c36e8327bbf77b5f04b3fa357b5b1039511213d6b8aedc99d",
+        "size_bytes": 547
+      },
+      "original_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_03/MISSING_ID/owned_simulated_project/state/stage08_operations/ee00a10e6b764e0e9512da353cd87523.json",
+        "sha256": "383ab8aa3796121c36e8327bbf77b5f04b3fa357b5b1039511213d6b8aedc99d",
+        "size_bytes": 547
+      }
+    },
+    {
+      "classification": "SYNTHETIC_OWNER_PREPARE_NO_AUTHORITY",
+      "copy_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/fixture_reservations/WRONG_ID.json",
+        "sha256": "1a5a7aa902837a602d970a98cf1509f198ebdefa6a2ecb5550f43392625e42d4",
+        "size_bytes": 547
+      },
+      "original_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_03/WRONG_ID/owned_simulated_project/state/stage08_operations/ee00a10e6b764e0e9512da353cd87523.json",
+        "sha256": "1a5a7aa902837a602d970a98cf1509f198ebdefa6a2ecb5550f43392625e42d4",
+        "size_bytes": 547
+      }
+    }
+  ],
+  "schema": "radik.stage08.fixture_reservation_copy.v01",
+  "status": "EXACT"
+}

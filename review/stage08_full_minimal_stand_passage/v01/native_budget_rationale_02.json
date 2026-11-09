@@ -1,0 +1,42 @@
+{
+  "author": "/root",
+  "changes_to_other_caps": false,
+  "cleanup_seconds": 30,
+  "comparable_P30": {
+    "E_enter_exit_seconds": 2124.583643084,
+    "native_span_cumulative_seconds": 2483.051726499,
+    "original_native_limit_seconds": 3600,
+    "owner_wall_seconds": 2599.659387333
+  },
+  "evidence": [
+    {
+      "path": "review/g2e_successor_passage/p30_actual_acceptance/actual_acceptance.json",
+      "sha256": "3d160b61de203f87356e630be2192e5a7a8e4c7b6c07ee58f568a789dded7db8",
+      "size_bytes": 13402
+    },
+    {
+      "path": "review/g2e_successor_passage/proposals/g2e_no_effects_v30_witness_repair/owner_terminal_runs/OWNER_20261020T091341_9e9b3f1c9653422bb065c482ba1c1b56/receipt.json",
+      "sha256": "e6c5ffdd6c025c1dda7b9982a2d867423a79d4513b3c3870bfc528134a8d6b4c",
+      "size_bytes": 3722
+    }
+  ],
+  "full_E_executed_for_budget_choice": false,
+  "headroom_over_comparable_P30_seconds": 1116.948273501,
+  "interpretation": "The primary accepted P30 receipt records2483.051726499 cumulative native-span seconds. The owner cited an approximate comparable value near2466; both exceed2400. No measured Stage08 full-E reduction supports2400. Retain the original permitted3600 ceiling. This is a conservative cap, not an ETA or a promise of success.",
+  "max_E": 1,
+  "max_role_attempts": 9,
+  "max_successful_SAVE": 1,
+  "model_seconds": 600,
+  "native_seconds": 3600,
+  "operation_seconds": 7800,
+  "previous_candidate_native_seconds": 2400,
+  "prior_checks_repeated": false,
+  "scenario_basis": [
+    "Cold primary composition and same-task selective E retain the comparable accepted P30 route.",
+    "The finite Stage08 session additionally includes qualified-experience consumption, one secondary topic, independent peer Work, finite PURE generation/admission and final composition/current SAVE validation.",
+    "The retained focused seam results cover these joins but are not a timing substitute for a full current owner actual.",
+    "Provider spans remain separately timed and excluded by the accepted union-of-native-spans clock; wall and CPU are not interchangeable."
+  ],
+  "schema": "radik.stage08.native_budget_rationale.v02",
+  "scope_expanded": false
+}

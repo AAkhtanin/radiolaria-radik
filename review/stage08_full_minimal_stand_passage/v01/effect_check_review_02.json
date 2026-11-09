@@ -1,0 +1,226 @@
+{
+  "AUTH_calls": 0,
+  "accounting": {
+    "charged_seconds": 6.099361708,
+    "measured_seconds": 5.999361708,
+    "scope": "Original Stage08 SOURCE900s ledger; preparation charged separately without reset."
+  },
+  "actual_composition_work_attempts": 5,
+  "actual_effect_executor_starts": 1,
+  "actual_native_value_edges": 4,
+  "author": "/root",
+  "bootstrap_completion_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/bootstrap_completion.json",
+    "sha256": "2a72c3ceb2c1a731d668ff33cbf22c26f19aa1c1d99eb36505bcfb5bc7483ea9",
+    "size_bytes": 773
+  },
+  "check_id": "EFFECT_02",
+  "effect_receipt_id": "effect_receipt_v01:2280072eec306b714542389826e3aa50a5c54dbfea3bef63b4ebe389266bf7d4",
+  "embedded_source_callback_checks": 24,
+  "embedded_source_callbacks": [
+    [
+      "app.native_authority.execute_save",
+      "396cb73d66212cb7c18f914243f857cdd273a8c01a9735fd8c3104be2af38027"
+    ],
+    [
+      "app.native_authority.validate_save_inputs",
+      "396cb73d66212cb7c18f914243f857cdd273a8c01a9735fd8c3104be2af38027"
+    ],
+    [
+      "app.native_authority.validate_save_outputs",
+      "396cb73d66212cb7c18f914243f857cdd273a8c01a9735fd8c3104be2af38027"
+    ],
+    [
+      "app.stage08_composition.execute_note",
+      "e3db23fff1693e2bf93ec804a0b879bd9db5b7788d43ef8bca5373d8c6859eb6"
+    ],
+    [
+      "app.stage08_composition.execute_receipt",
+      "e3db23fff1693e2bf93ec804a0b879bd9db5b7788d43ef8bca5373d8c6859eb6"
+    ],
+    [
+      "app.stage08_composition.validate_inputs",
+      "e3db23fff1693e2bf93ec804a0b879bd9db5b7788d43ef8bca5373d8c6859eb6"
+    ],
+    [
+      "app.stage08_composition.validate_outputs",
+      "e3db23fff1693e2bf93ec804a0b879bd9db5b7788d43ef8bca5373d8c6859eb6"
+    ]
+  ],
+  "evidence_refs": [
+    {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/evidence/0001_composition_pre_root.json",
+      "sha256": "1dabaa8eb4bc5bdde96c74f42b9ee2dee67628c284d8f7e77a5ffcac7209993a",
+      "size_bytes": 14369
+    },
+    {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/evidence/0002_composition_actual.json",
+      "sha256": "f1f5b591084eae5063d245498ef7e72b3a84c38c49da3be8fed6efab06cc51ac",
+      "size_bytes": 263969
+    },
+    {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/evidence/0003_stage08_save_pending.json",
+      "sha256": "ffcb4a7d69f0a87f19e58188ed8c3b21aec97aa45ceb3ec9f7ac46406701d55e",
+      "size_bytes": 189310
+    },
+    {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/evidence/0004_stage08_save_receipt_readback.json",
+      "sha256": "6b0d7c3338c5b406c8fe7398434ff6ac4d0e88809c0e52243cffbd5454ec9724",
+      "size_bytes": 164989
+    },
+    {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/evidence/0005_stage08_save_pending.json",
+      "sha256": "68cc1df2c84d46628f5deae091d73cbb36bf46cd4de162b8d5c0edd8b1ad36eb",
+      "size_bytes": 189323
+    }
+  ],
+  "exact_final_content_to_file": true,
+  "exact_refusal_controls": [
+    {
+      "case": "missing_root",
+      "code": "stage08_save_current_root_required",
+      "disposition": "REFUSED"
+    },
+    {
+      "case": "foreign_root",
+      "code": "stage08_save_current_root_required",
+      "disposition": "REFUSED"
+    },
+    {
+      "case": "absent_consent",
+      "code": "stage08_save_explicit_consent_required",
+      "disposition": "REFUSED"
+    },
+    {
+      "case": "operation_expired",
+      "code": "stage08_save_operation_validity",
+      "disposition": "REFUSED"
+    },
+    {
+      "case": "result_expired",
+      "code": "stage08_save_result_expired",
+      "disposition": "REFUSED"
+    },
+    {
+      "case": "source_changed",
+      "code": "stage08_save_current_sources",
+      "disposition": "REFUSED"
+    },
+    {
+      "case": "material_changed",
+      "code": "stage08_save_material_binding",
+      "disposition": "REFUSED"
+    },
+    {
+      "case": "consent_withdrawn",
+      "code": "stage08_save_consent_withdrawn",
+      "disposition": "REFUSED"
+    },
+    {
+      "case": "target_exists",
+      "code": "quota_target_exists_no_overwrite",
+      "disposition": "REFUSED"
+    },
+    {
+      "case": "repeat_save",
+      "code": "quota_consumed_or_unknown",
+      "disposition": "REFUSED"
+    },
+    {
+      "case": "withdraw_before_dispatch",
+      "code": "stage08_save_consent_withdrawn",
+      "disposition": "REFUSED"
+    },
+    {
+      "case": "unknown_not_reopened",
+      "code": "quota_consumed_or_unknown",
+      "disposition": "REFUSED"
+    }
+  ],
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_02/execution.json",
+    "sha256": "f864f8cdadd18ab187e923b554e7cb1470cc958353db14721500f8124685e16a",
+    "size_bytes": 1147
+  },
+  "final_work_result_id": "capability_result:ca4c5f50b028b57dceae9638c2335426028952107d155c61ccba65bd50f2df7d",
+  "full_E_calls": 0,
+  "isolated_file_effects": 1,
+  "limits": [
+    "All four upstream values are declared synthetic; five native Work operations and one isolated file effect are actual.",
+    "This is not the connected owner session, production SAVE, actual model/E result, or FULL_MINIMAL_STAND acceptance."
+  ],
+  "model_calls": 0,
+  "owner_actual": false,
+  "packet_id": "acp_v02:3b388fc312ca759c53e82ca92964074d5bbe0bd9a8fc341f4b4eec72984ddbe3",
+  "production_SAVE_calls": 0,
+  "quota_witnesses": [
+    {
+      "case": "one_success",
+      "ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/one_success/state/isolated_effect_quota/single_save.jsonl",
+        "sha256": "a0059480653c4d9967930e3862ffbd92c8fd08f9a8015a63897d9ca95761e276",
+        "size_bytes": 2918
+      },
+      "states": [
+        "GRANTED",
+        "RESERVED",
+        "CLOSED"
+      ]
+    },
+    {
+      "case": "withdraw_before_dispatch",
+      "ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/withdraw_before_dispatch/state/isolated_effect_quota/single_save.jsonl",
+        "sha256": "b29c039a42bcc55fe91e3cb6843ae48e6a0fbd90cf28474cea3fde58a7d35109",
+        "size_bytes": 2563
+      },
+      "states": [
+        "GRANTED",
+        "RESERVED",
+        "UNKNOWN"
+      ]
+    },
+    {
+      "case": "target_exists",
+      "ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/target_exists/state/isolated_effect_quota/single_save.jsonl",
+        "sha256": "098691a64382780739871a83480f92fe34eb14c848759e8a9cf1e9d54573f380",
+        "size_bytes": 1806
+      },
+      "states": [
+        "GRANTED"
+      ]
+    }
+  ],
+  "raw_stream_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_02/stdout.raw",
+      "sha256": "60d62b936c33226bed17581df8cd73a9b536ddf7d9ef357f6dfdd889ad39cdd2",
+      "size_bytes": 513
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_02/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
+  "record_author": "/root/stage07_recovery_reviewer",
+  "result_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/result.json",
+    "sha256": "ab62bfcae300d9f2d1e354db1a8af19d39115c0ad3644bd222db4b363e314b8e",
+    "size_bytes": 2743
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "saved_file_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/one_success/workspace/isolated_effect/output/accepted_live_00000000000a.txt",
+    "sha256": "fbdcd027dd4fc9304cf1af57a8f2e8fbff32a349bb5e861696dcb95ccd722fb7",
+    "size_bytes": 258
+  },
+  "schema": "radik.stage08.independent_check_review.v01",
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_02.json",
+    "sha256": "d3015a471c96d51722a953e1569a057b41bf7f1dfa9e4aece858e3df859f9ad1",
+    "size_bytes": 99784
+  },
+  "status": "ACCEPTED_ISOLATED_EFFECT_COMPOSITION_SEAM"
+}

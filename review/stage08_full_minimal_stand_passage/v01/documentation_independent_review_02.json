@@ -1,0 +1,93 @@
+{
+  "FULL_MINIMAL_STAND": false,
+  "accounting_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_accounting_independent_review_02.json",
+    "sha256": "3ca9ac3efde3ab59e02adb1b629bac7939b218f4e369803f452594f73c2d354c",
+    "size_bytes": 2583
+  },
+  "additional_staged_readback_charge_seconds": "10.872975833",
+  "after_minimal_stand_directions": 13,
+  "author": "/root/stage08_route_author",
+  "baseline_commit": "d67375e9a7801419251e10088285766a2f52f703",
+  "budget_charged_seconds": "303.959095826",
+  "budget_remaining_seconds": "596.040904174",
+  "command_actual_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_command_check_review_01.json",
+    "sha256": "d7c9d37aa67b196cae519ca9cf7d61746d4405dbe27c7fdcda0fc0f4fa442a96",
+    "size_bytes": 5580
+  },
+  "copy03_pairs_independently_rehashed": 44,
+  "direction_identities": 21,
+  "documents": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/README.md",
+      "sha256": "33636f9093757655973bff73c21fb9be2a3e4213f7d49aa83f80454380485b9b",
+      "size_bytes": 16331
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/README.md",
+      "sha256": "ca97dc22687b8336030cb2d97018a58ae8d6fc0c801ec739fa2c889c7650ae3e",
+      "size_bytes": 8365
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/READ_RADIK_STAGE08.xml",
+      "sha256": "3ac1e3111528a893001d18ab0b15785db46f115c55771dc992ccc758227f959f",
+      "size_bytes": 12372
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/AUDIT_LOG.md",
+      "sha256": "584a7aecf922e8aa5ed7e19f6efdad7dbfbe83032dcfc368a87a2635fa044516",
+      "size_bytes": 16326
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_status.json",
+      "sha256": "cacd0cb7cbf19a0a63cd32c5d64f8022e3f1e2d923d022dbaf00ffee18e1de4b",
+      "size_bytes": 19744
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/ACCEPTANCE_MATRIX.md",
+      "sha256": "4517503b2ba0050822ad5c506c06fb13f0f46e76d8a0d77f7fdca8b6b5b8612a",
+      "size_bytes": 5382
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/SCENARIO.md",
+      "sha256": "1d49cebb3fa2d5192999fc9fe13ba14433fe51f04da23aa1dc74ac27ccaa32a1",
+      "size_bytes": 2865
+    }
+  ],
+  "effective_status_changes": 0,
+  "full_child_tail_execution_not_claimed": true,
+  "historical_preservation14_distinguished_from_final_closed17": true,
+  "homepage_original_stage04_to07_bytes_preserved": true,
+  "ledger_entries": 96,
+  "limitations": [
+    "Documentation/source readiness does not accept the connected owner actual.",
+    "A local candidate commit and independently verified SOURCE RETURN still must be completed; no delivery is self-claimed by the archived dossier."
+  ],
+  "local_commit_and_delivery_recorded_externally": true,
+  "local_markdown_links_checked": 71,
+  "machine_exact_references_checked": 35,
+  "owner_actual": false,
+  "owner_command_exact_result_copy": true,
+  "previous_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/documentation_independent_review.json",
+    "sha256": "440eb4e8eb9eed6f8f30e20342a19d2abd69e5665eb658f92c7c06ef39c0bc44",
+    "size_bytes": 4152
+  },
+  "prior_accepted_directions": 6,
+  "private_grant_condition_explicit": true,
+  "publication_authorized": false,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_final_documentation_review.v01",
+  "source_or_runtime_recheck_required": false,
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_final_02.json",
+    "sha256": "6b844b89301d6f2f1bb4809a1689b530ede852ec8acfd88a6de18da74abdc073",
+    "size_bytes": 105945
+  },
+  "stage08_actual_pending_directions": 2,
+  "status": "PASS_EXACT_SOURCE_DOSSIER_ACCOUNTING_SUCCESSOR_WITH_OWNER_ACTUAL_PENDING",
+  "successor_delta": "Only cumulative accounting values, exact successor budget/closure/review references and their explanatory prose changed. Original five-doc review and budget records are preserved. Runtime, admission, exact command, matrix and accepted check facts remain unchanged.",
+  "xml_path_references_checked": 15
+}

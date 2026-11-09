@@ -1,0 +1,111 @@
+{
+  "AUTH_refresh_allowed": false,
+  "FULL_MINIMAL_STAND": false,
+  "admission_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_03.json",
+  "agent_owner_execution_authorized": false,
+  "auth_source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_source_review_09.json",
+    "sha256": "adcca9ac91ee05d6a7b4eaeaf30470d8c90b9a1405194f926ad47961505c7edc",
+    "size_bytes": 49381
+  },
+  "author": "/root",
+  "automatic_retry": false,
+  "binding_rule": "SHA256 of canonical admission with only command_review_ref omitted. The final full admission bytes must be verified by the separately admitted true owner-prepare control before final handoff.",
+  "command_helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/check_owner_prepare.py",
+    "sha256": "3e0320d549ffe0341d7ef4c6644323b708df1bb197cb05063487c91ee64d86f9",
+    "size_bytes": 24509
+  },
+  "conditions": [
+    "Canonical owner_operation_id is required by parent and child; legacy operation_id is not an alias.",
+    "Original failed actual, consumed reservation, prior reviews and archives remain unchanged. Successor identity is independently issued for the explicitly authorized correction, not an automatic retry.",
+    "Existing usable private grant remains a future runtime prerequisite. SOURCE does not read it or authorize refresh.",
+    "Console59/legacy16 and five UNKNOWN rows each remain unchanged. Nine finite model attempts, zero provider budgets for native Work/E, one E and one SAVE remain caps.",
+    "SAVE requires the new exact consent scope, accepted final material, current Root and separate durable quota. Nonidentity scope extent is unchanged.",
+    "Real child rechecks clock, lock, matching RESERVED state and current guards. Parent checks before consuming any reservation.",
+    "Post-owner RETURN requires confirmed closure and the exact one-invocation source review. Failure/uncertainty grants no retry or repack.",
+    "The earlier SOURCE09/COMMAND02 did not cover owner prepare; they are not used as proof for the repaired branch.",
+    "A future successful owner scenario and independent semantic acceptance remain required. The prepared regular route still needs fresh separate authority after actual acceptance."
+  ],
+  "control_state_at_source_review": "PENDING_TRUE_OWNER_PREPARE_CONTROL",
+  "failed_predecessor_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/failed_owner_actual_independent_review.json",
+    "sha256": "f818d32703a665556d123c29df555cd13e1f471da4d1864720ca8f65f8b7c806",
+    "size_bytes": 7359
+  },
+  "final_handoff_requires_independent_controls": true,
+  "limits": {
+    "cleanup_seconds": 30,
+    "model_seconds": 600,
+    "native_seconds": 3600,
+    "operation_seconds": 7800
+  },
+  "max_E": 1,
+  "max_model_attempts": 9,
+  "max_successful_SAVE": 1,
+  "native_budget_rationale_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/native_budget_rationale.json",
+    "sha256": "fc2fb0614f713226eca47a84a6d891dfc0c304ae7be881ff3021def6ff12da04",
+    "size_bytes": 2189
+  },
+  "owner_admission_binding_sha256": "82be9a61235d134998dd2d165875ef8f12dc1f207212966c1074c364f5fb0b24",
+  "owner_argv_prefix": [
+    "/Users/admin/Projects/RadiolariaRadik/.venv-plan/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py"
+  ],
+  "owner_operation_id": "ee00a10e-6b76-4e0e-9512-da353cd87523",
+  "owner_terminal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py",
+    "sha256": "8f401cc1be68c3e61519561e64e3e051501343717486d29e544c02731bc132a1",
+    "size_bytes": 42371
+  },
+  "predecessor_owner_terminal_attempt_executed": true,
+  "previous_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_command_review_readiness_02.json",
+    "sha256": "f40276729f9c6876568be7d54b610453d458c69652d0762c543bf1fbe214ba0b",
+    "size_bytes": 6748
+  },
+  "private_grant_usability_checked": false,
+  "profile_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_03.json",
+    "sha256": "795d18cab9b218893ad41c1d0c7ac24d8b8b52c563561f1e12dde6a14835b339",
+    "size_bytes": 127315
+  },
+  "readiness_scope": "Static source admission for the fresh successor; no application/owner execution or semantic acceptance. Required live controls remain pending at this record time.",
+  "record_author": "/root/stage07_recovery_reviewer",
+  "regular_authority_issued": false,
+  "required_before_publishing_command": "Independently accepted exact production parent-load/full argv readback plus real launch-to-prepare-to-require_eligible positive and canonical-ID missing/wrong refusals, with unchanged final source and admission bytes.",
+  "return_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_return_review_repair_03.json",
+    "sha256": "35fa3aa085de83f7b23c0fd785648f42376667e3eabfe12558a55f1dd633cda6",
+    "size_bytes": 63815
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "save_consent": "0963adbc46a263758edbe3908f635ab76fc201e2cae23cf113be72871ca660a0",
+  "save_scope_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/save_scope_successor_03.json",
+    "sha256": "0963adbc46a263758edbe3908f635ab76fc201e2cae23cf113be72871ca660a0",
+    "size_bytes": 653
+  },
+  "schema": "radik.stage08.owner_command_review.v02",
+  "scope_extent_readback_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/save_scope_extent_readback.json",
+    "sha256": "ed7e2b17781c4f73bd9160b5d46a5076ba23cbd750d3660fd134552d3b8ac256",
+    "size_bytes": 1595
+  },
+  "secondary_cleanup_control_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/secondary_cleanup_actual_review_03.json",
+    "sha256": "2da1d87196129bd618552aea1021a7bbb18e455bf573cbba00a0e6420da2639f",
+    "size_bytes": 4847
+  },
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_repair_03_01.json",
+    "sha256": "8b63a9a3cdf28851e66a706503a2ca29b7b10801a94a0c0641d6d86609f2ad41",
+    "size_bytes": 101223
+  },
+  "status": "STAGE08_OWNER_COMMAND_SOURCE_READY",
+  "successor_owner_actual_executed_at_review": false
+}

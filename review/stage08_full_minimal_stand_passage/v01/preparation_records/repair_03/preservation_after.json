@@ -1,0 +1,35 @@
+{
+  "baseline_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/preservation_before.json",
+    "sha256": "dc2a36d305ad3e2dd55b2943dd1b5082a9a6a91507668ff5a6a07c815ee3c878",
+    "size_bytes": 10185
+  },
+  "elapsed_seconds": 3.470205708,
+  "historical_cleanup_exception_known": false,
+  "historical_parent_reaping_proven": false,
+  "matching_process_rows": [],
+  "old_actual_unchanged": true,
+  "old_reservation_unchanged": true,
+  "owner_lock_available": true,
+  "pids_observed": [
+    29484,
+    29485,
+    30991,
+    31513,
+    31551,
+    31579
+  ],
+  "reference_clean": true,
+  "reference_commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+  "schema": "radik.stage08.repair_preservation.v01",
+  "signals_sent": [],
+  "status": "UNCHANGED_AND_CURRENT_PROCESS_GROUPS_ABSENT",
+  "successor_paths_absent": [
+    "state/stage08_operations/ee00a10e6b764e0e9512da353cd87523.json",
+    "state/stage08_save_operations/ee00a10e6b764e0e9512da353cd87523",
+    "workspace/stage08_ee00a10e6b764e0e9512da353cd87523",
+    "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/ee00a10e6b764e0e9512da353cd87523",
+    "review/stage08_full_minimal_stand_passage/v01/owner_actual/ee00a10e6b764e0e9512da353cd87523"
+  ],
+  "verified_guard_count": 60
+}

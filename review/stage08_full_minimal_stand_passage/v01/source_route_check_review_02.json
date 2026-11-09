@@ -1,0 +1,30 @@
+{
+  "AUTH_model_Work_E_SAVE_calls": 0,
+  "author": "/root",
+  "charged_seconds": 3.467747,
+  "check_id": "SOURCE_02",
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_02/execution.json",
+    "sha256": "ae0edda3c253a65cb43dfbe69c5cb8b10a716d16da20448aee8c79f328b873ad",
+    "size_bytes": 1175
+  },
+  "finding": "Exact bootstrap/wheel verification passed. The unchanged ledger validator then requested historical transition review/before-ledger inputs absent from the declared SOURCE read set. Application sources and historical bytes were unchanged; the next grant adds only finite exact public reads.",
+  "measured_seconds": 3.367747,
+  "owner_actual": false,
+  "raw_stream_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_02/stdout.raw",
+      "sha256": "7ea0e0aff268d297937a8bb0ad4dff7f982e7e57e11967bcb92ce4c603b15c11",
+      "size_bytes": 2458
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_02/stderr.raw",
+      "sha256": "bc073736017a1e32882a5b4585f71786d4c990479dab59aba61ce65ee272bd07",
+      "size_bytes": 2945
+    }
+  ],
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_check_review.v01",
+  "status": "FAILED_HISTORICAL_READSET_CLOSED_AND_ACCOUNTED"
+}

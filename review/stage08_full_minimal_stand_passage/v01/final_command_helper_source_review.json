@@ -1,0 +1,48 @@
+{
+  "AUTH_model_Work_E_SAVE_owner_actual_allowed": false,
+  "admission_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission.json",
+    "sha256": "5f02fb49476b165d499ba3b353b1d835a54bc5cf47ff83d92e7f1f109224fa54",
+    "size_bytes": 8439
+  },
+  "author": "/root",
+  "command_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_command_review.json",
+    "sha256": "13ae2325d9b07061b3bd79ea5cbe3a0651b2685eb9cb44e705f11d9d54fd5d42",
+    "size_bytes": 5216
+  },
+  "findings": [
+    "Exact source and all read inputs are pinned before stdlib-only terminal load. The helper invokes real load and argv builders, never main or supervise.",
+    "Real return-review digest corruption is rejected through the production early return gate; only an in-memory admission copy changes.",
+    "The audit hook denies process/network dispatch and writes outside a fresh COMMAND_01 directory. Read-only regular descriptors are resolved with F_GETPATH.",
+    "Owner command uses the final full admission digest. Child/tail argv use explicitly synthetic clock,lock42,runbinding and future receipt placeholders.",
+    "Owner reservation,target,quota and terminal directory must remain absent; app and native modules must remain unimported."
+  ],
+  "full_child_and_tail_execution_allowed": false,
+  "helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_final_command.py",
+    "sha256": "3af7255b3be03a84e21f161fc021845b291e54ff48d2834d85d810ca9105c656",
+    "size_bytes": 6968
+  },
+  "owner_terminal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py",
+    "sha256": "4b50b295e13b2ce6d315a5fbf83e91e067a52171f0dcf40bcdecd18a09f057ff",
+    "size_bytes": 24738
+  },
+  "private_grant_usability_checked": false,
+  "profile_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest.json",
+    "sha256": "c63bb5c33746145f4d2412b8cc9abd3b66ea409ac020bd52c08e7434224ee8fa",
+    "size_bytes": 126244
+  },
+  "read_scope_file_count": 1777,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "return_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_return_review.json",
+    "sha256": "f2da0a7761fbbb8ced7943ba5e6fac17d46784d295a6ad9761aca614e0c7a726",
+    "size_bytes": 57311
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_final_command_helper_review.v01",
+  "status": "SOURCE_ACCEPTED_FOR_FINAL_STAGE08_COMMAND_READBACK"
+}

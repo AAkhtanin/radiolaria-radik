@@ -1,0 +1,237 @@
+{
+  "actual_publisher_calls": 0,
+  "actual_report_bytes": 8388664,
+  "actual_stdlib_cleanup_child_count": 1,
+  "author": "/root",
+  "cases": [
+    {
+      "case": "ninth_attempt_has_one_slot",
+      "new_attempts_before": 8,
+      "status": "PASS"
+    },
+    {
+      "case": "tenth_attempt_refused",
+      "reason": "stage08_model_operation_budget",
+      "status": "REFUSED"
+    },
+    {
+      "case": "historical_prefix_change_refused",
+      "reason": "stage08_model_operation_budget",
+      "status": "REFUSED"
+    },
+    {
+      "case": "foreign_operation_refused",
+      "reason": "stage08_model_operation_budget",
+      "status": "REFUSED"
+    },
+    {
+      "case": "source_context_is_not_owner",
+      "reason": "stage08_current_owner_context_required",
+      "status": "REFUSED"
+    },
+    {
+      "case": "foreign_reviewer_refused",
+      "reason": "stage08_independent_source_admission",
+      "status": "REFUSED"
+    },
+    {
+      "case": "author_acceptance_refused",
+      "reason": "stage08_independent_source_admission",
+      "status": "REFUSED"
+    },
+    {
+      "actual_native_or_provider_calls": 0,
+      "case": "synthetic_shared_clock",
+      "heartbeat_credit": false,
+      "late_checkpoint_credit": false,
+      "native_ns_at_120s": 20000000000,
+      "provider_ns_excluded": 100000000000,
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/ROUTE_01/.venv-plan/bin/python",
+        "-I",
+        "-S",
+        "-B",
+        "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/ROUTE_01/review/stage08_full_minimal_stand_passage/candidate_checkout/config/launch.py",
+        "--console",
+        "--stage08-admission",
+        "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission.json",
+        "--stage08-admission-sha256",
+        "1111111111111111111111111111111111111111111111111111111111111111",
+        "--stage08-save-consent",
+        "2222222222222222222222222222222222222222222222222222222222222222",
+        "--owner-lock-fd",
+        "42",
+        "--owner-operation-started-ns",
+        "123",
+        "--owner-operation-started-utc",
+        "456",
+        "--owner-operation-deadline-ns",
+        "789",
+        "--owner-run-binding",
+        "3333333333333333333333333333333333333333333333333333333333333333"
+      ],
+      "case": "complete_child_argv",
+      "executed": false,
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/ROUTE_01/.venv-plan/bin/python",
+        "-I",
+        "-S",
+        "-B",
+        "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/ROUTE_01/review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/return_after_owner.py",
+        "--admission",
+        "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission.json",
+        "--sha256",
+        "1111111111111111111111111111111111111111111111111111111111111111",
+        "--receipt",
+        "fixture/receipt.json",
+        "--receipt-sha256",
+        "4444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "case": "complete_return_tail_argv",
+      "executed": false,
+      "status": "PASS"
+    },
+    {
+      "case": "return_duplicate_path_bad_causal_identity_refused",
+      "reason": "stage08_return_reference_changed",
+      "status": "REFUSED"
+    },
+    {
+      "case": "return_secret_field_refused",
+      "reason": "return_private_fields_refused",
+      "status": "REFUSED"
+    },
+    {
+      "case": "return_arbitrary_nonce_refused",
+      "reason": "return_private_fields_refused",
+      "status": "REFUSED"
+    },
+    {
+      "actual_archive_created": false,
+      "behavior_acceptance": false,
+      "case": "post_closed_return_selection_mock_dispatch",
+      "full_parent_tail_subprocess_executed": false,
+      "large_synthetic_primary_refs": [
+        {
+          "path": "evidence_fixture/primary_0.json",
+          "sha256": "05a40d3f4ccfba478591b074ff635207f4b6f5e4dc6c4c3100fb21a8bd95f318",
+          "size_bytes": 1048751
+        },
+        {
+          "path": "evidence_fixture/primary_1.json",
+          "sha256": "12029d6cdce939c9771fbf17a8d7dfb9bd71c31787b4b0f185bf27c9e915ecb5",
+          "size_bytes": 1048893
+        },
+        {
+          "path": "evidence_fixture/primary_2.json",
+          "sha256": "a8e5f15d0087b4dd2bd1f9e96c16be5fc0ab6134e952a9fc49dd0ffc80a30269",
+          "size_bytes": 1048892
+        },
+        {
+          "path": "evidence_fixture/primary_3.json",
+          "sha256": "dad5cc627b8689c0fafb143ee5e0371f0dcc634592435e5f59b3c74e2aa47f88",
+          "size_bytes": 1048898
+        }
+      ],
+      "mock_dispatches": 1,
+      "publisher_invocations": 0,
+      "raw_terminal_exclusion_recorded": true,
+      "selected_files": 10,
+      "status": "PASS",
+      "synthetic_body_bytes_per_primary": 1048576
+    },
+    {
+      "case": "oversize_report_refused",
+      "reason": "stage08_terminal_write_bound",
+      "status": "REFUSED"
+    },
+    {
+      "case": "report_write_readback_and_bound",
+      "configured_max_bytes": 67108864,
+      "maximum_size_claim": "BOUND_REFUSAL_ONLY_NOT_A_MAXIMUM_SIZE_SUCCESS_CLAIM",
+      "positive_size_bytes": 8388664,
+      "reference": {
+        "path": "report_fixture.json",
+        "sha256": "c2c171ce4c173cf07644447724e3c5e0974b169d5aea467cc965069a67115d99",
+        "size_bytes": 8388664
+      },
+      "status": "PASS"
+    },
+    {
+      "application_modules_executed": false,
+      "case": "owned_sleep_fixture_cleanup",
+      "cleanup": {
+        "clock_renewal_allowed": false,
+        "end_ns": 15006355991083,
+        "entries": 2,
+        "signals": [
+          {
+            "action": "INTERRUPT",
+            "elapsed_wall_ns": 12814125
+          },
+          {
+            "action": "TERMINATE",
+            "elapsed_wall_ns": 1021918583
+          },
+          {
+            "action": "KILL",
+            "elapsed_wall_ns": 2018211416
+          }
+        ],
+        "stop_ns": 15003355991083
+      },
+      "elapsed_cleanup_ns": 2008229292,
+      "first_failure_ref": {
+        "path": "synthetic_first_failure.json",
+        "sha256": "45243653ef92b90aa65057288dfbe9ecf1a56bcfc53e467aad00d2a46adeeb82",
+        "size_bytes": 120
+      },
+      "production_cleanup_seconds": 30,
+      "result": {
+        "child_exit_code": -9,
+        "children_reaped": true,
+        "process_group_closed": true
+      },
+      "status": "PASS",
+      "test_cleanup_seconds": 3
+    }
+  ],
+  "charged_seconds": 3.659616,
+  "check_id": "ROUTE_01",
+  "exact_case_count": 17,
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/ROUTE_01/execution.json",
+    "sha256": "3e1dbfdb577231a7134cb3f0b4f819e96f27f43be362684bf15bc42826651fb1",
+    "size_bytes": 1140
+  },
+  "limits": [
+    "Ledger limits and authority refusals use labelled synthetic copied inputs; live ledger is not activated.",
+    "Actual isolated report IO and one owned stdlib child cleanup are tested. Child owner argv and post-return argv are constructed but not launched.",
+    "The future selector and unchanged privacy scan run on synthetic exact bytes; publisher dispatch is a mock only.",
+    "Later parent early-return load gate is a separate source delta to be exercised by the final zero-child command check."
+  ],
+  "measured_seconds": 3.559616,
+  "owner_actual": false,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "result_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/ROUTE_01/result.json",
+    "sha256": "cd015b303e9ea36e33d03f22b4f6a1ae32e6bc95b033180ac88bbfc0bd1953ef",
+    "size_bytes": 5342
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_check_review.v01",
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_03.json",
+    "sha256": "cef8994788e7d6d51fe3618fa1d1eaf69b04ea18447c6a0f37c23a4ecc079187",
+    "size_bytes": 99675
+  },
+  "status": "ACCEPTED_MECHANICAL_ROUTE_REPORT_SELECTOR_CLEANUP_SCOPE",
+  "synthetic_primary_bytes_each": 1048576,
+  "synthetic_primary_count": 4
+}

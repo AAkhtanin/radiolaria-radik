@@ -1,0 +1,42 @@
+{
+  "I_O_scope": "Only three pinned sources and the fresh SECONDARY_CLEANUP_03 directory; one declared stdlib child and its exact group signals; no network/application imports.",
+  "author": "/root/stage08_effect_author",
+  "control_state_at_source_review": "PENDING",
+  "failed_actual_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/failed_owner_actual_independent_review.json",
+    "sha256": "f818d32703a665556d123c29df555cd13e1f471da4d1864720ca8f65f8b7c806",
+    "size_bytes": 7359
+  },
+  "findings": [
+    "FailureRecorder retains one first cause and unchanged CleanupBoundary; at most32 sanitized secondary records are retained.",
+    "Poll/wait/signal/group-probe and raw-tail failures are independently recorded without abandoning remaining bounded closure observations.",
+    "Unconfirmed physical closure leaves UNKNOWN reservation and FAILED_CLOSURE_UNCONFIRMED_NO_RETRY; no consumed or uncertain reservation is reused.",
+    "Closure/final display failures are guarded; closure-display failure suppresses publisher; post-publisher failure does not rewrite packaged receipt or retry.",
+    "Control uses exact production monitor/recorder/cleanup, one real stdlib child, one labelled synthetic EINTR and two labelled synthetic BrokenPipe faults.",
+    "Actual PID/pipes/signals/reap/group absence/raw tails are checked; no old exception cause or owner-finalization execution is inferred."
+  ],
+  "historical_cleanup_exception": "UNKNOWN",
+  "independent": true,
+  "owner_AUTH_model_Work_E_SAVE_publisher_allowed": false,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.repair03.secondary_cleanup_source_review.v01",
+  "source_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py",
+      "sha256": "8f401cc1be68c3e61519561e64e3e051501343717486d29e544c02731bc132a1",
+      "size_bytes": 42371
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/check_secondary_cleanup.py",
+      "sha256": "d7944e81def4da39486482510bbde322af884bff1e86243c1867b0efb0f9afe0",
+      "size_bytes": 18136
+    },
+    {
+      "path": "review/stage05_qualified_experience_passage/v09/integration/supervisor_timing.py",
+      "sha256": "2f793adecf280708d585b4ee5e3bb751056f1679e3e18b056fb521d73098d3af",
+      "size_bytes": 16726
+    }
+  ],
+  "status": "SOURCE_ACCEPTED_FOR_ONE_FOCUSED_STDLIB_CLEANUP_CONTROL"
+}

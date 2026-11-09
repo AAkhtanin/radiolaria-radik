@@ -1,0 +1,96 @@
+{
+  "all_entry_seconds_reconciled_at_nanosecond_precision": true,
+  "author": "/root",
+  "budget_snapshot_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_06/engineering_budget_final.json",
+    "sha256": "8a1a770da416d58ea3c0477159ef875920b53fdcfffe46e631206d9acb930819",
+    "size_bytes": 66011
+  },
+  "charged_seconds": 638.663663376,
+  "current_source_pins_independently_rehashed": 263,
+  "engineering_open_or_unknown_reservations": 0,
+  "failed_checks_retained": true,
+  "final_preservation_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_06/final_preservation_readback.json",
+    "sha256": "541f05251ad5df1b7d41d5232b066688bde3a52928fb0cba2f6bfd80404cf659",
+    "size_bytes": 556
+  },
+  "future_owner_reservation_and_evidence_absent": true,
+  "new_outer_check_closures": [
+    {
+      "elapsed_seconds": 0.0730285,
+      "exit_code": 0,
+      "id": "RESULT_SELECTION_06",
+      "state": "CLOSED"
+    },
+    {
+      "elapsed_seconds": 2.403420833,
+      "exit_code": 0,
+      "id": "COOPERATIVE_CLEANUP_06",
+      "state": "CLOSED"
+    },
+    {
+      "elapsed_seconds": 1.023384458,
+      "exit_code": 0,
+      "id": "STRUCTURAL_ROUTE_06",
+      "state": "CLOSED"
+    },
+    {
+      "elapsed_seconds": 0.075449875,
+      "exit_code": 0,
+      "id": "NORMAL_CLOSE_RECOVERY_06",
+      "state": "CLOSED"
+    },
+    {
+      "elapsed_seconds": 0.806422333,
+      "exit_code": 0,
+      "id": "PURE_ROUTE_06",
+      "state": "CLOSED"
+    },
+    {
+      "elapsed_seconds": 3.425473792,
+      "exit_code": 1,
+      "id": "OWNER_PREPARE_06",
+      "state": "CLOSED"
+    },
+    {
+      "elapsed_seconds": 0.668037125,
+      "exit_code": 0,
+      "id": "LIVE_PREFLIGHT_06_02",
+      "state": "CLOSED"
+    },
+    {
+      "elapsed_seconds": 8.407093167,
+      "exit_code": 0,
+      "id": "OWNER_PREPARE_06_02",
+      "state": "CLOSED"
+    }
+  ],
+  "normal_active_marker_absent": true,
+  "normal_recovery_actual_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_06/normal_recovery_actual_review_06.json",
+    "sha256": "fe0fb929bc51c3de343695b0ac1a54b2a66ccdbcb3eb25e4c1d81957c68be953",
+    "size_bytes": 3554
+  },
+  "old_console62_and_legacy16_history_preserved": true,
+  "original_ceiling_seconds": 900,
+  "owner_actual_execution_authorized": false,
+  "packaging_accounting_separate": true,
+  "predecessor_budget_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/engineering_budget_final.json",
+    "sha256": "a56870b2dd4ca64575207057a15d8ac4331c2787a3986c0f27090a33441b9279",
+    "size_bytes": 57544
+  },
+  "previous_charged_seconds": 553.383417959,
+  "prior_entries_preserved": 198,
+  "public_preservation_refs_independently_rehashed": 83,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "remaining_seconds": 261.336336624,
+  "repair06_charged_seconds": 85.280245417,
+  "repair06_nonrefundable_preparation_allowances_seconds": 55,
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.final_accounting_independent_review.v01",
+  "scope": "Accounting CLOSED means observed process/record closure, not semantic PASS. Prior failure and UNKNOWN application histories remain unchanged. Owner actual time is separate from this engineering ledger.",
+  "status": "ACCEPTED_REPAIR06_CUMULATIVE_ACCOUNTING_AND_CURRENT_CLOSURE",
+  "total_entries": 216
+}

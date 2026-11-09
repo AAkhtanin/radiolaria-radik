@@ -1,0 +1,43 @@
+{
+  "application_imports": 0,
+  "authority_issued": false,
+  "cases": [
+    {
+      "expected_child_reason": null,
+      "expected_parent_reason": null,
+      "id": "POSITIVE",
+      "mirror_manifest_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/mirror_inputs_05/POSITIVE/mirror_manifest.json",
+        "sha256": "310da2bb827823477dcb6c2d8ef057982ef82d1cd09b68dbf20f2d14936b040d",
+        "size_bytes": 546684
+      }
+    },
+    {
+      "expected_child_reason": "stage08_owner_command_identity",
+      "expected_parent_reason": "stage08_owner_command_identity",
+      "id": "MISSING_ID",
+      "mirror_manifest_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/mirror_inputs_05/MISSING_ID/mirror_manifest.json",
+        "sha256": "c2a7042a8a0c20488f1d8c91688d129376e7970138ec911fb4bc578b221a7eaa",
+        "size_bytes": 546702
+      }
+    },
+    {
+      "expected_child_reason": "stage08_owner_command_identity",
+      "expected_parent_reason": "stage08_owner_command_identity",
+      "id": "WRONG_ID",
+      "mirror_manifest_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/mirror_inputs_05/WRONG_ID/mirror_manifest.json",
+        "sha256": "0995076aa8018aa5aeec85aab613aa1c264c4d0a4e6f89fc3d0f0a2c2e3b3b78",
+        "size_bytes": 546684
+      }
+    }
+  ],
+  "elapsed_ns": 722711000,
+  "schema": "radik.stage08.owner_prepare_mirror_preparation.v01",
+  "source_admission_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_03.json",
+    "sha256": "78c82c76ba67a292d41e675acfe87ba11f4b185d77c5d0ffbf38f347ae637d2c",
+    "size_bytes": 11070
+  }
+}

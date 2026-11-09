@@ -1,0 +1,221 @@
+{
+  "AUTH_model_provider_calls": 0,
+  "accepted_focused_native_Work_calls": 18,
+  "all_checks_reaped": true,
+  "all_groups_closed": true,
+  "all_raw_tails_complete": true,
+  "budget_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/engineering_budget_final.json",
+    "sha256": "924b22f22a9ac3e7229afb552dc0450615310a82eb887e15d56c0e8616f6a781",
+    "size_bytes": 30000
+  },
+  "charged_seconds": 293.0861199930001,
+  "check_runs": [
+    {
+      "check_id": "COMMAND_01",
+      "elapsed_seconds": 0.323753333,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMAND_01/execution.json",
+        "sha256": "fec46d5ba6d673c7eb8e111dcea022e701fbca92cafa88ac47f888360535bf50",
+        "size_bytes": 1099
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "EFFECT_01",
+      "elapsed_seconds": 1.03272675,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_01/execution.json",
+        "sha256": "7d879b52335ca2eb00c30b75191d83a96ef143e7a9561a27243f22932c8aa456",
+        "size_bytes": 1170
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "EFFECT_02",
+      "elapsed_seconds": 5.999361708,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_02/execution.json",
+        "sha256": "f864f8cdadd18ab187e923b554e7cb1470cc958353db14721500f8124685e16a",
+        "size_bytes": 1147
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "PEER_01",
+      "elapsed_seconds": 4.107457583,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/PEER_01/execution.json",
+        "sha256": "a3704f5c24c0dac79e5b24fd2d25b8b2e36fba50f955b40e4d46fbaf627dfc40",
+        "size_bytes": 1141
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "REPLAY_01",
+      "elapsed_seconds": 1.5167185,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/REPLAY_01/execution.json",
+        "sha256": "ffdf2ec0ae0dbd90bc6ffab99f9d6cb75dd85be547b349de7e440720dd51a072",
+        "size_bytes": 1168
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "REPLAY_02",
+      "elapsed_seconds": 1.642566625,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/REPLAY_02/execution.json",
+        "sha256": "d98c9f936ebad3d3e10db5784c9785a27e9f46fa7647a53cbf7209d0b0708dc0",
+        "size_bytes": 1146
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "RETURN_SELECTOR_01",
+      "elapsed_seconds": 0.616628291,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/RETURN_SELECTOR_01/execution.json",
+        "sha256": "f0fdb6de5f762f874892f5eb77af13eef8eeeeed565fa9c7c3f176a694feee04",
+        "size_bytes": 1137
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "RETURN_SELECTOR_02",
+      "elapsed_seconds": 1.628932041,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/RETURN_SELECTOR_02/execution.json",
+        "sha256": "3280c410872250d1a64e0a826911339b98285fd9615b9c27a6cd3532252105fc",
+        "size_bytes": 1113
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "ROUTE_01",
+      "elapsed_seconds": 3.559616,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/ROUTE_01/execution.json",
+        "sha256": "3e1dbfdb577231a7134cb3f0b4f819e96f27f43be362684bf15bc42826651fb1",
+        "size_bytes": 1140
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "SOURCE_01",
+      "elapsed_seconds": 2.399341458,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_01/execution.json",
+        "sha256": "7b74a6019f6cba5e0fd7af8961f8866008333953011a457ea862902261060131",
+        "size_bytes": 1178
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "SOURCE_02",
+      "elapsed_seconds": 3.367747,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_02/execution.json",
+        "sha256": "ae0edda3c253a65cb43dfbe69c5cb8b10a716d16da20448aee8c79f328b873ad",
+        "size_bytes": 1175
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "SOURCE_04",
+      "elapsed_seconds": 3.7562115,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_04/execution.json",
+        "sha256": "6000aa51a4b2292722b9ba157c8bc0be61df5329af60cee634c0c6e153b2862f",
+        "size_bytes": 1176
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "SOURCE_05",
+      "elapsed_seconds": 3.90872475,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_05/execution.json",
+        "sha256": "11b6d3ef737702d4884e649dd52a30782dd309bba7651d3d80bde9e1e35cfbc2",
+        "size_bytes": 1177
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "SOURCE_06",
+      "elapsed_seconds": 4.399754917,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_06/execution.json",
+        "sha256": "3055be3fa28f5b1e1c2f52f216fddf27aa745db6c5d7c5e2ccecfedddeea1eab",
+        "size_bytes": 1178
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "SOURCE_07",
+      "elapsed_seconds": 24.976068208,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_07/execution.json",
+        "sha256": "c60595712d8a568c809ebb61146d961d4a659efff913a84431a6d9138ef8f541",
+        "size_bytes": 1179
+      },
+      "exit_code": 1,
+      "failure": "stage08_check_child_failed"
+    },
+    {
+      "check_id": "SOURCE_08",
+      "elapsed_seconds": 24.933255959,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_08/execution.json",
+        "sha256": "fcc2e9b0fa958c2fb6ba50cbb60406a24ebb49747ea80c360eed38e1024a87ee",
+        "size_bytes": 1155
+      },
+      "exit_code": 0,
+      "failure": null
+    },
+    {
+      "check_id": "U3_01",
+      "elapsed_seconds": 3.793852625,
+      "execution_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/U3_01/execution.json",
+        "sha256": "9ccd1d8619b4d8ed5615ac0c9097b6f6c37565b67f03d0a2f9ce1447b1fb19ff",
+        "size_bytes": 1135
+      },
+      "exit_code": 0,
+      "failure": null
+    }
+  ],
+  "conservative_charges_and_record_allowances_seconds": 139.39999999999995,
+  "final_readback_covered_by_existing_conservative_allowance": true,
+  "full_E_calls": 0,
+  "isolated_test_SAVE_dispatches": 1,
+  "measured_check_and_preparation_seconds": 153.68611999300006,
+  "no_open_engineering_reservation": true,
+  "owner_actual": false,
+  "owner_paths_absent": [
+    "state/stage08_operations/71a8e4d5a6b2478e94b57d9c103f0821.json",
+    "state/stage08_save_operations/71a8e4d5a6b2478e94b57d9c103f0821",
+    "workspace/stage08_71a8e4d5a6b2478e94b57d9c103f0821",
+    "review/stage08_full_minimal_stand_passage/v01/owner_actual/71a8e4d5a6b2478e94b57d9c103f0821",
+    "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/71a8e4d5a6b2478e94b57d9c103f0821"
+  ],
+  "production_SAVE_calls": 0,
+  "readback_elapsed_ns": 4966958,
+  "remaining_seconds": 606.9138800069999,
+  "schema": "radik.stage08.final_source_accounting_closure.v01",
+  "status": "PASS_CHECK_ACCOUNTING_CLOSURE"
+}

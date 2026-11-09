@@ -1,0 +1,137 @@
+--- review/stage08_full_minimal_stand_passage/v01/step_2b_dispatch_repair/package_recovery/entry47/run_final_entry_step2b_03.py
++++ review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/verification/run_final_entry_source13_01.py
+@@ -1,4 +1,4 @@
+-"""Exact installed-byte successor20 launcher check, before application scenario import.
++"""Exact installed-byte successor21 launcher check, before application scenario import.
+ 
+ The exact executed STEP_2A driver06 is reused only as a fixture library. Its application
+ predicates, location adapters, audit fence and cleanup are not replaced. Synthetic
+@@ -18,9 +18,9 @@
+ 
+ ROOT=Path('/Users/admin/Projects/RadiolariaRadik')
+ PREFIX='review/stage08_full_minimal_stand_passage'
+-Q=ROOT/PREFIX/'v01/step_2b_dispatch_repair'
++Q=ROOT/PREFIX/'v01/step_2c_dispatch_repair/owner_readiness_source13_01'
+ QA=ROOT/PREFIX/'v01/step_2a_dispatch_repair'
+-OUTPUT=PREFIX+'/isolated/STEP2B_FINAL_BINDINGS_02'
++OUTPUT=PREFIX+'/v01/step_2c_dispatch_repair/owner_readiness_source13_01/controls/ENTRY_01'
+ REVIEWER='/root/step2a_recovery_reviewer'
+ SELF=Path(__file__).absolute()
+ BASE_HASH='6a7135e61be6ae8d01cd73c83ec704fa122ab1220b3e47c4180f5183a92ac206'
+@@ -40,7 +40,7 @@
+     need(path.parent==Q and path.resolve(strict=True)==path and not path.is_symlink(),'final_binding_grant_path')
+     raw=path.read_bytes();need(hashlib.sha256(raw).hexdigest()==args.sha256,'final_binding_grant_hash')
+     grant=json.loads(raw)
+-    need(grant.get('schema')=='radik.stage08.step2b.final_binding_preflight_grant.v01'
++    need(grant.get('schema')=='radik.stage08.source13_owner.final_binding_preflight_grant.v01'
+         and grant.get('status')=='SOURCE_ACCEPTED_FOR_EXACT_FINAL_BINDING_PREFLIGHT'
+         and grant.get('reviewer')==REVIEWER and grant.get('author')!=REVIEWER
+         and grant.get('helper_ref')==raw_ref(SELF)
+@@ -54,10 +54,10 @@
+     sys.modules[b.__name__]=b
+     exec(compile(base_path.read_bytes(),str(base_path),'exec',dont_inherit=True),b.__dict__)
+     b.OUTPUT=OUTPUT;b.SELF=SELF;b.CASES=('FINAL_BINDINGS',)
+-    b.OPERATION='c0dbc946-ae2d-4e21-94e1-06b422f15d0e';b.SELECTED='radik-call:f5e380a8fefc418591bc62d4c9a2131e'
++    b.OPERATION='ca402276-577f-4ec9-abff-7ebe0af3f4ca';b.SELECTED='radik-call:74f19cc2f0aa45628a40de309df82062'
+     def auth_location(namespace,mirror,observations):
+         namespace.update(PROJECT=mirror,SOURCE=mirror/b.CANDIDATE,
+-            REVIEW=mirror/b.PASSAGE/'auth_only_source_review_20.json',sys=b.AuthLocationSys(mirror/'.venv-plan'))
++            REVIEW=mirror/b.PASSAGE/'auth_only_source_review_21.json',sys=b.AuthLocationSys(mirror/'.venv-plan'))
+         observations.append(dict(seam='AUTH_ONLY_MIRROR_CONSTANTS_AND_DECLARED_PREFIX',
+             actual_runtime_rebound=False,genuine_admitted_body=True,source_bytes_changed=False))
+     b.auth_location=auth_location
+@@ -66,7 +66,7 @@
+ 
+ 
+ def verify_prepared_auth_capability(b,spec):
+-    """Check exact prospective20 projections before loading candidate code."""
++    """Check exact prospective21 projections before loading candidate code."""
+     def projected(reference):
+         rows=[row for row in spec['files'] if row['destination_rel']==reference['path']]
+         need(len(rows)==1 and rows[0]['kind']=='PROJECTED_METADATA',
+@@ -76,10 +76,10 @@
+             'final_binding_prepared_metadata_hash')
+         return json.loads(raw)
+     admission=projected(spec['admission_ref']);profile=projected(admission['profile_ref'])
+-    need(admission['owner_operation_id']=='c0dbc946-ae2d-4e21-94e1-06b422f15d0e'
+-        and admission['ack_selected_attempt_id']=='radik-call:f5e380a8fefc418591bc62d4c9a2131e'
+-        and admission['baseline_console_count']==82 and admission['baseline_unknown_count']==9
+-        and admission['profile_ref']['path']==b.PASSAGE+'/profile_manifest_successor_20.json'
++    need(admission['owner_operation_id']=='ca402276-577f-4ec9-abff-7ebe0af3f4ca'
++        and admission['ack_selected_attempt_id']=='radik-call:74f19cc2f0aa45628a40de309df82062'
++        and admission['baseline_console_count']==83 and admission['baseline_unknown_count']==10
++        and admission['profile_ref']['path']==b.PASSAGE+'/profile_manifest_successor_21.json'
+         and profile['auth_only_review_ref']==admission['auth_only_review_ref'],
+         'final_binding_prepared_profile_binding')
+     need(projected(admission['auth_only_review_ref']).get('explicit_owner_pre_reservation_refresh_allowed') is True,
+@@ -88,7 +88,7 @@
+ 
+ def load(b,grant,gp):
+     _,source_raw=b.exact(grant['source_proposal_ref']);source=json.loads(source_raw)
+-    need(source['source_generation']==47 and source['pins']==grant['pins'] and len(source['pins'])==266,
++    need(source['source_generation']==48 and source['pins']==grant['pins'] and len(source['pins'])==267,
+         'final_binding_source_generation')
+     _,inventory_raw=b.exact(source['source_inventory_ref']);inventory=json.loads(inventory_raw)
+     need(source['python_runtime_binding']==grant['python_runtime_binding']==inventory['python_runtime_binding'],
+@@ -111,21 +111,21 @@
+     _,raw=add(grant['mirror_manifest_ref']);spec=json.loads(raw)
+     need(spec['schema']=='radik.stage08.owner_prepare_mirror.v01'
+         and spec['case']=='FINAL_BINDINGS' and spec['classification']=='SYNTHETIC_OWNER_PREPARE_NO_AUTHORITY'
+-        and spec['authority_issued']is False and spec['source_generation']==47
++        and spec['authority_issued']is False and spec['source_generation']==48
+         and spec['source_pins']==source['pins']
+         and spec['destination_root']==OUTPUT+'/FINAL_BINDINGS/owned_simulated_project',
+         'final_binding_mirror_scope')
+     verify_prepared_auth_capability(b,spec)
+     actual=grant['actual_metadata_refs'];need(type(actual)is dict and len(actual)==13,'final_binding_actual_set')
+     for logical,reference in actual.items():need(reference['path']==logical,'final_binding_actual_path');add(reference)
+-    admission_ref=actual[b.PASSAGE+'/owner_admission_successor_20.json']
++    admission_ref=actual[b.PASSAGE+'/owner_admission_successor_21.json']
+     admission=json.loads(b.exact(admission_ref)[1])
+-    need(admission['owner_operation_id']=='c0dbc946-ae2d-4e21-94e1-06b422f15d0e'
++    need(admission['owner_operation_id']=='ca402276-577f-4ec9-abff-7ebe0af3f4ca'
+         and admission['status']=='SOURCE_ADMITTED_FOR_EXPLICIT_OWNER_COMMAND'
+         and admission.get('isolated_control_metadata_only')is not True
+         and spec['production_admission_ref']==admission_ref,'final_binding_real_admission')
+     _,projection_raw=b.exact(grant['projection_review_ref']);projection=json.loads(projection_raw)
+-    need(projection.get('schema')=='radik.stage08.step2b.final_binding_projection_review.v01'
++    need(projection.get('schema')=='radik.stage08.source13_owner.final_binding_projection_review.v01'
+         and projection.get('status')=='ACCEPTED_EXACT_LOCATION_AND_DEPENDENT_REFERENCE_PROJECTION'
+         and projection.get('reviewer')==REVIEWER and projection.get('author')!=REVIEWER
+         and projection.get('record_author')==REVIEWER
+@@ -209,7 +209,7 @@
+             refresh_entry_present=controller.entry_ref is not None,
+             elapsed_only_deadline=context.deadline_ns is None)
+         context_checks_ref=b.put(folder/'owner_context_checks.json',dict(
+-            schema='radik.stage08.step2b.final_binding_context_checks.v01',checks=context_checks,
++            schema='radik.stage08.source13_owner.final_binding_context_checks.v01',checks=context_checks,
+             genuine_launch_result=result,mode=context.mode,admission_ref=context.admission_ref,
+             selected_profile_ref=context.selected['profile_ref'],
+             admission_profile_ref=context.owner_admission['profile_ref'],expected_profile_ref=spec['profile_ref'],
+@@ -271,7 +271,7 @@
+         pair,admission=command_pair(b,grant,spec,actual_ref,actual,mirror)
+         report['command_binding_ref']=b.put(folder/'command_binding.json',pair)
+         before=b.read(mirror/'state/console_model_turns.json');tasks=b.read(mirror/'workspace/owner_documents/state/dynamic_tasks.json')
+-        initial=json.loads(before);need(len(initial['attempts'])==82 and initial['active_attempt_id']==admission['ack_selected_attempt_id'],
++        initial=json.loads(before);need(len(initial['attempts'])==83 and initial['active_attempt_id']==admission['ack_selected_attempt_id'],
+             'final_binding_before_ACK')
+         terminal=b.make_terminal(mirror,spec,observations)
+         session=b.remote_fixture(mirror,grant,auth_report,observations,seed=True)
+@@ -337,7 +337,7 @@
+         report['RETURN_boundary_ref']=b.ref(tail_path)
+         after_raw=b.read(mirror/'state/console_model_turns.json');after=json.loads(after_raw)
+         need(after['attempts']==initial['attempts'] and after['active_attempt_id']is None
+-            and sum(r['outcome']=='UNKNOWN'for r in after['attempts'])==9
++            and sum(r['outcome']=='UNKNOWN'for r in after['attempts'])==10
+             and len(after['console_continuation_chain'])==len(initial['console_continuation_chain'])+1
+             and b.read(mirror/'workspace/owner_documents/state/dynamic_tasks.json')==tasks,
+             'final_binding_history_or_tasks_changed')
+@@ -363,7 +363,7 @@
+         report.update(status='PASS_EXACT_FINAL_BINDINGS_TO_REAL_OWNER_PREPARE',checks=checks,
+             receipt_ref=b.ref(receipt_path),reservation_ref=b.ref(mirror/terminal.RESERVATION),
+             child_boundary_ref=b.ref(folder/'entry_boundary.json'),real_provider_calls=0,native_calls=0,
+-            owner_application_started=False,ledger_rows=82,UNKNOWN=9,isolated_ACK_applied=True)
++            owner_application_started=False,ledger_rows=83,UNKNOWN=10,isolated_ACK_applied=True)
+     except BaseException as error:
+         primary=error;first=time.monotonic_ns();report.update(status='FAILED',primary_failure=b.safe_error(error))
+         if session is not None:session.failure_ns=first

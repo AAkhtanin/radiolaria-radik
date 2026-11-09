@@ -1,0 +1,31 @@
+{
+  "author": "/root",
+  "charged_seconds": 1.6167185000000002,
+  "check_id": "REPLAY_01",
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/REPLAY_01/execution.json",
+    "sha256": "ffdf2ec0ae0dbd90bc6ffab99f9d6cb75dd85be547b349de7e440720dd51a072",
+    "size_bytes": 1168
+  },
+  "finding": "The partial positive reached its exact sealed-record scope. A one-copy invocation mutation correctly failed earlier with stage08_replay_invocation_equivocation; the fixture expected the later value-edge reason. Production replay remains unchanged.",
+  "measured_seconds": 1.5167185,
+  "native_Work_calls": 0,
+  "owner_actual": false,
+  "raw_stream_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/REPLAY_01/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/REPLAY_01/stderr.raw",
+      "sha256": "f8ce2805a4fb7ea659b89a1910f460c07f41c605f891bc40d1b250ed4705ff13",
+      "size_bytes": 3967
+    }
+  ],
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_check_review.v01",
+  "status": "FAILED_FIXTURE_EXPECTATION_CLOSED_AND_ACCOUNTED",
+  "success_not_claimed": true
+}

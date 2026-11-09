@@ -1,0 +1,91 @@
+{
+  "author": "/root",
+  "basis_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/baseline.json",
+      "sha256": "95e3a7985ccacb9ddcd894ba1fd472e733a7175e91a2791d9abe6644172a85f5",
+      "size_bytes": 112806
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/native_budget_rationale.json",
+      "sha256": "fc2fb0614f713226eca47a84a6d891dfc0c304ae7be881ff3021def6ff12da04",
+      "size_bytes": 2189
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_budget_rationale_02.json",
+      "sha256": "fc2fb0614f713226eca47a84a6d891dfc0c304ae7be881ff3021def6ff12da04",
+      "size_bytes": 2189
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/prepare_final_return_selection.py",
+      "sha256": "1d69df7d1b3491ab5eb8a33ba7fee3e71ede2e64c16997532550872cea3012f7",
+      "size_bytes": 17020
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/final_return_independent_review.json",
+      "sha256": "b9302ed2b281a13b4c82ab17acecbe99d2a9bcf3abf8c00b1711419938690638",
+      "size_bytes": 5715
+    }
+  ],
+  "code_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/prepare_metadata.py",
+      "sha256": "0bb4ea5bce763ab269bd72483b07243dab31712db91d9efe366ea7198dff7509",
+      "size_bytes": 5820
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/build_return.py",
+      "sha256": "e9c095312ce8ff81ef6adf29bae8b298e74087abab8ebcc1cf39935f23faf853",
+      "size_bytes": 8684
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/prepare_return_selection.py",
+      "sha256": "8fddb5c728985b214455763474071c4ccc73eac600b38cabf97908df994e9455",
+      "size_bytes": 17406
+    }
+  ],
+  "constraints": [
+    "No application or native imports were executed by this review.",
+    "No metadata or archive builder invocation is granted by this source-only record.",
+    "Metadata preparation requires exact final proposal/source/auth review references and rehash of this helper after author changes.",
+    "Selection preparation requires a completed independent final source/result/command review, exact candidate Git readback and one exact argv/report grant.",
+    "Publication requires a separate finite selection/public-field review and one invocation grant; the existing archive/reservation remains untouched.",
+    "No owner actual, models, AUTH refresh, full E, production SAVE, push or FULL_MINIMAL_STAND claim."
+  ],
+  "findings": [
+    {
+      "accepted_delta": "Only native_seconds2400 to3600; operation7800, model600, cleanup30, max9 role attempts, one E, one SAVE and exact original scope construction remain unchanged.",
+      "component": "prepare_metadata",
+      "history": "Existing differing metadata is preserved under content-derived superseded names. New final source/auth/proposal inputs remain required."
+    },
+    {
+      "accepted_delta": "New readiness02 review/inventory names and unique publisher key; exact-byte writer checks, finite selection, public-field exception checks and unchanged publisher preserved.",
+      "component": "build_return",
+      "invocation_count": 0,
+      "reservation_key": "stage08_full_minimal_stand_readiness_02"
+    },
+    {
+      "accepted_delta": "Separate output names; previous Stage08 SOURCE archive and independent delivery review replace prior Stage07 basis; exact owner correction request added; finite scopes, bounds and privacy predicates unchanged.",
+      "component": "prepare_return_selection",
+      "invocation_count": 0,
+      "output_names": [
+        "return_selection_readiness_02.json",
+        "public_field_inventory_readiness_02.json"
+      ],
+      "prior_archive_preserved": {
+        "sha256": "67ef246a980ae9d35ade21afb7a564d04e8ccbf3a06984efd0368762c636d77f",
+        "size_bytes": 13720871
+      },
+      "report_file_requirement": "Use a newly named exact-pinned correction report. Do not overwrite the previous REPORT_RU.md.",
+      "report_filename_pattern_checked": true
+    }
+  ],
+  "publisher_ref": {
+    "path": "review/package_direct_plan_return.py",
+    "sha256": "c94aafcd966692f389c13694059256639f9cf5d2cc2e496407fc38463008066e",
+    "size_bytes": 145066
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.readiness_preparation_source_review.v02",
+  "status": "PREPARATION_SOURCE_DELTA_ACCEPTED_PENDING_EXACT_INPUT_AND_INVOCATION_ADMISSION"
+}

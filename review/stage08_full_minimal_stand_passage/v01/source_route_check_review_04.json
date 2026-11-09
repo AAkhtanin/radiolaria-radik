@@ -1,0 +1,30 @@
+{
+  "AUTH_model_Work_E_SAVE_calls": 0,
+  "author": "/root",
+  "charged_seconds": 3.8562115,
+  "check_id": "SOURCE_04",
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_04/execution.json",
+    "sha256": "6000aa51a4b2292722b9ba157c8bc0be61df5329af60cee634c0c6e153b2862f",
+    "size_bytes": 1176
+  },
+  "finding": "The historical continuation validator requires exact source bodies from legacy historical_source_resolution and typed continuation source_files mappings. The previous bounded read set hashed the review/proposal bodies but omitted these explicitly consumed mapping values. No historical/runtime bytes were changed.",
+  "measured_seconds": 3.7562115,
+  "owner_actual": false,
+  "raw_stream_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_04/stdout.raw",
+      "sha256": "0e99581c2d4cef6fcad7014be1742e7894c6cdc705f710c1a14446f1fb3681e9",
+      "size_bytes": 2458
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_04/stderr.raw",
+      "sha256": "69c627caca52557ccacf87572ed4b5c86555ea3ac436e3c1b904e97998ed322f",
+      "size_bytes": 4061
+    }
+  ],
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_check_review.v01",
+  "status": "FAILED_HISTORICAL_SOURCE_RESOLUTION_READSET_CLOSED_AND_ACCOUNTED"
+}

@@ -1,0 +1,23 @@
+{
+  "application_imports": 0,
+  "author": "/root",
+  "files_checked": 396,
+  "native_calls": 0,
+  "owner_actual": false,
+  "readset_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/historical_readset_01.json",
+    "sha256": "4286065584ca523e2350df514a2912579a020e0a4b76b6494aa6422f576e9fab",
+    "size_bytes": 123290
+  },
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "runtime_source_changed": false,
+  "schema": "radik.stage08.independent_readset_review.v01",
+  "scope": "Bounded public ledger/transition/receipt/proposal/approval source-derived read inputs. Each file hash and regular canonical owned path independently checked. This read permission does not accept referenced semantics or authorize historical replay.",
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_05.json",
+    "sha256": "5e21b0179d382b71dcd606bbd2c908b79ac1650c60652fee574258cb69bbcd7c",
+    "size_bytes": 101272
+  },
+  "status": "ACCEPTED_EXACT_PUBLIC_SOURCE_PREFLIGHT_READSET"
+}

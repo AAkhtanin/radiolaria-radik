@@ -1,0 +1,850 @@
+{
+  "budget_resets_permitted": false,
+  "ceiling_seconds": 900,
+  "charged_seconds": 293.0861199930001,
+  "cleanup_deadline_seconds": 30,
+  "entries": [
+    {
+      "application_imports": 0,
+      "id": "initial_readonly_preparation",
+      "kind": "CONSERVATIVE_CHARGE",
+      "native_calls": 0,
+      "scope": "Initial source/git/reference inspection, worktree preparation, failed baseline field lookup and mechanical correction. This is a conservative charge, not a measured whole-passage duration.",
+      "seconds": 10
+    },
+    {
+      "application_imports": 0,
+      "evidence": "review/stage08_full_minimal_stand_passage/v01/preserved_baseline.json",
+      "id": "baseline_readback",
+      "kind": "MEASURED",
+      "native_calls": 0,
+      "seconds": 3.401802667
+    },
+    {
+      "application_imports": 0,
+      "id": "native_materialization_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.060532541
+    },
+    {
+      "application_imports": 0,
+      "id": "source_inventory_proposal_01",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 3.877174917
+    },
+    {
+      "application_imports": 0,
+      "id": "source_inventory_proposal_02",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 3.911905958
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_materialization_readback",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.0230165
+    },
+    {
+      "application_imports": 0,
+      "id": "source_inspection_and_fixture_setup_01",
+      "kind": "CONSERVATIVE_CHARGE",
+      "native_calls": 0,
+      "scope": "Uninstrumented source and fixture preparation commands through proposal02; conservative charge, not elapsed engineering reasoning time.",
+      "seconds": 30
+    },
+    {
+      "application_imports": 0,
+      "id": "source_inventory_proposal_03",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 3.86152225
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_inherited_gate_source_applicability",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.356472584
+    },
+    {
+      "application_imports": 0,
+      "id": "source_inventory_proposal_04",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 3.660040541
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_proposal03_readback",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.019041499
+    },
+    {
+      "application_imports": 0,
+      "id": "source_inventory_proposal_05",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 3.814066292
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_source05_review_readback",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.137767083
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_source05_review_record_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.004046042
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_auxiliary_historical_ref_read_failure",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.01644575
+    },
+    {
+      "application_imports": 0,
+      "id": "profile_metadata_preparation_01",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.020462125
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/effect_execution_grant_01.json",
+      "grant_sha256": "703cc39d3ba71de5d168411ccacfd0292c9b1e7bb032bc61f16ad234ff45b9bd",
+      "id": "EFFECT_01",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 1.03272675,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_01/execution.json",
+        "sha256": "7d879b52335ca2eb00c30b75191d83a96ef143e7a9561a27243f22932c8aa456",
+        "size_bytes": 1170
+      },
+      "seconds": 1.13272675,
+      "started_ns": 14275726583625,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "source_inventory_proposal_06",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 3.711585834
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_effect01_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.022972125
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/effect_execution_grant_02.json",
+      "grant_sha256": "35ab292163c27f5ff38ed63d7fbb560f2b06bc90b6a933773f776f6c4ec017a0",
+      "id": "EFFECT_02",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 5.999361708,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_02/execution.json",
+        "sha256": "f864f8cdadd18ab187e923b554e7cb1470cc958353db14721500f8124685e16a",
+        "size_bytes": 1147
+      },
+      "seconds": 6.099361708,
+      "started_ns": 14571180015458,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_effect02_readback_and_admission_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.332827125
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/peer_execution_grant_01.json",
+      "grant_sha256": "038673dea493e281dd8f95aa61bef17eb37bc8dc55e387590eff943ca82575bf",
+      "id": "PEER_01",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 4.107457583,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/PEER_01/execution.json",
+        "sha256": "a3704f5c24c0dac79e5b24fd2d25b8b2e36fba50f955b40e4d46fbaf627dfc40",
+        "size_bytes": 1141
+      },
+      "seconds": 4.207457583,
+      "started_ns": 14656787173083,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_peer01_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.055289208
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/u3_execution_grant_01.json",
+      "grant_sha256": "b6c136f3f0c2180d54bd18f11e1abc98805b7eb4ec1eaa74c9c658a7e2a65b63",
+      "id": "U3_01",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 3.793852625,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/U3_01/execution.json",
+        "sha256": "9ccd1d8619b4d8ed5615ac0c9097b6f6c37565b67f03d0a2f9ce1447b1fb19ff",
+        "size_bytes": 1135
+      },
+      "seconds": 3.893852625,
+      "started_ns": 14731814911750,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_u3_01_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.056391584
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/replay_execution_grant_01.json",
+      "grant_sha256": "3bb5c663d0a0f6da2b25c183d2b04d216407ed95cae450121ad8c1ab4b176302",
+      "id": "REPLAY_01",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 1.5167185,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/REPLAY_01/execution.json",
+        "sha256": "ffdf2ec0ae0dbd90bc6ffab99f9d6cb75dd85be547b349de7e440720dd51a072",
+        "size_bytes": 1168
+      },
+      "seconds": 1.6167185000000002,
+      "started_ns": 14802917229333,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_replay01_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.029909833
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_effect02_result_review",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.007812
+    },
+    {
+      "application_imports": 0,
+      "id": "source_inventory_proposal_07",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 3.664744791
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/route_execution_grant_01.json",
+      "grant_sha256": "d59df65bc19237435d8b4fdd8862fcac15fcbb538e606863ec8bc76a6153356b",
+      "id": "ROUTE_01",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 3.559616,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/ROUTE_01/execution.json",
+        "sha256": "3e1dbfdb577231a7134cb3f0b4f819e96f27f43be362684bf15bc42826651fb1",
+        "size_bytes": 1140
+      },
+      "seconds": 3.659616,
+      "started_ns": 15001836880166,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_proposal07_metadata_route_grant_peer_review_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.353701625
+    },
+    {
+      "application_imports": 0,
+      "id": "source_inventory_proposal_08",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 3.699063541
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/replay_execution_grant_02.json",
+      "grant_sha256": "c6d4028c541606f6348125af5eff95c0ebc51e259098d65da43bd91319d07102",
+      "id": "REPLAY_02",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 1.642566625,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/REPLAY_02/execution.json",
+        "sha256": "d98c9f936ebad3d3e10db5784c9785a27e9f46fa7647a53cbf7209d0b0708dc0",
+        "size_bytes": 1146
+      },
+      "seconds": 1.742566625,
+      "started_ns": 15298690957666,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_proposal08_metadata_replay02_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.335195125
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_u3_result_review",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.014694208
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_auxiliary_projection_errors",
+      "kind": "CONSERVATIVE_CHARGE",
+      "native_calls": 0,
+      "scope": "Four reviewer read-only projection errors retained in the U3 review; no candidate or evidence mutation.",
+      "seconds": 0.1
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_route_execution_grant_01.json",
+      "grant_sha256": "e1fa39a1e9c6bbda3035259f083e30a3dee5e693f9c3a35c1f829d8d5c230eb9",
+      "id": "SOURCE_01",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 2.399341458,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_01/execution.json",
+        "sha256": "7b74a6019f6cba5e0fd7af8961f8866008333953011a457ea862902261060131",
+        "size_bytes": 1178
+      },
+      "seconds": 2.499341458,
+      "started_ns": 15371383783000,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_source01_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.207909084
+    },
+    {
+      "application_imports": 0,
+      "id": "source_inventory_proposal_09",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 3.981032583
+    },
+    {
+      "application_imports": 0,
+      "id": "dependency_readset_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.200741959
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_route_replay_result_reviews",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.004957417
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_route_replay_auxiliary_readback",
+      "kind": "CONSERVATIVE_CHARGE",
+      "native_calls": 0,
+      "scope": "Read-only result/hash work and one relative-path projection failure; evidence unchanged.",
+      "seconds": 0.1
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_route_execution_grant_02.json",
+      "grant_sha256": "2c00d71800b375cb48008bb933c0e12fd75fbd67067892569ee65229a582c512",
+      "id": "SOURCE_02",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 3.367747,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_02/execution.json",
+        "sha256": "ae0edda3c253a65cb43dfbe69c5cb8b10a716d16da20448aee8c79f328b873ad",
+        "size_bytes": 1175
+      },
+      "seconds": 3.467747,
+      "started_ns": 15681028956208,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_proposal09_metadata_source02_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.743532374
+    },
+    {
+      "application_imports": 0,
+      "evidence": "review/stage08_full_minimal_stand_passage/v01/history_readset_failure_01.json",
+      "id": "historical_readset_failed_preparation_01",
+      "kind": "CONSERVATIVE_CHARGE",
+      "native_calls": 0,
+      "seconds": 60
+    },
+    {
+      "application_imports": 0,
+      "evidence": "review/stage08_full_minimal_stand_passage/v01/history_readset_failure_02.json",
+      "id": "historical_readset_failed_preparation_02",
+      "kind": "CONSERVATIVE_CHARGE",
+      "native_calls": 0,
+      "seconds": 30
+    },
+    {
+      "application_imports": 0,
+      "id": "historical_readset_failed_preparation_03",
+      "kind": "CONSERVATIVE_CHARGE",
+      "native_calls": 0,
+      "scope": "Stopped 2048-file finite readset bound; observed tool command wall0.451060291s, conservative0.6s charge.",
+      "seconds": 0.6
+    },
+    {
+      "application_imports": 0,
+      "evidence": "review/stage08_full_minimal_stand_passage/v01/history_readset_diagnostic_04.json",
+      "id": "historical_readset_failed_preparation_04",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.499460292
+    },
+    {
+      "application_imports": 0,
+      "id": "historical_readset_failed_preparation_05",
+      "kind": "CONSERVATIVE_CHARGE",
+      "native_calls": 0,
+      "scope": "Stopped reference-depth variant at4096-file bound; observed toolwall0.333542125s.",
+      "seconds": 0.5
+    },
+    {
+      "application_imports": 0,
+      "id": "historical_readset_preparation_01",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.1338515
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_route_execution_grant_04.json",
+      "grant_sha256": "1ebe34c758e41c78806b3d39a4a2e3bfa09e88a1c41b187942d65ca02754168c",
+      "id": "SOURCE_04",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 3.7562115,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_04/execution.json",
+        "sha256": "6000aa51a4b2292722b9ba157c8bc0be61df5329af60cee634c0c6e153b2862f",
+        "size_bytes": 1176
+      },
+      "seconds": 3.8562115,
+      "started_ns": 16372710289833,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_source03_source04_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.604374208
+    },
+    {
+      "application_imports": 0,
+      "id": "historical_source_resolution_readset_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.143740458
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_route_execution_grant_05.json",
+      "grant_sha256": "c08946e4712b221f4559dd086adf63629275111ff70ced265e1991e556eb80e0",
+      "id": "SOURCE_05",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 3.90872475,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_05/execution.json",
+        "sha256": "11b6d3ef737702d4884e649dd52a30782dd309bba7651d3d80bde9e1e35cfbc2",
+        "size_bytes": 1177
+      },
+      "seconds": 4.00872475,
+      "started_ns": 16795238151041,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_source05_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.689390958
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_route_execution_grant_06.json",
+      "grant_sha256": "f97cfce97779728773029ef7face8915cae2191f69d481ff979b676c86f31dca",
+      "id": "SOURCE_06",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 4.399754917,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_06/execution.json",
+        "sha256": "3055be3fa28f5b1e1c2f52f216fddf27aa745db6c5d7c5e2ccecfedddeea1eab",
+        "size_bytes": 1178
+      },
+      "seconds": 4.499754917,
+      "started_ns": 17292706600416,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_source06_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.750254583
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_source06_auxiliary_assertion_failure",
+      "kind": "MEASURED_PREPARATION_FAILURE",
+      "native_calls": 0,
+      "seconds": 0.03712325
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_source06_source_read_allowance",
+      "kind": "CONSERVATIVE_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.1
+    },
+    {
+      "application_imports": 0,
+      "id": "historical_profile_registry_readset_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.270973917
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_route_execution_grant_07.json",
+      "grant_sha256": "c3b8f19234d31bd49afe694526c4f077e4cefbecec63e13df4a30bda37c28393",
+      "id": "SOURCE_07",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 24.976068208,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_07/execution.json",
+        "sha256": "c60595712d8a568c809ebb61146d961d4a659efff913a84431a6d9138ef8f541",
+        "size_bytes": 1179
+      },
+      "seconds": 25.076068208000002,
+      "started_ns": 17436254235375,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_source07_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.211201292
+    },
+    {
+      "application_imports": 0,
+      "id": "source_inventory10_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 3.655843375
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_proposal10_source_review",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.150622583
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_source07_failure_review",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.00119175
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_proposal10_auxiliary_assertion_failure",
+      "kind": "MEASURED_PREPARATION_FAILURE",
+      "native_calls": 0,
+      "seconds": 0.052336708
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_proposal10_scan_allowance",
+      "kind": "CONSERVATIVE_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.1
+    },
+    {
+      "application_imports": 0,
+      "id": "metadata_preparation06",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.02143475
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_route_execution_grant_08.json",
+      "grant_sha256": "421b45ef5e15956795ab844e7dbc8381b1d7688ca72e8c289e4581b3d90e1305",
+      "id": "SOURCE_08",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 24.933255959,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_08/execution.json",
+        "sha256": "fcc2e9b0fa958c2fb6ba50cbb60406a24ebb49747ea80c360eed38e1024a87ee",
+        "size_bytes": 1155
+      },
+      "seconds": 25.033255959,
+      "started_ns": 17758969717291,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_source08_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.678816583
+    },
+    {
+      "application_imports": 0,
+      "id": "final_preservation_readback",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 3.487010958
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_source_final_review_before_tail_correction",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.360464709
+    },
+    {
+      "application_imports": 0,
+      "id": "metadata_final_preparation_before_tail_correction",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.021150792
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_full_tail_gap_audit",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.016613584
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_full_tail_unmetered_scan_allowance",
+      "kind": "CONSERVATIVE_PREPARATION",
+      "native_calls": 0,
+      "seconds": 1.0
+    },
+    {
+      "application_imports": 0,
+      "id": "source_inventory11_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 3.844587083
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/return_selector_execution_grant_01.json",
+      "grant_sha256": "9f5a899488bdda212fb99b75639c1a37c5bb7d49f235b27bb8a5b01b68892b72",
+      "id": "RETURN_SELECTOR_01",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 0.616628291,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/RETURN_SELECTOR_01/execution.json",
+        "sha256": "f0fdb6de5f762f874892f5eb77af13eef8eeeeed565fa9c7c3f176a694feee04",
+        "size_bytes": 1137
+      },
+      "seconds": 0.716628291,
+      "started_ns": 18604973839875,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_selector01_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.427817041
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_selector01_failure_review",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.001227875
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_selector01_history_projection",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.0219955
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_selector01_stopped_closure",
+      "kind": "MEASURED_PREPARATION_FAILURE",
+      "native_calls": 0,
+      "seconds": 0.007778291
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_selector01_source_scan_allowance",
+      "kind": "CONSERVATIVE_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.1
+    },
+    {
+      "application_imports": 0,
+      "id": "source_inventory12_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 3.870788291
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/return_selector_execution_grant_02.json",
+      "grant_sha256": "7cebc4129dd1d6573ab00d98e7bee2e6de4630d531f1c6c7345aa33e8bca356b",
+      "id": "RETURN_SELECTOR_02",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 1.628932041,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/RETURN_SELECTOR_02/execution.json",
+        "sha256": "3280c410872250d1a64e0a826911339b98285fd9615b9c27a6cd3532252105fc",
+        "size_bytes": 1113
+      },
+      "seconds": 1.7289320410000002,
+      "started_ns": 19593189634500,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_selector02_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.457721709
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_selector02_result_and_final_source_review",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.196193125
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_actual_state_closure_audit",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.022540291
+    },
+    {
+      "application_imports": 0,
+      "id": "metadata_final12_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.024599
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_owner_return_review",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.034061917
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_owner_return_shorthand_read_failure_allowance",
+      "kind": "CONSERVATIVE_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.1
+    },
+    {
+      "application_imports": 0,
+      "id": "owner_return_binding_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.000934958
+    },
+    {
+      "application_imports": 0,
+      "id": "final_documentation_source_and_git_readback_allowance",
+      "kind": "CONSERVATIVE_PREPARATION",
+      "native_calls": 0,
+      "seconds": 5.0
+    },
+    {
+      "conservative_record_tail_seconds": 0.1,
+      "grant_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_command_execution_grant_01.json",
+      "grant_sha256": "e2617bad2b29594a6a65718edcb1c8f0c697849cb9c9922493b3ff679fda5bb8",
+      "id": "COMMAND_01",
+      "kind": "MEASURED_CHECK",
+      "measured_seconds": 0.323753333,
+      "result_ref": {
+        "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/check_runs/COMMAND_01/execution.json",
+        "sha256": "fec46d5ba6d673c7eb8e111dcea022e701fbca92cafa88ac47f888360535bf50",
+        "size_bytes": 1099
+      },
+      "seconds": 0.42375333299999995,
+      "started_ns": 20081256166375,
+      "state": "CLOSED"
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_owner_command_binding_review",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.090737666
+    },
+    {
+      "application_imports": 0,
+      "id": "independent_final_command_grant_preparation",
+      "kind": "MEASURED_PREPARATION",
+      "native_calls": 0,
+      "seconds": 0.349906583
+    }
+  ],
+  "model_provider_AUTH_calls": 0,
+  "owner_actual": false,
+  "packaging_separate": true,
+  "passage": "stage08_full_minimal_stand_source_01",
+  "prior_stage07_budget": {
+    "preserved": true,
+    "remaining_seconds": 808.616967582,
+    "used_for_stage08": false,
+    "used_seconds": 91.383032418
+  },
+  "production_SAVE_calls": 0,
+  "remaining_seconds": 606.9138800069999,
+  "schema": "radik.stage08.engineering_budget.v01",
+  "single_probe_ceiling_seconds": 300
+}

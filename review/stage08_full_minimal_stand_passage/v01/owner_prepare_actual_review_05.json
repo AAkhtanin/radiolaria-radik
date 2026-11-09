@@ -1,0 +1,145 @@
+{
+  "author": "/root",
+  "candidate_application_imports": 0,
+  "cases": [
+    {
+      "actual_require_eligible": true,
+      "case": "POSITIVE",
+      "child_pid": 38012,
+      "child_reaped": true,
+      "child_reason": null,
+      "copy_readback_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_05/POSITIVE/copy_readback.json",
+        "sha256": "f20d06a869ae0b36159ec0c7273785b14341c52a6cf276ef9ad22473805d2041",
+        "size_bytes": 644852
+      },
+      "fixture_reservation_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_05/POSITIVE/owned_simulated_project/state/stage08_operations/440f097f234b4a0dbbb481a17a693a2d.json",
+        "sha256": "07dc5d23c22902b05fc8ef2f6e2d0eac43dc0a74a16231d64b3a71627c88c803",
+        "size_bytes": 547
+      },
+      "parent_reason": null,
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_05/POSITIVE/case_result.json",
+        "sha256": "f913cc3154f948750ce7fb6a8ed5eeb1d2fdfe22a91a79a69c38a7d09faf560d",
+        "size_bytes": 2736
+      },
+      "stop_boundary": {
+        "AUTH_model_Work_E_SAVE_calls": 0,
+        "admission_ref": {
+          "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_05.json",
+          "sha256": "234dd3077ed6156a30196a56c06819297408cf477e684223a594552258de7225",
+          "size_bytes": 14224
+        },
+        "application_imported": false,
+        "boundary": "AFTER_PREPARE_AND_REQUIRE_ELIGIBLE_BEFORE_SITE_AND_APP",
+        "mode": "OWNER",
+        "owner_operation_id": "440f097f-234b-4a0d-bbb4-81a17a693a2d",
+        "project": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_05/POSITIVE/owned_simulated_project",
+        "status": "PASS_REAL_OWNER_PREPARE_BEFORE_APPLICATION_IMPORT",
+        "synthetic_mirror_authority_only": true
+      }
+    },
+    {
+      "actual_require_eligible": false,
+      "case": "MISSING_CONSENT",
+      "child_pid": 38050,
+      "child_reaped": true,
+      "child_reason": "stage08_explicit_refresh_consent_required",
+      "copy_readback_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_05/MISSING_CONSENT/copy_readback.json",
+        "sha256": "17cd6e46f236b1713a09959814557bf3433f7de2169373309210912681599cf6",
+        "size_bytes": 653035
+      },
+      "fixture_reservation_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_05/MISSING_CONSENT/owned_simulated_project/state/stage08_operations/440f097f234b4a0dbbb481a17a693a2d.json",
+        "sha256": "a7ddba2457a1dad44b08590206e1d64debd054da5ad3ded0bd167de4db358c82",
+        "size_bytes": 547
+      },
+      "parent_reason": "stage08_explicit_refresh_consent_required",
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_05/MISSING_CONSENT/case_result.json",
+        "sha256": "e251ff8f2c1dea46641e9f972127e70aea363b33f8a075e1300ab3c9cb9ce16e",
+        "size_bytes": 2141
+      },
+      "stop_boundary": null
+    },
+    {
+      "actual_require_eligible": false,
+      "case": "WRONG_CONSENT",
+      "child_pid": 38093,
+      "child_reaped": true,
+      "child_reason": "stage08_explicit_refresh_consent_required",
+      "copy_readback_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_05/WRONG_CONSENT/copy_readback.json",
+        "sha256": "7270128d1f6cd08923c28f5b343ae719ec57bf265ec952a4b521cc91d3e2d941",
+        "size_bytes": 650697
+      },
+      "fixture_reservation_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_05/WRONG_CONSENT/owned_simulated_project/state/stage08_operations/440f097f234b4a0dbbb481a17a693a2d.json",
+        "sha256": "c0407b1aac0f6fbccbbcc7e93e1e09f1aad5da3e6ad98dc538f52214d8a62401",
+        "size_bytes": 547
+      },
+      "parent_reason": "stage08_explicit_refresh_consent_required",
+      "result_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_05/WRONG_CONSENT/case_result.json",
+        "sha256": "8ee3479677f9473d553dbed3e4adaf1aefd583de0af1bfff30f0da3a8a845725",
+        "size_bytes": 2129
+      },
+      "stop_boundary": null
+    }
+  ],
+  "elapsed_outer_seconds": 8.653986875,
+  "exact_copy_pairs_verified": 3483,
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/OWNER_PREPARE_05/execution.json",
+    "sha256": "05de5a323ed3a78c5cb85705b0ffee7e1c252bce40b5f1f030662e4d727ce778",
+    "size_bytes": 1025
+  },
+  "findings": [
+    "Production parent load and complete owner/child/tail argv use final unchanged admission and exact refresh/SAVE consent. No production command was executed.",
+    "Positive isolated case executes genuine launch->prepare->require_eligible before site/app; missing and wrong refresh consent are refused by real parent and child gates.",
+    "All copied bytes independently matched original/projected inputs. Fixture RESERVED rows remain explicitly synthetic, retain their original state, and create no production authority.",
+    "Three case processes were reaped and the outer group closed without signals. Prior owner failures/reservations and existing source semantics are not re-executed."
+  ],
+  "grant_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/owner_prepare_control_grant_05.json",
+    "sha256": "38a872d641137eefa5e6dc5b67a7267c261de4be5db233a9addba3cda0b19462",
+    "size_bytes": 445981
+  },
+  "owner_command": "/Users/admin/Projects/RadiolariaRadik/.venv-plan/bin/python -I -S -B /Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py --admission review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_05.json --sha256 733a433fa67e60490b71534a94b8d4c6b4222ab7571caff33ce5ba951ab1fd20 --save-consent 627f973c6744862b98f8abbc7347627774dfd73458312db94c8b21d05e3dffa3 --refresh-consent cf0225be3e0bf317ac55476c3c4accc5b1523b2440efa2d80af795ce1b5389fa",
+  "process_group_closed": true,
+  "production_admission_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_05.json",
+    "sha256": "733a433fa67e60490b71534a94b8d4c6b4222ab7571caff33ce5ba951ab1fd20",
+    "size_bytes": 14067
+  },
+  "production_owner_actual": false,
+  "production_readback_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_05/production_command_result.json",
+    "sha256": "83e4b6ff28b32a03dcd0d5ba44b6ecc17f9bdcd911b4b8fd5e3626e79e2f2b97",
+    "size_bytes": 4323
+  },
+  "projection_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/owner_prepare_projection_review_05.json",
+    "sha256": "3abd3aba147dc336fe8e6ccb2fc752c38fc74032c76f70d7b999aeaa1bef5426",
+    "size_bytes": 4077
+  },
+  "raw_tails_complete": true,
+  "real_AUTH_HTTP_model_Work_E_SAVE_calls": 0,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "result_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/OWNER_PREPARE_05/result.json",
+    "sha256": "d3b0f1292a04f3a7431ef22d03eeffc737f33dc6851297ad3a83177a6a2a7ca2",
+    "size_bytes": 4618
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.refresh05.owner_prepare_actual_review.v01",
+  "source_pins_verified": 263,
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_refresh_05_01.json",
+    "sha256": "56020650cd22fde37cd5b249428b37ad9fd67490214530756b575d5c3130df1c",
+    "size_bytes": 100894
+  },
+  "status": "ACCEPTED_REAL_OWNER_PREPARE_AND_EXACT_REFRESH_CONSENT_CONTROLS"
+}

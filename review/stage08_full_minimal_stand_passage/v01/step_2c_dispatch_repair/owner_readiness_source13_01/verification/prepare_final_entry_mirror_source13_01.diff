@@ -1,0 +1,336 @@
+--- review/stage08_full_minimal_stand_passage/v01/step_2b_dispatch_repair/package_recovery/entry47/prepare_final_entry_mirror_step2b_02.py
++++ review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/verification/prepare_final_entry_mirror_source13_01.py
+@@ -17,15 +17,15 @@
+ PREFIX = 'review/stage08_full_minimal_stand_passage'
+ CANDIDATE = PREFIX+'/candidate_checkout'
+ BASE = CANDIDATE+'/'+PREFIX+'/v01'
+-Q = ROOT/PREFIX/'v01/step_2b_dispatch_repair'
++Q = ROOT/PREFIX/'v01/step_2c_dispatch_repair/owner_readiness_source13_01'
+ OUTPUT = None
+ DESTINATION = None
+ CASE = None
+ CASE_SCOPES = {
+-    'FINAL_BINDINGS': ('final_entry_mirror_47_02', 'STEP2B_FINAL_BINDINGS_02'),
++    'FINAL_BINDINGS': ('final_entry_mirror_48_01', 'SOURCE13_OWNER_FINAL_BINDINGS_01'),
+ }
+ REVIEWER = '/root/step2a_recovery_reviewer'
+-OPERATION = 'c0dbc946-ae2d-4e21-94e1-06b422f15d0e'
++OPERATION = 'ca402276-577f-4ec9-abff-7ebe0af3f4ca'
+ FORBIDDEN = frozenset(('private', 'local_operator_private', '.aws', '.codex', '.git',
+                        'Arena', 'arena', '__pycache__', 'credentials.json', 'tokens.json'))
+ 
+@@ -79,174 +79,103 @@
+ 
+ 
+ def prepare(inputs, grant_ref):
++    """Preserve exact inherited bodies; replace only explicitly admitted inputs."""
+     prior = document(inputs['prior_mirror_manifest_ref'])
+     source = document(inputs['source_proposal_ref'])
+-    delta = document(inputs['source_delta_ref'])
+-    before = document(inputs['source46_preimages_ref'])
+     snapshot = document(inputs['actual_state_snapshot_ref'])
+-    require(prior['schema'] == 'radik.stage08.owner_prepare_mirror.v01'
+-            and prior['source_generation'] == 46 and source['source_generation'] == 47
+-            and len(source['pins']) == 266 and len(source['native_files']) == 96,
+-            'mirror_source_basis')
+-    preimages = {row['current_ref']['path']: row for row in before['files']}
+-    changes = {row['candidate_ref']['path']: row for row in delta['files']}
+-    require(set(preimages) == set(source['pins']) == set(prior['source_pins']),
+-            'mirror_source40_preimage_set')
+-    files = {}
++    require(prior['schema'] == 'radik.step2c.owner_prepare_mirror.v01'
++        and len(prior['files']) == 7552 and source['source_generation'] == 48
++        and len(source['pins']) == 267 and len(source['native_files']) == 96,
++        'mirror_source_basis')
++    original_source = document(inputs['algorithm_basis_ref'])
++    delta = document(inputs['binding_proposal_ref'])
++    prospective = dict(original_source['pins'])
++    sealed_before = {}
++    for row in delta['files']:
++        require(row['logical_path'] in original_source['pins']
++            and digest(exact(row['before_ref'])) == original_source['pins'][row['logical_path']],
++            'mirror_binding_preimage')
++        prospective[row['logical_path']] = row['after_ref']['sha256']
++        sealed_before[(row['logical_path'], row['before_ref']['sha256'])] = row['before_ref']
++        require(exact(row['after_ref']) == exact(dict(row['after_ref'], path=row['logical_path'])),
++            'mirror_reviewed_installed_binding')
++    require(source['pins'] == prospective, 'mirror_exact_algorithm_plus_binding')
+     source_refs = {}
+-    for name, row in preimages.items():
+-        old = exact(row['sealed_ref'])
+-        require(digest(old) == prior['source_pins'][name], 'mirror_source40_preimage')
+-        current = changes[name]['candidate_ref'] if name in changes else row['current_ref']
+-        body = exact(current)
+-        require(digest(body) == source['pins'][name], 'mirror_current_source')
+-        source_refs[name] = current
+-    require({name for name in source['pins'] if source['pins'][name] != prior['source_pins'][name]}
+-            == set(changes), 'mirror_exact_source_delta')
++    for name, pin in source['pins'].items():
++        raw = (ROOT / relative(name)).read_bytes()
++        reference = dict(path=name, sha256=digest(raw), size_bytes=len(raw))
++        require(reference['sha256'] == pin, 'mirror_current_source_pin')
++        exact(reference)
++        source_refs[name] = reference
+     state = {row['current_ref']['path']: row for row in snapshot['files']}
+-    require(len(state) == len(snapshot['files']) == inputs['public_snapshot_file_count'] == 143, 'mirror_actual_state_set')
++    require(len(state) == len(snapshot['files']) == 199, 'mirror_actual_state_set')
+     for row in state.values():
+         require(exact(row['current_ref']) == exact(row['snapshot_ref']), 'mirror_protected_state')
+-    restored = {ref['path']: ref for ref in inputs['historical19_metadata_refs']}
+-    require(len(restored) == 14, 'mirror_original19_metadata_set')
+-    for reference in restored.values():
+-        exact(reference)
+-    historical19 = inputs['historical19_profile_reads']
+-    require(set(historical19) == {'fixture_location_adapter', 'profile_ref', 'read_refs'}
+-            and historical19['fixture_location_adapter'] == 'ORIGINAL_LOAD_PROFILE_ORIGINAL_ROOT_VERIFY_SOURCES_FALSE_ONLY'
+-            and historical19['profile_ref']['path'] == BASE+'/profile_manifest_successor_19.json'
+-            and historical19['profile_ref'] == restored[historical19['profile_ref']['path']],
+-            'mirror_historical19_location_scope')
+-    old_profile = document(historical19['profile_ref'])
+-    require(set(restored) == set(prior['actual_metadata_refs']) | {old_profile['source_inventory_ref']['path']}
+-            and all(restored[name] == reference for name, reference in prior['actual_metadata_refs'].items())
+-            and restored[old_profile['source_inventory_ref']['path']] == old_profile['source_inventory_ref'],
+-            'mirror_original19_exact_metadata_and_inventory')
+-    expected_historical_reads = [historical19['profile_ref'], old_profile['source_review_ref'],
+-        old_profile['auth_source_review_ref'], old_profile['source_admission_ref'],
+-        old_profile['historical_source_inventory_ref']]
+-    inherited19 = [row for row in prior['historical_profile_reads']
+-                   if row['profile_ref']['path'] == historical19['profile_ref']['path']]
+-    require(historical19['read_refs'] == expected_historical_reads
+-            and inherited19 == [], 'mirror_historical19_exact_readset')
+-    for reference in expected_historical_reads:
+-        exact(reference)
+-    # No current mutable state or changed source is fetched from an old runtime.
+-    # Those paths are replaced only by the exact newly verified input sets.
+-    for row in prior['files']:
+-        name = relative(row['destination_rel'])
++    files = {}
++    for old in prior['files']:
++        name = relative(old['destination_rel'])
+         require(name not in files, 'mirror_duplicate_inherited_destination')
++        reference = old['source_ref']
++        kind = old['kind']
+         if name in source_refs:
+             reference, kind = source_refs[name], 'EXACT_FINAL_SOURCE_BODY'
+         elif name in state:
+             reference, kind = state[name]['snapshot_ref'], 'EXACT_ACTUAL_POSTFAILURE_SNAPSHOT'
+-        elif name in restored:
+-            reference, kind = restored[name], 'ORIGINAL_HISTORICAL_METADATA'
+-        else:
+-            reference, kind = row['source_ref'], row['kind']
+-            exact(reference)
++        elif (reference['path'], reference['sha256']) in sealed_before:
++            reference = sealed_before[(reference['path'], reference['sha256'])]
++            kind = 'EXACT_RETAINED_PREBINDING_BODY'
++        exact(reference)
+         files[name] = dict(destination_rel=name, source_ref=reference, kind=kind)
+-    additions = []
++    def add(name, reference, kind, replace=False):
++        relative(name);exact(reference)
++        if name in files and not replace:
++            require(files[name]['source_ref']['sha256'] == reference['sha256']
++                and files[name]['source_ref']['size_bytes'] == reference['size_bytes'],
++                'mirror_addition_conflict')
++        files[name] = dict(destination_rel=name, source_ref=reference, kind=kind)
+     for row in state.values():
+-        additions.extend(((row['current_ref']['path'], row['snapshot_ref']),
+-                          (row['snapshot_ref']['path'], row['snapshot_ref'])))
+-    additions.extend((row['sealed_ref']['path'], row['sealed_ref']) for row in preimages.values())
+-    additions.extend((ref['path'], ref) for ref in inputs['additional_public_refs'])
+-    baseline = document(inputs['baseline_readback_ref'])
+-    baseline6 = baseline['protected_initial_snapshots']
+-    require(type(baseline6) is list and len(baseline6) == 6
+-            and len({row['snapshot_ref']['path'] for row in baseline6}) == 6,
+-            'mirror_exact_six_baseline_snapshots')
+-    for row in baseline6:
+-        require(exact(row['current_ref']) == exact(row['snapshot_ref']),
+-                'mirror_baseline_snapshot_changed')
+-        additions.append((row['snapshot_ref']['path'], row['snapshot_ref']))
+-    additions.append((inputs['baseline_readback_ref']['path'], inputs['baseline_readback_ref']))
+-    for name, reference in additions:
+-        relative(name)
+-        exact(reference)
+-        if name in files:
+-            require(files[name]['source_ref']['sha256'] == reference['sha256']
+-                    and files[name]['source_ref']['size_bytes'] == reference['size_bytes'],
+-                    'mirror_addition_conflict')
+-        else:
+-            files[name] = dict(destination_rel=name, source_ref=reference,
+-                               kind='EXPLICIT_CURRENT_OR_HISTORICAL_METADATA')
++        add(row['current_ref']['path'], row['snapshot_ref'], 'EXACT_ACTUAL_PUBLIC_STATE', True)
++        add(row['snapshot_ref']['path'], row['snapshot_ref'], 'EXACT_ACTUAL_STATE_SNAPSHOT')
+     inventory = document(source['source_inventory_ref'])
+     for row in inventory['files']:
+         path = Path(row['path'])
+         if path.is_relative_to(ROOT):
+-            name = str(path.relative_to(ROOT)); relative(name)
+-            reference = {key: row[key] for key in ('path', 'sha256', 'size_bytes')}
+-            reference['path'] = name
+-            exact(reference)
+-            if name in files:
+-                require(files[name]['source_ref']['sha256'] == reference['sha256']
+-                        and files[name]['source_ref']['size_bytes'] == reference['size_bytes'],
+-                        'mirror_current_declared_inventory_conflict')
+-            else:
+-                files[name] = dict(destination_rel=name, source_ref=reference,
+-                                   kind='EXPLICIT_CURRENT_OR_HISTORICAL_METADATA')
++            name = str(path.relative_to(ROOT))
++            add(name, {**{k:row[k] for k in ('sha256','size_bytes')}, 'path':name},
++                'EXACT_REVIEWED_INVENTORY_BODY', name in source_refs)
++    actual = inputs['actual_metadata_refs']
++    require(type(actual) is dict and len(actual) == 13, 'mirror_final_actual_metadata_set')
+     staged = {}
+-    for row in inputs['staged_metadata_rows']:
+-        logical, physical = row['logical_ref'], row['output_ref']
+-        relative(logical['path'])
+-        require(logical['sha256'] == physical['sha256']
+-                and logical['size_bytes'] == physical['size_bytes'], 'mirror_staged_logical_join')
+-        require(logical['path'] not in staged, 'mirror_duplicate_staged_metadata')
+-        staged[logical['path']] = document(physical)
+-        files[logical['path']] = dict(destination_rel=logical['path'], source_ref=physical,
+-                                     kind='EXPLICIT_CURRENT_OR_HISTORICAL_METADATA')
+-    actual = inputs['actual_metadata_refs']
+-    require(type(actual) is dict and len(actual) == len(staged) == 13
+-            and set(actual) == set(staged), 'mirror_final_actual_metadata_set')
+     for name, reference in actual.items():
+-        require(reference['path'] == name and reference['sha256'] == files[name]['source_ref']['sha256']
+-                and reference['size_bytes'] == files[name]['source_ref']['size_bytes'],
+-                'mirror_final_actual_metadata_binding')
+-    profile_ref = inputs['profile_ref']
+-    admission_ref = inputs['admission_ref']
+-    profile = staged[profile_ref['path']]
+-    admission = staged[admission_ref['path']]
++        require(reference['path'] == name, 'mirror_exact_metadata_path')
++        staged[name] = document(reference)
++        add(name, reference, 'EXACT_FINAL_METADATA', True)
++    profile_ref, admission_ref = inputs['profile_ref'], inputs['admission_ref']
++    profile, admission = staged[profile_ref['path']], staged[admission_ref['path']]
+     require(profile['pins'] == source['pins'] and admission['owner_operation_id'] == OPERATION
+-            and admission['profile_ref'] == profile_ref
+-            and admission['baseline_console_count'] == 82 and admission['baseline_unknown_count'] == 9
+-            and admission['ack_selected_attempt_id'] == 'radik-call:f5e380a8fefc418591bc62d4c9a2131e'
+-            and admission['ack_mode'] == 'EXPLICIT_SELECTED_UNKNOWN_V02', 'mirror_prospective_entry_scope')
+-    require(admission['ack_receipt_ref'] is None and admission['status'] == 'SOURCE_ADMITTED_FOR_EXPLICIT_OWNER_COMMAND',
+-            'mirror_admission_template')
+-    # Both current scope references must resolve before an application can import.
+-    for key in ('save_scope_ref', 'refresh_policy_ref'):
+-        scope_ref = admission[key]
+-        selected = files.get(scope_ref['path'])
+-        require(selected is not None
+-                and selected['source_ref']['sha256'] == scope_ref['sha256']
+-                and selected['source_ref']['size_bytes'] == scope_ref['size_bytes'],
+-                'mirror_admission_scope_body_missing_or_changed')
+-    # Every declared future RETURN metadata body must be present before runtime.
+-    return_metadata = staged[admission['return_review_ref']['path']]['metadata_refs']
+-    require(type(return_metadata) is list
+-            and len({row['path'] for row in return_metadata}) == len(return_metadata),
+-            'mirror_RETURN_metadata_unique')
+-    return_by_path = {row['path']: row for row in return_metadata}
+-    for reference in return_metadata:
+-        selected = files.get(reference['path'])
+-        require(selected is not None
+-                and selected['source_ref']['sha256'] == reference['sha256']
+-                and selected['source_ref']['size_bytes'] == reference['size_bytes'],
+-                'mirror_RETURN_metadata_body_missing_or_changed')
+-    require(all(return_by_path.get(row['snapshot_ref']['path']) == row['snapshot_ref']
+-                for row in baseline6), 'mirror_RETURN_all_six_saved_snapshots_selected')
+-    # The reviewed original environment readset remains the dependency baseline.
+-    environment = []
++        and admission['profile_ref'] == profile_ref and admission['baseline_console_count'] == 83
++        and admission['baseline_unknown_count'] == 10
++        and admission['ack_selected_attempt_id'] == 'radik-call:74f19cc2f0aa45628a40de309df82062'
++        and admission['ack_mode'] == 'EXPLICIT_SELECTED_UNKNOWN_V02'
++        and admission['ack_receipt_ref'] is None
++        and admission['status'] == 'SOURCE_ADMITTED_FOR_EXPLICIT_OWNER_COMMAND',
++        'mirror_prospective_entry_scope')
++    for reference in staged[admission['return_review_ref']['path']]['metadata_refs']:
++        add(reference['path'], reference, 'EXACT_REVIEWED_RETURN_METADATA',
++            reference['path'] in actual)
++    for domain in ('source_basis', 'historical_source_basis'):
++        for reference in staged[admission['ack_proposal_ref']['path']][domain]['source_files'].values():
++            if 'size_bytes' not in reference:
++                raw=(ROOT/relative(reference['path'])).read_bytes()
++                reference=dict(reference,size_bytes=len(raw))
++            add(reference['path'], reference, 'EXACT_ACK_SOURCE_PROOF')
++    environment=[]
+     for row in prior['original_environment_read_refs']:
+-        path = Path(row['path'])
+-        name = str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else None
+-        if name in source_refs:
+-            reference = source_refs[name]
+-            environment.append(dict(reference, path=str(ROOT/name)))
+-        else:
+-            environment.append(copy.deepcopy(row))
++        path=Path(row['path']);name=str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else None
++        reference=source_refs.get(name)
++        environment.append(dict(reference,path=str(ROOT/name)) if reference else copy.deepcopy(row))
++    for item in prior['historical_profile_reads']:
++        for reference in item['read_refs']:exact(reference)
+     writes, projected = {}, {}
+     mirror = ROOT/DESTINATION
+ 
+@@ -298,11 +227,16 @@
+     projected_profile = output(profile_ref['path'], current_profile, '06_profile')
+     proposal_ref = admission['ack_proposal_ref']
+     original_proposal = staged[proposal_ref['path']]
++    historical_profile = document(inputs['historical_profile20_ref'])
++    require(inputs['historical_profile20_ref']['path'] == BASE + '/profile_manifest_successor_20.json'
++        and len(historical_profile['pins']) == 266, 'mirror_historical20_profile')
+     for domain in ('source_basis', 'historical_source_basis'):
+         source_files = original_proposal[domain]['source_files']
+-        require(set(source_files) == set(source['pins']), 'mirror_ACK_exact_source_set')
+-        for material in source_files.values():
++        expected_pins = source['pins'] if domain == 'source_basis' else historical_profile['pins']
++        require(set(source_files) == set(expected_pins), 'mirror_ACK_exact_source_set')
++        for name, material in source_files.items():
+             require(set(material) == {'path', 'sha256'} and material['path'] in files
++                    and material['sha256'] == expected_pins[name]
+                     and files[material['path']]['source_ref']['sha256'] == material['sha256'],
+                     'mirror_ACK_retained_body_required')
+             exact(files[material['path']]['source_ref'])
+@@ -326,9 +260,9 @@
+     require(len(projected) == 11 and len(files) <= 8192, 'mirror_finite_projection')
+     for name, pin in source['pins'].items():
+         require(files[name]['source_ref']['sha256'] == pin, 'mirror_final_code_pins')
+-    require('state/console_continuations/f5e380a8fefc418591bc62d4c9a2131e.json' not in files,
++    require('state/console_continuations/74f19cc2f0aa45628a40de309df82062.json' not in files,
+             'mirror_new_ACK_absent')
+-    result = dict(prior, case=CASE, variant=CASE, source_generation=47,
++    result = dict(prior, schema='radik.stage08.owner_prepare_mirror.v01', case=CASE, variant=CASE, source_generation=48,
+         destination_root=DESTINATION, files=[files[name] for name in sorted(files)],
+         source_pins=source['pins'], admission_ref=projected_admission, profile_ref=projected_profile,
+         current_source_proposal_ref=inputs['source_proposal_ref'],
+@@ -336,12 +270,12 @@
+         fixture_admission_template_ref=inputs['admission_template_physical_ref'],
+         production_admission_ref=admission_ref, actual_metadata_refs=actual,
+         original_environment_read_refs=environment,
+-        historical_profile_reads=prior['historical_profile_reads']+[historical19],
++        historical_profile_reads=prior['historical_profile_reads'],
+         actual_state_snapshot_ref=inputs['actual_state_snapshot_ref'],
+         reload_source_grant_ref=inputs.get('reload_source_grant_ref'),
+         projection_review_ref=grant_ref, projected_current_metadata=projected,
+-        metadata_projection_policy='Exact Source47 and actual82 state; only isolated locations and causal metadata hashes are projected. Historical receipts and outcomes are unchanged.',
+-        inherited_metadata_fields_scope='HISTORICAL_BASE_FIELDS_NOT_CURRENT20_AUTHORITY',
++        metadata_projection_policy='Exact Source13 algorithms plus successor21 bindings and actual83 state; only isolated locations and causal metadata hashes are projected. Historical receipts and outcomes are unchanged.',
++        inherited_metadata_fields_scope='HISTORICAL_BASE_FIELDS_NOT_CURRENT21_AUTHORITY',
+         authority_issued=False, application_imports=0)
+     writes[OUTPUT/'mirror_manifest.json'] = encode(result)
+     return writes
+@@ -358,7 +292,7 @@
+     data = path.read_bytes()
+     require(path.parent == Q and digest(data) == args.sha256, 'mirror_grant_pin')
+     grant = json.loads(data)
+-    require(grant.get('status') == 'SOURCE_ACCEPTED_FOR_ONE_STEP2B_FINAL_BINDING_MIRROR_PREPARATION'
++    require(grant.get('status') == 'SOURCE_ACCEPTED_FOR_ONE_SOURCE13_FINAL_BINDING_MIRROR_PREPARATION'
+             and grant.get('reviewer') == REVIEWER and grant.get('author') != REVIEWER
+             and grant.get('application_execution_allowed') is False, 'mirror_grant_scope')
+     require(exact(grant['helper_ref']) == Path(__file__).read_bytes(), 'mirror_helper_pin')
+@@ -366,7 +300,7 @@
+     require(CASE in CASE_SCOPES, 'mirror_finite_case')
+     output_name, fixture_name = CASE_SCOPES[CASE]
+     OUTPUT = Q/output_name
+-    DESTINATION = PREFIX+'/isolated/'+fixture_name+'/'+CASE+'/owned_simulated_project'
++    DESTINATION = PREFIX+'/v01/step_2c_dispatch_repair/owner_readiness_source13_01/controls/ENTRY_01/'+CASE+'/owned_simulated_project'
+     require(grant.get('write_scope') == str(OUTPUT.relative_to(ROOT))
+             and grant.get('destination_root') == DESTINATION, 'mirror_exact_case_scope')
+     grant_ref = dict(path=args.grant, sha256=digest(data), size_bytes=len(data))

@@ -1,0 +1,155 @@
+{
+  "accepted_facts": {
+    "AUTH_model_Work_E_SAVE_calls": 0,
+    "all_refusals_before_handler_mutation": true,
+    "application_imports": 0,
+    "early_exit_not_exam_completion": true,
+    "exact_parameters_equal": true,
+    "exam_and_ordinary_requests_reach_identical_handlers": true,
+    "independent_peer_archive_order_accepted": true,
+    "negative_control_count": 15,
+    "negative_controls": [
+      {
+        "case": "exam_sequence_is_external",
+        "handler_calls": 0,
+        "reason": "stage08_exam_sequence_incomplete"
+      },
+      {
+        "case": "prerequisite_before_mutation",
+        "handler_calls": 0,
+        "reason": "stage08_command_prerequisite"
+      },
+      {
+        "case": "unknown_field",
+        "handler_calls": 0,
+        "reason": "stage08_command_shape"
+      },
+      {
+        "case": "unadmitted_logical_source",
+        "handler_calls": 0,
+        "reason": "stage08_command_parameters"
+      },
+      {
+        "case": "one_shot_mutation",
+        "handler_calls": 0,
+        "reason": "stage08_command_already_completed"
+      },
+      {
+        "case": "early_exit_is_not_exam_completion",
+        "handler_calls": 0,
+        "reason": "stage08_exam_sequence_incomplete"
+      },
+      {
+        "case": "expired_regular_admission",
+        "handler_calls": 0,
+        "reason": "stage08_regular_admission_expired"
+      },
+      {
+        "case": "exam_admission_not_regular",
+        "handler_calls": 0,
+        "reason": "stage08_regular_admission_required"
+      },
+      {
+        "case": "draft_regular_admission",
+        "handler_calls": 0,
+        "reason": "stage08_regular_admission_required"
+      },
+      {
+        "case": "exam_identity_not_fresh",
+        "handler_calls": 0,
+        "reason": "stage08_regular_fresh_identity"
+      },
+      {
+        "case": "actual_acceptance_required",
+        "handler_calls": 0,
+        "reason": "stage08_regular_actual_acceptance_required"
+      },
+      {
+        "case": "actual_acceptance_missing_author",
+        "handler_calls": 0,
+        "reason": "stage08_regular_actual_acceptance_required"
+      },
+      {
+        "case": "regular_review_missing_author",
+        "handler_calls": 0,
+        "reason": "stage08_regular_independent_command_review"
+      },
+      {
+        "case": "exam_scope_cannot_be_reused",
+        "handler_calls": 0,
+        "reason": "stage08_regular_fresh_SAVE_scope"
+      },
+      {
+        "case": "raw_logical_source_changed",
+        "handler_calls": 0,
+        "reason": "stage08_regular_logical_source_changed"
+      }
+    ],
+    "owner_or_regular_operation_created": false,
+    "production_state_writes": false,
+    "supported_actions": 17
+  },
+  "accounting": {
+    "closed_reaped": true,
+    "execution_count": 1,
+    "original_ledger_preserved": true,
+    "outer_elapsed_seconds": 0.0530425
+  },
+  "author": "/root/stage08_route_author",
+  "classification": "EXECUTED_STDLIB_VALIDATORS_WITH_SYNTHETIC_HANDLERS_AND_IN_MEMORY_AUTHORITY_SHAPES",
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMANDS_01/execution.json",
+    "sha256": "a577deb6b39d9de997e67e3611607f0ec89555fc2c7822213751224d26edfa13",
+    "size_bytes": 1014
+  },
+  "inner_grant_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/shared_command_control_grant_01.json",
+    "sha256": "262e3b772c3e89fc6626c842ac995e9b08c12895bed689064df0ac403302bfec",
+    "size_bytes": 2979
+  },
+  "limitations": [
+    "Synthetic recording handlers were executed, not Stage08 application actions. Independent exact AST/signature review binds these supported parameters to real shared session methods.",
+    "In-memory synthetic acceptance and regular admission shapes are controls only; no live acceptance, admission, catalog, permission or scope was issued.",
+    "This closes parser/dispatch and fresh-authority-gate wiring coverage; final changed-entry SOURCE preflight and final owner command remain pending."
+  ],
+  "outer_grant_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/execution_grant_COMMANDS_01.json",
+    "sha256": "30690a2e0e5a0f8cb2d0de51a8f7b51f75f5d0c44a4e4211e8ef51592484b841",
+    "size_bytes": 3908
+  },
+  "raw_actual_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/COMMANDS_01/result.json",
+      "sha256": "85324ab5df621bdc3c38527183d01d7952a634ab243ca0a92735bfd5821bd668",
+      "size_bytes": 3396
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMANDS_01/execution.json",
+      "sha256": "a577deb6b39d9de997e67e3611607f0ec89555fc2c7822213751224d26edfa13",
+      "size_bytes": 1014
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMANDS_01/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMANDS_01/stdout.raw",
+      "sha256": "362a73da76fd6f7d3d305e3da45f27294ddf398d14a3005dc604fa2a31945050",
+      "size_bytes": 271
+    }
+  ],
+  "result_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/COMMANDS_01/result.json",
+    "sha256": "85324ab5df621bdc3c38527183d01d7952a634ab243ca0a92735bfd5821bd668",
+    "size_bytes": 3396
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.shared_command_actual_review.v02",
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/shared_command_source_review_01.json",
+    "sha256": "e8026b65a1e596f9990a6937fa5fb0f792ffa3456941ea62b2cd975aa2306694",
+    "size_bytes": 7363
+  },
+  "status": "ACCEPTED_SOURCE_ONLY_SHARED_DISPATCH_AND_FRESH_AUTHORITY_CONTROL"
+}

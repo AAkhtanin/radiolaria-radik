@@ -1,0 +1,42 @@
+{
+  "accepted_isolated_SAVE_dispatches": 1,
+  "accepted_isolated_native_Work_calls": 18,
+  "all_checks_reaped": true,
+  "all_process_groups_closed": true,
+  "all_raw_tails_complete": true,
+  "author": "/root",
+  "budget_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/engineering_budget_final.json",
+    "sha256": "924b22f22a9ac3e7229afb552dc0450615310a82eb887e15d56c0e8616f6a781",
+    "size_bytes": 30000
+  },
+  "budget_reset": false,
+  "ceiling_seconds": "900.000000000",
+  "charged_seconds": "293.086119993",
+  "closure_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/final_accounting_and_closure.json",
+    "sha256": "498452b8b27d867825a3c8bbd62b1ffb6fc1ad797b2ca602e9d61596ae1bba1e",
+    "size_bytes": 8028
+  },
+  "completed_checks": 17,
+  "conservative_charges_and_allowances_seconds": "139.400000000",
+  "failed_closed_checks": 9,
+  "failures_retained_and_charged": true,
+  "final_review_readback_covered_by_reserved_allowance": true,
+  "ledger_entries": 95,
+  "measured_check_and_preparation_seconds": "153.686119993",
+  "model_provider_AUTH_full_E_production_SAVE_calls": 0,
+  "no_open_or_UNKNOWN_engineering_reservation": true,
+  "owner_actual": false,
+  "owner_reservation_quota_workspace_and_terminal_paths_absent": true,
+  "packaging_accounting_separate": true,
+  "prior_stage07_budget_separate_and_preserved": true,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "remaining_seconds": "606.913880007",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_final_accounting_review.v01",
+  "scope": "This is engineering SOURCE accounting and closure only, not owner actual acceptance. Measured preparation is distinguished from conservative allowances; reasoning/editorial wall time is not falsely described as directly metered.",
+  "status": "PASS_PRESERVED_CUMULATIVE_SOURCE_BUDGET_AND_CHECK_CLOSURE",
+  "successful_scoped_checks": 8,
+  "unexecuted_SOURCE03_grant_preserved": true
+}

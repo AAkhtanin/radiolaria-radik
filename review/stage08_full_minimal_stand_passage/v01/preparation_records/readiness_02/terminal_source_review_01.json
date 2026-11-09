@@ -1,0 +1,69 @@
+{
+  "approved_scope": {
+    "E_or_SAVE": false,
+    "application_calls": false,
+    "classification": "REAL_STDLIB_PROCESS_CONTROL_WITH_SYNTHETIC_PROTOCOL_EVENTS",
+    "control_cases": [
+      "success",
+      "failure_cleanup"
+    ],
+    "inner_max_wall_seconds": 30,
+    "model_or_AUTH": false,
+    "native_Work_or_Wasm": false,
+    "outer_max_wall_seconds": 65,
+    "owner_actual": false,
+    "owner_admission_constructed": false,
+    "publisher": false
+  },
+  "author": "/root/stage08_effect_author",
+  "control_design": [
+    "An outer real process observes parent display through pipes and releases the real child only after live phase, checkpoint and non-null sampled-CPU STATUS.",
+    "Both child liveness and parent liveness are checked at the before-exit observation.",
+    "Raw payload sent on both child channels must remain absent from displayed rows and present in raw captures.",
+    "Failure child emits one primary failure then ignores SIGINT and SIGTERM; the shared production cleanup must SIGKILL/reap it within the same shortened fixture deadline.",
+    "Secondary failure and repeated cleanup.begin preserve original failure and stop/end timestamps.",
+    "A separate synthetic boundary message proves CHILD_CLOSED precedes the packaging boundary; no actual publisher is invoked."
+  ],
+  "control_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/check_terminal_progress.py",
+    "sha256": "a1a13a12335088a02a1e04453af29e5d9d8ab0834194f7eea520fe8064a30970",
+    "size_bytes": 22227
+  },
+  "execution_prerequisites": [
+    "Root appends all preparation charges and freezes the original cumulative budget.",
+    "Reviewer issues one exact inner grant and one execute_check grant bound to current budget predecessor and these exact four source refs.",
+    "Any source-byte change invalidates this exact admission until reviewed."
+  ],
+  "limitations": [
+    "This is exact source admission only; no control has executed under this review.",
+    "The fixture does not construct or consume an owner admission or owner reservation and does not claim a real owner operation or real native event.",
+    "Production owner load/argv/source pins and the regular stdin route need separate final exact checks after all source changes freeze."
+  ],
+  "outer_executor_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/execute_check.py",
+    "sha256": "f951851550e0c967267a5482d23c27a4581bacae97578b3f88587b1fb2425aa0",
+    "size_bytes": 9537
+  },
+  "production_findings": [
+    "One supervise_child implementation handles production and fixture pipe reads, exact event identity and sequence validation, exact readback, clock event accounting, raw-tail preservation and cleanup_group.",
+    "ConsoleProgress displays only validated phase/checkpoint fields, finite failure metadata and parent clock facts; arbitrary raw child text is retained in files and not echoed.",
+    "START is flushed before exclusive reservation creation and spawn, after source admission and owner-lock gates.",
+    "Periodic display has no clock.event call; child CPU remains the last event sample with explicit sample and observation ages.",
+    "Primary failure is persisted and shown before cleanup; a later failure cannot replace it or renew CleanupBoundary.",
+    "Production CHILD_CLOSED is printed after durable receipt/reservation closure and lock release, before the unchanged return_tail."
+  ],
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.readiness_terminal_source_review.v02",
+  "source_reviewed_without_application_imports": true,
+  "status": "EXACT_SOURCE_ACCEPTED_FOR_ONE_BOUNDED_STDLIB_TERMINAL_CONTROL",
+  "terminal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py",
+    "sha256": "d15a6294fa732c8aa03a3b06083971060fa25d77d3a66fd89f7171b34aba4e76",
+    "size_bytes": 32614
+  },
+  "timing_ref": {
+    "path": "review/stage05_qualified_experience_passage/v09/integration/supervisor_timing.py",
+    "sha256": "2f793adecf280708d585b4ee5e3bb751056f1679e3e18b056fb521d73098d3af",
+    "size_bytes": 16726
+  }
+}

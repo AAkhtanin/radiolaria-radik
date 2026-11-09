@@ -1,0 +1,204 @@
+{
+  "accounting": {
+    "executions": 1,
+    "ledger_mutated_by_reviewer": false,
+    "original_ledger_carried": true,
+    "outer_elapsed_seconds": 0.902310042
+  },
+  "author": "/root/stage08_effect_author",
+  "conclusions": [
+    "Both actual parent streams emitted START, verified phase/checkpoint and non-null sampled CPU STATUS while child and parent were alive; the outer observer sent RELEASE only afterwards.",
+    "Displayed data exactly match the raw parent streams; arbitrary synthetic raw payload remained exclusively in raw child captures.",
+    "The failure event was displayed1161458ns after the saved first cause, then one cleanup clock governed INT, TERM, KILL and reap.",
+    "Original first-failure record, child event and cleanup stop identities agree; secondary failure and repeated cleanup did not replace the cause or renew the deadline.",
+    "Both CHILD_CLOSED messages precede the explicit nonexecuted return boundary.",
+    "All monitor, child and outer execution closures are complete; both child process groups are absent at review."
+  ],
+  "exact_raw_and_receipt_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/failure/checkpoint.json",
+      "sha256": "230e15d0ecd57967e9a9e0811b96ccf7d2fa21bcb73580e2cdcec9580c7b7f39",
+      "size_bytes": 109
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/failure/child_stderr.raw",
+      "sha256": "2fe6801be6d0f379f57a9734939f22b7dca3494d70ff16a696c201510a269c69",
+      "size_bytes": 54
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/failure/child_stdout.raw",
+      "sha256": "d52b7ea59e0f80c420e782d6599dfc9e5f1c3bb420e7c24939b811e32379bdec",
+      "size_bytes": 1651
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/failure/first_failure.json",
+      "sha256": "4144e94b8efb104c76c25943cb562a85a568f8b30a21384c30729c3802affa47",
+      "size_bytes": 122
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/failure/receipt.json",
+      "sha256": "06330d83bdf691508b4f19951735df1c41646771744f9f62090641e4660b897c",
+      "size_bytes": 2719
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/failure_parent_stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/failure_parent_stdout.raw",
+      "sha256": "e154a72efaaf00892959e48bdcef8768db6fc09e42fa4efa80783d0c4b2c3883",
+      "size_bytes": 2219
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/result.json",
+      "sha256": "f58d5818be48f82850d0aa166ca4c6e206c567ae91582939a22be68e5b46318b",
+      "size_bytes": 5167
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/success/checkpoint.json",
+      "sha256": "62159e21f76795a6b8abf9f02fdb34dedf845f0aa78a62fe6bda7a02a228f52f",
+      "size_bytes": 109
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/success/child_stderr.raw",
+      "sha256": "2fe6801be6d0f379f57a9734939f22b7dca3494d70ff16a696c201510a269c69",
+      "size_bytes": 54
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/success/child_stdout.raw",
+      "sha256": "7c1a4a1eaa9deb55bf25cb4b357a16cb5a9436f325a6e6ba5b9591651b9c4e02",
+      "size_bytes": 2173
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/success/receipt.json",
+      "sha256": "13f0d0b657bb3ed40434da176de9df6c9e2e595a7979c1a9f333268c80535dd6",
+      "size_bytes": 3026
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/success_parent_stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/success_parent_stdout.raw",
+      "sha256": "c039b9ebbd18438bef57f0fb4da363c0984060795ff37fdca70d8dc88f541c29",
+      "size_bytes": 2118
+    }
+  ],
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SUPERVISOR_01/execution.json",
+    "sha256": "92917ec47cfb40baa471e3e82f8852bf1c0d96b97c9f6e307dd81107c5eec8ce",
+    "size_bytes": 1023
+  },
+  "facts": [
+    {
+      "case": "success",
+      "child_cpu_sample_age_seconds": 0.105603375,
+      "child_exit_code": 0,
+      "child_group_absent_at_review": true,
+      "child_pid": 27016,
+      "cleanup_clock_renewal_allowed": false,
+      "cleanup_end_ns": 24034768259500,
+      "cleanup_stop_ns": 24033768259500,
+      "last_child_observation_age_seconds": 0.104619209,
+      "last_observed_child_cpu_seconds": 0.041508,
+      "live_kinds": [
+        "PHASE",
+        "CHECKPOINT_COMPLETED",
+        "STATUS"
+      ],
+      "receipt_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/success/receipt.json",
+        "sha256": "13f0d0b657bb3ed40434da176de9df6c9e2e595a7979c1a9f333268c80535dd6",
+        "size_bytes": 3026
+      },
+      "semantic_progress_credited": false
+    },
+    {
+      "case": "failure",
+      "child_cpu_sample_age_seconds": 0.104784083,
+      "child_exit_code": -9,
+      "child_group_absent_at_review": true,
+      "child_pid": 27018,
+      "cleanup_clock_renewal_allowed": false,
+      "cleanup_end_ns": 24034983365458,
+      "cleanup_signals": [
+        {
+          "action": "INTERRUPT",
+          "elapsed_wall_ns": 152644917
+        },
+        {
+          "action": "TERMINATE",
+          "elapsed_wall_ns": 353309542
+        },
+        {
+          "action": "KILL",
+          "elapsed_wall_ns": 551834333
+        }
+      ],
+      "cleanup_stop_ns": 24033983365458,
+      "failure_display_latency_ns": 1161458,
+      "first_failure_code": "fixture_primary_failure",
+      "first_failure_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/failure/first_failure.json",
+        "sha256": "4144e94b8efb104c76c25943cb562a85a568f8b30a21384c30729c3802affa47",
+        "size_bytes": 122
+      },
+      "last_child_observation_age_seconds": 0.103868542,
+      "last_observed_child_cpu_seconds": 0.04171,
+      "live_kinds": [
+        "PHASE",
+        "CHECKPOINT_COMPLETED",
+        "STATUS",
+        "PRIMARY_FAILURE"
+      ],
+      "receipt_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/failure/receipt.json",
+        "sha256": "06330d83bdf691508b4f19951735df1c41646771744f9f62090641e4660b897c",
+        "size_bytes": 2719
+      },
+      "semantic_progress_credited": false
+    }
+  ],
+  "inner_grant_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/terminal_control_grant_01.json",
+    "sha256": "4f623c8318d3c4bb29dc034d357a970d6ab48f8fc94a29a4880163bd1d0cff08",
+    "size_bytes": 2058
+  },
+  "limitations": [
+    "Protocol phases and checkpoints are synthetic stdlib control data, not native or owner results.",
+    "No real owner admission, lock or reservation was constructed by the control; production lock-release wiring is source-reviewed separately.",
+    "The1s effective fixture cleanup interval is min(2s fixture cleanup ceiling,0.2s INT+0.2s TERM+0.6s KILL waits); production30s remains unchanged.",
+    "Raw output path fields in the result require deliberate bounded packaging treatment; this review does not grant a privacy exception or mutate evidence."
+  ],
+  "outer_grant_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/execution_grant_SUPERVISOR_01.json",
+    "sha256": "9f83825cb9cd15bf8b2140898592436aef86fa7d42124dc9694e757cf1b7d01a",
+    "size_bytes": 2687
+  },
+  "prohibited_actions": {
+    "AUTH": false,
+    "E": false,
+    "SAVE": false,
+    "Wasm": false,
+    "application_import": false,
+    "model": false,
+    "native_Work": false,
+    "owner_actual": false,
+    "publisher": false
+  },
+  "result_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/TERMINAL_CONTROL_01/result.json",
+    "sha256": "f58d5818be48f82850d0aa166ca4c6e206c567ae91582939a22be68e5b46318b",
+    "size_bytes": 5167
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.readiness_terminal_actual_review.v02",
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/terminal_source_review_01.json",
+    "sha256": "38c9c555da2c2f9ee77e16925e52416a00d6a3e97a7077363c5dff06f7530b4d",
+    "size_bytes": 4238
+  },
+  "status": "ACCEPTED_REAL_STDLIB_LIVE_SUPERVISOR_SUCCESS_AND_FAILURE_CONTROL"
+}

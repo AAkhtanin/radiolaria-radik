@@ -1,0 +1,107 @@
+{
+  "application_native_Work_E_model_AUTH_SAVE_publisher_calls": 0,
+  "author": "/root/stage08_effect_author",
+  "checked_facts": {
+    "cleanup_deadline_ns": 29795481147666,
+    "deadline_preserved": true,
+    "final_group_absence_after_first_failure_ns": 278111959,
+    "first_failure_ns": 29794481147666,
+    "first_failure_preserved": true,
+    "outer_elapsed_seconds": 0.358996667,
+    "raw_tails_complete": true,
+    "real_child_pid": 30991,
+    "real_exit_code": -9,
+    "secondary_faults": [
+      {
+        "code": "stage08_cleanup_poll_failed",
+        "errno": 4,
+        "error_class": "InterruptedError"
+      },
+      {
+        "code": "stage08_terminal_closure_display_failed",
+        "errno": 32,
+        "error_class": "BrokenPipeError"
+      },
+      {
+        "code": "stage08_terminal_final_display_failed",
+        "errno": 32,
+        "error_class": "BrokenPipeError"
+      }
+    ]
+  },
+  "evidence_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SECONDARY_CLEANUP_03/result.json",
+      "sha256": "2fda384e14007fe539222135b8f1c13f99e27119720020dd0d1286afb922b21b",
+      "size_bytes": 3185
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SECONDARY_CLEANUP_03/receipt.json",
+      "sha256": "5fe4ef473053d7eebca23b603a8a0cff31e49a19c95f22463a1fcbb90cd13a43",
+      "size_bytes": 3256
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SECONDARY_CLEANUP_03/first_failure.json",
+      "sha256": "6590d6b73cf261fa59ed1173b056c4fd02949af9c650c2f022b0dfeef17f819e",
+      "size_bytes": 131
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SECONDARY_CLEANUP_03/secondary_failures.json",
+      "sha256": "c936f3387c2da1d799f6587fc0159212707eaf3453fb943285661a872953038b",
+      "size_bytes": 1118
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SECONDARY_CLEANUP_03/child_launch.json",
+      "sha256": "19e7ca55976294364e5826f4022b50e89e1a3ef2fb0ea6ee8502d692ac046dd0",
+      "size_bytes": 293
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SECONDARY_CLEANUP_03/fixture_final_closure.json",
+      "sha256": "bfbcdef45fcdfb4fd7fc0e435ac59201f1f72d55ad12d6f1e1a9f51029923ed3",
+      "size_bytes": 649
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SECONDARY_CLEANUP_03/child_stdout.raw",
+      "sha256": "2b571bc3d101388f5ea011c383272b5fd2e758bbbef1734b2fea03a003cd1d86",
+      "size_bytes": 598
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SECONDARY_CLEANUP_03/child_stderr.raw",
+      "sha256": "9796d8a4aa9ed15dfcbb212e4e10c3fcff6b2a6d33f232fffeaae388359ea0b4",
+      "size_bytes": 41
+    }
+  ],
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/CLEANUP_03/execution.json",
+    "sha256": "557dd35a5dc3afe8607dc5fc83444c149e26eb87ead4956b3b2fcffae8208be5",
+    "size_bytes": 1009
+  },
+  "findings": [
+    "Real child PID30991 belongs to the retained launch, primary event, receipt and final closure; actual exit is SIGKILL(-9).",
+    "Exact production monitor/FailureRecorder/cleanup retained the first cause and fixed original deadline through one declared EINTR poll fault.",
+    "Independent retained final group probe observed absence after confirmed reap within the same deadline; both raw tails were drained.",
+    "Two declared BrokenPipe display faults pass through the production guard, return false and produce separate durable diagnostics without replacing first cause or renewing cleanup.",
+    "Outer execution returned0 with reaped child/group/raw closure and no accounting uncertainty."
+  ],
+  "grant_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/execution_grant_CLEANUP_03.json",
+    "sha256": "497580c557e353e5807c06a8196950ad92a22375e9b8abb121a45b4c41528d35",
+    "size_bytes": 2679
+  },
+  "historical_cleanup_exception": "UNKNOWN",
+  "independent": true,
+  "owner_actual": false,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.repair03.secondary_cleanup_actual_review.v01",
+  "scope_limits": [
+    "One real stdlib child with explicitly synthetic faults; this does not reconstruct the old owner cleanup exception.",
+    "Full owner finalization, publisher and application scenario were not executed. Accepted earlier streaming timing controls are not relabelled as a new run."
+  ],
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/secondary_cleanup_source_review_01.json",
+    "sha256": "554da9cf4036a9dc3da470821e46b51793371b55fe6ae0c85791af8653f66316",
+    "size_bytes": 2546
+  },
+  "status": "ACCEPTED_FOCUSED_STDLIB_SECONDARY_CLEANUP_AND_DISPLAY_CONTROL"
+}

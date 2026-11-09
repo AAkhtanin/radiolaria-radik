@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/Users/admin/Projects/RadiolariaRadik/.venv-plan/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/prepare_metadata.py",
+    "--proposal",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_proposal_15.json",
+    "--source-review",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_repair_03_01.json",
+    "--auth-review",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_source_review_09.json"
+  ],
+  "candidate_application_imports": 0,
+  "child_reaped": true,
+  "elapsed_seconds": 0.048722667,
+  "error_output": "",
+  "exit_code": 0,
+  "helper_sha256": "c4177e6aa88ed1ef269ae059fea4c5c637c1160e6c23570f0458c2d999ee806c",
+  "output": "{\"profile_ref\": {\"path\": \"review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_03.json\", \"sha256\": \"795d18cab9b218893ad41c1d0c7ac24d8b8b52c563561f1e12dde6a14835b339\", \"size_bytes\": 127315}, \"owner_admission_ref\": {\"path\": \"review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_03.json\", \"sha256\": \"30a87e1465275185494bc21dbe3115893304a381fd9812f1ea3d448a8192b732\", \"size_bytes\": 10539}, \"save_scope_ref\": {\"path\": \"review/stage08_full_minimal_stand_passage/v01/save_scope_successor_03.json\", \"sha256\": \"0963adbc46a263758edbe3908f635ab76fc201e2cae23cf113be72871ca660a0\", \"size_bytes\": 653}, \"measured_ns\": 16322709}\n",
+  "owner_actual_successor": false,
+  "schema": "radik.stage08.preparation_execution.v01"
+}

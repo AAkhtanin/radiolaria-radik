@@ -1,0 +1,49 @@
+{
+  "author": "/root",
+  "charged_seconds": 1.13272675,
+  "check_id": "EFFECT_01",
+  "children_reaped": true,
+  "conservative_record_tail_seconds": 0.1,
+  "exact_failure": "stage08_native_exact_map",
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_01/execution.json",
+    "sha256": "7d879b52335ca2eb00c30b75191d83a96ef143e7a9561a27243f22932c8aa456",
+    "size_bytes": 1170
+  },
+  "finding": "The source map contains 96 files: 62 hedgehog/demo importable modules, one retained test Python source and 33 schema resources. The loader incorrectly required 63 importable modules. Failure occurred before fixture import/run and before native finder installation; no native Work, E, AUTH, provider or isolated effect executed.",
+  "first_failure_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_01/first_failure.json",
+    "sha256": "6028457f80f9c64ee26fa1b0a537c997ae02c1174e9d72f0fa4707accba82bd6",
+    "size_bytes": 80
+  },
+  "isolated_effect_calls": 0,
+  "measured_seconds": 1.03272675,
+  "native_Work_calls": 0,
+  "owner_actual": false,
+  "prior_grants_consumed": true,
+  "process_group_closed": true,
+  "raw_output_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_01/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/EFFECT_01/stderr.raw",
+      "sha256": "74dda5d3fe5f21a120397dffb4f5dac665e19954604065e5f741855c937c8d44",
+      "size_bytes": 1814
+    }
+  ],
+  "raw_tail_complete": true,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "retry": "No automatic retry. A corrected exact source inventory and a fresh reviewer grant are required.",
+  "review_correction": "The historical source_review_01 native_modules=63 field counted all Python sources. It is preserved; subsequent review must distinguish 63 Python files from 62 importable runtime modules.",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_check_review.v01",
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_01.json",
+    "sha256": "6c9c75e26955bac19d176969555bf68adeae98789a518d673843412c88556838",
+    "size_bytes": 98214
+  },
+  "status": "FAILED_CHECK_CLOSED_AND_ACCOUNTED"
+}

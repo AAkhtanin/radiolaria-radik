@@ -1,0 +1,303 @@
+{
+  "accepted_cases": [
+    {
+      "case": "valid_native_gap_two_attempts_then_terminal",
+      "existing_connection_binding_preserved": true,
+      "http_dispatches": 2,
+      "native_gap_seconds": 3601,
+      "status": "PASS"
+    },
+    {
+      "case": "earliest",
+      "code": "REFRESH_NOT_YET_ALLOWED",
+      "http_dispatches": 0,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "missing_refresh_token",
+      "code": "OWNER_REAUTHORIZATION_REQUIRED",
+      "http_dispatches": 0,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "client_binding",
+      "code": "REGISTRATION_BINDING_MISMATCH",
+      "http_dispatches": 0,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "host_binding",
+      "code": "REGISTRATION_BINDING_MISMATCH",
+      "http_dispatches": 0,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "subject_binding",
+      "code": "REGISTRATION_BINDING_MISMATCH",
+      "http_dispatches": 0,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "missing_scope",
+      "code": "AUTHORIZATION_REQUIRED",
+      "http_dispatches": 0,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "network_uncertain",
+      "code": "REFRESH_UNCERTAIN",
+      "http_dispatches": 1,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "post_replace_write_failure",
+      "code": "REFRESH_UNCERTAIN",
+      "http_dispatches": 1,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "late_http_success",
+      "code": "REFRESH_UNCERTAIN",
+      "http_dispatches": 1,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "owner_deadline",
+      "code": "REFRESH_UNCERTAIN",
+      "http_dispatches": 1,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "total_time",
+      "code": "REFRESH_UNCERTAIN",
+      "http_dispatches": 2,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "jwks_shared_interval",
+      "code": "REFRESH_UNCERTAIN",
+      "http_dispatches": 3,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "scope_reducing_replacement",
+      "code": "AUTHORIZATION_REQUIRED",
+      "http_dispatches": 1,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "too_short_replacement",
+      "code": "AUTHORIZATION_REQUIRED",
+      "http_dispatches": 1,
+      "status": "PASS",
+      "terminal": true
+    },
+    {
+      "case": "closing_allowance_overrun",
+      "conservative_closing_seconds": 2,
+      "http_dispatches": 1,
+      "status": "PASS",
+      "synthetic_closing_seconds": 3
+    },
+    {
+      "case": "real_fixed_http_shared_absolute_deadline",
+      "last_socket_timeout_seconds": 18.0,
+      "real_HTTP": 0,
+      "status": "PASS",
+      "synthetic_dispatches": 3
+    },
+    {
+      "case": "real_entry_factory_constructor_seam",
+      "regular_refresh": false,
+      "shared_controller": true,
+      "status": "PASS"
+    },
+    {
+      "case": "real_transport_refresh_catalog_before_single_reserve_sentinel",
+      "metadata_requests": 2,
+      "model_http_dispatches": 0,
+      "order": [
+        "CATALOG_GET",
+        "CATALOG_PERSIST",
+        "MODEL_RESERVE_SENTINEL"
+      ],
+      "status": "PASS",
+      "synthetic_model_reserve_calls": 1
+    },
+    {
+      "case": "refresh_failure_stops_before_catalog_and_model_reserve",
+      "model_http_dispatches": 0,
+      "status": "PASS",
+      "synthetic_model_reserve_calls": 0
+    }
+  ],
+  "author": "/root/stage08_route_author",
+  "auxiliary_projection_failure_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/review_projection_failure_01.json",
+    "sha256": "d254a5b043d2f4e0db3a9375d4b7a87f63d9fada6a1f327090e028ecdc16194f",
+    "size_bytes": 515
+  },
+  "elapsed_outer_seconds": 0.509431666,
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/REFRESH_05/execution.json",
+    "sha256": "47b71bd8ed09f12a82a4ef82a59354b8b555f19082f43763ecd8366f76c3905e",
+    "size_bytes": 1044
+  },
+  "findings": [
+    "Two successful rotations preserve the existing connection/Host/client/subject/issuer tuple; third attempt refuses without changing the private fixture grant or dispatching again.",
+    "Earliest-refresh, missing renewable token, binding and scope refusals latch terminal state; reconstruction does not restore permission.",
+    "Network/late response/post-replace/short replacement/time-budget/deadline failures stop before another dispatch; post-replace uncertainty retains the rotated credential.",
+    "Closing persistence consumes a separately identified two-second conservative debit per attempt; its overrun stops the operation.",
+    "Discovery/JWKS share the same AUTH interval; the actual fixed wrapper reduces its last socket timeout to18 seconds in the controlled test.",
+    "Rotated bearer forces catalog refresh before the single synthetic reservation; AUTH failure reaches neither catalog nor reservation.",
+    "All20cases passed once; actual outer child/group/raw-tail closure is confirmed and current263source pins remain exact."
+  ],
+  "fixture_ledger_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/client_binding/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "825a51187cfb690296e072a2ecf08905d62d864c85cfcdc6c4b1489db8bee9f0",
+      "size_bytes": 537
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/closing_allowance_overrun/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "4d522a3ed00b887f491e82eeb5049e1af1614a5eea8f47dbbfc4d7a2d6166f3b",
+      "size_bytes": 1497
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/earliest/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "8e64953603a7b53c184915500327636159b93dc08b3d54f6679008067162ba5a",
+      "size_bytes": 531
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/host_binding/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "825a51187cfb690296e072a2ecf08905d62d864c85cfcdc6c4b1489db8bee9f0",
+      "size_bytes": 537
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/jwks_shared_interval/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "8cf107138777a3faafa382a64d28867fb969e042593a4d314f5dfebfd52b5248",
+      "size_bytes": 1533
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/late_http_success/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "779df4f31256e15b8f39bcb91ac6a00592a8e4d8198185eedd31be834cd29828",
+      "size_bytes": 1533
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/missing_refresh_token/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "f572172065549e0ec6552d72a378a93b4c3d7e8eb406a88a8c291bf6636e068d",
+      "size_bytes": 538
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/missing_scope/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "27c8b211774cb6236051fcd28aee0d7a86734e1c11b1393e29d00913b3f28417",
+      "size_bytes": 530
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/network_uncertain/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "27331b857ad34e2adba9e9ddf72bbf08333d0da480c351cf3cbc6bad9da33352",
+      "size_bytes": 1505
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/owner_deadline/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "84cdc474c63688802c27751dfcc099b4060e1f4fbaf9796691aa84b9b5b6a7ca",
+      "size_bytes": 1531
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/post_replace_write_failure/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "c8bd9acdc53aa6fe6bed143a75526db5eb688916e001152f30176b88a18f27f6",
+      "size_bytes": 1521
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/scope_reducing_replacement/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "602f9ae0764cd30d3c659c6b326cb6200fccdbf3b938272c99b8037bdf67bc84",
+      "size_bytes": 1494
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/subject_binding/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "825a51187cfb690296e072a2ecf08905d62d864c85cfcdc6c4b1489db8bee9f0",
+      "size_bytes": 537
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/too_short_replacement/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "602f9ae0764cd30d3c659c6b326cb6200fccdbf3b938272c99b8037bdf67bc84",
+      "size_bytes": 1494
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/total_time/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "8d1513eb00e124f6595d875ab93bcf955997fa20badcde6b3ee4134e9dacc1d5",
+      "size_bytes": 2496
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/transport_catalog_rotation/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "3aa2a55a1d6122c8e74ece29c623f74db0df1123d910c76d58ecf4b2f86a03aa",
+      "size_bytes": 1395
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/transport_refresh_failure/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "27331b857ad34e2adba9e9ddf72bbf08333d0da480c351cf3cbc6bad9da33352",
+      "size_bytes": 1505
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/valid_and_native_gap/state/stage08_refresh_operations/11111111222243338444555555555555.json",
+      "sha256": "612338a5af6d0c74d7e96663bf94488c1961d47e7d8b662cf65966c229c80d4b",
+      "size_bytes": 2472
+    }
+  ],
+  "grant_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/refresh_control_grant_05.json",
+    "sha256": "2424f2e1946b7c896058cab7d65d2a77af94263d0a775d863d435721cfbb9925",
+    "size_bytes": 463099
+  },
+  "helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/check_refresh.py",
+    "sha256": "0506315c480a5f6bb87f966fa5d0452ede4997ad9e74d17e8182409255462bb1",
+    "size_bytes": 24683
+  },
+  "native_Work_E_SAVE": 0,
+  "outer_grant_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/execution_grant_REFRESH_05.json",
+    "sha256": "2b9086bc18f7d2cf280235a3ad8816e2a6e19c6e885bcdd4322ff0a919614d9a",
+    "size_bytes": 3602
+  },
+  "owner_actual": false,
+  "real_HTTP": 0,
+  "real_model_dispatches": 0,
+  "real_model_reservations": 0,
+  "real_private_reads": 0,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "result_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/REFRESH_05/result.json",
+    "sha256": "517c2a28ffa78acdf3c258f8a49d31b2d2b73fec44ee2e6d96e5020a402f63ba",
+    "size_bytes": 3684
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.refresh_control_independent_review.v01",
+  "scope_limits": [
+    "The3601-second native gap is simulated clock advancement, not native execution.",
+    "Production PlanAuth access/replacement methods use invented in-memory records and injected clock/HTTP/verifier. Real private-store mutation is not tested or performed.",
+    "FixedAuthHttp request/deadline logic runs through fake HTTPS connections; real network/TLS is not claimed.",
+    "Entry factory runs with labeled fake constructors. Genuine owner consent/prepare and live current-grant checks remain pending.",
+    "Transport preflight/propose/body/catalog-body validation is real; role semantic handler, source/admission callbacks, headers, GET connection, persistence sink and budget sentinel are explicitly synthetic.",
+    "Twenty finite controls do not award Stage08 actual or full minimal-stand acceptance."
+  ],
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_refresh_05_01.json",
+    "sha256": "56020650cd22fde37cd5b249428b37ad9fd67490214530756b575d5c3130df1c",
+    "size_bytes": 100894
+  },
+  "status": "ACCEPTED_OFFLINE_REFRESH_AND_TRANSPORT_CONTROL"
+}

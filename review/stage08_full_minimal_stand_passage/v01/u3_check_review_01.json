@@ -1,0 +1,153 @@
+{
+  "actual_admission_trials": 256,
+  "actual_encoded": 118,
+  "actual_guest_trials": 1,
+  "actual_label": "SHELF-07-BIN-06",
+  "actual_native_Work_attempts": 3,
+  "author": "/root",
+  "charged_seconds": 3.893852625,
+  "check_id": "U3_01",
+  "environment_restored": true,
+  "evidence_refs": [
+    {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0001_worker_route_open.json",
+      "sha256": "a56c1bc87fbcff90f1e2899f56ff8538ed60c945c80c1e3e14de67da146edec5",
+      "size_bytes": 1233
+    },
+    {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0002_missing_need.json",
+      "sha256": "b7e26585db3e3bd3ab17077a7dea16f757d3d235e75432993c74687c5586ab82",
+      "size_bytes": 312067
+    },
+    {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0003_worker_launch_prepared.json",
+      "sha256": "1447d798bbf6cf1dd7457978cf8aa7c90dd606adb489a7be3f4270aa1468a8dd",
+      "size_bytes": 325
+    },
+    {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0004_admission_actual.json",
+      "sha256": "5c0034521b2576e6fd7f5e7378109186b4d4141bd5d2b9554aa0be667c6c1f19",
+      "size_bytes": 79912
+    },
+    {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0005_worker_launch_prepared.json",
+      "sha256": "95ad41518799d5d6f945f6a93a50357a0c8b99ca494537d73205773991861ada",
+      "size_bytes": 325
+    },
+    {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0006_continuation_actual.json",
+      "sha256": "cce65cde2a291e17522357772a5946fe25fdb2b5e7e0ef50624472bb8542b7c9",
+      "size_bytes": 491259
+    },
+    {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0007_worker_observation_complete.json",
+      "sha256": "f0df24a82f4761b796cea3b22c43f9965be306da9f71f0984a74bc7e4cec4a90",
+      "size_bytes": 2722
+    },
+    {
+      "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0008_worker_route_closed.json",
+      "sha256": "05ec4244bf915b5b464710f202acee8f3e0bd65785d68e1c79c46655cc6ffcd8",
+      "size_bytes": 792
+    }
+  ],
+  "exact_guest_output_to_label_input": true,
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/U3_01/execution.json",
+    "sha256": "9ccd1d8619b4d8ed5615ac0c9097b6f6c37565b67f03d0a2f9ce1447b1fb19ff",
+    "size_bytes": 1135
+  },
+  "generated_candidates": 1,
+  "guest_result_id": "capability_result:f228c6cfc6e9659de3b32c243dab502a260ba3e6bc3e98b7ba80091bdc8627b0",
+  "label_result_id": "capability_result:e3e2bc3f907bb0c2871c1e68b400215a55c91c95c3c1ec5fcd9a3945346ec088",
+  "limits": [
+    "Fresh admission/guest/label on the coherent Stage08 loading boundary only. Accepted Stage07 cold/warm/refusal/expiry controls are inherited, not rerun.",
+    "Worker atexit observation claims no reap; independent join uses actual native worker result and outer closed process group.",
+    "No owner session, model, AUTH, E or SAVE executed."
+  ],
+  "loaded_module_pin_joins": 434,
+  "measured_seconds": 3.793852625,
+  "owner_actual": false,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "result_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/result.json",
+    "sha256": "6d21c9a6d0a4ef971da0bcc56be11643f8a63f83df16582b695e049614c6c96d",
+    "size_bytes": 2870
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "reviewer_auxiliary_failures_changed_candidate_or_evidence": false,
+  "reviewer_auxiliary_readback_corrections": [
+    "A projection initially treated portable completed_work tuples as dictionaries.",
+    "A projection assumed final rows were keyed rather than stored in results.",
+    "One projection had a syntax error.",
+    "A readback used loaded_source for startup, whose actual field is startup_observation."
+  ],
+  "same_task_id": "task:stage08:u3_route_fixture",
+  "schema": "radik.stage08.independent_check_review.v01",
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_02.json",
+    "sha256": "d3015a471c96d51722a953e1569a057b41bf7f1dfa9e4aece858e3df859f9ad1",
+    "size_bytes": 99784
+  },
+  "status": "ACCEPTED_ISOLATED_U3_LOADING_WORKER_CONSUMER_SEAM",
+  "total_measured_worker_fuel": 2056,
+  "workers": [
+    {
+      "fuel": 2048,
+      "native_elapsed_seconds": 0.44777979200080154,
+      "pid": 18179,
+      "trials": 256,
+      "witness_refs": {
+        "actual_result_ref": {
+          "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/0ae0e957728733a9006fc3397890c8ce89e5cb6c24f0e6114fc5ae0820573c3c_actual_result.json",
+          "sha256": "76785ced46ccca15b807c25ab849749666fcf471917459f366baa25c78978023",
+          "size_bytes": 3990
+        },
+        "closed_ref": {
+          "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/0ae0e957728733a9006fc3397890c8ce89e5cb6c24f0e6114fc5ae0820573c3c_closed.json",
+          "sha256": "e58f4a8c6487d1a4720482892d8e774d6b93d8522e8e86d92e50df800953b206",
+          "size_bytes": 45597
+        },
+        "intent_ref": {
+          "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/0ae0e957728733a9006fc3397890c8ce89e5cb6c24f0e6114fc5ae0820573c3c_intent.json",
+          "sha256": "540c3c17d1b71e70792868eabb5d79308611594085a30649f86eabed321d0c47",
+          "size_bytes": 1136
+        },
+        "process_reaped_basis": "ACTUAL_NATIVE_PURE_WORKER_RESULT",
+        "started_ref": {
+          "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/0ae0e957728733a9006fc3397890c8ce89e5cb6c24f0e6114fc5ae0820573c3c_started.json",
+          "sha256": "5a3f18fb39e09e99006cac8e1d0d843d672552f0d9a508bbcde5a5ecacd6130d",
+          "size_bytes": 14333
+        }
+      }
+    },
+    {
+      "fuel": 8,
+      "native_elapsed_seconds": 0.41689491699980863,
+      "pid": 18180,
+      "trials": 1,
+      "witness_refs": {
+        "actual_result_ref": {
+          "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/7ab26f952867e4b750d8fd304a685eeaa8689174c20648217a319544b64667da_actual_result.json",
+          "sha256": "8a596e3cfe114d1608aa5a9e5eb32c68db6f35a4b90df211f874fa3332f83ea3",
+          "size_bytes": 1145
+        },
+        "closed_ref": {
+          "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/7ab26f952867e4b750d8fd304a685eeaa8689174c20648217a319544b64667da_closed.json",
+          "sha256": "b469d437d1e1083a8e51af47b37104832bdfcc563180267d830224516a3c31fa",
+          "size_bytes": 45597
+        },
+        "intent_ref": {
+          "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/7ab26f952867e4b750d8fd304a685eeaa8689174c20648217a319544b64667da_intent.json",
+          "sha256": "3bd05c2c4b5a0dece679cc33fe26efa0311d10f707cbb4b53ceb50a424451b70",
+          "size_bytes": 1136
+        },
+        "process_reaped_basis": "ACTUAL_NATIVE_PURE_WORKER_RESULT",
+        "started_ref": {
+          "path": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/7ab26f952867e4b750d8fd304a685eeaa8689174c20648217a319544b64667da_started.json",
+          "sha256": "c93382c81243a13d2700ce344308f15a90446ee4a10cc5db0452eab18476ad74",
+          "size_bytes": 14332
+        }
+      }
+    }
+  ]
+}

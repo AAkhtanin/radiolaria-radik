@@ -1,0 +1,124 @@
+{
+  "AUTH_model_Work_E_SAVE_calls": 0,
+  "FULL_MINIMAL_STAND": false,
+  "accounting_uncertain": false,
+  "admission_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission.json",
+    "sha256": "1d6cd31e267632954d78d2f92e222c9164572526682cf69bd468bf1c7867c19b",
+    "size_bytes": 8465
+  },
+  "all_children_reaped": true,
+  "author": "/root",
+  "child_and_return_argv_source_builders_observed": true,
+  "command_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_command_review_readiness_02.json",
+    "sha256": "f40276729f9c6876568be7d54b610453d458c69652d0762c543bf1fbe214ba0b",
+    "size_bytes": 6748
+  },
+  "elapsed_seconds": 0.582508,
+  "exact_early_return_review_negative": {
+    "case": "changed_return_review_bytes_refused_before_owner",
+    "persisted_admission_changed": false,
+    "reason": "stage08_terminal_reference_changed",
+    "synthetic_admission_copy": true
+  },
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMAND_02/execution.json",
+    "sha256": "ea4e3b411accc7004bd5735cf69dbfe11c2b490d3c4367bd877c137d01a314e3",
+    "size_bytes": 1096
+  },
+  "full_owner_child_and_tail_executed": false,
+  "helper_source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_command_helper_source_review_02.json",
+    "sha256": "6e80cc822a8d2d254cc173f2d1b63af9131deba770d6817a31b2976b3e567e5d",
+    "size_bytes": 12453
+  },
+  "limits": {
+    "cleanup_seconds": 30,
+    "model_seconds": 600,
+    "native_seconds": 3600,
+    "operation_seconds": 7800
+  },
+  "outer_grant_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_command_execution_grant_02.json",
+    "sha256": "bb08fba7fa087970da8984b14d6737e6e83ac9e67ba27524711d4a53a638c4fb",
+    "size_bytes": 4276
+  },
+  "owner_actual": false,
+  "owner_admission_unchanged": true,
+  "owner_argv": [
+    "/Users/admin/Projects/RadiolariaRadik/.venv-plan/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py",
+    "--admission",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission.json",
+    "--sha256",
+    "1d6cd31e267632954d78d2f92e222c9164572526682cf69bd468bf1c7867c19b",
+    "--save-consent",
+    "7d49b056896d73942611eeb0d1abf9b53e2bb01668f4334f36f67065f522280d"
+  ],
+  "owner_command": "/Users/admin/Projects/RadiolariaRadik/.venv-plan/bin/python -I -S -B /Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py --admission review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission.json --sha256 1d6cd31e267632954d78d2f92e222c9164572526682cf69bd468bf1c7867c19b --save-consent 7d49b056896d73942611eeb0d1abf9b53e2bb01668f4334f36f67065f522280d",
+  "owner_command_conditions": [
+    "One future explicit owner operation only; the agent did not execute it.",
+    "An existing usable private grant is required. Automatic AUTH refresh remains disabled.",
+    "Exact SAVE consent is scoped to one fixed target, actual accepted final material, current Root and durable separate quota.",
+    "Changing admission, source, metadata or preserved state invalidates this exact command.",
+    "Connected owner actual and independent Stage08 acceptance-matrix review remain pending.",
+    "Native allowance is3600 seconds based on retained P30; wall7800, model600 and cleanup30 remain fixed.",
+    "Fresh regular authority remains unissued; this exact exam admission is not a regular-session grant."
+  ],
+  "owner_reservation_target_quota_terminal_absent": true,
+  "preservation_observation_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/preservation_after.json",
+    "sha256": "b46e0d608f3d87dfa9d36295e08d323424ab9aeb6f63f0a678c1c2ca91ca00c4",
+    "size_bytes": 9441
+  },
+  "preserved_guards_and_console_baseline_unchanged": true,
+  "previous_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_command_check_review_01.json",
+    "sha256": "d7c9d37aa67b196cae519ca9cf7d61746d4405dbe27c7fdcda0fc0f4fa442a96",
+    "size_bytes": 5580
+  },
+  "private_grant_usability_checked": false,
+  "process_group_closed": true,
+  "profile_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest.json",
+    "sha256": "4641da4afeba3d61f491dfc7091965708e4320ca46b3b294a505644cee1cfcc7",
+    "size_bytes": 127308
+  },
+  "raw_stream_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMAND_02/stdout.raw",
+      "sha256": "61bd0366abf4339a3ce36ba0b74e16bb485d1a7f6db0a95b3ca133349586751c",
+      "size_bytes": 222
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/COMMAND_02/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
+  "raw_tail_complete": true,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "regular_authority_issued": false,
+  "required_working_directory": "/Users/admin/Projects/RadiolariaRadik",
+  "result_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/COMMAND_02/result.json",
+    "sha256": "70b581234f30a71e89a7c918d2ed2b312d512774d07bc8ce141b1fd63a7e178d",
+    "size_bytes": 4609
+  },
+  "return_metadata_refs_rehashed": 24,
+  "return_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_return_review_readiness_02.json",
+    "sha256": "031d7cb1e4cc0f87cd20b6da4beaad1c600d5627deea8cf44cceae79a78db855",
+    "size_bytes": 61295
+  },
+  "review_scope": "Exact current terminal load and complete owner/child/tail argument builders; no owner process, application/native imports, private grant check or publisher execution.",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_final_command_readback_review.v01",
+  "source_pins_rehashed": 261,
+  "status": "PASS_EXACT_OWNER_COMMAND_SOURCE_READBACK",
+  "synthetic_clock_lock_runbinding_and_future_receipt": true
+}

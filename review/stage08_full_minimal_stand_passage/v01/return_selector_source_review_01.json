@@ -1,0 +1,1038 @@
+{
+  "actual_publisher_authorized": false,
+  "author": "/root",
+  "code_source_pins": {
+    "app/__init__.py": "82c5060447b21d1a62b62d82e98655ffdc4963c700eca249a758a6b6c9b68e76",
+    "app/budget.py": "a9ff748ede24035f9716c9696b2681f11dfe4d8147d69ec55e0d8b9670ad4b9c",
+    "app/codex_transport.py": "4c0cca49296dfe85605ab85d2c3eaa0faf7990ac895a84329df23764ddf292c6",
+    "app/console_continuation.py": "1497ba1e48bddb9af63387408c2e1ad20d898adcaaf94df72197320e3ff30055",
+    "app/contracts.py": "7c4d3ec9f4762fe01bebcc398b728a674afe8084e585b59f884e7c1b1906c33b",
+    "app/controller.py": "f4fddb63c85b92277ff5f2f1e4332bad8331a6105e1025701bdf6f0dffd15a6a",
+    "app/document_integration.py": "bde090a05c9d81b1ff00a1fe511249102f4485afa5c77fb1e8bd0bc2d6668075",
+    "app/document_temporal.py": "0a488f7d62349d1b7ed935d01d2661cba209934e2d4744924203e3208ea68382",
+    "app/dynamic_control.py": "32e1b99639a3d1424cadd446a01f1a1bb65a508ef541a34233a3f31e1eb4cc9c",
+    "app/dynamic_delta.py": "4737ce547ccbb7da6b70cb2f957cec0cc0f195058570b133f84269bb2e58fbfb",
+    "app/dynamic_delta_graph.py": "4594f00e07a160e734a9abf63f727d3eb516c70ef4dfc769319c91130f160da8",
+    "app/dynamic_delta_source.py": "c23d5913198b209fed8decec5bec87a2a77c40b802b9b196a69121362b46e94c",
+    "app/dynamic_delta_work.py": "d51cdfdc56a3d8d80830177a66a19e91f9f7a36315ce10231fa583b6e16e7dd0",
+    "app/dynamic_native.py": "8a33b208f0b24c4c3ff857673a0890bd7630703430f1838db2074fc79cfa4ce9",
+    "app/dynamic_roles.py": "35a5aa0b86a62d5810fbbc81936b852a2a212f862e792e9ab5b3c93d92023fce",
+    "app/dynamic_semantics.py": "ec2e206f4361e2009ba9e996751e1ad470bd447c4f975b92ad26377fd47438ed",
+    "app/dynamic_temporal.py": "c4e76baf9aced7e8393dde30134a79d45ea2b3f00801b7b4ed732cb4de046cac",
+    "app/dynamic_work.py": "035e90b19f5fea5683123518fa934158d30e41b38f186e8a105948d037879543",
+    "app/evidence.py": "f4a5b87bdc48d107e8abc9a85d7308f93566ba07604d3aa7e0e02bf034266410",
+    "app/informational_control.py": "8cf81c4c4309d6bdbc6e9220f1d161aebdcb184f706af6ad8d050629c476963d",
+    "app/informational_core.py": "47b0b750b4908460c768b8ba716644ec4fc8da868f40dda2b60506e819554a12",
+    "app/informational_document.py": "7127025cfa903da696ec772ca835b454cf3571d809e51d3a0be63bce902728f0",
+    "app/informational_material.py": "eb08587d9070e40e354827ddad57e13cf7d0a08b90be14b055c6ae80497edccb",
+    "app/intake.py": "a4726a6ef6ef6a4e70f9b984662fee8d0e91d4dac1ecf0038804f5df86e86b74",
+    "app/memory.py": "163126dcb8f1eb39845bb04427b60df85dc2b21941d4d0ae3ad68552582ccf43",
+    "app/native_authority.py": "396cb73d66212cb7c18f914243f857cdd273a8c01a9735fd8c3104be2af38027",
+    "app/native_document.py": "5f32f41071167e5e11cae78138b9341ca66f0b3f5c3260717a1f35f547a70ce6",
+    "app/native_report_observer.py": "e81e3b942775cd3acd62a3c6a11ce7f37411c01392565599c717787a2a94d321",
+    "app/normal_profile.py": "80cbf4787c0fcaca52d343cd1556715f94c911480d3bb28e78079d7d9bd84f09",
+    "app/normal_session.py": "4a0a3433486ac99981492aad1b822987f8733284bfd35c101b4a3b92eba7153a",
+    "app/openai_plan_transport.py": "68d18d3d9607b6fd094f1bde767e5566ce12fd876eb885718eb5f2c9f953c05d",
+    "app/ordinary_entry.py": "68d4a8742bbba6e889c05d52874114a0c8dae6512702384ba0879bc113db418e",
+    "app/ordinary_rehearsal.py": "c8f79a5a53037206184623cd79beb6f33f83c08d29791045bcf4eee6cde139fd",
+    "app/owner_scenario.py": "7afb0a5027584013d71747f8d3c5d43fb25917e709f0df657486f499267fef80",
+    "app/plan_auth.py": "d333161b677ec920aa60c1eb20851dd18d327a44f645471bcc9837c586382783",
+    "app/proposal.py": "07f50480f658f7679a8204d54e1531fc6d649f8674493f9ca913704b1f5f8b1f",
+    "app/qualified_experience.py": "394d4ab78893d2eea20fec3e15327dc45f553ae2aaa8c4e4bead3124ab9aacc1",
+    "app/qualified_experience_scenario.py": "4b45793c8e491f3bbf4bf92c4e910ac5658b60bd6c48425c13af07be6cbb1500",
+    "app/qualified_experience_work.py": "ef418576e5d8afbe4a6a35bf57f1e41de11f142f9ef76b261561bc997ee5763e",
+    "app/qualified_strategy.py": "c1daaae54eda1fc6dbcd7edb3af5766ce7ce63996d9054bc2879bb573b38a9ac",
+    "app/runtime.py": "ae55cb1b4730aefc08c9654a5bb14a42f5f02ef1ce76c104d932521ecdb35912",
+    "app/save_quota.py": "a65b3185936688823360694e26e34f2463938ea00492f058e51a1792c98fd901",
+    "app/semantic_membrane.py": "4c584fcd6021dba6401230412977925c494bf56b03d12fb423e43a34d1a64c99",
+    "app/source_admission.py": "77d28991ffda273c13c26096de12ca0e692a8ff1209d3ae17d0f3add137a976c",
+    "app/source_successor.py": "0082c1c54c7b51f5727501e76c69f6264e3b060db2ab781d6313463a0c6e5303",
+    "app/stage04_diagnostics.py": "867077da1afdd7d8cf56ef5a02a5a43a70466c8d01424c30c2091afcf9e4de25",
+    "app/stage04_native_scenario.py": "c23c722d00094ba4a44beb872ef522e8811263472a644ef70fc8d6151d07ab83",
+    "app/stage05_disposition.py": "eb2ca48f33f732f8e0bd65d729c4715312db3c84353d9876eba4c0544b1eb60a",
+    "app/stage05_disposition_successor.py": "4a620e32f4e105265773d6273fa0a5863bd4c8feb214c0e59969784c900fcbd0",
+    "app/stream_observation.py": "33bed4e8faa5abe6c988c69cbd11710ac0207cba10c257a26e662576db356cc6",
+    "app/task_budget.py": "27262365e64e65e7b3a853e861decc3c1593f51e0252d76154dc2239767f2e3a",
+    "app/task_spec.py": "fcf9b56e79f2178e67baf102b93104b360de0ba868d8b64dd2bb65f910844f53",
+    "app/task_store.py": "8ac9ab64d7c1437f357223a8e89703d78aa7cca97abcbbc52dd9f4b274db45ce",
+    "config/application_profile_gate.py": "0e812c08ff61d1b1449db6d7c4465f58c3b5ce1d0f6765f39cb92285650acd2c",
+    "config/launch.py": "1df09cec18dbd75d93f06b1cecdaeeb28e678a39f9af0eb7b1c66741662d797d",
+    "config/native_profile_loader.py": "66fc2e7ce35751d551394c4c44db65f7d87c669a119caa3af4910525eef71e58",
+    "review/g2e_successor_passage/proposals/g2e_no_effects_v18_report_availability_repair/proof_consumers.py": "7fc4a4f0492edbc5e8cb0545f0f9170cb54cfa1eb7a7313742fa345312d065e4",
+    "review/g2e_successor_passage/proposals/g2e_no_effects_v23_observable_e_early_checkpoint/consumer_types.json": "fe0967fa976283619fbcaf3f19d3fb52ad8286353f8c9db6d36c8883ac5c195c",
+    "review/g2e_successor_passage/proposals/g2e_no_effects_v30_witness_repair/proof_reports.py": "c3fd6357365384e508c8031d47ad81ff65c62a107a6d4a097ac75bdda6ea86c2",
+    "review/package_direct_plan_return.py": "c94aafcd966692f389c13694059256639f9cf5d2cc2e496407fc38463008066e",
+    "review/stage05_qualified_experience_passage/v09/integration/activate_profile.py": "3fcf7b4c6a7940565fcd195c3fb036d34d340b64e28eea7821ccc0775415efb0",
+    "review/stage05_qualified_experience_passage/v09/integration/inputs/scenario.json": "c51ff0a8a55de3f7cb8e784e30eeada36d963c9d3d162a879927e7db81ebc10c",
+    "review/stage05_qualified_experience_passage/v09/integration/owner_terminal.py": "81a0834702f6469d5794e5ee0b7b571381ef3a5366982d7757920789d7df1fb1",
+    "review/stage05_qualified_experience_passage/v09/integration/predecessor_install_state.json": "ed94e5afd3632382b99a61e212005170cfc60a496d920577fa3ed199966871d3",
+    "review/stage05_qualified_experience_passage/v09/integration/supervisor_timing.py": "2f793adecf280708d585b4ee5e3bb751056f1679e3e18b056fb521d73098d3af",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/__init__.py": "82c5060447b21d1a62b62d82e98655ffdc4963c700eca249a758a6b6c9b68e76",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/budget.py": "b9b345fd4f573d7c07838c0699881d2c8068aa1f92b8867ca5b178cce8b3f704",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/codex_transport.py": "4c0cca49296dfe85605ab85d2c3eaa0faf7990ac895a84329df23764ddf292c6",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/console_continuation.py": "1497ba1e48bddb9af63387408c2e1ad20d898adcaaf94df72197320e3ff30055",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/contracts.py": "7c4d3ec9f4762fe01bebcc398b728a674afe8084e585b59f884e7c1b1906c33b",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/controller.py": "f4fddb63c85b92277ff5f2f1e4332bad8331a6105e1025701bdf6f0dffd15a6a",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/document_integration.py": "bde090a05c9d81b1ff00a1fe511249102f4485afa5c77fb1e8bd0bc2d6668075",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/document_temporal.py": "0a488f7d62349d1b7ed935d01d2661cba209934e2d4744924203e3208ea68382",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/dynamic_control.py": "32e1b99639a3d1424cadd446a01f1a1bb65a508ef541a34233a3f31e1eb4cc9c",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/dynamic_delta.py": "4737ce547ccbb7da6b70cb2f957cec0cc0f195058570b133f84269bb2e58fbfb",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/dynamic_delta_graph.py": "4594f00e07a160e734a9abf63f727d3eb516c70ef4dfc769319c91130f160da8",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/dynamic_delta_source.py": "c23d5913198b209fed8decec5bec87a2a77c40b802b9b196a69121362b46e94c",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/dynamic_delta_work.py": "d51cdfdc56a3d8d80830177a66a19e91f9f7a36315ce10231fa583b6e16e7dd0",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/dynamic_native.py": "8a33b208f0b24c4c3ff857673a0890bd7630703430f1838db2074fc79cfa4ce9",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/dynamic_roles.py": "35a5aa0b86a62d5810fbbc81936b852a2a212f862e792e9ab5b3c93d92023fce",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/dynamic_semantics.py": "ec2e206f4361e2009ba9e996751e1ad470bd447c4f975b92ad26377fd47438ed",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/dynamic_temporal.py": "c4e76baf9aced7e8393dde30134a79d45ea2b3f00801b7b4ed732cb4de046cac",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/dynamic_work.py": "035e90b19f5fea5683123518fa934158d30e41b38f186e8a105948d037879543",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/evidence.py": "f4a5b87bdc48d107e8abc9a85d7308f93566ba07604d3aa7e0e02bf034266410",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/external_drs.py": "8614998670e9d7413f8fa5bfe07938ae9364be7d9e9b0414db02b0c52a07201f",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/external_drs_work.py": "ce8501c2dfb0ac0f5ce72529fd3bb9d855fca565d15eddafa64ee563923d3f2a",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/informational_control.py": "8cf81c4c4309d6bdbc6e9220f1d161aebdcb184f706af6ad8d050629c476963d",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/informational_core.py": "47b0b750b4908460c768b8ba716644ec4fc8da868f40dda2b60506e819554a12",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/informational_document.py": "7127025cfa903da696ec772ca835b454cf3571d809e51d3a0be63bce902728f0",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/informational_material.py": "eb08587d9070e40e354827ddad57e13cf7d0a08b90be14b055c6ae80497edccb",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/intake.py": "a4726a6ef6ef6a4e70f9b984662fee8d0e91d4dac1ecf0038804f5df86e86b74",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/memory.py": "163126dcb8f1eb39845bb04427b60df85dc2b21941d4d0ae3ad68552582ccf43",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/native_authority.py": "396cb73d66212cb7c18f914243f857cdd273a8c01a9735fd8c3104be2af38027",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/native_document.py": "5f32f41071167e5e11cae78138b9341ca66f0b3f5c3260717a1f35f547a70ce6",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/native_report_observer.py": "e81e3b942775cd3acd62a3c6a11ce7f37411c01392565599c717787a2a94d321",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/normal_profile.py": "80cbf4787c0fcaca52d343cd1556715f94c911480d3bb28e78079d7d9bd84f09",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/normal_session.py": "4a0a3433486ac99981492aad1b822987f8733284bfd35c101b4a3b92eba7153a",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/openai_plan_transport.py": "68d18d3d9607b6fd094f1bde767e5566ce12fd876eb885718eb5f2c9f953c05d",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/ordinary_entry.py": "b75145cc28a105ee99fa8cf53357a34c2a2b0c1c46f6763dec5e5bd21d44c73b",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/ordinary_rehearsal.py": "c8f79a5a53037206184623cd79beb6f33f83c08d29791045bcf4eee6cde139fd",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/owner_scenario.py": "7afb0a5027584013d71747f8d3c5d43fb25917e709f0df657486f499267fef80",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/plan_auth.py": "87b38ae8c7dcfe2f1f4d1e1cc2703a6ad29f0f986a8c07f41f95f36912f2462b",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/proposal.py": "07f50480f658f7679a8204d54e1531fc6d649f8674493f9ca913704b1f5f8b1f",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/pure_capability_work.py": "6be8d40932fdc1c6d6b228b5ff60ddc8ff35fa767a66605f47523c1ab2d92f62",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/qualified_experience.py": "394d4ab78893d2eea20fec3e15327dc45f553ae2aaa8c4e4bead3124ab9aacc1",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/qualified_experience_scenario.py": "4b45793c8e491f3bbf4bf92c4e910ac5658b60bd6c48425c13af07be6cbb1500",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/qualified_experience_work.py": "ef418576e5d8afbe4a6a35bf57f1e41de11f142f9ef76b261561bc997ee5763e",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/qualified_strategy.py": "c1daaae54eda1fc6dbcd7edb3af5766ce7ce63996d9054bc2879bb573b38a9ac",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/runtime.py": "a764a3f7352e43687f8c01132bae072f78bbf3e7a2a9ba7e96feb3073a000b8b",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/save_quota.py": "9054abb89c7dff722a8bc8e62beaa46b3dd8284e6b9acfe5ae9af6514c239730",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/semantic_membrane.py": "4c584fcd6021dba6401230412977925c494bf56b03d12fb423e43a34d1a64c99",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/source_admission.py": "77d28991ffda273c13c26096de12ca0e692a8ff1209d3ae17d0f3add137a976c",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/source_successor.py": "0082c1c54c7b51f5727501e76c69f6264e3b060db2ab781d6313463a0c6e5303",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage04_diagnostics.py": "867077da1afdd7d8cf56ef5a02a5a43a70466c8d01424c30c2091afcf9e4de25",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage04_native_scenario.py": "c23c722d00094ba4a44beb872ef522e8811263472a644ef70fc8d6151d07ab83",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage05_disposition.py": "eb2ca48f33f732f8e0bd65d729c4715312db3c84353d9876eba4c0544b1eb60a",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage05_disposition_successor.py": "4a620e32f4e105265773d6273fa0a5863bd4c8feb214c0e59969784c900fcbd0",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage08_composition.py": "e3db23fff1693e2bf93ec804a0b879bd9db5b7788d43ef8bca5373d8c6859eb6",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage08_effect.py": "22ba9fa767104d2537c9ba004e8809c7310772f848c92eb0fddaebd153eaa3e0",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage08_entry.py": "cb27b38e46ff88f2eeeef54632ca120a01b04b43cdebc363f6393a10a47d4ee4",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage08_peer.py": "54a9fcab298db0abb0c099b1ff95698b1f403b7a2735216a2f4d4477b4610a88",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage08_replay.py": "5e80074dc9c911a348d644ab14072b4fe5751690a7f33b9ac5fad62bf27b3765",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage08_session.py": "3705cb483f172f6299a8796b1b9939aec3d33baa2d90f92274298a6dd564cba2",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage08_worker_route.py": "bca3b717d1689a3665567e5d3139b62bb8d4befa10460a08b65f2cf51468d77c",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stream_observation.py": "33bed4e8faa5abe6c988c69cbd11710ac0207cba10c257a26e662576db356cc6",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/task_budget.py": "27262365e64e65e7b3a853e861decc3c1593f51e0252d76154dc2239767f2e3a",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/task_spec.py": "fcf9b56e79f2178e67baf102b93104b360de0ba868d8b64dd2bb65f910844f53",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/app/task_store.py": "8ac9ab64d7c1437f357223a8e89703d78aa7cca97abcbbc52dd9f4b274db45ce",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/config/application_profile_gate.py": "0b7c6e00b2d8be705af9ec69c3f8c1d508f306023d4d6d37d608790378ad9848",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/config/launch.py": "193bb2cec342e969151345ffb6953d69922660b477f5cae281dcad62a2dc01ca",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/config/native_profile_loader.py": "84dfd6fc507d866289b3839f6c1c064b801c24f784764ad0db7100b48c0623ee",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/config/preflight.py": "7c0df45376698b3178378f12daa3e698345943c7bbfeddba12cc55b8c702b645",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/config/stage07_io.py": "90d4cd4e262b0f8f35a60e254dfdb6efebb60d68ee5d4ac63e90fff659b25880",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/config/stage08_profile.py": "83298d96e2693c9c628831c44b90a101fc68e9bc5fd4d59ed4d723bd987e3d0c",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/config/worker_bootstrap/sitecustomize.py": "9b96eddb2045094918367b8231622d5c8d6e35081c4e45a6ecd4f90bb07fc499",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/build_return.py": "fb01e7815bf07d148bc69af2f728769d31585be79e97166987c866101b47646f",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/check_bootstrap.py": "f903abf4469676f858e72eaf007eabecc5421f75c470e94d9a53eefb76b3143b",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/check_effect.py": "da18bce4fce032dff06cd1bc2e80cce9f3a53b3b5575ae1e55248972264c7ab3",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/check_peer.py": "c38b2bc88ae824cbf7870e37177632501e188368da8db1a2639da06973467acc",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/check_replay.py": "834c55b2d495718f72ecc5cdba43d273fe716b64f5c283c8b06606574a9f0125",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/check_route.py": "84057d6a604f6fb621341afd6f2995665edce43e850bbd4e631c257610bd6df9",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/check_u3_route.py": "c86fe4e47eabab26cca3eabfee641202a6c5e9c7b8b70463d0da7b7a25c6f5f9",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/execute_check.py": "f951851550e0c967267a5482d23c27a4581bacae97578b3f88587b1fb2425aa0",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/demo/run_action_packet_portability_v01.py": "82be33d8420e4e106203898e709399230f6d7f64d4b8243e94269bec828f88cb",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/demo/work_composition_mock_capabilities_v01.py": "f02da370499fccddf88bb2dbdbd9fe6e2a33fa4143bf205a59770f9f84bb2731",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/action_commit_packet_v02.py": "e24b8c4bd3284c4b9db8944e2a9c268d26816956880ffb0700700bbf3fdc59ac",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/avf_v02.py": "ba88a22b3ddea715ad7af2731c171511273b6e7bb4c67f5d54024464a1a8b616",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/capability_admission_v01.py": "2261347c11f7535522653f0a2e301bed69cbbc5e0ef737bc4a37d2b9954b0cda",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/capability_memory_binding_v01.py": "6e4f2ca3be12a1e9a93d7b59318d9a6ba90ea6f43bbd9bccc81d8bdefe1b1b79",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/context_packets.py": "080c69dfe24206549fbf27ae65141105c6e4b4c802b05296f1d90026823e9f32",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/domains/__init__.py": "f33ec43826cba0521f58774c1500cb6f84d72bb36d88db8d41c7f1992cdb80a8",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/domains/supplier_water_filter/__init__.py": "dbca71e4fe22c58cd4b24f46f069c5e2e9fe60c30503dc7489a1f162bb818fa0",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/domains/supplier_water_filter/adversarial_feedback_v01.py": "683260a8c524f451c061e6da5207fa1196f41b1a0398167c15fa7a1b9c3b8bc6",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/domains/supplier_water_filter/gate3_runtime_v01.py": "4ce5ccbbbe8c0235533885326c9dc1cf092201ddff228fe8e0bcc80d5eca87bc",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/domains/supplier_water_filter/kernel_adapter_v01.py": "0ec36f709977b85f457739e1266ba3889a5735eee2dc89f033a34e45512abdfe",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/drs.py": "7e78be61a24f285608841cbd8d07047967fb0abf7708173eadeff5f5578553f4",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/drs_g2b_compatibility_v01.py": "5d4fb04cbf2e0819a0df5da17df724a0441747d2573fff924086dc9cfabaece1",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/drs_memory_resolution_v01.py": "698a34262d4442dba1474a1a137ca19057c27d2d20595a9f82e848c3816579d8",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/drs_semantic_address_v01.py": "9b0cae8c7d5f02cec8d3df573d7107b7b4b013b3e7416480e871b833aa6e2e20",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/evidence/__init__.py": "2fa905efbd7f2a968d8a648ef14ef676a4f64bac94a159651c7a4d7b71a81b8b",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/evidence/external_anchor_v01.py": "299c6d2daabfe53c0c93c76a46709d09c4cc26b89907af17a30dab8ce8537994",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/evidence/sealed_evidence_profile_v01.py": "3845a246e641aea8da3d9314e2d140bcb701a5488cb9de8153a62f0d84529b37",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/evidence/sealed_package_v01.py": "4fecf1b24696316348256acd1bd5a9e7a237dc37bd5b11abc41a71257796af53",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/evidence/sealed_replay_evidence_v01.py": "f40e48f3d32f4b67250534f5d47d5bb4e076890497506ec4315d9ce06261c5a3",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/external_drs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/external_drs/gate5_body_profile_v01.py": "7e434e75d1913a7fab71ebc882fb21640fd33e7324ff035bc376a4b7cd65d89f",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/external_drs/gate5_contracts_v01.py": "db7602a402f67e7acea8dc4f566568b0a58004451ae95e64c999e553d6a02a8f",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/external_drs/gate5_exchange_v01.py": "dfc22ae7beb39be05e7433bac7ceff9f2704e81c2638d0fe4727b2aa3eb36b07",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/external_drs/gate5_lifecycle_v01.py": "627fa5171fbaad181c2d4e1c5e8047cc3b8b5957601a317049b05c980ae3de6f",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/external_drs/gate5_native_v01.py": "bba423e434d9fb9d5695b649191e9f31a2743b7bbe9327c80c0ce8b34162e3ec",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/gate4_pressure_budget_v01.py": "768094bea0cc012046f6c1c514ccbf108e340932f86324d76c59cad0d6680d27",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/gate4_reference_contracts_v01.py": "706bea8631d769b4a29ea60bd7a0f0634bcf83b70494d4c7cc5e8c522188bb42",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/gt_validator.py": "e8fa9af23cbff04a059523aa25e47eec790c00776c902e545f1779e20ee5f0dd",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/informational_source_v01.py": "77c75ebc79cfd1819c1f14990dc3e12e87f379982cd8c8e8a3102edc9d1d7a0f",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/__init__.py": "b26dad7e3a5d47b2d717f002a0982bd0bb0fcde95110627846d81d747a0e4be1",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/abi_v01.py": "cc1a660a3cdceb5c30728b27016e99a752561969d744744d55b18ce0af398d31",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/conformance_v01.py": "6cb61b29d37d4591d2da8dc10d7182d7a6c61010080415d58848a215718f6e2f",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/continuous_delta_runtime_v01.py": "e537cb0faf9180d9126b5784843abd2c3e23a668c16fe21d8ecc2ba2ef48a138",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/diagnostic_telemetry_v01.py": "5cd3977300a7dd5a694999eb24a4e63cb8c49bb47c542165b4f9ba1f27125bd8",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/effect_firewall_v01.py": "46a453e0ef98565f0de59ab062b307eff6549a716973268a034592a5f98463bd",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/execution_mode_router_v01.py": "4b19de7348a15cd65f1bed02bd93d848ccc490b6c7b8fe21338c3784809f79c4",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/fractal_runtime_v02.py": "e83c7db697e2ea3fd0e1315b3e8def2afe71cec2d215c13e66a43d6e9865df4c",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/integrity_replay_v01.py": "d496354e7dbca5ff9c96943fe0d4bf777e85a88b404b67c7dfcfda116ee8d0be",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/multiroot_v01.py": "e29137031417927e98c86b808e8e3897987a32ff953bbd6adcd6b4a7367e03ff",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/root_decision_v01.py": "cae47026ba5c8a52ca25b2774e7ac8e92eb4e312c2eb5d1776c3a16ee276409c",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/root_signer_isolation_v01.py": "3f4efab32cd972803e61b0877c56d46eead9907611e1a1534b8cf924ba8c22f8",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/semantic_work_v01.py": "34e6064cf62fda3b0b60ebc4f60cfdc963f3a609dfb9bd5d446c5b5bdd4c45b1",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/transition_registry_v01.py": "03a3e8d3c4af764c3aae2e2b63930e2c5f6530123fbf6bedaccb6eabe6d52db6",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/trust_model_v01.py": "6a1651bd624c78a09bfb433e3af8610d0033833d373b881e732da39381b65b2d",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/kernel/work_composition_v01.py": "1f068c0d1156a312f36a7e55b7cbaf0e3e84503168b3305e10420bd8e3d3cbf0",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/local_drs_resolver.py": "5fa06d3cd243f6ef8cfd87997596413654ef03efac27e622ac9093659aea99a4",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/local_drs_v02.py": "831c3c7e0a1bfcb2ad9cc56d61c2c33ccbc8982add7ac46434c55676c03a34af",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/outcome_calibration_v01.py": "ce4a29c7dfe0f536b53fce8435ac584509681bf1cef4511d46ac0bfd48e05079",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/outcome_feedback_consumer_v01.py": "19eab88fc949ccd10db1143c408224d48a82161527292b7b1283456fd0bd4938",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/outcome_feedback_history_v01.py": "aee1d5ed5649fcd877443dbca1a05f2bed38d1c2619cc84f31a1d8d99fb772b6",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/outcome_feedback_v01.py": "16331fc98dc00f0d1e3bc1fff9ac65d15e555c0db1d7a3f2262a92d8acfd5a13",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/post_vv.py": "e2e856a3976a7250b738231aa62c39f1312278e6e6108e903ad363f87d7fcbe3",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/reuse_certificate_v01.py": "55a061a0e225ae479d06380a9f47ac4e3d22f5771ad0fc24c0f4a0bdc73c852c",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/reuse_gate.py": "964bd4ae925c934710f1055514a256b2a5d7521e91841628180c418742df9584",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/semantic_reasoning_adapter.py": "3900b23d3f15ee42b21b7f28895e1badf6639d56a98ce3fcbe5a9f9c072009f6",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/structured_rationale.py": "05686cd42bc4ea0bd9b0bc2586c7df6fd51369d43ee0fb15af4c95326e3d1f03",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/time_model.py": "1b461cf013f2e60a82509669b0ac692d0121b8d5f3c9d3a46a3d5fd33fc48cba",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/wasm_pure_worker_v01.py": "e9d727f3f971d5429fdffe25b0917548f2e903b63f1922a3bc60f9cb33e6d3ae",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/hedgehog/work_execution_host_v01.py": "b2b7b8d2e2dfb720bcc5f9185e6a373c879d625ddf307e0f8ccbf337b207df29",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/attractor_packet.schema.json": "361c7c821b02177236c1515a1b4ab1d59912955672b0fa76a0fd935116d360a2",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/candidate_vector.schema.json": "286fd88878693d98fe9c7978b41183f8a9ccb0cb2974ee39e52b29dc944a8ecd",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/capability_admission_v01.schema.json": "b09ac99cb2e62ffd95098401a5695a0f018d87d4f2e61f9de723f710ac7455e0",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/common.schema.json": "961e73333fe62a7d935c7951a1104f1eb02ed7a20cf36c5e7df6d74e6d4d7880",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/continuous_delta_runtime_v01.schema.json": "a0a57d1f12a3a44ae1e3e67ab568c0a0e341ee0ad018565c389a9455f02577b4",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/drs_meaning_record_v01.schema.json": "dc6499a7e0fa4f89851cfc90dcc029a6fef3178a8f6c593c65f5a81c4f5f0f1c",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/drs_memory_resolution_v01.schema.json": "194b8f44aec569f7c064dd1423bb2f9696d8cca0742f0ad48f093cd45dc0f742",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/drs_record.schema.json": "a4948d36e3089485bff72841f5e8bb764b292c1ab3b505866695fddee971bd29",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/drs_semantic_address_v01.schema.json": "595e7b1950ea5a879003633441069a68c75ff36d774fad9c85220dc46a0e002c",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/execution_mode_router_v01.schema.json": "cd07223ffd6085682cee4a49781f5471997ad371b4cd3916d01c146ed7e33468",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/final_output.schema.json": "bd98e729440c9fbc8ca857a51efb38e3aaf887758332c60106cd9cb8ef2627d1",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/fractal_runtime_v02.schema.json": "8fa988bbce1f89689fb411c219c99f8f3011b60fca94a6aee94dd80b52d4b6e2",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/gate3_adversary_v01.schema.json": "dee9e823eec92579ae5a9a26943eb6fb3265657cb9314f8fee780783e50b24b6",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/gate4_reference_v01.schema.json": "392e821ccdee2eaf99cc462553fb4f5308d41f8847554fe9c35a075afdc2f30d",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/gt_report.schema.json": "783be910399f5bc8e640c00aa42d8af90b7a122d1404fa11b15347e5c35072e3",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/informational_source_v01.schema.json": "7d14c8b05690e29ae57bea9720011094716310113a6e781ddd628e32f63fced5",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/intent.schema.json": "61cb62a7cd0e6a8ff10daf13e41058e914c36c199d31e97c0f1a1ce9e6fb4be9",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/kernel_artifact_v01.schema.json": "85f12750d5849571ea927c1430ba99f025ec2db4eacd07e18f8450e1339163e7",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/marenna_record.schema.json": "cea87125f5c815f02f12cc2a758e863b8d92d22996d3001702e6617a004a2909",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/needle.schema.json": "2912b1eb4f4960ae886b334e0e80f421a7268e9e40615480e1f90d3e775cfe01",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/outcome_feedback_g34_predictive_v01.schema.json": "cb92d9429dd96efbda062dbe9507df18453402e481a8135c87841f9ac9fd6668",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/outcome_feedback_g35_sources_v01.schema.json": "9272dd580aa7514a4e807aaec28abfccf415d250159d4648d8329cfee2375e1b",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/outcome_feedback_v01.schema.json": "e89426aabdc36f62997a15b26e04fe6a1e07e046dcf609977a221ba337bcf26e",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/plan_graph.schema.json": "706a00ae1558e2ce65127bab2ea1eb65ae7f510d48f02f80ee8d87110ccc30fb",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/result_proposal.schema.json": "d880876a28a03cd586db8f84d3c5c27a40ca526b9a4b8438f62894ef0d75b382",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/reuse_certificate_v01.schema.json": "c19b0d114fc67e852e26d83c2c0d3ac5bd3d9870d096a095c68ad45b97262a0e",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/semantic_work_v01.schema.json": "eeb1969866aa00a9144912e56574afe2a93e47a3906974db83eaabdc3507a0e4",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/temporal_query.schema.json": "8803318aa5f01c0e5b95367a9b36ce60e07e9dde8e5245764ba74f2ba3ad73a2",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/time_envelope.schema.json": "fffa05739e3eeed6d4cc6b4342d8833d6435aa8e9edbdfdafb96e5a7f3a99424",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/up_record.schema.json": "7039976ae95f9466c325e6bd0b30b11f4b59b62101d15210d4b17964b4f965df",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/vv_report.schema.json": "44d9db2f5046e39178acc1461a93c670870fae0a2c71db79d61dfd5e193f4854",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/work_composition_v01.schema.json": "ac385c7202e39c88890d66fd148c85bfafe35e9c8f79ec9748866be39e6ba6a0",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/schemas/world_state.schema.json": "bc7e895c6653f397fdb132ccf23b34d80cb41adf78caf6e71e6573b888b85e3e",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/native_runtime/tests/test_continuous_delta_runtime_g2_e_v01.py": "3bb3d6678ea5e016dc6fd2b2ef825148c5198db3e7dce3b114577cd12b2a3c4d",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py": "4b50b295e13b2ce6d315a5fbf83e91e067a52171f0dcf40bcdecd18a09f057ff",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/peer_bootstrap.py": "5780e39fe35c313944455e31c30714bcc7e1690ef2448e788149e4e20c13e70c",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/prepare_inventory.py": "b4f81f79e590c478fc153dd069d62654953e114bb078f1ae0a2dbc0fb096a71f",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/prepare_metadata.py": "b80397b993d6fd1f7fda771fa80eca6ced96f968c580ff614f27d5c490245e36",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/prepare_sources.py": "450216c0506c37c2e959ab62462cfd12d9b89d81d878af4d91ec099c16a63477",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/preserved_state/application_profile.json": "d4a8c5d6a1b608e7994091d485031a2d8b11b8cec6b3b545d2dd092e138144a7",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/preserved_state/console_model_turns.json": "cb34e2240a14b4346123172f196690f4799bae4064bb420d4e4bed7fe11227bb",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/preserved_state/model_turns.json": "70285a6ad3a63cdd6e211ac9749bc84ece1d81efd47983ea5071d9f596a5e7bd",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/return_after_owner.py": "0d52d31659bc77b27c70c54c086a09c9a77d5513e222a7dd4ae5720a6edf1e4f",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_preflight.py": "7902ea63c81a35a48194f64642edd1242b3edcd44cb9453e95c0dcaed8ea1bdf",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/transport/direct_plan_gate.py": "05f2d0eec79b401f89f0bca38c43b778474980c8e6bff7aef45929537bc2c035",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/transport/model_scope.py": "f5435eaa0c91017797290a99fbce34f8543717ecba69ba8ad1d2f28b00aa65c6",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/transport/owner_failure_report.py": "049680da7271b0db473a634300535914946bfd8e263f9525ba7ffddc3aa3736c",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/transport/plan_dependencies.py": "740eda10b97c2e080e5b967c623bba54e3e6b8770aba9b559175aedf2ead3caa",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/transport/radik_local_operator.py": "217a013f5ada2f246959be3a432f4303f3c950b1f74fc2d244d833cd0eaded58",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/transport/radik_owner_start.py": "af2beceff210dee670cacc35f2a7acf21efe1962062569f6474cf9d0bb3418e3",
+    "review/transport/direct_plan_gate.py": "5a0e21729f6e621ae00053f65db04c1d9200cdbb7827963154a9bd82b829c8e6",
+    "review/transport/radik_local_operator.py": "217a013f5ada2f246959be3a432f4303f3c950b1f74fc2d244d833cd0eaded58",
+    "review/transport/radik_owner_start.py": "af2beceff210dee670cacc35f2a7acf21efe1962062569f6474cf9d0bb3418e3"
+  },
+  "findings": [
+    "Exact five schema bodies are verified against pins and native_files before explicit recorded omission; all actual evidence remains selected.",
+    "Finite deterministic Root literals and the exact accepted G34 shape predicates are reused; nested values still pass unchanged publisher secret scanning.",
+    "Command-review and profile bytes are selected after owner completion without an immutable metadata cycle.",
+    "The isolated helper pins source and inputs before stdlib source loading, confines writes to a fresh mirror, rejects process/network calls, and uses actual publisher privacy predicates with a recording-only build mock.",
+    "Synthetic owner closure and PROJECT rebinding are labelled. Full owner/tail execution is not claimed."
+  ],
+  "fixture_profile_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/selector_fixture_profile_01.json",
+    "sha256": "7185a8719dda4f8fd465fe47070892aff2e85756c5aafa7cda42e5954254f6f7",
+    "size_bytes": 79025
+  },
+  "g34_predicates_AST_equal_accepted_stage05": true,
+  "helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_return_selector.py",
+    "sha256": "68efc86f9e1eaa14a92f0671b24ce5c63013386895f2f6c5f91ad31b2da4d41f",
+    "size_bytes": 12352
+  },
+  "owner_actual": false,
+  "prior_gap_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_return_gap_review_01.json",
+    "sha256": "b86d2848c644ce225646263fab6121f048a27398e5bfb3de33dc56df5b992c7d",
+    "size_bytes": 5800
+  },
+  "prior_source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_final.json",
+    "sha256": "6c35f321bd833038b88433d4b1f036da487b375cccc62873d9b75ea0486b196f",
+    "size_bytes": 104581
+  },
+  "proposal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_proposal_11.json",
+    "sha256": "76d645eaac31fae541375286bec1a0abc8f1151bfd95b912c0cc7176008a4b80",
+    "size_bytes": 80441
+  },
+  "publisher_ref": {
+    "path": "review/package_direct_plan_return.py",
+    "sha256": "c94aafcd966692f389c13694059256639f9cf5d2cc2e496407fc38463008066e",
+    "size_bytes": 145066
+  },
+  "record_author": "/root/stage07_recovery_reviewer",
+  "required_controls": [
+    "Full258pin selection with142 retained actual JSON bodies",
+    "Exactly5source-schema omissions; every other source/evidence/command/profile byte retained",
+    "Changedschema pin refused",
+    "Forgedpublic claim authority refused",
+    "Changedalready-seen causal reference refused",
+    "Exactlyonemockdispatch andzeroactualpublisher/application/native/modelcalls"
+  ],
+  "retained_actual_reexecuted": false,
+  "retained_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/absent_consent/scope.json",
+      "sha256": "87e5610915270418aedaa7a3d40f7bfa6c94e086e17c61ccdb957b26939f4a4f",
+      "size_bytes": 511
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/bootstrap_completion.json",
+      "sha256": "2a72c3ceb2c1a731d668ff33cbf22c26f19aa1c1d99eb36505bcfb5bc7483ea9",
+      "size_bytes": 773
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/consent_withdrawn/scope.json",
+      "sha256": "253d76d7390c2bee354e8cdda419c702a836e22d958898ff0a16d8519bc5119b",
+      "size_bytes": 511
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/evidence/0001_composition_pre_root.json",
+      "sha256": "1dabaa8eb4bc5bdde96c74f42b9ee2dee67628c284d8f7e77a5ffcac7209993a",
+      "size_bytes": 14369
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/evidence/0002_composition_actual.json",
+      "sha256": "f1f5b591084eae5063d245498ef7e72b3a84c38c49da3be8fed6efab06cc51ac",
+      "size_bytes": 263969
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/evidence/0003_stage08_save_pending.json",
+      "sha256": "ffcb4a7d69f0a87f19e58188ed8c3b21aec97aa45ceb3ec9f7ac46406701d55e",
+      "size_bytes": 189310
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/evidence/0004_stage08_save_receipt_readback.json",
+      "sha256": "6b0d7c3338c5b406c8fe7398434ff6ac4d0e88809c0e52243cffbd5454ec9724",
+      "size_bytes": 164989
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/evidence/0005_stage08_save_pending.json",
+      "sha256": "68cc1df2c84d46628f5deae091d73cbb36bf46cd4de162b8d5c0edd8b1ad36eb",
+      "size_bytes": 189323
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/foreign_root/scope.json",
+      "sha256": "97a8f5d95b9991b5acab7c772f920d328ffa030d163db81b7f7c65b31fa6bec7",
+      "size_bytes": 511
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/material_changed/scope.json",
+      "sha256": "cf84d7d6aad069cef89bac034e589de5064473b7606fefd0439b3d86e3ee5d34",
+      "size_bytes": 511
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/missing_root/scope.json",
+      "sha256": "8ed69bceb96e3b5d73975b41d9b61665a958dc02eac85cc8944b1df0e2e7a537",
+      "size_bytes": 511
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/one_success/scope.json",
+      "sha256": "fc54f2d9e742786bcb981b12c2ba94c875e5de9561692978b5e6515fabea964a",
+      "size_bytes": 511
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/operation_expired/scope.json",
+      "sha256": "381be8d35be8b953df52ed94daf92c9c8e85977ed6ccab56a4e4d9ed80c5643a",
+      "size_bytes": 511
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/result.json",
+      "sha256": "ab62bfcae300d9f2d1e354db1a8af19d39115c0ad3644bd222db4b363e314b8e",
+      "size_bytes": 2743
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/result_expired/scope.json",
+      "sha256": "089f463eed99302adbd4e32e626838f11dcf4b8ab0fb98a840caba1d4b68e6d8",
+      "size_bytes": 511
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/source_changed/scope.json",
+      "sha256": "efb65dd997b60d8eef7b2f54406c3ae84598b1b0982a313f4467688fd6ae8a07",
+      "size_bytes": 511
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/target_exists/scope.json",
+      "sha256": "4e052d1b36e6b64e91a4d0846e19a748da0ce0ae110bdf8a1eb12dc6a8bc1b02",
+      "size_bytes": 511
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/EFFECT_02/withdraw_before_dispatch/scope.json",
+      "sha256": "774810f0e894e691e0155b43fa2ce722862d858b6d2ba01320f249812642eb8d",
+      "size_bytes": 511
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/bootstrap_completion.json",
+      "sha256": "e56d4dd4feaeaa5bf777df80102be7cf188109cbf460faf27345f3bd27b24ddc",
+      "size_bytes": 770
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0001_stage08_peer_native_enter.json",
+      "sha256": "52dc00dffa19a0190684bf29f7ac0cbdc7ac747063c00718ec85de9a52ef2d82",
+      "size_bytes": 302
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0002_stage08_peer_native_exit.json",
+      "sha256": "8c40a7d1a71b8f1354e19aa76070828bda0e6f30bb83e24c8be5a566222c2efa",
+      "size_bytes": 335
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0003_stage08_peer_source_published.json",
+      "sha256": "8a140d5263c179d04a2fc69ca53a52be5b7c6b1208d73c42778dc89106577205",
+      "size_bytes": 299
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0004_stage08_peer_started.json",
+      "sha256": "101d545e78d00b27f97debf057e82e2188228b2b8a969deb9629937d06811f0d",
+      "size_bytes": 975
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0005_stage08_peer_native_enter.json",
+      "sha256": "cf5aa0706493e6568091a99fe63ea570080158083372c1a8671a2b6b63cffb1b",
+      "size_bytes": 295
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0006_stage08_peer_native_exit.json",
+      "sha256": "402a513729b7a80d0f0a37ae98454ab54ad81baf6fe3205b2303d561aa91fafc",
+      "size_bytes": 335
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0007_stage08_peer_native_enter.json",
+      "sha256": "481d335ca3b6e15659f54240c0abec61c14fac2825c06f7c469ca53ff18201ac",
+      "size_bytes": 305
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0008_stage08_peer_native_exit.json",
+      "sha256": "15ac8ee245bbcb7ef436e38d8138a13dbf7204ed7938593891af6836311ab5e7",
+      "size_bytes": 335
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0009_stage08_peer_current_consumption.json",
+      "sha256": "4da4e414861aa9e8b00750a8194dcfe69134c850aa4c0c65775f7e9f141bb13e",
+      "size_bytes": 433
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0010_stage08_peer_native_enter.json",
+      "sha256": "e8d4e30974cdc6391d25eb1e7d037d465bda63a4de787d8b68665e09a005d0a9",
+      "size_bytes": 302
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0011_stage08_peer_native_exit.json",
+      "sha256": "bd77cc223eba12a8e5756c1aa0b9ed908d0b4d12ba6d19fa59b1c433b2e13af4",
+      "size_bytes": 335
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0012_stage08_peer_source_published.json",
+      "sha256": "8665b0e4fb41f058b2c163e0205a8ab39b68cd087e4b91ce34d5dfa6a262c273",
+      "size_bytes": 299
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0013_stage08_peer_native_enter.json",
+      "sha256": "4f7b8940577478a91ba5be242efd009f2fc314ca2da1e80f9b07c5492a25fc2c",
+      "size_bytes": 305
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0014_stage08_peer_native_exit.json",
+      "sha256": "52a5363fe3855296f58936db0196beec8b94e7ed54828b967d3b4e189fb844c7",
+      "size_bytes": 335
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0015_stage08_peer_current_consumption.json",
+      "sha256": "57fea67c298cdee3844194d82969108797a09f87800fc27d8466e5a2e56b22f6",
+      "size_bytes": 433
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0016_stage08_peer_owner_consumption_ready.json",
+      "sha256": "a93974f8bff14b416f862013f23ccd29444608ef371525806a214a81ba50ef15",
+      "size_bytes": 1466
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0017_composition_pre_root.json",
+      "sha256": "77d166bc7754b05dad1fc37b23789a132e841df26932854540348a1da01d6675",
+      "size_bytes": 14953
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0018_composition_actual.json",
+      "sha256": "cc72b95797a0e562078e7b319bb55f152ab84bdf9a1d62aa71353d03e94f62e1",
+      "size_bytes": 266502
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0019_stage08_peer_revoked_current_use.json",
+      "sha256": "23142c1ed307a55c49f19ef73f555a78d183fe10dcf2d0e59a3e25b9bbdc05f1",
+      "size_bytes": 14059
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/evidence/0020_stage08_peer_closed.json",
+      "sha256": "4ed7a9ac5c32b7841cbd63256d39f5b16044e5bd87e049bb02f1c278dd8ce6cd",
+      "size_bytes": 441
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/completion.json",
+      "sha256": "ff2ae084d5e0448fa21466afa112e0e5f3ab01bb60e7ee5aa47567623693cb30",
+      "size_bytes": 338
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/owner_intake_binding.json",
+      "sha256": "6f9455f08594c5747773aeb6ea7e50325fa5f9fad7689ef1b5c5664fcff593d9",
+      "size_bytes": 437
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/bootstrap.json",
+      "sha256": "e9cae0fd160c7b1a0d394787a89f849b4d4e64afe24872963edcace3660f8040",
+      "size_bytes": 2723
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_received_01.json",
+      "sha256": "7f8b1c842c0e6daf63a7edb6f379ab3937531bae473535a8d1d942d24a1cdc3e",
+      "size_bytes": 1801
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_received_02.json",
+      "sha256": "177dda62be9cf044ed3135daf65f81331678648377f3cb1b9f6385354f2eaf43",
+      "size_bytes": 1943
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_received_03.json",
+      "sha256": "c9becdd90fed3942ce01a7a5f22fcc2f64ee0072c8fb8f6089a658f3c57c2498",
+      "size_bytes": 1870
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_received_04.json",
+      "sha256": "2d7319d3b507e3eefaa07f8d3b97ebedb6d841f0fc892fb929db8f154debb045",
+      "size_bytes": 1801
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_received_05.json",
+      "sha256": "ef9f18fe632a40acebe57f8b98be0f9596b27eadc73d2de508a33c0a8ab985c6",
+      "size_bytes": 1943
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_received_06.json",
+      "sha256": "62e10a2c3f748833190500bb9e0082dff5862eda06aec400ca7c715857eb60a2",
+      "size_bytes": 1870
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_received_07.json",
+      "sha256": "54aba37e773bdd61d580ed942c563276044741012166241b5ca07972d9af29e2",
+      "size_bytes": 1943
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_received_08.json",
+      "sha256": "dc5d4c1c877daa19a42c81b7f9c08776c0e527ebafd6aa251979a0e3391c6767",
+      "size_bytes": 1796
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_sent_01.json",
+      "sha256": "29347eb5c6db88b3e89313cce8ed83f96f229c555d36ed95352596447c752f0b",
+      "size_bytes": 3038
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_sent_02.json",
+      "sha256": "4ad2a7a27eb7089b37f9e5541e1af48251b5e849d5ae11e95e2584667ca6e976",
+      "size_bytes": 1916
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_sent_03.json",
+      "sha256": "f730e7add401d7ec1c48f5335b0465eacbd1df0575150fe24da0dc054e40a7c8",
+      "size_bytes": 3641
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_sent_04.json",
+      "sha256": "8f10aff51c7e57446143d3f2ea01d5727b681a40f29a5aa8782da4d647d11021",
+      "size_bytes": 3118
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_sent_05.json",
+      "sha256": "9b5db0b2e2d292ccbe0173df975c6f5977a09734efa1a91f7619828741a51d7c",
+      "size_bytes": 1916
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_sent_06.json",
+      "sha256": "fb9975c1c489adfe4d3b0a557841bc1f18916c5d1766725fd3987c2b88d685f0",
+      "size_bytes": 3721
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_sent_07.json",
+      "sha256": "038ebe7079be8a5c62fff6fd1ff3d045285550e9828a6d28258466eba0045398",
+      "size_bytes": 1915
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/channel/wire_sent_08.json",
+      "sha256": "593455cd1031072672c38c5dd2c27cbf787d3da1911c4008c8ce83d5ec12f732",
+      "size_bytes": 1209
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/completion.json",
+      "sha256": "ffa6768c146b86842572d5ee1eba53b3b44a1ef0f4ecd9e56eb4e40274d61402",
+      "size_bytes": 5344
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/publisher_budget.json",
+      "sha256": "3f5d1e0d077eaba040b969959d51196cb5c40b8976bcdfd97bf762b0ddc0e020",
+      "size_bytes": 3945
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/releases/0a5fc971a78c8886005221e740a4afe54f8350e073dd5f8cc3d6471559c25b15.json",
+      "sha256": "50ae010190eba3519de502908a8e14cf8288a2e34426af87e92e25dc8bba22ee",
+      "size_bytes": 22289
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/releases/7a147e89ee079d9465c2e981fd2daba1f817fbb2fd5cb8b74714b2d862fced92.json",
+      "sha256": "943aeceedfc85b1008b293b59cc0d73d4f971065216c73807c1097fadec867d9",
+      "size_bytes": 21054
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/revision_1/body.json",
+      "sha256": "273ab52ba1b50474505bf44258f84c4109fe8eedf225b14b500fa47a21e6fafe",
+      "size_bytes": 1276
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/revision_1/manifest.json",
+      "sha256": "ee7a44d19ee1e69103080ded70fb98dc2080d3483b90a6a7cfde87ca7d40515b",
+      "size_bytes": 542
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/revision_1/native_work.json",
+      "sha256": "a8f6e16c9348f85076421968347566c7575fa15a41d2e55f86c0f5bf829a4c41",
+      "size_bytes": 108464
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/revision_1/pointer.json",
+      "sha256": "b1e6fe59354ee40167e9abcda961df8be05da4a76e50cee6c6491795cd95e0f5",
+      "size_bytes": 3011
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/revision_1/publication_review.json",
+      "sha256": "f94ee18b1cadc92507dd24ee273a11c7106e1eef21f7332dca2d1cf6b0e2848f",
+      "size_bytes": 15577
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/revision_1/source_review.json",
+      "sha256": "ed1ca30e1a269bbadc71ff8261b3c34a222acafeb8297d6bc21c0f01a421e650",
+      "size_bytes": 13861
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/revision_2/body.json",
+      "sha256": "a1592e5a47538206f5c3c9a0db2a7af82f7de3b83b99e0ef19e067d2f3339b46",
+      "size_bytes": 1356
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/revision_2/manifest.json",
+      "sha256": "2cf00f5ec0913cb8bb897020efea7c5807f7c998cbc9dc2981541db8b132f95e",
+      "size_bytes": 542
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/revision_2/native_work.json",
+      "sha256": "ee186055d4aa22bf5f54c3815464d1ad312fdf74e6a08a508767c1fd30ff1f66",
+      "size_bytes": 108464
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/revision_2/pointer.json",
+      "sha256": "fea0dafac1f860a177e762c4b412b9dcc38d49033a7bb434696698cf5adb71f5",
+      "size_bytes": 3091
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/revision_2/publication_review.json",
+      "sha256": "5a3e0996b805acb08a8edc2127f26dfa3509ed517421ac4533065bc774733c30",
+      "size_bytes": 15657
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/revision_2/source_review.json",
+      "sha256": "4a737185ad74255ed7e4babd491f0f4798375cc0d42a82845ae3ed1092381318",
+      "size_bytes": 13861
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/scenario.json",
+      "sha256": "ace85e0a19a636e6743e979b4dba01643c6ff4d42304a580e679f0c6c2559b85",
+      "size_bytes": 321
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/producer/status_state.json",
+      "sha256": "d49a92ebdaff35555d2d6ba23700a427063d6f5d4adf7d748fabdd2903665e79",
+      "size_bytes": 793
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/address_index/work/g5pointer_cb35133a93bffaf32cdb969e479261d8956f6cd970ed5692c8e8b53c297b92ba.json",
+      "sha256": "34e1f1a0606b03b8f566da5893ce30c32d787ddc93c9517475b7f1eaf9ef4d9b",
+      "size_bytes": 5169
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/address_index/work/g5pointer_f7d998eb0536925c473ded2e70c2cf1847d6f97d56eb88fc35d530404fa001c8.json",
+      "sha256": "516d82b405ed1b76fbdcc9234dca7a4ba93849b18596346a5b7ccb3318fe6d5e",
+      "size_bytes": 5260
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/baseline/native_work.json",
+      "sha256": "f9fff0f368852d0f560df1848eeac2c949760e16e527c9ac7fa969ae9e77bf57",
+      "size_bytes": 107284
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/budgets/task:stage06:restart.json",
+      "sha256": "4b63f022affa33045aceb4890acf91c97a84af908419054fda4f5447fa854c6d",
+      "size_bytes": 176
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/budgets/task:stage06:revision1.json",
+      "sha256": "b89ea798c328a656323f6c8543ca856b784de3edc612b5d0742ba188f3c3ada4",
+      "size_bytes": 335
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/budgets/task:stage06:revision2.json",
+      "sha256": "d91b0d11a6f4064126dab5844633df81f71a7a05c6698609c6343676347e1d8d",
+      "size_bytes": 412
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_received_01.json",
+      "sha256": "29347eb5c6db88b3e89313cce8ed83f96f229c555d36ed95352596447c752f0b",
+      "size_bytes": 3038
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_received_02.json",
+      "sha256": "4ad2a7a27eb7089b37f9e5541e1af48251b5e849d5ae11e95e2584667ca6e976",
+      "size_bytes": 1916
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_received_03.json",
+      "sha256": "f730e7add401d7ec1c48f5335b0465eacbd1df0575150fe24da0dc054e40a7c8",
+      "size_bytes": 3641
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_received_04.json",
+      "sha256": "8f10aff51c7e57446143d3f2ea01d5727b681a40f29a5aa8782da4d647d11021",
+      "size_bytes": 3118
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_received_05.json",
+      "sha256": "9b5db0b2e2d292ccbe0173df975c6f5977a09734efa1a91f7619828741a51d7c",
+      "size_bytes": 1916
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_received_06.json",
+      "sha256": "fb9975c1c489adfe4d3b0a557841bc1f18916c5d1766725fd3987c2b88d685f0",
+      "size_bytes": 3721
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_received_07.json",
+      "sha256": "038ebe7079be8a5c62fff6fd1ff3d045285550e9828a6d28258466eba0045398",
+      "size_bytes": 1915
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_received_08.json",
+      "sha256": "593455cd1031072672c38c5dd2c27cbf787d3da1911c4008c8ce83d5ec12f732",
+      "size_bytes": 1209
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_sent_01.json",
+      "sha256": "7f8b1c842c0e6daf63a7edb6f379ab3937531bae473535a8d1d942d24a1cdc3e",
+      "size_bytes": 1801
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_sent_02.json",
+      "sha256": "177dda62be9cf044ed3135daf65f81331678648377f3cb1b9f6385354f2eaf43",
+      "size_bytes": 1943
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_sent_03.json",
+      "sha256": "c9becdd90fed3942ce01a7a5f22fcc2f64ee0072c8fb8f6089a658f3c57c2498",
+      "size_bytes": 1870
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_sent_04.json",
+      "sha256": "2d7319d3b507e3eefaa07f8d3b97ebedb6d841f0fc892fb929db8f154debb045",
+      "size_bytes": 1801
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_sent_05.json",
+      "sha256": "ef9f18fe632a40acebe57f8b98be0f9596b27eadc73d2de508a33c0a8ab985c6",
+      "size_bytes": 1943
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_sent_06.json",
+      "sha256": "62e10a2c3f748833190500bb9e0082dff5862eda06aec400ca7c715857eb60a2",
+      "size_bytes": 1870
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_sent_07.json",
+      "sha256": "54aba37e773bdd61d580ed942c563276044741012166241b5ca07972d9af29e2",
+      "size_bytes": 1943
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/channel/wire_sent_08.json",
+      "sha256": "dc5d4c1c877daa19a42c81b7f9c08776c0e527ebafd6aa251979a0e3391c6767",
+      "size_bytes": 1796
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/controls/stage08_revoked_current_use.json",
+      "sha256": "d89d5feead422c2aa712a5b15f324613b91cda2661ea0c1917934adca3852312",
+      "size_bytes": 13808
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/current_source_revisions.json",
+      "sha256": "7c96b16f867ebf25ab195c99737a02b9184384b05b51e125f64642f0de0f3d5b",
+      "size_bytes": 260
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/history/work/work_results_4f6805b7e3b199f304151870e493c6dfd64c6629d813af87389da8d637865da4.json",
+      "sha256": "cb3f3b66259e4570095bd57017c7d9534fb082a6f46823c46e8d2d9f2614a489",
+      "size_bytes": 204177
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/history/work/work_results_841d6f4f78fd8b3a5be01892dc0ea1538504248bf00f47f04245e1b937b2fce1.json",
+      "sha256": "ab399139dc77b13676f38733774aae29e4df1f3fbf1acdde311107e39cb2cebb",
+      "size_bytes": 203987
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/import_state.json",
+      "sha256": "fe60667015279a5335962e5084008ab17328fb97c8fa6edefef74f340c5aea40",
+      "size_bytes": 1737
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/pointer_1.json",
+      "sha256": "9f6b0e02bd6c5b1a8a75721c2a59c1ab9f4cf79a8de7c05c0a21ef3263f6bdb9",
+      "size_bytes": 23879
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/pointer_2.json",
+      "sha256": "2f912b7667749e004b7e291a96feba9929e4bed45003831ea8189e93f7643561",
+      "size_bytes": 24039
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/requests/0a5fc971a78c8886005221e740a4afe54f8350e073dd5f8cc3d6471559c25b15.json",
+      "sha256": "e27f78139fd17f6fcb8254379e5df8551725b6e6abf3400beb656bd4a49b7c79",
+      "size_bytes": 15092
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/requests/4203913f1ff378b20c76519032fba188a0d072b860c0187b5577be313a056bfe.json",
+      "sha256": "af050c0cd596d9b9475ff8c0bfcee5f0bb896afb8bb9d58000aa50faa3eed3c1",
+      "size_bytes": 14954
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/requests/5779fdeb59b375388682924e09774e346917bd2002b1d802bc6af44eb6ac0ab6.json",
+      "sha256": "17cd552c1d26d51fd97432daaae58565bc66c37ec37b8bf22efdcc0103aa1432",
+      "size_bytes": 14954
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/requests/7a147e89ee079d9465c2e981fd2daba1f817fbb2fd5cb8b74714b2d862fced92.json",
+      "sha256": "9e3f5676614da801cac39265b3c11f0c8d190e326db1851ebed249f1c4674c22",
+      "size_bytes": 15092
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/requests/b81bd531362bd4027080ae91efd7351e3eab9657d9dfb997ecd133e88ef24b5e.json",
+      "sha256": "210495e174145ff2e2e34fb78e822a30bff34a01625c438d6b9ec62f3fa8552d",
+      "size_bytes": 14944
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/requests/b996487223a0abe06604f29dae50fc203183c88817dee70f5ffc5d13bf8cc823.json",
+      "sha256": "8b01bd20bdfbf20dcfd30d4ad33bfc11ee3510e32421355d94e603a663300e8f",
+      "size_bytes": 15238
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/requests/d82805de1256d9b5724a82ee7096867d8c92001a5bc6372c958058cf073e052a.json",
+      "sha256": "6d4dfc53c14d922270a9eab348f67ab9d04a742b2de1eae866b217bd9426974c",
+      "size_bytes": 15238
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/requests/de508259fb7849b6bb51fa1520154726615af26ca379c154f0fd45763cbe4a9f.json",
+      "sha256": "0a0320c7be1773a5a46726900b669cd849de7dff9160a03b7d70342236bd4fb4",
+      "size_bytes": 15238
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/revision_1/accepted.json",
+      "sha256": "791489ac20867cd186216c9a0224a669bf5a1229c9256b96db6a293960b91786",
+      "size_bytes": 137980
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/revision_1/import.json",
+      "sha256": "f381e823564fbb28fdc75fa70d22335d4c372ba6fcab1479f10acd08563cc427",
+      "size_bytes": 25224
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/revision_1/native_work.json",
+      "sha256": "e1076f3618e2a98df274caf0a71e026420385fd5b4403a8017014e8fb06363df",
+      "size_bytes": 111809
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/revision_2/accepted.json",
+      "sha256": "2de9d1c6dafde0d22caa4d99e1c4d364af60e371d75775a09f3fd277e9cffcf1",
+      "size_bytes": 138140
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/revision_2/import.json",
+      "sha256": "ec82e0555c64f9c4a2675d3b346623521b2aae06448a5b497e4fc85c9b6e65ee",
+      "size_bytes": 25384
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/revision_2/native_work.json",
+      "sha256": "10bc0f9aed24aecef630cabca87d726f81edba87cd7ed4d64bdaf6691e3eab27",
+      "size_bytes": 111809
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/scenario.json",
+      "sha256": "44f43704cefcda47b1ee23a5c3006676b838a201c16a1e31b28bb2f543bfed5e",
+      "size_bytes": 36
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/peer/recipient/terminal_observation.json",
+      "sha256": "180f6bc9b18ebc5510c1ac1da5a835dbf9d87fb86d170ec73a38785c3578883a",
+      "size_bytes": 4422
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/PEER_01/result.json",
+      "sha256": "965ef61a64fffaec2e6c42e8b3c8b01f51c6aee9355d513c0a00d6526daca056",
+      "size_bytes": 20149
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/bootstrap_completion.json",
+      "sha256": "783b3f6197c66bec79efee8bdb59492eb70e9b54cba85adb4136b1e6c28efe20",
+      "size_bytes": 765
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0001_worker_route_open.json",
+      "sha256": "a56c1bc87fbcff90f1e2899f56ff8538ed60c945c80c1e3e14de67da146edec5",
+      "size_bytes": 1233
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0002_missing_need.json",
+      "sha256": "b7e26585db3e3bd3ab17077a7dea16f757d3d235e75432993c74687c5586ab82",
+      "size_bytes": 312067
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0003_worker_launch_prepared.json",
+      "sha256": "1447d798bbf6cf1dd7457978cf8aa7c90dd606adb489a7be3f4270aa1468a8dd",
+      "size_bytes": 325
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0004_admission_actual.json",
+      "sha256": "5c0034521b2576e6fd7f5e7378109186b4d4141bd5d2b9554aa0be667c6c1f19",
+      "size_bytes": 79912
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0005_worker_launch_prepared.json",
+      "sha256": "95ad41518799d5d6f945f6a93a50357a0c8b99ca494537d73205773991861ada",
+      "size_bytes": 325
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0006_continuation_actual.json",
+      "sha256": "cce65cde2a291e17522357772a5946fe25fdb2b5e7e0ef50624472bb8542b7c9",
+      "size_bytes": 491259
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0007_worker_observation_complete.json",
+      "sha256": "f0df24a82f4761b796cea3b22c43f9965be306da9f71f0984a74bc7e4cec4a90",
+      "size_bytes": 2722
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/evidence/0008_worker_route_closed.json",
+      "sha256": "05ec4244bf915b5b464710f202acee8f3e0bd65785d68e1c79c46655cc6ffcd8",
+      "size_bytes": 792
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/result.json",
+      "sha256": "6d21c9a6d0a4ef971da0bcc56be11643f8a63f83df16582b695e049614c6c96d",
+      "size_bytes": 2870
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_launch.json",
+      "sha256": "174cd892e01a03c7127ae3958061bbb3ed9189ec7fa62837d07ecef3c7060005",
+      "size_bytes": 688
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/0ae0e957728733a9006fc3397890c8ce89e5cb6c24f0e6114fc5ae0820573c3c_actual_result.json",
+      "sha256": "76785ced46ccca15b807c25ab849749666fcf471917459f366baa25c78978023",
+      "size_bytes": 3990
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/0ae0e957728733a9006fc3397890c8ce89e5cb6c24f0e6114fc5ae0820573c3c_closed.json",
+      "sha256": "e58f4a8c6487d1a4720482892d8e774d6b93d8522e8e86d92e50df800953b206",
+      "size_bytes": 45597
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/0ae0e957728733a9006fc3397890c8ce89e5cb6c24f0e6114fc5ae0820573c3c_intent.json",
+      "sha256": "540c3c17d1b71e70792868eabb5d79308611594085a30649f86eabed321d0c47",
+      "size_bytes": 1136
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/0ae0e957728733a9006fc3397890c8ce89e5cb6c24f0e6114fc5ae0820573c3c_started.json",
+      "sha256": "5a3f18fb39e09e99006cac8e1d0d843d672552f0d9a508bbcde5a5ecacd6130d",
+      "size_bytes": 14333
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/7ab26f952867e4b750d8fd304a685eeaa8689174c20648217a319544b64667da_actual_result.json",
+      "sha256": "8a596e3cfe114d1608aa5a9e5eb32c68db6f35a4b90df211f874fa3332f83ea3",
+      "size_bytes": 1145
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/7ab26f952867e4b750d8fd304a685eeaa8689174c20648217a319544b64667da_closed.json",
+      "sha256": "b469d437d1e1083a8e51af47b37104832bdfcc563180267d830224516a3c31fa",
+      "size_bytes": 45597
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/7ab26f952867e4b750d8fd304a685eeaa8689174c20648217a319544b64667da_intent.json",
+      "sha256": "3bd05c2c4b5a0dece679cc33fe26efa0311d10f707cbb4b53ceb50a424451b70",
+      "size_bytes": 1136
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/U3_01/route/worker_records/7ab26f952867e4b750d8fd304a685eeaa8689174c20648217a319544b64667da_started.json",
+      "sha256": "c93382c81243a13d2700ce344308f15a90446ee4a10cc5db0452eab18476ad74",
+      "size_bytes": 14332
+    },
+    {
+      "path": "review/stage05_qualified_experience_passage/v10_actual_acceptance/original_actual/workspace/owner_documents/review/stage05/92737b6ba718/aged_current_check_65f14fea257f1d40d3d8608e421d8be7b420be241da98143e90e28af5a3745e9.json",
+      "sha256": "65f14fea257f1d40d3d8608e421d8be7b420be241da98143e90e28af5a3745e9",
+      "size_bytes": 177540
+    }
+  ],
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_return_selector_source_review.v01",
+  "selector_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/return_after_owner.py",
+    "sha256": "0d52d31659bc77b27c70c54c086a09c9a77d5513e222a7dd4ae5720a6edf1e4f",
+    "size_bytes": 21925
+  },
+  "source_inventory_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_inventory_11.json",
+    "sha256": "a5a794c94f09dda668b06ea5ca72ac739f42bd293baac50743ee980ee71d4d19",
+    "size_bytes": 562207
+  },
+  "status": "SOURCE_ACCEPTED_FOR_ISOLATED_RETURN_SELECTOR_CHECK"
+}

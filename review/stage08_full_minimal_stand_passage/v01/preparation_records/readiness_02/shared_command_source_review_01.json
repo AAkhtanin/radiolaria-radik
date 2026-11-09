@@ -1,0 +1,215 @@
+{
+  "author": "/root/stage08_route_author",
+  "control_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/check_commands.py",
+    "sha256": "8b40914aed974508c033be839a87eb36af01302e366c6e0fa1df8701057cd1a8",
+    "size_bytes": 14575
+  },
+  "control_scope": "Only exact stdlib commands and regular validators execute against synthetic handlers and in-memory shapes; application/regular parent sources are syntax inputs only.",
+  "findings": [
+    "All17 fixed-profile action names bind to the actual Stage08Session method with exact keyword parameters; both input modes call the same dispatch/parser/prerequisite/handler path.",
+    "The exam only supplies finite requests and separately verifies sequence. Ordinary input is bounded JSON lines; duplicate/unknown fields, foreign logical sources, repeated actions and absent prerequisites refuse before action.",
+    "Regular terminal inherits actual stdin and shares the admitted monitor. Idle input time stays under operation wall cap but outside per-command native spans. Early exit closes as ORDINARY_SESSION_CLOSED without completed_exam.",
+    "Fresh regular identity propagates through task intake/topics, peer, PURE worker binding, final material, normal operation, budget prefix, reservation, Root, workspace and quota. Original exam scope bytes and fixed exam branch remain unchanged.",
+    "Future regular admission requires actual acceptance of the exact profile, nonempty independent authors, explicit ready status, current bounded validity, immutable accepted-ledger prefix, fresh identity/scope/catalog, exact current review binding and explicit fresh SAVE consent. No such live authority is issued now.",
+    "The regular effect branch requires current eligible context on initialization and every current-result evaluation; native effect packet/Host/Firewall/quota/executor bodies remain unchanged.",
+    "A valid nested first-failure timestamp is retained; malformed raw input is not copied into public failure evidence."
+  ],
+  "handler_mapping": [
+    {
+      "action": "create-primary",
+      "line": 231,
+      "method": "create_primary",
+      "parameters": [
+        "sources"
+      ]
+    },
+    {
+      "action": "run-primary",
+      "line": 238,
+      "method": "run_primary",
+      "parameters": [
+        "task"
+      ]
+    },
+    {
+      "action": "qualify-experience",
+      "line": 251,
+      "method": "qualify_experience",
+      "parameters": [
+        "task"
+      ]
+    },
+    {
+      "action": "switch-topic",
+      "line": 256,
+      "method": "switch_topic",
+      "parameters": [
+        "sources"
+      ]
+    },
+    {
+      "action": "run-secondary",
+      "line": 262,
+      "method": "run_secondary",
+      "parameters": [
+        "task"
+      ]
+    },
+    {
+      "action": "return-primary",
+      "line": 266,
+      "method": "return_primary",
+      "parameters": [
+        "task"
+      ]
+    },
+    {
+      "action": "use-experience",
+      "line": 278,
+      "method": "use_experience",
+      "parameters": [
+        "task"
+      ]
+    },
+    {
+      "action": "change-source",
+      "line": 288,
+      "method": "change_source",
+      "parameters": [
+        "revision",
+        "source"
+      ]
+    },
+    {
+      "action": "continue-primary",
+      "line": 297,
+      "method": "continue_primary",
+      "parameters": [
+        "task"
+      ]
+    },
+    {
+      "action": "peer-current",
+      "line": 318,
+      "method": "peer_current",
+      "parameters": [
+        "source"
+      ]
+    },
+    {
+      "action": "archive-label",
+      "line": 332,
+      "method": "archive_label",
+      "parameters": [
+        "source"
+      ]
+    },
+    {
+      "action": "compose-final",
+      "line": 400,
+      "method": "compose_final",
+      "parameters": [
+        "task"
+      ]
+    },
+    {
+      "action": "save-once",
+      "line": 434,
+      "method": "save_once",
+      "parameters": [
+        "scope_sha256"
+      ]
+    },
+    {
+      "action": "peer-revoke",
+      "line": 461,
+      "method": "peer_revoke",
+      "parameters": [
+        "source"
+      ]
+    },
+    {
+      "action": "cancel-pending",
+      "line": 464,
+      "method": "cancel_pending",
+      "parameters": [
+        "sources"
+      ]
+    },
+    {
+      "action": "replay",
+      "line": 473,
+      "method": "replay",
+      "parameters": [
+        "evidence"
+      ]
+    },
+    {
+      "action": "exit",
+      "line": 481,
+      "method": "exit",
+      "parameters": []
+    }
+  ],
+  "limitations": [
+    "No regular/native/model operation is demonstrated by this SOURCE control.",
+    "Changed entry/config closure still needs pre-PlanAuth SOURCE preflight.",
+    "Future real regular acceptance/admission/command/scope/catalog records must be separately reviewed after owner actual; no code change should be needed."
+  ],
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.shared_command_source_review.v02",
+  "source_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/config/stage08_commands.py",
+      "sha256": "611aec4a2bf0a80030efd1d68758d088313c89a31f8cfe1f985394202f73be22",
+      "size_bytes": 4271
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/config/stage08_regular.py",
+      "sha256": "ab1557ea0252d567275c7effcf7c40f066f8c7a1980aa4a204519b5f9abd91ca",
+      "size_bytes": 10224
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage08_session.py",
+      "sha256": "98bd31bb0b5694f9c0b3e4194f7d052d759ef4f3537ee5349b12c1d32860ce16",
+      "size_bytes": 30403
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage08_entry.py",
+      "sha256": "4a23be7baac046d28a8939abba5be2a5868a7b8b0e44203020bbcf2bdd10606d",
+      "size_bytes": 12793
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/app/stage08_effect.py",
+      "sha256": "a58669f82d4ca7c34e83628d3cf23872295f71c601670896de7eb73fee2162d5",
+      "size_bytes": 19562
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/config/stage08_profile.py",
+      "sha256": "adf3a3ce08359072ee7aeeee53518da47514c5a4ce8d2f41418a8a9cbefca2c4",
+      "size_bytes": 20484
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/config/launch.py",
+      "sha256": "dc1f9ef986529825adbe7833609281386f92d8c8937863d0d65f3e1da281fef1",
+      "size_bytes": 15809
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/regular_terminal.py",
+      "sha256": "ab3f2e03b340c98d62b6554633acc15e1cbc106e777b47ffaf1c4d131770bac6",
+      "size_bytes": 13309
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/peer_bootstrap.py",
+      "sha256": "870bea5ebfc74b16010872480689534abe0b1477599fd02822dbd1b5df2461de",
+      "size_bytes": 8686
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/app/runtime.py",
+      "sha256": "a764a3f7352e43687f8c01132bae072f78bbf3e7a2a9ba7e96feb3073a000b8b",
+      "size_bytes": 47513
+    }
+  ],
+  "status": "EXACT_SHARED_PATH_SOURCE_ACCEPTED_PENDING_BOUNDED_CONTROL_AND_ENTRY_PREFLIGHT"
+}

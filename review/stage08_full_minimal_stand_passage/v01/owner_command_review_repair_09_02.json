@@ -1,0 +1,145 @@
+{
+  "AUTH_refresh_allowed": {
+    "before_owner_reservation": true,
+    "maximum_refresh_attempts": 2,
+    "maximum_refresh_seconds": 60,
+    "operation_clock_mode": "ELAPSED_ONLY",
+    "policy_ref": {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_policy_successor_09.json",
+      "sha256": "124b009128c0463165e5e48a607169b777b01d7cada5f79f32b1d1603a69dfab",
+      "size_bytes": 564
+    },
+    "shared_parent_child_allowance": true,
+    "within_existing_operation_deadline": false
+  },
+  "FULL_MINIMAL_STAND": false,
+  "accepted_native_regression_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_08/repair_acceptance_review_08.json",
+    "sha256": "ea0a7fb31cc24da83303f0b91f0682d77677ce3609fa6ab26a2c9989022fcaac",
+    "size_bytes": 21099
+  },
+  "admission_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_09_02.json",
+  "agent_owner_execution_authorized": false,
+  "auth_only_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_only_source_review_09_02.json",
+    "sha256": "832d5692a8ee23e02bf545a10f53d1c525a2db20534ef7353f25ac70076a1d29",
+    "size_bytes": 7556
+  },
+  "auth_source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_source_review_repair_09_02.json",
+    "sha256": "60cdff9d6424fd1b1240421e90a9980c93bc7e53f8e308c70bdf901c50e3c89e",
+    "size_bytes": 48790
+  },
+  "author": "/root",
+  "automatic_retry": false,
+  "binding_rule": "Canonical SHA256 of every admission field except command_review_ref; insertion of this exact review reference is the sole permitted subsequent admission mutation.",
+  "conditions": [
+    "No automatic overall wall/native/early-checkpoint/semantic-idle termination; None is explicit and is never replaced by a large arbitrary deadline.",
+    "Genuine issuer/token/source/result/pending-SAVE validity and finite model/peer/cleanup boundaries remain; exactly9model attempts,1E,1SAVE.",
+    "The explicit owner command alone may refresh an existing bound grant before scenario reservation. Both phases share one2-attempt/60-second ledger and original operation start; failure/UNKNOWN forbids retry.",
+    "Preparation performs no real AUTH HTTP, model/native Work/E/SAVE or owner operation.",
+    "Final exact admission must pass production parent load, genuine isolated OWNER prepare positive/canonical-ID negatives, offline preflight-to-child refresh transfer/failure, and readonly current AUTH bootstrap before command handoff.",
+    "Existing grant expiry is reported honestly; explicit owner pre-reservation refresh remains an owner-time action and is not claimed successful by offline controls."
+  ],
+  "control_state_at_source_review": "SOURCE23_AND_SCOPED_CONTROLS_ACCEPTED_FINAL_BOUND_OWNER_PREPARE_OFFLINE_AUTH_HANDOFF_AND_READONLY_BOOTSTRAP_PENDING",
+  "final_handoff_requires_independent_controls": true,
+  "limits": {
+    "cleanup_seconds": 30,
+    "clock_mode": "ELAPSED_ONLY",
+    "early_checkpoint_seconds": null,
+    "model_seconds": 600,
+    "native_seconds": null,
+    "operation_seconds": null,
+    "semantic_idle_seconds": null
+  },
+  "max_E": 1,
+  "max_model_attempts": 9,
+  "max_successful_SAVE": 1,
+  "owner_admission_binding_sha256": "84b00c77a0c8bbc34523d1ef8c2498d68b56940917d506092f8ef74601a9633b",
+  "owner_argv_prefix": [
+    "/Users/admin/Projects/RadiolariaRadik/.venv-plan/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py"
+  ],
+  "owner_operation_id": "5df7490b-228d-48b8-8dfd-d0be2bb6c978",
+  "owner_terminal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py",
+    "sha256": "5adf635f095f298349fe5ce5af330d84dbce9796eda7ddd01d1dac271b4e6b48",
+    "size_bytes": 55362
+  },
+  "predecessor_owner_terminal_attempts_executed": true,
+  "private_grant_usability_checked_at_review": false,
+  "profile_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_09_02.json",
+    "sha256": "a7a2b4410c0e5f19dafead4118193269abf930754d8af1388b2af9aa534284cb",
+    "size_bytes": 128965
+  },
+  "record_author": "/root/stage07_recovery_reviewer",
+  "refresh_consent": "124b009128c0463165e5e48a607169b777b01d7cada5f79f32b1d1603a69dfab",
+  "refresh_policy_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_policy_successor_09.json",
+    "sha256": "124b009128c0463165e5e48a607169b777b01d7cada5f79f32b1d1603a69dfab",
+    "size_bytes": 564
+  },
+  "regular_authority_issued": false,
+  "repair_control_review_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_09/elapsed_supervisor_actual_review_09.json",
+      "sha256": "a8d4fe1c28be80711cadef619b982ca02b97cbebc9d23fa86ee08dda295522bf",
+      "size_bytes": 4293
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_09/effect_clock_actual_review_09.json",
+      "sha256": "7d5fddb904847e823526587bc0425551941c89d7086d6f59f5596d7a820a8c95",
+      "size_bytes": 2960
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_09/refresh_elapsed_actual_review_09.json",
+      "sha256": "f2013819fc84d6ba73cdce21fdd3e5c9b645002fcdbfc02120c3a628a5d265db",
+      "size_bytes": 5885
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_09/auth_http_cancel_actual_review_09.json",
+      "sha256": "b688cd64e2ffe353350be61c700bbdc7ef26031b486637ace991e4fbb477f3a5",
+      "size_bytes": 10207
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_09/preflight_failure_record_actual_review_09.json",
+      "sha256": "d26b6aaff5d1c31a15885fdc4a7c005bafc45aaed75fda29ed7efb1ae2aea468",
+      "size_bytes": 4241
+    }
+  ],
+  "required_before_publishing_command": [
+    "Independent actual final OWNER prepare and exact parent/child/return argv readback.",
+    "Independent actual offline shared AUTH factory transfer and failed-preflight no-retry control.",
+    "Independent readonly live AUTH bootstrap/observation, without HTTP or an exam reservation.",
+    "Final aggregate readiness and preservation review of these exact immutable admission/source/consent bytes."
+  ],
+  "return_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_return_review_repair_09_02.json",
+    "sha256": "40f10202db87d247cc0a73ac68eb6538766861259521782b3c7a1a14d5b129a9",
+    "size_bytes": 57750
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "save_consent": "5dfaeb8c0c4a98025494e648edc13a13c543d24be131890420d64e331e8e19dd",
+  "save_scope_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/save_scope_successor_09.json",
+    "sha256": "5dfaeb8c0c4a98025494e648edc13a13c543d24be131890420d64e331e8e19dd",
+    "size_bytes": 684
+  },
+  "schema": "radik.stage08.owner_command_review.v02",
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_repair_09_02.json",
+    "sha256": "a039149da23ef275ac3f1761875085a88593bce3ca7aa1dc6ad889e7a13d8036",
+    "size_bytes": 105758
+  },
+  "source_route_actual_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_09/source_route_actual_review_09.json",
+    "sha256": "da018612df6b59aa0cdeeedf6ae913ec158e14c0e0f692b9a6453430c3e440b6",
+    "size_bytes": 4012
+  },
+  "status": "STAGE08_OWNER_COMMAND_SOURCE_READY",
+  "successor_owner_actual_executed_at_review": false
+}

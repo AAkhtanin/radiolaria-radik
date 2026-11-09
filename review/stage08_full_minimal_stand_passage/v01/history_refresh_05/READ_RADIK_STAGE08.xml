@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<radik_stage08_source_reader schema="radik.stage08.source_reader.v01" status="SOURCE_READY_FOR_EXPLICIT_BOUNDED_REFRESH_OWNER_ACTUAL">
+  <owner_ready>true</owner_ready>
+  <owner_actual_accepted>false</owner_actual_accepted>
+  <FULL_MINIMAL_STAND>false</FULL_MINIMAL_STAND>
+  <new_owner_operation_id>440f097f-234b-4a0d-bbb4-81a17a693a2d</new_owner_operation_id>
+  <new_owner_operation_executed>false</new_owner_operation_executed>
+  <independent_reviewer>/root/stage07_recovery_reviewer</independent_reviewer>
+  <reference_commit>800f38c3407b3f4ec93dc943c977ffeecb614881</reference_commit>
+  <current_grant_observation_scope>Real no-refresh inspection;1714 seconds remaining at observed_at1792786154. Parent rechecks before reservation.</current_grant_observation_scope>
+  <refresh_scope>Explicit exact consent; two attempts;60 cumulative seconds including closing debits; no retry; within original7800 seconds.</refresh_scope>
+  <engineering_used_seconds>553.383417959</engineering_used_seconds>
+  <engineering_remaining_seconds>346.616582041</engineering_remaining_seconds>
+  <packaging_accounting>Separate; delivery readback is outside the immutable archive.</packaging_accounting>
+  <preservation>Accepted Stage04-07;59 console rows;16 legacy rows;10 UNKNOWN; old CLOSED quota; both consumed Stage08 failures retained.</preservation>
+  <source_review_ref path="review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_refresh_05_01.json" sha256="56020650cd22fde37cd5b249428b37ad9fd67490214530756b575d5c3130df1c" size_bytes="100894" />
+  <source_inventory_ref path="review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_inventory_17.json" sha256="aa62556d171e4f4a547181de1ef27fcbf84e4355b179e013bf5427b328d3746a" size_bytes="563835" />
+  <owner_admission_ref path="review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_05.json" sha256="733a433fa67e60490b71534a94b8d4c6b4222ab7571caff33ce5ba951ab1fd20" size_bytes="14067" />
+  <command_review_ref path="review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_command_review_refresh_05.json" sha256="08e8e5dcd3896996424d00ed879710703ecc56a461d6bb833899f2635282f2c2" size_bytes="7272" />
+  <final_owner_readiness_review_ref path="review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_owner_readiness_review_05.json" sha256="2c9d1ab77ffe27c7164f0709c917b674a30314ce6ce9f81874ff94aa8a12db00" size_bytes="5818" />
+  <preservation_ref path="review/stage08_full_minimal_stand_passage/v01/refresh_05/preservation_after.json" sha256="7d87e09bd85234e78468b0b89e033d9bf405d05e2107590049543f435e386d47" size_bytes="2259" />
+  <control id="REFRESH_05" review="review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_control_actual_review_05.json" sha256="c6c1db61535ca612e86e6ec3c27f75c6592928dba49832e41b77b1d1d860e9a7" elapsed_seconds="0.509431666" />
+  <control id="LIVE_PREFLIGHT_05" review="review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/live_preflight_actual_review_05.json" sha256="603938b4dae9ee134d82a76d3798da30c0bd16e74afd1ddb2cb9b5e5e1e04f7b" elapsed_seconds="0.754131208" />
+  <control id="OWNER_PREPARE_05" review="review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_prepare_actual_review_05.json" sha256="3ff2f127a7340353e5852cf5e4f575556aea0a0bf80fbd7ef6f025fa21213fff" elapsed_seconds="8.653986875" />
+  <owner_command path="OWNER_COMMAND_05.txt" sha256="9f6fe22dd547b5cc7015913ce8c68e85168681bdcee124f7bb848e6e8ba15d33" />
+</radik_stage08_source_reader>

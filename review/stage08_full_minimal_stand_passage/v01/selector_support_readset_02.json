@@ -1,0 +1,77 @@
+{
+  "application_native_execution": false,
+  "current_task_is_not_fixture_support": true,
+  "edges": [
+    {
+      "from_path": "state/normal_rounds/1424d02ea61d4d1bbdbba57d1e051492.json.closed",
+      "original_ref": {
+        "path": "state/normal_rounds/1424d02ea61d4d1bbdbba57d1e051492.json",
+        "sha256": "427e6118e3b9508ddc1fa659cd149b430f419617f6a93ca4f68f1698748c7db9"
+      }
+    },
+    {
+      "from_path": "state/normal_rounds/1424d02ea61d4d1bbdbba57d1e051492.json",
+      "original_ref": {
+        "path": "state/normal_operations/9956fc42fb8e4198a7f8d8984ceddf90.json",
+        "sha256": "523d97c0acbd2406ddfd6a563ccb532107e15fa6e5aa3634f799682425d34d66"
+      }
+    },
+    {
+      "from_path": "state/normal_operations/9956fc42fb8e4198a7f8d8984ceddf90.json.closed",
+      "original_ref": {
+        "path": "state/normal_operations/9956fc42fb8e4198a7f8d8984ceddf90.json",
+        "sha256": "523d97c0acbd2406ddfd6a563ccb532107e15fa6e5aa3634f799682425d34d66"
+      }
+    }
+  ],
+  "live_state_restored": false,
+  "preserved_current_task_ref": {
+    "path": "workspace/owner_documents/state/dynamic_tasks.json",
+    "sha256": "128a724ba379c5a97297a859b495ce5179a9db2c11e01a62040d10579a54b9b0",
+    "size_bytes": 78191
+  },
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_selector_support_readset.v01",
+  "seed_refs": [
+    {
+      "path": "state/normal_operations/9956fc42fb8e4198a7f8d8984ceddf90.json.closed",
+      "sha256": "fe7308682f79834ee17d8cbad3128c6ca3420cd6fc0c644225eeb342f51f6100",
+      "size_bytes": 435
+    },
+    {
+      "path": "state/normal_rounds/1424d02ea61d4d1bbdbba57d1e051492.json",
+      "sha256": "427e6118e3b9508ddc1fa659cd149b430f419617f6a93ca4f68f1698748c7db9",
+      "size_bytes": 1207
+    },
+    {
+      "path": "state/normal_rounds/1424d02ea61d4d1bbdbba57d1e051492.json.closed",
+      "sha256": "65e88a9fd2a53d35bb229a75dd4b90eea678b17e65cd5f35edf896ceaec55dc7",
+      "size_bytes": 340
+    }
+  ],
+  "source_documents_not_recursed": true,
+  "source_refs": [
+    {
+      "path": "state/normal_operations/9956fc42fb8e4198a7f8d8984ceddf90.json",
+      "sha256": "523d97c0acbd2406ddfd6a563ccb532107e15fa6e5aa3634f799682425d34d66",
+      "size_bytes": 1365
+    },
+    {
+      "path": "state/normal_operations/9956fc42fb8e4198a7f8d8984ceddf90.json.closed",
+      "sha256": "fe7308682f79834ee17d8cbad3128c6ca3420cd6fc0c644225eeb342f51f6100",
+      "size_bytes": 435
+    },
+    {
+      "path": "state/normal_rounds/1424d02ea61d4d1bbdbba57d1e051492.json",
+      "sha256": "427e6118e3b9508ddc1fa659cd149b430f419617f6a93ca4f68f1698748c7db9",
+      "size_bytes": 1207
+    },
+    {
+      "path": "state/normal_rounds/1424d02ea61d4d1bbdbba57d1e051492.json.closed",
+      "sha256": "65e88a9fd2a53d35bb229a75dd4b90eea678b17e65cd5f35edf896ceaec55dc7",
+      "size_bytes": 340
+    }
+  ],
+  "status": "EXACT_FINITE_HISTORICAL_ACTUAL_SUPPORT"
+}

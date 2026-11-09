@@ -1,0 +1,118 @@
+{
+  "AUTH_refresh_allowed": {
+    "before_owner_reservation": true,
+    "maximum_refresh_attempts": 2,
+    "maximum_refresh_seconds": 60,
+    "operation_clock_mode": "ELAPSED_ONLY",
+    "policy_ref": {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_policy_successor_19.json",
+      "sha256": "6422aeef7212820f5cca6039d33ce067c9b8c6db85a27344c7c628f889930025",
+      "size_bytes": 564
+    },
+    "shared_parent_child_allowance": true,
+    "within_existing_operation_deadline": false
+  },
+  "Stage08_actual_accepted": false,
+  "ack_consent": "40f497c063756274d20e77a7b3ebb89818d319523fc9fbf7af9b9c7c9f29337b",
+  "ack_mode": "EXPLICIT_SELECTED_UNKNOWN_V02",
+  "ack_proposal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/console_ACK_proposal_19.json",
+    "sha256": "40f497c063756274d20e77a7b3ebb89818d319523fc9fbf7af9b9c7c9f29337b",
+    "size_bytes": 233302
+  },
+  "ack_receipt_ref": null,
+  "ack_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/console_ACK_review_19.json",
+    "sha256": "15feb44e473ba6c293aeca80df7e762723ea56fc24b133812d9f3f8520a1df9e",
+    "size_bytes": 615
+  },
+  "ack_selected_attempt_id": "radik-call:852cd7bd9a424623b01fff9f8bf8ff72",
+  "admission_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_19.json",
+  "auth_source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_source_review_step2a_46.json",
+    "sha256": "2fa4a4ab92d9701150b8ac29a43aa22607de511c771eaaa257ef840c2107ae9c",
+    "size_bytes": 51511
+  },
+  "author": "/root",
+  "automatic_retry": false,
+  "baseline_task_state_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/actual18_before/workspace/owner_documents/state/dynamic_tasks.json",
+    "sha256": "2c0ee0f554f7bcc359626c8334d8de275523d93b2d271250066038a1f6873a9d",
+    "size_bytes": 116461
+  },
+  "baseline_unknown_count": 8,
+  "conditions": [
+    "Exact bound AUTH-only --recover-auth must include this admission path and final byte hash, then owner entry through && only after eligible=true and fresh pre-reservation checks. Isolated evidence does not establish current real grant eligibility.",
+    "Only the owner later applies selected852c local occupancy acknowledgement and starts one new operation19; all old ACKs remain unchanged, server outcome and usage remain UNKNOWN.",
+    "Source45 populated route/negative/closure/RETURN evidence is separately accepted. Exact installed Source46 current=True ACK, final launcher and protected-state readback remain mandatory before handing off this command. This source card alone is not launch readiness.",
+    "Nine role attempts, one E, one no-overwrite SAVE, shared cumulative refresh2/60, external model wait600 and cleanup30 remain unchanged. Local work remains ELAPSED_ONLY; current authority, request/body/source/round/TaskStore/Work checks stay fresh."
+  ],
+  "current_real_AUTH_eligibility_observed": false,
+  "draft_admission_actual_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/reviewer_recovery/metadata_admission_actual_review_46_01.json",
+    "sha256": "df0cea0abf5f8074630b897b2a56364416310d394c379c756c48059664cf5ecd",
+    "size_bytes": 3504
+  },
+  "engineering_AUTH_execution_authorized": false,
+  "limits": {
+    "cleanup_seconds": 30,
+    "clock_mode": "ELAPSED_ONLY",
+    "early_checkpoint_seconds": null,
+    "model_seconds": 600,
+    "native_seconds": null,
+    "operation_seconds": null,
+    "semantic_idle_seconds": null
+  },
+  "max_E": 1,
+  "max_model_attempts": 9,
+  "max_successful_SAVE": 1,
+  "owner_admission_binding_sha256": "49a299d582d8044a748a01bf367804e6e816a07e34dbbaa7dd4f8c5ca786ec5d",
+  "owner_command_ready": false,
+  "owner_operation_id": "d5456df7-4569-4496-8d77-8b5a8d5bdccc",
+  "predecessor_normal_closed_ref": {
+    "path": "state/normal_operations/4ad107e2b67c4078a05ea926ad9beb71.json.closed",
+    "sha256": "f233b685dff35cc655288a6df24c6d18344eb333a06e5da6c0a219f082326322",
+    "size_bytes": 487
+  },
+  "production_admission_issued": false,
+  "profile_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_19.json",
+    "sha256": "652c56500862feaac0ff118f9ba102942f5c91dc6edfd5444413e48e276d66cc",
+    "size_bytes": 129653
+  },
+  "record_author": "/root/step2a_recovery_reviewer",
+  "refresh_consent": "6422aeef7212820f5cca6039d33ce067c9b8c6db85a27344c7c628f889930025",
+  "refresh_policy_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_policy_successor_19.json",
+    "sha256": "6422aeef7212820f5cca6039d33ce067c9b8c6db85a27344c7c628f889930025",
+    "size_bytes": 564
+  },
+  "requires_genuine_exact_admission_control_and_post_install_readback": true,
+  "return_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_return_review_successor_19.json",
+    "sha256": "ecbf035f1353d3b69c26161ed92c6cbbf73366d26a96860bf870e94c38361ad3",
+    "size_bytes": 61916
+  },
+  "review_scope": "SOURCE_ONLY",
+  "reviewer": "/root/step2a_recovery_reviewer",
+  "save_consent": "afb6491f96ce32d7e9cb9b571b32722d424a2a2a50c62dd8dcfecc39f9196f1e",
+  "save_scope_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/save_scope_successor_19.json",
+    "sha256": "afb6491f96ce32d7e9cb9b571b32722d424a2a2a50c62dd8dcfecc39f9196f1e",
+    "size_bytes": 684
+  },
+  "schema": "radik.stage08.owner_command_review.v02",
+  "source_generation": 46,
+  "source_preparation_executes_owner": false,
+  "source_proposal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/provisional_source_46/source_proposal_46.json",
+    "sha256": "acad3d88159f20803ad08543ef096e3855cbbbcc3f763fef6a767d21d19deb5b",
+    "size_bytes": 79520
+  },
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_step2a_46.json",
+    "sha256": "378948d21fa1738cfdf752b1c42532a0cdd9aa3438621b12b47365fcf0ce6a44",
+    "size_bytes": 101574
+  },
+  "status": "STAGE08_OWNER_COMMAND_SOURCE_READY"
+}

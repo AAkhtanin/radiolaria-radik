@@ -1,0 +1,30 @@
+{
+  "AUTH_model_Work_E_SAVE_calls": 0,
+  "author": "/root",
+  "charged_seconds": 4.00872475,
+  "check_id": "SOURCE_05",
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_05/execution.json",
+    "sha256": "11b6d3ef737702d4884e649dd52a30782dd309bba7651d3d80bde9e1e35cfbc2",
+    "size_bytes": 1177
+  },
+  "finding": "The unchanged historical typed-continuation validator reads the flat actual_evidence_pins map after source resolution. SOURCE_05 refused an undeclared exact public historical input before AUTH. Failure and complete process closure are preserved; no source, history or validator changes are required.",
+  "measured_seconds": 3.90872475,
+  "owner_actual": false,
+  "raw_stream_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_05/stdout.raw",
+      "sha256": "4f90cf3b9bedefe3669ba6f114fa13a978839eff96199fcb4af6c5e3b4528fdf",
+      "size_bytes": 2458
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_05/stderr.raw",
+      "sha256": "bf7e8c08c18ec129630fdc9aaa8abf9af29b2c9590c0b7fe5124378d17d467b9",
+      "size_bytes": 4220
+    }
+  ],
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_check_review.v01",
+  "status": "FAILED_TYPED_ACTUAL_EVIDENCE_READSET_CLOSED_AND_ACCOUNTED"
+}

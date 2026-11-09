@@ -1,0 +1,187 @@
+--- Source13/config/stage08_profile.py
++++ Source13_successor21/config/stage08_profile.py
+@@ -19,8 +19,10 @@
+ REAL_PROJECT = Path('/Users/admin/Projects/RadiolariaRadik')
+ CANDIDATE = 'review/stage08_full_minimal_stand_passage/candidate_checkout'
+ PASSAGE = CANDIDATE + '/review/stage08_full_minimal_stand_passage/v01'
+-MANIFEST = PASSAGE + '/profile_manifest_successor_20.json'
++MANIFEST = PASSAGE + '/profile_manifest_successor_21.json'
+ HISTORICAL_MANIFESTS = {
++    PASSAGE + '/profile_manifest_successor_20.json':
++        'fdeecb1680084f8ebc054f2aec66de190a3f60e6990730a722d83d970fb6aab4',
+     PASSAGE + '/profile_manifest_successor_19.json':
+         '652c56500862feaac0ff118f9ba102942f5c91dc6edfd5444413e48e276d66cc',
+     PASSAGE + '/profile_manifest_successor_18.json':
+@@ -38,16 +40,17 @@
+     PASSAGE + '/profile_manifest_successor_05.json':
+         '9c1f6213c27fd30ba0c34a04e2e1084386c2987d67040d1e75c5b97e910f2f7f',
+ }
+-ADMISSION = PASSAGE + '/owner_admission_successor_20.json'
++ADMISSION = PASSAGE + '/owner_admission_successor_21.json'
+ REVIEWER = '/root/step2a_recovery_reviewer'
+ HISTORICAL_REVIEWER = '/root/stage07_recovery_reviewer'
+ HISTORICAL_REVIEWERS = {
++    PASSAGE + '/profile_manifest_successor_20.json': '/root/step2a_recovery_reviewer',
+     PASSAGE + '/profile_manifest_successor_19.json': '/root/step2a_recovery_reviewer',
+     PASSAGE + '/profile_manifest_successor_18.json': '/root/hop7_reviewer',
+ }
+ PROFILE = 'stage08_connected_finite_minimal_stand_v01'
+-OPERATION = 'c0dbc946-ae2d-4e21-94e1-06b422f15d0e'
+-RUN_ID = 'c0dbc946ae2d'
++OPERATION = 'ca402276-577f-4ec9-abff-7ebe0af3f4ca'
++RUN_ID = 'ca402276577f'
+ OWNER_LOCK = 'review/direct_plan_passage/owner_start.lock'
+ RESERVATION = 'state/stage08_operations/' + OPERATION.replace('-', '') + '.json'
+ _ACTIVE = None
+@@ -449,7 +452,7 @@
+     limits = admission['limits']
+     validate_elapsed_limits(limits, admission_schema=admission['schema'])
+     scope = reference(project, admission['save_scope_ref'])
+-    require(admission['save_scope_ref']['path'] == 'review/stage08_full_minimal_stand_passage/v01/save_scope_successor_20.json'
++    require(admission['save_scope_ref']['path'] == 'review/stage08_full_minimal_stand_passage/v01/save_scope_successor_21.json'
+         and scope == dict(schema='radik.stage08.single_save_scope.v02', mode='OWNER_STAGE08',
+             operation_id=compact, root_id=admission['save_root_id'], output_directory=workspace + '/output',
+             target='accepted_live_' + RUN_ID + '.txt', quota_directory='state/stage08_save_operations/' + compact,
+--- Source13/config/plan_auth_only.py
++++ Source13_successor21/config/plan_auth_only.py
+@@ -18,7 +18,7 @@
+ 
+ PROJECT = Path('/Users/admin/Projects/RadiolariaRadik')
+ SOURCE = PROJECT / 'review/stage08_full_minimal_stand_passage/candidate_checkout'
+-REVIEW = SOURCE / 'review/stage08_full_minimal_stand_passage/v01/auth_only_source_review_20.json'
++REVIEW = SOURCE / 'review/stage08_full_minimal_stand_passage/v01/auth_only_source_review_21.json'
+ REVIEWER = '/root/step2a_recovery_reviewer'
+ REQUIRED = frozenset(('config/plan_auth_only.py', 'app/__init__.py',
+     'app/plan_auth.py', 'config/application_profile_gate.py',
+--- Source13/config/stage08_regular.py
++++ Source13_successor21/config/stage08_regular.py
+@@ -9,7 +9,7 @@
+ import json
+ import re
+ 
+-EXAM_ID = 'c0dbc946ae2d4e2194e106b422f15d0e'
++EXAM_ID = 'ca402276577f4ec9abff7ebe0af3f4ca'
+ REVIEWER = '/root/step2a_recovery_reviewer'
+ 
+ 
+--- Source13/config/launch.py
++++ Source13_successor21/config/launch.py
+@@ -229,7 +229,7 @@
+     regular_path = type(args.stage08_admission) is str and re.fullmatch(
+         r'state/stage08_regular_admissions/[0-9a-f]{32}\.json', args.stage08_admission)
+     if PROJECT != candidate or (not regular_path if args.stage08_regular
+-            else args.stage08_admission != passage + '/owner_admission_successor_20.json'):
++            else args.stage08_admission != passage + '/owner_admission_successor_21.json'):
+         raise ValueError('stage08_bootstrap_candidate_identity')
+     raw = read(args.stage08_admission)
+     if hashlib.sha256(raw).hexdigest() != args.stage08_admission_sha256:
+--- Source13/app/console_continuation.py
++++ Source13_successor21/app/console_continuation.py
+@@ -490,6 +490,8 @@
+     'review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_19.json')
+ STAGE08_SUCCESSOR_BOUND_PROFILE = ('review/stage08_full_minimal_stand_passage/candidate_checkout/'
+     'review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_20.json')
++STAGE08_OWNER_SOURCE13_BOUND_PROFILE = ('review/stage08_full_minimal_stand_passage/candidate_checkout/'
++    'review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_21.json')
+ STAGE08_CURRENT_BOUND_REVIEWER = '/root/step2a_recovery_reviewer'
+ STAGE08_SOURCE_BASIS_VERSION = 'radik.stage08.continuation_source_basis.v02'
+ # Fixed full-match semantics; validation does not consult mutable regex caches.
+@@ -636,7 +638,8 @@
+ def _stage08_bound_reviewer(basis):
+     profile = basis.get('profile_ref') if type(basis) is dict else None
+     if type(profile) is dict and profile.get('path') in (
+-            STAGE08_CURRENT_BOUND_PROFILE, STAGE08_SUCCESSOR_BOUND_PROFILE):
++            STAGE08_CURRENT_BOUND_PROFILE, STAGE08_SUCCESSOR_BOUND_PROFILE,
++            STAGE08_OWNER_SOURCE13_BOUND_PROFILE):
+         return STAGE08_CURRENT_BOUND_REVIEWER
+     return STAGE08_BOUND_REVIEWER
+ 
+@@ -1714,7 +1717,7 @@
+             '_stage08_source_basis', '_stage08_source_basis_full', '_stage08_reference',
+             'digest', 'canonical', 'json', 'hashlib', 're', '_STAGE08_SHA256_PATTERN', 'STAGE08_SOURCE_BASIS_VERSION',
+             'STAGE08_BOUND_REVIEWER', 'STAGE08_REVIEWER', '_stage08_bound_reviewer',
+-            'STAGE08_CURRENT_BOUND_PROFILE', 'STAGE08_SUCCESSOR_BOUND_PROFILE', 'STAGE08_CURRENT_BOUND_REVIEWER')]
++            'STAGE08_CURRENT_BOUND_PROFILE', 'STAGE08_SUCCESSOR_BOUND_PROFILE', 'STAGE08_OWNER_SOURCE13_BOUND_PROFILE', 'STAGE08_CURRENT_BOUND_REVIEWER')]
+         owners += [(vars(_CheckedHistoryReads), name) for name in ('__init__', '__enter__', '__exit__')]
+         if profile_gate is not None:
+             owners += [(vars(profile_gate), name) for name in ('_read', '_historical_inventory_read',
+--- Source13/app/normal_session.py
++++ Source13_successor21/app/normal_session.py
+@@ -1312,7 +1312,7 @@
+             continuation.STAGE08_BOUND_PROPOSAL_VERSION, continuation.STAGE08_BOUND_RECEIPT_VERSION,
+             continuation.STAGE08_BOUND_REVIEWER, continuation.STAGE08_SOURCE_BASIS_VERSION,
+             continuation.STAGE08_CURRENT_BOUND_PROFILE, continuation.STAGE08_SUCCESSOR_BOUND_PROFILE,
+-            continuation.STAGE08_CURRENT_BOUND_REVIEWER)
++            continuation.STAGE08_OWNER_SOURCE13_BOUND_PROFILE, continuation.STAGE08_CURRENT_BOUND_REVIEWER)
+         primitives = (json.loads, json.dumps, hashlib.sha256, os.open, os.fstat, os.fdopen,
+             continuation.io.open, type(continuation._STAGE08_SHA256_PATTERN).fullmatch,
+             os.getpid, threading.get_ident,
+--- Source13/app/stage08_effect.py
++++ Source13_successor21/app/stage08_effect.py
+@@ -20,10 +20,10 @@
+ from .save_quota import CONTEXT_KEYS, VERSION, SingleSaveQuota
+ 
+ require, canonical, digest = authority.require, authority.canonical, authority.digest
+-OPERATION_ID = 'c0dbc946ae2d4e2194e106b422f15d0e'
++OPERATION_ID = 'ca402276577f4ec9abff7ebe0af3f4ca'
+ WORKSPACE = 'workspace/stage08_' + OPERATION_ID
+-TARGET = 'accepted_live_c0dbc946ae2d.txt'
+-SCOPE_PATH = 'review/stage08_full_minimal_stand_passage/v01/save_scope_successor_20.json'
++TARGET = 'accepted_live_ca402276577f.txt'
++SCOPE_PATH = 'review/stage08_full_minimal_stand_passage/v01/save_scope_successor_21.json'
+ SCOPE_SCHEMA = 'radik.stage08.single_save_scope.v02'
+ LEGACY_SCOPE_SCHEMA = 'radik.stage08.single_save_scope.v01'
+ MATERIAL_SCHEMA = 'radik.stage08.final_material.v01'
+--- Source13/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py
++++ Source13_successor21/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py
+@@ -27,8 +27,8 @@
+ PROJECT = Path('/Users/admin/Projects/RadiolariaRadik')
+ CANDIDATE = 'review/stage08_full_minimal_stand_passage/candidate_checkout'
+ PASSAGE = CANDIDATE + '/review/stage08_full_minimal_stand_passage/v01'
+-ADMISSION = PASSAGE + '/owner_admission_successor_20.json'
+-OPERATION = 'c0dbc946-ae2d-4e21-94e1-06b422f15d0e'
++ADMISSION = PASSAGE + '/owner_admission_successor_21.json'
++OPERATION = 'ca402276-577f-4ec9-abff-7ebe0af3f4ca'
+ RESERVATION = 'state/stage08_operations/' + OPERATION.replace('-', '') + '.json'
+ TIMING = PASSAGE + '/supervisor_timing.py'
+ TIMING_SHA = '2c44abcc2050d12952b81ed299e37115ea2f85b54fec24c9224567ef4b97edde'
+@@ -215,7 +215,7 @@
+     ref(refresh_ref)
+     auth_review_ref = manifest.get('auth_only_review_ref')
+     require(type(auth_review_ref) is dict
+-        and auth_review_ref.get('path') == PASSAGE + '/auth_only_source_review_20.json'
++        and auth_review_ref.get('path') == PASSAGE + '/auth_only_source_review_21.json'
+         and admission.get('auth_only_review_ref') == auth_review_ref,
+         'stage08_terminal_AUTH_review_binding')
+     # The future admission and manifest bind the exact independent AUTH review.
+--- Source13/review/stage08_full_minimal_stand_passage/v01/return_after_owner.py
++++ Source13_successor21/review/stage08_full_minimal_stand_passage/v01/return_after_owner.py
+@@ -17,7 +17,7 @@
+ PROJECT = Path('/Users/admin/Projects/RadiolariaRadik')
+ CANDIDATE = 'review/stage08_full_minimal_stand_passage/candidate_checkout'
+ PASSAGE = CANDIDATE + '/review/stage08_full_minimal_stand_passage/v01'
+-OPERATION = 'c0dbc946-ae2d-4e21-94e1-06b422f15d0e'
++OPERATION = 'ca402276-577f-4ec9-abff-7ebe0af3f4ca'
+ COMPACT = OPERATION.replace('-', '')
+ RESERVATION = 'state/stage08_operations/' + COMPACT + '.json'
+ PUBLISHER = 'review/package_direct_plan_return.py'
+@@ -684,7 +684,7 @@
+     args=parser.parse_args()
+     require(sys.dont_write_bytecode and sys.flags.isolated and sys.flags.no_site,
+         'stage08_return_interpreter_flags')
+-    require(args.admission==PASSAGE+'/owner_admission_successor_20.json','stage08_return_admission_path')
++    require(args.admission==PASSAGE+'/owner_admission_successor_21.json','stage08_return_admission_path')
+     data=read(args.admission);admission_ref=dict(path=args.admission,sha256=args.sha256,size_bytes=len(data))
+     admission=json.loads(exact(admission_ref));review_ref=admission['return_review_ref']
+     review_raw=exact(review_ref);review=json.loads(review_raw)
+--- Source13/review/stage08_full_minimal_stand_passage/v01/peer_bootstrap.py
++++ Source13_successor21/review/stage08_full_minimal_stand_passage/v01/peer_bootstrap.py
+@@ -109,7 +109,7 @@
+     require(folder.resolve(strict=True)==folder and not folder.is_symlink() and folder.name=='producer',
+         'stage08_peer_private_folder')
+     if engineering is None:
+-        expected = (PROJECT/'workspace/stage08_c0dbc946ae2d4e2194e106b422f15d0e/peer/producer'
++        expected = (PROJECT/'workspace/stage08_ca402276577f4ec9abff7ebe0af3f4ca/peer/producer'
+             if regular is None else PROJECT/regular['workspace']/'peer/producer')
+         require(folder == expected,
+             'stage08_peer_private_folder')

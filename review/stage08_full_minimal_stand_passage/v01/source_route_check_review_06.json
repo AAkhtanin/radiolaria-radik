@@ -1,0 +1,30 @@
+{
+  "AUTH_model_Work_E_SAVE_calls": 0,
+  "author": "/root",
+  "charged_seconds": 4.499754917,
+  "check_id": "SOURCE_06",
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_06/execution.json",
+    "sha256": "3055be3fa28f5b1e1c2f52f216fddf27aa745db6c5d7c5e2ccecfedddeea1eab",
+    "size_bytes": 1178
+  },
+  "finding": "The route passed the preceding typed evidence maps and reached normal operation-history validation. The unchanged historical application profile gate then refused its undeclared exact auth_source_review_ref. All historical review identities and validation remain intact; this is a finite readset omission before PlanAuth, not an AUTH request or application semantic failure.",
+  "measured_seconds": 4.399754917,
+  "owner_actual": false,
+  "raw_stream_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_06/stdout.raw",
+      "sha256": "fc14e39139bdaf195e8b43d29e4746eab7c13e4db69cd6f539a3fb94df00b48e",
+      "size_bytes": 2458
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_06/stderr.raw",
+      "sha256": "23ae69c3f7c950d618e69e266188fb762de8417b44977125db53e594fd744cad",
+      "size_bytes": 4806
+    }
+  ],
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_check_review.v01",
+  "status": "FAILED_HISTORICAL_PROFILE_READSET_CLOSED_AND_ACCOUNTED"
+}

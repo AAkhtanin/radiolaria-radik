@@ -1,0 +1,113 @@
+{
+  "baseline_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/baseline.json",
+    "sha256": "95e3a7985ccacb9ddcd894ba1fd472e733a7175e91a2791d9abe6644172a85f5",
+    "size_bytes": 112806
+  },
+  "budget": {
+    "charged_before_seconds": 303.959095826,
+    "original_seconds": 900,
+    "remaining_before_seconds": 596.040904174,
+    "reset_allowed": false
+  },
+  "budget_before_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/engineering_budget_before.json",
+    "sha256": "de5ab4daf3d1def6b5874ccfdb34465f274edad8ad61b0c1b53412aad3a21d42",
+    "size_bytes": 30287
+  },
+  "confirmed_baseline_findings": [
+    {
+      "finding": "Parent stores child raw streams and validates events but emits no live terminal status before final return-tail completion.",
+      "item": "live_parent_output"
+    },
+    {
+      "finding": "Exact accepted P30 receipt records 2483.051726499 cumulative native seconds and a 3600-second native limit; 2400 seconds is below that retained measurement. Adopt the requested 3600 ceiling without a new full E.",
+      "item": "native_limit"
+    },
+    {
+      "finding": "Session currently forces interactive=False, requires COMMANDS[ordinal], and feeds its own fixed sequence. Public shared command/parameter dispatch and a fresh-authority regular route require source changes.",
+      "item": "ordinary_command_path"
+    }
+  ],
+  "final_requirements": [
+    "Exact complete source/import/I/O delta and metadata pins accepted independently",
+    "Focused actual results reviewed with exact original bytes",
+    "Fresh final owner command load and all argv/pins/consent read back without owner invocation",
+    "Historical source/admission/review/RETURN bytes preserved",
+    "One local commit and one new verified RETURN for the correction passage",
+    "Regular post-actual launcher documented as prepared but authority unissued"
+  ],
+  "implementation_authors": [
+    "/root",
+    "/root/stage08_route_author",
+    "/root/stage08_effect_author"
+  ],
+  "native_budget_rationale_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/native_budget_rationale.json",
+    "sha256": "fc2fb0614f713226eca47a84a6d891dfc0c304ae7be881ff3021def6ff12da04",
+    "size_bytes": 2189
+  },
+  "owner_request_ref": {
+    "path": "/Users/admin/Downloads/Radik/stage08_source_01/READINESS_REQUEST_RU.md",
+    "sha256": "3aa17b0a8f706752cb7fc9c51d93225fe53907d10e8c4e59f53f43291263f7cf",
+    "size_bytes": 5293
+  },
+  "preservation_before_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/preservation_before.json",
+    "sha256": "961bbc877c07827f25d1b977d24a0f5d3b30ece87507812fddf181fa2533b0d3",
+    "size_bytes": 8125
+  },
+  "required_reviews": [
+    {
+      "actual_check": "Real stdlib parent/child success and failure-cleanup controls observed externally before child exit; no owner/native/model/publisher execution.",
+      "item": "supervisor",
+      "requirements": [
+        "Immediate flushed START with limits and result paths",
+        "Only verified finite phase/checkpoint fields are displayed",
+        "Periodic current wall/native/remaining; CPU explicitly last child sample with observation time/age or unavailable",
+        "Heartbeat/status output never extends semantic progress or cleanup deadline",
+        "Original primary failure persisted and displayed before cleanup; one cleanup deadline; exact child/group closure",
+        "Child closure displayed before packaging; raw model or unknown child text never echoed"
+      ],
+      "source": "One production monitor/stream loop with bounded sanitized output and durable original raw evidence."
+    },
+    {
+      "item": "limits",
+      "requirements": [
+        "Native3600, operation7800, model600, cleanup30, max9 role attempts, one E and one SAVE",
+        "No inference of runtime success or ETA from the enlarged ceiling",
+        "Exact original SAVE scope bytes and prior CLOSED/UNKNOWN/history remain unchanged"
+      ],
+      "source": "Consistent selected metadata, admission, child clock and command review."
+    },
+    {
+      "item": "shared_commands",
+      "requirements": [
+        "Exam sequence is an adapter assertion, not authority in the shared dispatcher",
+        "Logical source parameters resolve only from exact admitted catalog raw bytes",
+        "Unknown fields, unadmitted inputs and repeated one-shot mutations refuse before mutation",
+        "Regular launcher actually forwards bounded stdin to the same dispatcher",
+        "Regular early exit/abort cannot claim full exam completion",
+        "Fresh independently reviewed regular admission, actual acceptance, current ledger, UUID, reservation, Root, workspace, quota, scope and consent; no old exam authority",
+        "Fresh authority issuance must require no further executable source changes",
+        "All fixed identity consumers are consistently context-bound, including normal operation, budget prefix, peer, PURE workers, effect and return key"
+      ],
+      "source": "One bounded parser, parameter schema, prerequisite validator and action handlers for exam and regular input."
+    }
+  ],
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.readiness_correction_review_plan.v02",
+  "status": "INDEPENDENT_PLAN_ONLY_NO_EXECUTION_ADMISSION",
+  "validation_scope": {
+    "AUTH_refresh": false,
+    "FULL_MINIMAL_STAND": false,
+    "existing_native_seams_credit": "Retain when exact implementation and relevant contract remain unaffected; assess each changed wrapper independently.",
+    "full_E": false,
+    "models": false,
+    "owner_actual": false,
+    "previous_successful_series_repeated": false,
+    "production_SAVE": false,
+    "push": false,
+    "source_reference_changes": false
+  }
+}

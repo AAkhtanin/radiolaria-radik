@@ -1,0 +1,11 @@
+{
+  "schema": "radik.stage08.preparation_failure.v01",
+  "helper": "prepare_history_readset_failed_02.py",
+  "reason": "Broad public-reference closure exceeded the explicit 4096-file bound. Narrowing to source-derived runtime history inputs.",
+  "application_imports": 0,
+  "native_calls": 0,
+  "mutated_historical_files": false,
+  "budget_charge_seconds": 30,
+  "timing_kind": "CONSERVATIVE_CHARGE",
+  "note": "No internal failure timer emitted; conservative charge retains the stopped preparation."
+}

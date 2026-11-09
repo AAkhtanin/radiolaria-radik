@@ -1,0 +1,94 @@
+{
+  "AUTH_model_Work_E_SAVE_allowed": false,
+  "auth_source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_source_review_09.json",
+    "sha256": "adcca9ac91ee05d6a7b4eaeaf30470d8c90b9a1405194f926ad47961505c7edc",
+    "size_bytes": 49381
+  },
+  "author": "/root",
+  "cases": [
+    {
+      "case": "POSITIVE",
+      "exact_source_and_resource_files": 1157,
+      "expected_child_reason": null,
+      "expected_parent_reason": null,
+      "manifest_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/mirror_inputs_05/POSITIVE/mirror_manifest.json",
+        "sha256": "310da2bb827823477dcb6c2d8ef057982ef82d1cd09b68dbf20f2d14936b040d",
+        "size_bytes": 546684
+      },
+      "original_SAVE_bytes_unchanged": true,
+      "projected_metadata_files": 7,
+      "source_pins": 261
+    },
+    {
+      "case": "MISSING_ID",
+      "exact_source_and_resource_files": 1157,
+      "expected_child_reason": "stage08_owner_command_identity",
+      "expected_parent_reason": "stage08_owner_command_identity",
+      "manifest_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/mirror_inputs_05/MISSING_ID/mirror_manifest.json",
+        "sha256": "c2a7042a8a0c20488f1d8c91688d129376e7970138ec911fb4bc578b221a7eaa",
+        "size_bytes": 546702
+      },
+      "original_SAVE_bytes_unchanged": true,
+      "projected_metadata_files": 7,
+      "source_pins": 261
+    },
+    {
+      "case": "WRONG_ID",
+      "exact_source_and_resource_files": 1157,
+      "expected_child_reason": "stage08_owner_command_identity",
+      "expected_parent_reason": "stage08_owner_command_identity",
+      "manifest_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/mirror_inputs_05/WRONG_ID/mirror_manifest.json",
+        "sha256": "0995076aa8018aa5aeec85aab613aa1c264c4d0a4e6f89fc3d0f0a2c2e3b3b78",
+        "size_bytes": 546684
+      },
+      "original_SAVE_bytes_unchanged": true,
+      "projected_metadata_files": 7,
+      "source_pins": 261
+    }
+  ],
+  "control_helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/check_owner_prepare.py",
+    "sha256": "3e0320d549ffe0341d7ef4c6644323b708df1bb197cb05063487c91ee64d86f9",
+    "size_bytes": 24509
+  },
+  "control_state_at_review": "NOT_EXECUTED",
+  "findings": [
+    "All1164 rows per case rehashed;261 actual source pins remain byte-identical,1157 exact code/resource files and7 explicitly projected metadata bodies.",
+    "Each metadata projection independently reconstructed from final production bytes: only inventory root paths, state_root, references, fixture annotation and the canonical review binding change.",
+    "SAVE scope is exact original successor bytes. Missing canonical ID retains legacy alias; wrong canonical ID is a distinct valid UUID.",
+    "Real parent load is checked before fixture reservation creation. Real launch/prepare/require_eligible run only inside fresh isolated mirrors under actual fixture locks; no validation predicate is replaced.",
+    "A separate fresh process checks real production parent load/full command builders read-only. No production child/reservation/owner actual is invoked.",
+    "All subprocesses stay inside the outer check process group. Whole-check limit130s is enforced by execute_check; inner subprocess allowance90s is not represented as a separate whole-operation clock."
+  ],
+  "full_owner_actual_authorized": false,
+  "mirror_preparation_readback_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/mirror_inputs_05/readback.json",
+    "sha256": "7f6ff698019de402b13eafd171803a745329a3c3e37a80a38115403653af02a9",
+    "size_bytes": 1745
+  },
+  "mutable_engineering_budget_read": false,
+  "production_admission_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_03.json",
+    "sha256": "78c82c76ba67a292d41e675acfe87ba11f4b185d77c5d0ffbf38f347ae637d2c",
+    "size_bytes": 11070
+  },
+  "production_profile_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_03.json",
+    "sha256": "795d18cab9b218893ad41c1d0c7ac24d8b8b52c563561f1e12dde6a14835b339",
+    "size_bytes": 127315
+  },
+  "read_closure_count": 1830,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.repair03.owner_prepare_projection_review.v01",
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_repair_03_01.json",
+    "sha256": "8b63a9a3cdf28851e66a706503a2ca29b7b10801a94a0c0641d6d86609f2ad41",
+    "size_bytes": 101223
+  },
+  "status": "EXACT_SOURCE_AND_SYNTHETIC_METADATA_ACCEPTED_FOR_ONE_OWNER_PREPARE_CONTROL"
+}

@@ -1,0 +1,89 @@
+{
+  "author": "/root/step2a_route_recovery",
+  "binding_source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/reviewer/binding21_source_review_01.json",
+    "sha256": "3ea7b7a6a4726e8dc1c9c1b9124b875f24499c64ad6e936e1d390337e26ee396",
+    "size_bytes": 14418
+  },
+  "created_utc": "2026-11-06T07:15:13.455309+00:00",
+  "delta_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/route/inventory48_delta_01.json",
+    "sha256": "5f1f10c6b4a8f827e865bbbb4f03e4d81c527983a82072a72f88a3fe302d9936",
+    "size_bytes": 73416
+  },
+  "diff_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/route/inventory48_helper_01.diff",
+    "sha256": "43339c6da4eb65f89f8348b849f6dca4ce4b990118300a8c4acb5eb7447e0a3e",
+    "size_bytes": 6416
+  },
+  "execution": {
+    "application_execution": false,
+    "granted": false,
+    "production_owner_admission": false,
+    "reason": "Exact installed binding readback and state_snapshot_ref/request are not yet bound; mechanism acceptance alone is not the one-use invocation grant."
+  },
+  "findings": [],
+  "helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/route/prepare_owner_inventory_48.py",
+    "sha256": "d780831c115e44b3d3dfeba756ec270c76efddffbf488769f114de127197a502",
+    "size_bytes": 9841
+  },
+  "lineage_checks": {
+    "all_prepared_bodies_match_declared_candidate_hash_and_size": true,
+    "all_source47_pin_paths_in_both_inventories": true,
+    "declared_changed_or_new_paths": 24,
+    "expected_new_inventory_and_worker_count": 1738,
+    "native_file_count_unchanged": 96,
+    "new_source_paths": [
+      "review/stage08_full_minimal_stand_passage/candidate_checkout/app/prepared_dispatch.py"
+    ],
+    "source13_and_binding_final_pins": 267,
+    "source47_inventory_and_worker_count": 1737,
+    "source47_pins": 266,
+    "source47_sealed_preimages_exact": true,
+    "unchanged_source47_paths": 243
+  },
+  "mechanism": [
+    "The source inventory and worker manifests begin from exact accepted Source47 issuer outputs, retain original directory/runtime/native scope, and refresh only the exact independently reviewed 24-row delta.",
+    "One new module prepared_dispatch is explicitly added to both source and worker inventories; no file discovery or arbitrary disk-derived code admission occurs.",
+    "All undeclared inventory/worker materials must still match their original hashes and sizes. Public mutable state is accepted only through a separately exact snapshot input and affects preflight inputs, not code authority.",
+    "Helper performs only stdlib reads, hashes, AST parsing and exclusive creation of four JSON outputs beneath one unused provisional_source_48 directory, with fsync and complete output byte readback. No application imports, code execution, model/native/provider calls or owner admission issuance.",
+    "The generated proposal remains ISOLATED_SOURCE_REQUIRES_INDEPENDENT_REVIEW. Final source/admission/command evidence is a later exact review."
+  ],
+  "record_author": "/root/step2a_recovery_reviewer",
+  "reviewer": "/root/step2a_recovery_reviewer",
+  "reviewer_candidate_execution": 0,
+  "reviewer_candidate_imports": 0,
+  "schema": "radik.stage08.source13_owner_readiness.inventory_recipe_review.v01",
+  "source13_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/candidate_source_13.json",
+    "sha256": "eb4c4cdbc61b7a12af0b8d4108bb986487ccd2c1d353c9db4036846344727121",
+    "size_bytes": 52397
+  },
+  "source47_accepted_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_step2b_47.json",
+    "sha256": "c4b8e36afbd105f1398ad675e63b7fd557e3a55927df9122842cfbf7d3abe98b",
+    "size_bytes": 100316
+  },
+  "source47_inventory_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2b_dispatch_repair/provisional_source_47/source_inventory_47.json",
+    "sha256": "dba4515d6dfd582cea555969030dfdcc56415dfc44360a4cf1abc2438590e778",
+    "size_bytes": 492960
+  },
+  "source47_preflight_inputs_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2b_dispatch_repair/provisional_source_47/preflight_inputs_47.json",
+    "sha256": "098593aeec651693072b1b525d42126ce327a1f0f34b766fae4cddc8feacf956",
+    "size_bytes": 176383
+  },
+  "source47_proposal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2b_dispatch_repair/provisional_source_47/source_proposal_47.json",
+    "sha256": "71404fed099f18fe95a515c5218b7a9f8efcbb3c4ad9deeb91f84ccb053a74b7",
+    "size_bytes": 79619
+  },
+  "source47_worker_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2b_dispatch_repair/provisional_source_47/worker_manifest_47.json",
+    "sha256": "67329625ceb435b12afcc4e04030de8e7122defe8adbb344e010714ca368a70c",
+    "size_bytes": 633294
+  },
+  "status": "ACCEPTED_EXACT_DATA_ONLY_INVENTORY_RECIPE_AND_DELTA"
+}

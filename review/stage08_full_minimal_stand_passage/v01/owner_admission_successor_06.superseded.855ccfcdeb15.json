@@ -1,0 +1,349 @@
+{
+  "auth_only_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_only_source_review_06.json",
+    "sha256": "a9a6504683fa07bd50617ee5642e78ff9c23b380b5644f6b3eaa02d0d11d1b91",
+    "size_bytes": 7628
+  },
+  "automatic_retry": false,
+  "baseline_console_count": 62,
+  "baseline_console_ledger_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/preserved_state_06/console_model_turns.json",
+    "sha256": "64476d2080a323498983e76d859cf221d9941665120db1a3aaa68b0c6d4851f9",
+    "size_bytes": 155705
+  },
+  "command_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_command_review_repair_06.json",
+    "sha256": "6d1c7bbcc6c1597d3741acbcd3f83933128d08e61d2a915063b7798251ac337a",
+    "size_bytes": 9249
+  },
+  "conditions": [
+    "Existing bound grant with current scopes and at least 120 seconds validity is required.",
+    "Exact refresh consent permits at most two refresh attempts and 60 seconds within the existing operation deadline.",
+    "No interactive authorization, automatic refresh retry or refresh outside this operation is admitted.",
+    "Exact SAVE consent does not authorize another target, retry or operation.",
+    "Independent actual acceptance remains required."
+  ],
+  "evidence_directory": "review/stage08_full_minimal_stand_passage/v01/owner_actual/7cfd1cdfb9db4735a5d023e507339e8d",
+  "limits": {
+    "cleanup_seconds": 30,
+    "model_seconds": 600,
+    "native_seconds": 3600,
+    "operation_seconds": 7800
+  },
+  "max_E": 1,
+  "max_model_attempts": 9,
+  "max_successful_SAVE": 1,
+  "owner_operation_id": "7cfd1cdf-b9db-4735-a5d0-23e507339e8d",
+  "peer_directory": "workspace/stage08_7cfd1cdfb9db4735a5d023e507339e8d/peer",
+  "predecessor_operation_id": "440f097f-234b-4a0d-bbb4-81a17a693a2d",
+  "predecessor_receipt_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/440f097f234b4a0dbbb481a17a693a2d/receipt.json",
+    "sha256": "7233d76a184d4d840836003cc4d8ce44de8438a1c67fbcd8fa7dc46567607bac",
+    "size_bytes": 26474
+  },
+  "predecessor_reservation_ref": {
+    "path": "state/stage08_operations/440f097f234b4a0dbbb481a17a693a2d.json",
+    "sha256": "22e14b26604fc40a3f998c621fbac813c7c5dcb07d40aaa230adebed6d99d528",
+    "size_bytes": 779
+  },
+  "preserved_guard_refs": [
+    {
+      "path": "config/console_model_policy.json",
+      "sha256": "ca76784381e49627a85db0027a3c211d87c417f30a59838eb65ca307257e2e31",
+      "size_bytes": 789
+    },
+    {
+      "path": "config/model_policy.json",
+      "sha256": "b9587a72dfd9e74bc3735ec6f8eed79ccf38aaaf0b786bde6eb2570e2d920ca7",
+      "size_bytes": 1173
+    },
+    {
+      "path": "config/task_model_policy.json",
+      "sha256": "996fcbdfa1770b4b4d8758e281c6c71ff07e32d8c630ac7f428c653082937e53",
+      "size_bytes": 1281
+    },
+    {
+      "path": "review/stage05_qualified_experience_passage/v10_actual_acceptance/stage05_claims_addendum.json",
+      "sha256": "63254cc36d203e717137943c46886edb46827a304dd0982fdf3c1436612b103d",
+      "size_bytes": 7844
+    },
+    {
+      "path": "review/stage06_external_drs_passage/v01/actual_acceptance_01/stage06_acceptance.json",
+      "sha256": "6a0d5e11b2954779263e6340afc9b81a8791119ddaa6a7ab13b753b8199a09b9",
+      "size_bytes": 2726
+    },
+    {
+      "path": "review/stage06_external_drs_passage/v01/actual_acceptance_01/stage06_claims_addendum.json",
+      "sha256": "7649c71720758f4994427680e4a6b672464721d2f1169e095814a1836796155b",
+      "size_bytes": 17513
+    },
+    {
+      "path": "review/stage07_pure_capability_passage/v01/actual_acceptance_01/stage07_acceptance.json",
+      "sha256": "513e4750a8db7592a71185fc5dd32848f1282607b82d0276d6c8cefbcbc31285",
+      "size_bytes": 3638
+    },
+    {
+      "path": "review/stage07_pure_capability_passage/v01/actual_acceptance_01/stage07_claims_addendum.json",
+      "sha256": "b2e7da535fb7482a8a4b2d69746ff5190565bd6a98d3de99c82721dfd957f00a",
+      "size_bytes": 17554
+    },
+    {
+      "path": "review/stage07_pure_capability_passage/v01/reservations/5d13753dea96a9599673541ccd0a211ee4af997cf0707b6965ecccd4aa036b02.json",
+      "sha256": "2440f6a5773fb9cf2eac9473cc3b371983e3a23a3f8a6c78c72c2d816d7cf5f6",
+      "size_bytes": 1171
+    },
+    {
+      "path": "review/stage07_pure_capability_passage/v01/reservations/db8c9f292dc69c5e9bb4bb10fb20c3d75aaa06c63deb8afde79b11913af5514f.json",
+      "sha256": "8fbbc8b1795ec461db2315c157656e77093c8eb1ba8f7dd036dd2a53c833eb6c",
+      "size_bytes": 1194
+    },
+    {
+      "path": "review/stage07_pure_capability_passage/v01/reservations/e59ff2e06fd69c5f8bafed194f322ed531c3d4e148d2e5a6259426af6bd7d7da.json",
+      "sha256": "8354b87c0354260acde43ee93ae63cc588ada645012aa6e17bacf7b85265c7b0",
+      "size_bytes": 1193
+    },
+    {
+      "path": "review/stage07_pure_capability_passage/v01/reservations/f90c1870af0cbcd67b5ead36d2a452b30a697928474a3cf1ed3737a28577dc0a.json",
+      "sha256": "57635220c0443e9552d05bae2311ab79ca70f854d626b34a3695d950e0bc5d96",
+      "size_bytes": 1174
+    },
+    {
+      "path": "state/application_profile.json",
+      "sha256": "d4a8c5d6a1b608e7994091d485031a2d8b11b8cec6b3b545d2dd092e138144a7",
+      "size_bytes": 245
+    },
+    {
+      "path": "state/application_profile_install.json",
+      "sha256": "a22d96de0013cc7e7d6c8385a5c5fc3a4f73e0c0538e9b501a007e5e7f307e52",
+      "size_bytes": 6944
+    },
+    {
+      "path": "state/live_save_quota/single_save.jsonl",
+      "sha256": "f800259004308573e77167556ecca6ae070a6ae6d228b21f46d6211ae01b8752",
+      "size_bytes": 2865
+    },
+    {
+      "path": "state/model_turns.json",
+      "sha256": "70285a6ad3a63cdd6e211ac9749bc84ece1d81efd47983ea5071d9f596a5e7bd",
+      "size_bytes": 34293
+    },
+    {
+      "path": "state/p28_owner_scenario_reservations/056211859dbdb6fe47ec4ba7f0dabc8946ccccb3c34051534d895fb7071b795a.json",
+      "sha256": "4b9691c6452ca2adf1a401185e5eb887ffaee213ff512b5db993dfc2b1acefd1",
+      "size_bytes": 1264
+    },
+    {
+      "path": "state/p28_owner_scenario_reservations/5b29bfbf53c1f0cd89e18eb4b079935a729375afaf386e52703c835f181838d3.json",
+      "sha256": "52b9546e65f4716ed1d46e6861c0dd49f8a3e5f7f6306021ad6db9067e2cbdfa",
+      "size_bytes": 1252
+    },
+    {
+      "path": "state/p28_owner_scenario_reservations/bbd0381ee583b053a984dde7182dc7d8a090c5260a8eaf05acba610e0b237103.json",
+      "sha256": "af36a28303743d347db2c08977bc39bf14cc937b6d20ed0ef884f844aebc0768",
+      "size_bytes": 1312
+    },
+    {
+      "path": "state/p28_owner_scenario_reservations/e4267980357428df66b73e176c203abd12d051412981baa2a5ad95d087da44bd.json",
+      "sha256": "bccb691e6783036f0ed38742245057293a6558f26eaf66d537b5f680e7c1bf1a",
+      "size_bytes": 1253
+    },
+    {
+      "path": "state/stage05_owner_scenario_reservations/0811c20084791f8d409f930e2c272fc227de90d63b5eda157ce3c8559eec05b8.json",
+      "sha256": "ded6536b02f7c8f37e5f5aa56065301e1c3f42accaee078c0846b3e546f8a20a",
+      "size_bytes": 1197
+    },
+    {
+      "path": "state/stage05_owner_scenario_reservations/1a190b976f91fac32a5aadcf403b6021ab0dd019dc97bd25a0c72f1886ad5a87.json",
+      "sha256": "04b6f9f236d6e6ff72025cf09a066786729ed16b2e17e28e778b85aa3ca15100",
+      "size_bytes": 1148
+    },
+    {
+      "path": "state/stage05_owner_scenario_reservations/205cc75540534e3aeaa8336321e0179e8f808e65a9edbaab4fd4b8c348879166.json",
+      "sha256": "a8c9237063b5d59d9740d4a2ca0ce874a6d8d560fa879c7bc4b674e0ad84392a",
+      "size_bytes": 1149
+    },
+    {
+      "path": "state/stage05_owner_scenario_reservations/e6724c0ec6e21b8209b435363d3af9a3fbfa939d56786cc1a98788fdf1af5573.json",
+      "sha256": "776e1758f5a76bc176a584438212322150e9796dd9fcad5d9f3406e0f17281b7",
+      "size_bytes": 1148
+    },
+    {
+      "path": "state/task_model_settings.json",
+      "sha256": "706c4c4bd70359227703a9617e522fcaf882c066cb7fa639572cf54b4a98d054",
+      "size_bytes": 492
+    },
+    {
+      "path": "state/stage08_operations/71a8e4d5a6b2478e94b57d9c103f0821.json",
+      "sha256": "08744c560ac62719bc2515611dbaef0161240d024558b76de4315ded0a12a5b7",
+      "size_bytes": 764
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/71a8e4d5a6b2478e94b57d9c103f0821/receipt.json",
+      "sha256": "45a92bb86a20f7240a8d492eeacc12af017ba915b110c7968a91d4c85e3d0dc3",
+      "size_bytes": 2864
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/71a8e4d5a6b2478e94b57d9c103f0821/first_failure.json",
+      "sha256": "80a0c80856ea35347d0b64ebdb8aaaef8d9e1ce2fdfe3dbbd8f4f2cc68c5d2ba",
+      "size_bytes": 145
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/71a8e4d5a6b2478e94b57d9c103f0821/stdout.raw",
+      "sha256": "70afd32936d2fdded4edfaa42f9148a4c250af623f54fe71d1df830a65aa9445",
+      "size_bytes": 1096
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/71a8e4d5a6b2478e94b57d9c103f0821/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "state/stage08_operations/ee00a10e6b764e0e9512da353cd87523.json",
+      "sha256": "d9b413cd5e36606fc1b8987a8d29bfb3f0e7c6ded654d2ef19d8e48e86b52199",
+      "size_bytes": 778
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/ee00a10e6b764e0e9512da353cd87523/receipt.json",
+      "sha256": "1c7680d2440ffaeb191f0ce4915d71a3e66b52ff0c14889f2eb68ceb88b1b3b4",
+      "size_bytes": 6631
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/ee00a10e6b764e0e9512da353cd87523/first_failure.json",
+      "sha256": "eb940dbc1ed04c31981582fcda709a3aad867285a8991d0349ab926f6a8e5d90",
+      "size_bytes": 130
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/ee00a10e6b764e0e9512da353cd87523/stdout.raw",
+      "sha256": "a9431b117f7ee34f5f70871f6196f9c709e58a3af838f456bdcc157a98e495a3",
+      "size_bytes": 4782
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/ee00a10e6b764e0e9512da353cd87523/stderr.raw",
+      "sha256": "145b529ae2eb3815909a243f060c626dbf11da0de31c394650e0689b42ec0ad8",
+      "size_bytes": 1021
+    },
+    {
+      "path": "state/stage08_operations/440f097f234b4a0dbbb481a17a693a2d.json",
+      "sha256": "22e14b26604fc40a3f998c621fbac813c7c5dcb07d40aaa230adebed6d99d528",
+      "size_bytes": 779
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/440f097f234b4a0dbbb481a17a693a2d/receipt.json",
+      "sha256": "7233d76a184d4d840836003cc4d8ce44de8438a1c67fbcd8fa7dc46567607bac",
+      "size_bytes": 26474
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/440f097f234b4a0dbbb481a17a693a2d/first_failure.json",
+      "sha256": "07a5e20931d2d5bce50afd48aa5e5115534242f47476968d88dd46a20430aefa",
+      "size_bytes": 133
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/440f097f234b4a0dbbb481a17a693a2d/stdout.raw",
+      "sha256": "a5631dfbc66b2c882e5aa6ca779f83c7721f1ddc6b6e697e8da1efb2d4a59d8a",
+      "size_bytes": 31087
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/440f097f234b4a0dbbb481a17a693a2d/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission.json",
+      "sha256": "1d6cd31e267632954d78d2f92e222c9164572526682cf69bd468bf1c7867c19b",
+      "size_bytes": 8465
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_command_review_readiness_02.json",
+      "sha256": "f40276729f9c6876568be7d54b610453d458c69652d0762c543bf1fbe214ba0b",
+      "size_bytes": 6748
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest.json",
+      "sha256": "4641da4afeba3d61f491dfc7091965708e4320ca46b3b294a505644cee1cfcc7",
+      "size_bytes": 127308
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_03.json",
+      "sha256": "78c82c76ba67a292d41e675acfe87ba11f4b185d77c5d0ffbf38f347ae637d2c",
+      "size_bytes": 11070
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_command_review_repair_03.json",
+      "sha256": "beb38707aed19529153c421711ffb6046dd56a7ae8dba5b0bc2ad517ba28c04e",
+      "size_bytes": 6833
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_03.json",
+      "sha256": "795d18cab9b218893ad41c1d0c7ac24d8b8b52c563561f1e12dde6a14835b339",
+      "size_bytes": 127315
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_05.json",
+      "sha256": "733a433fa67e60490b71534a94b8d4c6b4222ab7571caff33ce5ba951ab1fd20",
+      "size_bytes": 14067
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_command_review_refresh_05.json",
+      "sha256": "08e8e5dcd3896996424d00ed879710703ecc56a461d6bb833899f2635282f2c2",
+      "size_bytes": 7272
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_05.json",
+      "sha256": "9c1f6213c27fd30ba0c34a04e2e1084386c2987d67040d1e75c5b97e910f2f7f",
+      "size_bytes": 128552
+    },
+    {
+      "path": "state/normal_operations/440f097f234b4a0dbbb481a17a693a2d.json.closed",
+      "sha256": "a36a7f9df92e2808ac2cecd9f42759a71af336057df8df1dc5c538ef82fa05fd",
+      "size_bytes": 446
+    },
+    {
+      "path": "state/normal_operations/440f097f234b4a0dbbb481a17a693a2d.json",
+      "sha256": "1e6b6068afe85abe1784ecaed3bb4b5ac22c418de5c32e36eecffcfa3113f4e1",
+      "size_bytes": 1521
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/repair_06/normal_close_recovery_01/result.json",
+      "sha256": "5bc50b40183a064647e6ff2c5213fe7e01721ee7f7d1245999b8f359805f3851",
+      "size_bytes": 858
+    },
+    {
+      "path": "state/stage08_refresh_operations/440f097f234b4a0dbbb481a17a693a2d.json",
+      "sha256": "c8ead1357d89d6711ae06cbacae73e45955a52750bb65f02a9383e69f0c98feb",
+      "size_bytes": 1596
+    }
+  ],
+  "profile_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_06.json",
+    "sha256": "b887d9cd9511e5a7b90ed0fb2e6c1ad93e89ab040349551a359982c4268ede49",
+    "size_bytes": 128553
+  },
+  "refresh_consent": "113a97d0411939174ec0620cab07f7e34e9de3947519542559995a8cd498fa06",
+  "refresh_policy_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_policy_successor_06.json",
+    "sha256": "113a97d0411939174ec0620cab07f7e34e9de3947519542559995a8cd498fa06",
+    "size_bytes": 479
+  },
+  "return_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_return_review_repair_06.json",
+    "sha256": "35cabfcd8f7010d57b2ba179ab7f32aef96ad73ca58e9f11590e1a6bb31f03e2",
+    "size_bytes": 60661
+  },
+  "run_id": "7cfd1cdfb9db",
+  "save_consent": "ed36b030891df718dc7a06247680c6f3d3d3250741e5d6df05dd5eabc4f612ac",
+  "save_root_id": "root:radik:stage08:7cfd1cdfb9db4735a5d023e507339e8d",
+  "save_scope_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/save_scope_successor_06.json",
+    "sha256": "ed36b030891df718dc7a06247680c6f3d3d3250741e5d6df05dd5eabc4f612ac",
+    "size_bytes": 653
+  },
+  "schema": "radik.stage08.owner_admission.v01",
+  "source_preparation_executes_owner": false,
+  "status": "SOURCE_ADMITTED_FOR_EXPLICIT_OWNER_COMMAND",
+  "terminal_directory": "review/stage08_full_minimal_stand_passage/v01/owner_terminal_runs/7cfd1cdfb9db4735a5d023e507339e8d",
+  "worker_manifest_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/worker_manifest_19.json",
+    "sha256": "301128ef37a43148c10fd0d5ccbc835c4d116519718ff00eebb1b76068c7663d",
+    "size_bytes": 709781
+  }
+}

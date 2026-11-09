@@ -1,0 +1,12 @@
+{
+  "cause": "Reviewer initially applied immutable equality to the explicitly one-time mutable preflight observation. Immutable source, worker and historical source checks passed; no source defect or candidate execution occurred.",
+  "classification": "AUXILIARY_READ_ONLY_PROJECTION_FAILURE",
+  "conservative_charge_proposed_seconds": 0.4,
+  "correction": "Keep original snapshot unchanged; accept only immutable inventory as source and independently reconcile current engineering accounting.",
+  "error_class": "AssertionError",
+  "failed_path": "review/stage08_full_minimal_stand_passage/v01/engineering_budget.json",
+  "inventory_or_budget_rewritten": false,
+  "partial_review_or_grant_written": false,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.review_preparation_failure.v01"
+}

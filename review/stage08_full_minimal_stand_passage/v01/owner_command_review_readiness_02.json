@@ -1,0 +1,113 @@
+{
+  "AUTH_refresh_allowed": false,
+  "FULL_MINIMAL_STAND": false,
+  "admission_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission.json",
+  "agent_owner_execution_authorized": false,
+  "auth_source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_source_review_08.json",
+    "sha256": "5e43eb3a141878ec7972b92cc7a61fd1f5805682b3dacd16ac1697150e87ea58",
+    "size_bytes": 49808
+  },
+  "author": "/root",
+  "automatic_retry": false,
+  "binding_rule": "SHA256 of canonical admission JSON with only command_review_ref omitted. The final full admission digest is bound by the separately admitted zero-child command readback.",
+  "command_helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_final_command.py",
+    "sha256": "3af7255b3be03a84e21f161fc021845b291e54ff48d2834d85d810ca9105c656",
+    "size_bytes": 6968
+  },
+  "conditions": [
+    "Existing usable private grant is a future runtime prerequisite. SOURCE neither reads it nor grants AUTH refresh.",
+    "Original console59 and legacy16 attempt histories, their five UNKNOWN entries each, immutable reference and old CLOSED SAVE records remain preserved.",
+    "All new model turns use the finite Stage08 console selector and nine-attempt operation cap. Native Work and E retain zero provider budgets.",
+    "SAVE requires the exact one-target consent scope, actual accepted final content, current Root and durable separate quota.",
+    "Post-owner RETURN is allowed only after the CLOSED/reaped/released-lock boundary under the independently pinned one-invocation return review.",
+    "A future owner actual and independent seven-/matrix-criterion semantic review remain required; SOURCE readiness is not FULL_MINIMAL_STAND.",
+    "The owner console uses the reviewed live monitor with real stdlib success/failure control evidence. The 3600-second native cap is distinct from the cumulative engineering budget.",
+    "Exam and future regular requests share parser, dispatcher and real method bindings. Regular operation remains unavailable until separate accepted actual, fresh admission/catalog/scope/ledger and independent command review are issued."
+  ],
+  "full_owner_child_and_tail_executed": false,
+  "limits": {
+    "cleanup_seconds": 30,
+    "model_seconds": 600,
+    "native_seconds": 3600,
+    "operation_seconds": 7800
+  },
+  "max_E": 1,
+  "max_model_attempts": 9,
+  "max_successful_SAVE": 1,
+  "native_budget_rationale_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/native_budget_rationale.json",
+    "sha256": "fc2fb0614f713226eca47a84a6d891dfc0c304ae7be881ff3021def6ff12da04",
+    "size_bytes": 2189
+  },
+  "operation_id": "71a8e4d5-a6b2-478e-94b5-7d9c103f0821",
+  "owner_actual": false,
+  "owner_admission_binding_sha256": "23b5d6de750ffe5a0d1dd885b8daff55e2f6be496732d0835ef5864866f8d4d0",
+  "owner_argv_prefix": [
+    "/Users/admin/Projects/RadiolariaRadik/.venv-plan/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py"
+  ],
+  "owner_terminal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py",
+    "sha256": "d15a6294fa732c8aa03a3b06083971060fa25d77d3a66fd89f7171b34aba4e76",
+    "size_bytes": 32614
+  },
+  "previous_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_command_review.json",
+    "sha256": "13ae2325d9b07061b3bd79ea5cbe3a0651b2685eb9cb44e705f11d9d54fd5d42",
+    "size_bytes": 5216
+  },
+  "private_grant_usability_checked": false,
+  "profile_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest.json",
+    "sha256": "4641da4afeba3d61f491dfc7091965708e4320ca46b3b294a505644cee1cfcc7",
+    "size_bytes": 127308
+  },
+  "readiness_scope": "Source admission for one future explicit owner command; no current owner execution or actual acceptance.",
+  "record_author": "/root/stage07_recovery_reviewer",
+  "regular_authority_issued": false,
+  "required_before_publishing_command": "PASS_FINAL_COMMAND_SOURCE_READBACK for the final full admission bytes, real parent load, child/return argv builders and exact changed-return-review negative.",
+  "return_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_return_review_readiness_02.json",
+    "sha256": "031d7cb1e4cc0f87cd20b6da4beaad1c600d5627deea8cf44cceae79a78db855",
+    "size_bytes": 61295
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "save_consent": "7d49b056896d73942611eeb0d1abf9b53e2bb01668f4334f36f67065f522280d",
+  "save_scope_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/save_scope.json",
+    "sha256": "7d49b056896d73942611eeb0d1abf9b53e2bb01668f4334f36f67065f522280d",
+    "size_bytes": 653
+  },
+  "schema": "radik.stage08.owner_command_review.v01",
+  "selector_actual_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/return_selector_check_review_02.json",
+    "sha256": "581c675d61b93dcab0729d7c1cf3cd297482c5aef6857d0ec44230777245a8ca",
+    "size_bytes": 7819
+  },
+  "shared_command_control_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/shared_command_actual_review_01.json",
+    "sha256": "f82cf1515bce63c5da26cb45aa1d39e9ae1a13f0f9f72a00aa91e99302a54b10",
+    "size_bytes": 5787
+  },
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_readiness_02_final.json",
+    "sha256": "cd2de644e0fe46138d4e3b3054f8a40aa873cb56669b6f430790047b32a344e4",
+    "size_bytes": 101382
+  },
+  "source_route_actual_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_route_check_review_09.json",
+    "sha256": "268b241e28c28b12b38bc64c1f32775781bedf5269f45d6b54afe0e3bdea2400",
+    "size_bytes": 6873
+  },
+  "status": "STAGE08_OWNER_COMMAND_SOURCE_READY",
+  "terminal_control_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/terminal_actual_review_01.json",
+    "sha256": "efca230437a3a80987a2d8b4a7199d7553fe3f1db2eddceb623e4aaf30b99fac",
+    "size_bytes": 8909
+  }
+}

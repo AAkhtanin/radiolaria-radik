@@ -1,0 +1,119 @@
+{
+  "AUTH_refresh_allowed": {
+    "maximum_refresh_attempts": 2,
+    "maximum_refresh_seconds": 60,
+    "policy_ref": {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_policy_successor_05.json",
+      "sha256": "cf0225be3e0bf317ac55476c3c4accc5b1523b2440efa2d80af795ce1b5389fa",
+      "size_bytes": 479
+    },
+    "within_existing_operation_deadline": true
+  },
+  "FULL_MINIMAL_STAND": false,
+  "admission_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_05.json",
+  "agent_owner_execution_authorized": false,
+  "auth_only_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_only_source_review_05.json",
+    "sha256": "e91f160e456f4b4d57146289b162c0ff2400c998ecd205d021b50af610a9d724",
+    "size_bytes": 7458
+  },
+  "auth_source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_source_review_refresh_05.json",
+    "sha256": "6248c2f8b2b3a84bbdf0123d20653266adcecdbc00069cdae189a06bdcb12a05",
+    "size_bytes": 48758
+  },
+  "author": "/root",
+  "automatic_retry": false,
+  "binding_rule": "SHA256 of canonical admission with only command_review_ref omitted. The separately admitted final owner-chain controls must verify unchanged complete admission and source bytes before handoff.",
+  "command_helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/check_owner_prepare.py",
+    "sha256": "50ed4f0a8096cc54bbf0e8bbf3e564173ca436a64d116f7ff0a1918fa77d8214",
+    "size_bytes": 24989
+  },
+  "conditions": [
+    "Canonical owner_operation_id only; both old consumed identities and all prior reviews remain unchanged.",
+    "Owner CLI must explicitly provide the exact refresh-policy SHA as --refresh-consent and exact SAVE-scope SHA as --save-consent.",
+    "Initial current bound grant needs required scopes and at least 120 seconds. Preflight never refreshes or authorizes. A later expiry permits only the exact two-attempt/sixty-second policy inside the original deadline.",
+    "Shared PlanAuth/controller preserves connection/host/client/subject, validates rotated credentials, and refreshes catalog after token change before model reservation. Controlled fake HTTP/store evidence is not a real AUTH success claim.",
+    "Any failure/uncertainty is terminal without automatic retry or resend. Immutable refresh attempts and cumulative debit survive reconstruction.",
+    "Nine finite model attempts, native3600, model600, wall7800, cleanup30, one E and one SAVE remain unchanged. Refresh creates no extra wall or model allowance.",
+    "Real child rechecks clock, inherited lock, matching RESERVED record, current state and exact policy. Parent prechecks before reservation.",
+    "Future semantic Stage08 acceptance and regular-route authority remain unissued; the prepared regular route remains no-refresh."
+  ],
+  "control_state_at_source_review": "OFFLINE_REFRESH_ACCEPTED_FINAL_PARENT_CHILD_AND_LIVE_GRANT_PENDING",
+  "final_handoff_requires_independent_controls": true,
+  "limits": {
+    "cleanup_seconds": 30,
+    "model_seconds": 600,
+    "native_seconds": 3600,
+    "operation_seconds": 7800
+  },
+  "live_preflight_helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/check_live_preflight.py",
+    "sha256": "6b3c02a61933e7becfe35d99c200d7eea3d6389f4113ec4f20443611caa0544e",
+    "size_bytes": 7146
+  },
+  "max_E": 1,
+  "max_model_attempts": 9,
+  "max_successful_SAVE": 1,
+  "owner_admission_binding_sha256": "5e5877b2cabf8c5a95abb66f9d1d06c1370b6dd9ed06d3cfd5276405ec4984fd",
+  "owner_argv_prefix": [
+    "/Users/admin/Projects/RadiolariaRadik/.venv-plan/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py"
+  ],
+  "owner_operation_id": "440f097f-234b-4a0d-bbb4-81a17a693a2d",
+  "owner_terminal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py",
+    "sha256": "24452b362116f839cf973307341715ffb1bdc2e80633ef584a41d931f6c21628",
+    "size_bytes": 47381
+  },
+  "predecessor_owner_terminal_attempts_executed": true,
+  "previous_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_command_review_repair_03.json",
+    "sha256": "beb38707aed19529153c421711ffb6046dd56a7ae8dba5b0bc2ad517ba28c04e",
+    "size_bytes": 6833
+  },
+  "private_grant_usability_checked_at_review": false,
+  "profile_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_05.json",
+    "sha256": "9c1f6213c27fd30ba0c34a04e2e1084386c2987d67040d1e75c5b97e910f2f7f",
+    "size_bytes": 128552
+  },
+  "record_author": "/root/stage07_recovery_reviewer",
+  "refresh_consent": "cf0225be3e0bf317ac55476c3c4accc5b1523b2440efa2d80af795ce1b5389fa",
+  "refresh_control_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_control_actual_review_05.json",
+    "sha256": "c6c1db61535ca612e86e6ec3c27f75c6592928dba49832e41b77b1d1d860e9a7",
+    "size_bytes": 12899
+  },
+  "refresh_policy_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_policy_successor_05.json",
+    "sha256": "cf0225be3e0bf317ac55476c3c4accc5b1523b2440efa2d80af795ce1b5389fa",
+    "size_bytes": 479
+  },
+  "regular_authority_issued": false,
+  "required_before_publishing_command": "Accepted real parent load/current no-refresh grant check and genuine isolated launch->prepare->require_eligible positive plus missing/wrong refresh-consent refusals. No owner actual execution is authorized for the agent.",
+  "return_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_return_review_refresh_05.json",
+    "sha256": "c89f4c106d78a8921eba10af7acb5b2b16f3328e051d6a9f98ea0b7b581a6229",
+    "size_bytes": 56995
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "save_consent": "627f973c6744862b98f8abbc7347627774dfd73458312db94c8b21d05e3dffa3",
+  "save_scope_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/save_scope_successor_05.json",
+    "sha256": "627f973c6744862b98f8abbc7347627774dfd73458312db94c8b21d05e3dffa3",
+    "size_bytes": 653
+  },
+  "schema": "radik.stage08.owner_command_review.v02",
+  "source_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_refresh_05_01.json",
+    "sha256": "56020650cd22fde37cd5b249428b37ad9fd67490214530756b575d5c3130df1c",
+    "size_bytes": 100894
+  },
+  "status": "STAGE08_OWNER_COMMAND_SOURCE_READY",
+  "successor_owner_actual_executed_at_review": false
+}

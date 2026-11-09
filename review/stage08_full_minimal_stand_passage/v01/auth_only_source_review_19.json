@@ -1,0 +1,126 @@
+{
+  "AUTH_calls_authorized": false,
+  "FULL_MINIMAL_STAND": false,
+  "Stage08_actual_accepted": false,
+  "affected_actual_review_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/reviewer_recovery/positive_scoped_actual_review_01.json",
+      "sha256": "64a4166cdf853ca47b648ac906e6ec36fb90f16acb2ecf595c494fc544d48285",
+      "size_bytes": 9303
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/reviewer_recovery/guard_probe_actual_review_01.json",
+      "sha256": "61f12377acdde2ef4049efa6bdce73c96dea73ee029889b2a274f79e085ec46b",
+      "size_bytes": 10211
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/reviewer_recovery/peer_close_actual_review_02.json",
+      "sha256": "d5809664d8fd369ef3aec5cdeeae503329988922afc3e506891538e4df4ac3d0",
+      "size_bytes": 6163
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/reviewer_recovery/RETURN_recovery_actual_review_02.json",
+      "sha256": "866911f00c01840bfeeda9aa967a00d0bb79afe12c28cdb6e2ba7ac70c743576",
+      "size_bytes": 7766
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/reviewer_recovery/ACK_reviewer_control_actual_review_46_01.json",
+      "sha256": "c89500280c741201d28a33fc8fa96ace0db8281a7f5137ba154cdc8b264aabe4",
+      "size_bytes": 3100
+    }
+  ],
+  "agent_browser_AUTH_HTTP_refresh_execution_allowed": false,
+  "agent_existing_grant_inspection_requires_separate_grant": true,
+  "author": "/root",
+  "automatic_refresh_allowed": false,
+  "current_real_grant_eligibility_verified": false,
+  "exam_or_model_execution_allowed": false,
+  "execution_authorized_by_this_record": false,
+  "explicit_owner_initial_authorization_entry_prepared": true,
+  "explicit_owner_pre_reservation_refresh_allowed": true,
+  "explicit_owner_recovery_allowed": true,
+  "final_handoff_requires_independent_controls": true,
+  "historical_implementers_preserved": [
+    "/root",
+    "/root/hop7_route_author",
+    "/root/hop7_transport_author"
+  ],
+  "implementers": [
+    "/root",
+    "/root/step2a_route_recovery"
+  ],
+  "independent": true,
+  "inventory_actual_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/reviewer_recovery/inventory_actual_review_46_01.json",
+    "sha256": "e124eb88913baedc7d987f1d182f611c5d81a0c448e7b5d81306d6cae6066e0b",
+    "size_bytes": 3867
+  },
+  "minimum_current_grant_validity_seconds": 120,
+  "model_calls_authorized": false,
+  "owner_actual_authorized": false,
+  "owner_command_ready": false,
+  "parent_precheck_source_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_terminal.py",
+    "sha256": "5650400617acb49d250a240cfe355c60d961bc654b70780c70b7d5fd8cdbbb91",
+    "size_bytes": 70748
+  },
+  "pending_actual_controls": [
+    "Final installed Source46 metadata and bound AUTH-to-owner launcher through current=True isolated ACK, real child preparation and closure.",
+    "Exact unused production state readback and final verified SOURCE delivery."
+  ],
+  "pins": {
+    "app/__init__.py": "82c5060447b21d1a62b62d82e98655ffdc4963c700eca249a758a6b6c9b68e76",
+    "app/console_continuation.py": "1e3dc4a66d62b4b5b0f4cecbab8510ff68a1950dcf82d2175f04b60532ba34f4",
+    "app/plan_auth.py": "a061b6db5068bc51e46c612b57e1e76a23a454eeb3d9719423249b6766ed3ddb",
+    "config/application_profile_gate.py": "325979113b02d9f597b90c7bc9b26231ffcfad2ccabd5977a290b9ef20fc08f3",
+    "config/plan_auth_only.py": "572642e28b6bbf0974c9086e2a5b8a2017cc7d135a87d0a4b999ad99da9ea836",
+    "config/stage08_profile.py": "883fb590b903253b1ef0596dc88d4b3fe4901397a5bcdb3ffd50be8c7a7b26e9",
+    "config/stage08_refresh.py": "5db7005dd6f5fd80ba46b98256792300901ddde293e9a87da4bc80c213c74263",
+    "review/transport/direct_plan_gate.py": "ae4d3c74b9dede680da4d802ba1e2abb4040079534bebf78f9c469ca79241ba3",
+    "review/transport/plan_dependencies.py": "740eda10b97c2e080e5b967c623bba54e3e6b8770aba9b559175aedf2ead3caa"
+  },
+  "prior_applicability_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/reviewer_recovery/source46_prior_applicability_matrix_01.json",
+    "sha256": "799bba07aac1d84e72d27710da0e030ba7206dbec0a64cb63c9da1a7cc2c47b8",
+    "size_bytes": 26043
+  },
+  "prior_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/reviewer/source45/auth_only_source_review_19.json",
+    "sha256": "b4da1ecf5dce29d7ffa3f48d1c6936473857a7458bad4951dd412a297edaaa7f",
+    "size_bytes": 5554
+  },
+  "production_ACK_authorized": false,
+  "production_SAVE_authorized": false,
+  "project_root": "/Users/admin/Projects/RadiolariaRadik",
+  "record_author": "/root/step2a_recovery_reviewer",
+  "requires_exact_owner_admission_binding": true,
+  "review_scope": "SOURCE_ONLY",
+  "reviewer": "/root/step2a_recovery_reviewer",
+  "schema": "radik.auth_only.source_review.v01",
+  "scope": "Independent exact Source46 source/import/I/O review. New reviewer identity is prospectively bound to profile19; historical reviews and authors remain unchanged. Exact RETURN baseline saved-body classification is accepted without relaxing current causal checks. Source45 genuine populated81 route, five no-send probes, O consumption/A issuance, reload/closure, distinct peer-close UNKNOWN, and repaired RETURN evidence receive only their documented dependency scope. Final installed metadata/current=True ACK/launcher preflight and verified SOURCE delivery remain required before command handoff. No production execution is authorized by this record.",
+  "source_change_review_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/reviewer_recovery/prospective_source46_delta_review_01.json",
+      "sha256": "0702d32e9e5ed9b7cf465342499dabd20326d1e224b6d1996e77f9e0c66dfe53",
+      "size_bytes": 8821
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/reviewer_recovery/ACK_reviewer_source_review_46_01.json",
+      "sha256": "f43416433f3314fca639d66938f003a06afa5b338a0f5920f20ae5785fb2466a",
+      "size_bytes": 4424
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/reviewer_recovery/prospective_source46_composite_review_02.json",
+      "sha256": "d68599e6b810e466a5c2f6f09357f2ae040fb2f3243f5585e09c708783c5d0e5",
+      "size_bytes": 3252
+    }
+  ],
+  "source_generation": 46,
+  "source_proposal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2a_dispatch_repair/provisional_source_46/source_proposal_46.json",
+    "sha256": "acad3d88159f20803ad08543ef096e3855cbbbcc3f763fef6a767d21d19deb5b",
+    "size_bytes": 79520
+  },
+  "source_root": "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/candidate_checkout",
+  "status": "ACCEPTED_AUTH_ONLY_NO_EXAM"
+}

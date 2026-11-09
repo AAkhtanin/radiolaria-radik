@@ -1,0 +1,85 @@
+{
+  "FULL_MINIMAL_STAND": false,
+  "applicability": [
+    "EFFECT02 isolated branch/native effect/Host/Firewall/quota bodies remain unchanged; the added regular branch was source-reviewed, with synthetic fresh-authority gate controls only.",
+    "PEER01/U3_01 native implementations/materialization unchanged; dynamic regular identity/catalog boundaries are separately source-reviewed.",
+    "REPLAY02 implementation unchanged; captured/synthetic scopes stay as originally reviewed.",
+    "Prior ROUTE01 and SELECTOR02 remain applicable to their unchanged predicates and return selector. New actual supervisor success/failure evidence replaces reliance on cleanup-only source inference.",
+    "SOURCE09 supersedes entry applicability from SOURCE08 after the changed imports/config/session wrapper. Historical SOURCE08 remains accepted for its original bytes.",
+    "No previous native series was repeated; only three addressed correction checks ran once each."
+  ],
+  "author": "/root",
+  "credited_previous_reviews": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/effect_check_review_02.json",
+      "sha256": "ab5bdc78a13909544a372bd616896276e99c3b2d48234d005b1346e15d127364",
+      "size_bytes": 8253
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/peer_check_review_01.json",
+      "sha256": "39f46b8a21772db3e9f862637e64b4d763786ea5572b3ffeffef6cbef5935353",
+      "size_bytes": 11191
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/u3_check_review_01.json",
+      "sha256": "91fa0042975a10bb4a2cd3e11b5041eb5223f19bedc3e878f064f402f8a7766c",
+      "size_bytes": 8118
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/replay_check_review_02.json",
+      "sha256": "a12ccf46e1d38ec81eef4d8e9b35df7b3facdccfee559d13f9f7a35659a9adff",
+      "size_bytes": 10159
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/route_check_review_01.json",
+      "sha256": "719e9d49fb7ea64774a5fd8b902fe80016c1b399a4cd5dfca9925c48559696fc",
+      "size_bytes": 8488
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_route_check_review_08.json",
+      "sha256": "1171eca2a790ac634b31b333c22dae2d2fa221e35888f48e764cdb7103392120",
+      "size_bytes": 4063
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/return_selector_check_review_02.json",
+      "sha256": "581c675d61b93dcab0729d7c1cf3cd297482c5aef6857d0ec44230777245a8ca",
+      "size_bytes": 7819
+    }
+  ],
+  "new_reviews": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/terminal_actual_review_01.json",
+      "sha256": "efca230437a3a80987a2d8b4a7199d7553fe3f1db2eddceb623e4aaf30b99fac",
+      "size_bytes": 8909
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/shared_command_actual_review_01.json",
+      "sha256": "f82cf1515bce63c5da26cb45aa1d39e9ae1a13f0f9f72a00aa91e99302a54b10",
+      "size_bytes": 5787
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_route_check_review_09.json",
+      "sha256": "268b241e28c28b12b38bc64c1f32775781bedf5269f45d6b54afe0e3bdea2400",
+      "size_bytes": 6873
+    }
+  ],
+  "owner_actual_executed": false,
+  "previous_results_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/focused_results_review_02.json",
+    "sha256": "ada63b18566fa6672f1d73c81e03c58a1d6730ead320b8193a3b9adb7446f041",
+    "size_bytes": 7877
+  },
+  "regular_authority_issued": false,
+  "required_remaining": [
+    "Final metadata/admission/RETURN/command binding and zero-child COMMAND02 readback.",
+    "Final preservation, accounting, documentation, local commit and one new verified RETURN."
+  ],
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.focused_results_review.v02",
+  "source_proposal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_proposal_13.json",
+    "sha256": "6cbc3348039d0f2f1bcf60dd615b9855a9e6db54e139265efc633b39c04ad8ba",
+    "size_bytes": 80968
+  },
+  "status": "READINESS_CORRECTIONS_ACCEPTED_SOURCE_ONLY"
+}

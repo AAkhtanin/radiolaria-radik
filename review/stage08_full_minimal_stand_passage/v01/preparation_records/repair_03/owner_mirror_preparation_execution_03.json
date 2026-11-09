@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/Users/admin/Projects/RadiolariaRadik/.venv-plan/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/repair_03/prepare_owner_mirrors.py",
+    "--admission-sha256",
+    "78c82c76ba67a292d41e675acfe87ba11f4b185d77c5d0ffbf38f347ae637d2c"
+  ],
+  "candidate_application_imports": 0,
+  "child_reaped": true,
+  "elapsed_seconds": 0.474754625,
+  "error_output": "Traceback (most recent call last):\n  File \"/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/repair_03/prepare_owner_mirrors.py\", line 93, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/repair_03/prepare_owner_mirrors.py\", line 55, in main\n    for rr in json.loads(hraw)['files'].values():p,_=exact(rr);add(p,rr)\n                                                     ~~~~~^^^^\n  File \"/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/repair_03/prepare_owner_mirrors.py\", line 31, in exact\n    require(len(raw)==ref['size_bytes'] and digest(raw)==ref['sha256'],'mirror_input_changed')\n                      ~~~^^^^^^^^^^^^^^\nKeyError: 'size_bytes'\n",
+  "exit_code": 1,
+  "grant_sha256": "fe966a885a2efe05918349d1b214ac70d9c003b73a2ab257d890fcedf7830853",
+  "output": "",
+  "production_authority_issued": false,
+  "schema": "radik.stage08.owner_mirror_preparation_execution.v01"
+}

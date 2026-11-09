@@ -1,0 +1,35 @@
+{
+  "actual_publisher_allowed": false,
+  "application_native_model_AUTH_Work_E_SAVE_owner_execution_allowed": false,
+  "archive_build_allowed": false,
+  "author": "/root/stage08_effect_author",
+  "exact_execution_grant_pending": true,
+  "helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/prepare_final_return_selection.py",
+    "sha256": "1d69df7d1b3491ab5eb8a33ba7fee3e71ede2e64c16997532550872cea3012f7",
+    "size_bytes": 17020
+  },
+  "one_fresh_selection_only": true,
+  "output_paths": [
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/return_selection.json",
+    "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/public_field_inventory.json"
+  ],
+  "prior_helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/source_preimages/return_selection_helper_01/prepare_final_return_selection.py",
+    "sha256": "3dd7624bebd376025d8a5c7491579a103bb330bf79243ce615ee67e36d8c3b50",
+    "size_bytes": 16956
+  },
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_packaging_preparation_source_review.v01",
+  "source_delta": "One additional duplicate-tree exclusion: CBASE/preparation_records. The primary ROOTBASE source/evidence copy is still selected.",
+  "source_findings": [
+    "Stdlib-only bounded reads and exclusive output creation; no application, native, publisher or model import or call.",
+    "Current profile pins and final independent source/status/admission references are checked dynamically. Selected bytes are re-read before selection/inventory publication.",
+    "Exact external original owner instruction and Russian report remain outside publishable application, with English technical artifacts in project.",
+    "Four public field categories are indexed by file, pointer, containing object and value hashes; unknown reserved fields refuse. Each emitted exception still requires independent review before publisher admission.",
+    "Existing accepted Stage07 return is rehashed and referenced without inclusion or modification.",
+    "The candidate commit argument is not self-verified by the helper; independent Git readback is mandatory before final packaging approval."
+  ],
+  "status": "SOURCE_ACCEPTED_PENDING_EXACT_COMMIT_REPORT_ARGUMENT_BINDING"
+}

@@ -1,0 +1,66 @@
+{
+  "accepted_isolated_SAVE_dispatches": 1,
+  "accepted_isolated_native_Work_calls": 18,
+  "all_checks_reaped": true,
+  "all_process_groups_closed": true,
+  "all_raw_tails_complete": true,
+  "author": "/root",
+  "budget_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/engineering_budget_final.json",
+    "sha256": "439339ba2aac8ce9076124fefff6d2cc724a1be65444733f7fa64c66d0f346a6",
+    "size_bytes": 41629
+  },
+  "budget_reset": false,
+  "ceiling_seconds": "900.000000000",
+  "charged_seconds": "383.429082748",
+  "closure_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/final_accounting_and_closure.json",
+    "sha256": "117bfec1652fa438fa38b6e47263a3e0e47429574a2b2384c579067c1d27242e",
+    "size_bytes": 10521
+  },
+  "completed_checks": 21,
+  "conservative_charges_and_allowances_seconds": "181.900000000",
+  "correction_charged_seconds": "79.469986922",
+  "correction_check_ids": [
+    "SUPERVISOR_01",
+    "COMMANDS_01",
+    "SOURCE_09",
+    "COMMAND_02"
+  ],
+  "correction_native_Work_full_E_model_AUTH_production_SAVE_owner_actual_calls": 0,
+  "failed_closed_checks": 9,
+  "failures_retained_and_charged": true,
+  "final_review_readback_covered_by_reserved_allowance": true,
+  "finalization_allowance_not_refunded": true,
+  "finalization_allowance_scope": "Remaining finite grant/result/docs/accounting reviews, exact copies, preservation and local Git. This is a conservative allowance, not a claim of measured editorial or model reasoning wall time.",
+  "finalization_allowance_seconds": "25.000000000",
+  "ledger_entries": 138,
+  "measured_check_and_preparation_seconds": "201.529082748",
+  "model_provider_AUTH_full_E_production_SAVE_calls": 0,
+  "no_open_or_UNKNOWN_engineering_reservation": true,
+  "owner_actual": false,
+  "owner_reservation_quota_workspace_and_terminal_paths_absent": true,
+  "packaging_accounting_separate": true,
+  "preservation_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/readiness_02/preservation_after.json",
+    "sha256": "b46e0d608f3d87dfa9d36295e08d323424ab9aeb6f63f0a678c1c2ca91ca00c4",
+    "size_bytes": 9441
+  },
+  "previous_independent_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_accounting_independent_review_02.json",
+    "sha256": "3ca9ac3efde3ab59e02adb1b629bac7939b218f4e369803f452594f73c2d354c",
+    "size_bytes": 2583
+  },
+  "prior_96_entries_semantics_preserved": true,
+  "prior_archives_unchanged": true,
+  "prior_stage07_budget_separate_and_preserved": true,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "regular_authority_issued": false,
+  "remaining_seconds": "516.570917252",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_final_accounting_review.v01",
+  "scope": "Cumulative original 900-second engineering SOURCE budget, with readiness corrections appended. All four new checks are bounded source/stdlib controls; prior native results and nine failed checks are retained. Future owner actual and separate packaging remain outside this acceptance.",
+  "status": "PASS_PRESERVED_CUMULATIVE_SOURCE_BUDGET_AND_CHECK_CLOSURE",
+  "successful_scoped_checks": 12,
+  "unexecuted_SOURCE03_grant_preserved": true
+}

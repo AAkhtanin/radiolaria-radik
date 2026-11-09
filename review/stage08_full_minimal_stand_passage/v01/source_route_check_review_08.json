@@ -1,0 +1,84 @@
+{
+  "AUTH_model_Work_E_SAVE_calls": 0,
+  "author": "/root",
+  "boundary_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_08/stage08_source_route_boundary_7eb181cdaca9cef4a0e901b6696ddd7ece5e949ffe17ae3b6e10053849ecffe5.json",
+    "sha256": "7eb181cdaca9cef4a0e901b6696ddd7ece5e949ffe17ae3b6e10053849ecffe5",
+    "size_bytes": 1132
+  },
+  "charged_seconds": 25.033255959,
+  "check_id": "SOURCE_08",
+  "exact_evidence_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_08/native_report_writer_preflight/preflight_result.json",
+      "sha256": "bd1ac26ce61612cb0e22563202d1c7397b5c13747beb3a2ff3a39f8666909329",
+      "size_bytes": 19197
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_08/native_report_writer_preflight/public_reports/d_cell_proposal_report_child.json",
+      "sha256": "079315cf2163912ac5c8fb258166111f7174930c1f82ac33de1943a934533a68",
+      "size_bytes": 704
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_08/ordinary_loader_schema_callback_origins_368925a1d0d6515cd770c9c9cb016865f427008d4ba7603a137493770c0654bc.json",
+      "sha256": "368925a1d0d6515cd770c9c9cb016865f427008d4ba7603a137493770c0654bc",
+      "size_bytes": 1203219
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_08/stage08_native_report_writer_preflight_1ada4259aed1a4bf9a6a38ff488b07331ca707f1a958d9f743633983edde3bbf.json",
+      "sha256": "1ada4259aed1a4bf9a6a38ff488b07331ca707f1a958d9f743633983edde3bbf",
+      "size_bytes": 307
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_08/stage08_source_boundary_aebcd1ea7b4306b7d8d8f310fc0cf5fbfe38e300c024b158b2658aee4df4adee.json",
+      "sha256": "aebcd1ea7b4306b7d8d8f310fc0cf5fbfe38e300c024b158b2658aee4df4adee",
+      "size_bytes": 137553
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/isolated/SOURCE_08/stage08_source_route_boundary_7eb181cdaca9cef4a0e901b6696ddd7ece5e949ffe17ae3b6e10053849ecffe5.json",
+      "sha256": "7eb181cdaca9cef4a0e901b6696ddd7ece5e949ffe17ae3b6e10053849ecffe5",
+      "size_bytes": 1132
+    }
+  ],
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_08/execution.json",
+    "sha256": "fcc2e9b0fa958c2fb6ba50cbb60406a24ebb49747ea80c360eed38e1024a87ee",
+    "size_bytes": 1155
+  },
+  "limits": [
+    "ENTRY observations describe currently loaded modules. Passive fixture is a deliberately failing nominal report, not native validation or semantic PASS.",
+    "Existing usable private grant was not accessed or checked; future owner execution fails without one and may not refresh AUTH."
+  ],
+  "loaded_native_modules": 51,
+  "measured_seconds": 24.933255959,
+  "observed_callback_sources": 40,
+  "operation_created": false,
+  "owner_actual": false,
+  "passive_nominal_module_sources": 26,
+  "passive_report_fixture_status": "FAIL_FIXTURE_NOT_NATIVE_RESULT",
+  "preservation_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/preservation_after.json",
+    "sha256": "314be200915b70e10da1fa0fb5c3f3cac934c84180b6a04beb88ec8a509c454c",
+    "size_bytes": 13736
+  },
+  "private_grant_usability_checked": false,
+  "raw_stream_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_08/stdout.raw",
+      "sha256": "fa8dc2f8dacb2603e138e7eee544d0c09ed2cf2756112b30fa494c1bd4949701",
+      "size_bytes": 4406
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_08/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_check_review.v01",
+  "schema_resources": 33,
+  "status": "PASS_ORDINARY_SOURCE_ROUTE_TO_AUTH_BOUNDARY",
+  "verified_dependency_packages": 11,
+  "writer_fixture_storage_readback": true
+}

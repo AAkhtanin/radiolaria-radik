@@ -1,0 +1,90 @@
+{
+  "XML_exact_refs_verified": 10,
+  "accounting_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_accounting_independent_review_refresh_05.json",
+    "sha256": "73bf119a6008306e7a405f4e95729e5f035db312a9efe7da1f1bd267d3d2b287",
+    "size_bytes": 3390
+  },
+  "all21_direction_ids_retained": true,
+  "author": "/root",
+  "auxiliary_projection_failure_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/review_projection_failure_02.json",
+    "sha256": "22356a25c0d7040f0b2e4b16c9da833a68a159c272c81fe6fe6cf718bf79e836",
+    "size_bytes": 544
+  },
+  "document_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/README.md",
+      "sha256": "6cf41cbe45ae41c67e93a57a673cd28b40d19de76be55c4de1f2a591a68a9446",
+      "size_bytes": 3963
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/READ_RADIK_STAGE08.xml",
+      "sha256": "066b6de23fa4e141edf992ce0db0f3f5f18004ab75d435d3882ae77a14fea371",
+      "size_bytes": 3947
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/AUDIT_LOG.md",
+      "sha256": "e229a5f5672586908c18975c916231c3cc0d71d2535bc8659448499a60050c32",
+      "size_bytes": 29707
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/ACCEPTANCE_MATRIX.md",
+      "sha256": "8faace42ddf88613d122e42976184f2d3a07a64b25e7054f3564d0ae84856d56",
+      "size_bytes": 5863
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/REFRESH_LIFECYCLE_05.md",
+      "sha256": "a049e01d06f7974b657c88e640728c8e442bb2d24ec394daa9f6c41b52ebb5d7",
+      "size_bytes": 4157
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_status.json",
+      "sha256": "74b27b07eff464880bd2006eb332c9794c3b3b4ba94b6b88292de64f846e4044",
+      "size_bytes": 33610
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/OWNER_COMMAND_05.txt",
+      "sha256": "9f6fe22dd547b5cc7015913ce8c68e85168681bdcee124f7bb848e6e8ba15d33",
+      "size_bytes": 622
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/README.md",
+      "sha256": "d6ec3abb72d1dde1552e7b74ee220c11b06fedbb85def803921f0e68356a023d",
+      "size_bytes": 16485
+    }
+  ],
+  "documentation_readback_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/refresh_05/documentation_readback.json",
+    "sha256": "5d4e5dce66f4be786dafb47fa6eb3db72bc1dbffaa049a1b48e3b3e351d5bbe9",
+    "size_bytes": 2320
+  },
+  "final_readiness_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/final_owner_readiness_review_05.json",
+    "sha256": "2c9d1ab77ffe27c7164f0709c917b674a30314ce6ce9f81874ff94aa8a12db00",
+    "size_bytes": 5818
+  },
+  "findings": [
+    "Current docs identify refresh05 source readiness, explicit two-attempt/sixty-second consent and unchanged7800/native3600/model600 limits.",
+    "Twenty synthetic refresh controls, real no-refresh grant inspection and genuine isolated parent/child consent gates are distinguished from owner semantic execution.",
+    "Grant currentness is time-scoped and repeated before reservation; both previous failed owner identities remain consumed.",
+    "Old audit/matrix no-refresh and command assertions are labelled historical. All Stage04-07 main sections remain byte-identical.",
+    "State retains59console,16legacy,tenUNKNOWN and oldCLOSEDquota. Stage08/FULL_MINIMAL_STAND and regular authority remain open.",
+    "Only one publisher manifest and post-build readback will establish final archive membership and delivery."
+  ],
+  "local_links_verified": 91,
+  "main_outside_stage08_unchanged": true,
+  "old_audit_and_matrix_bytes_preserved_as_history": true,
+  "owner_actual_executed_by_reviewer": false,
+  "owner_command_matches_both_actual_preflights": true,
+  "production_source_or_admission_changes_in_review": false,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "reviewer_main_projection": {
+    "method": "Remove the entire inclusive Stage08 marker block with a DOTALL regular expression, then compare exact before/after remaining bytes.",
+    "sha256": "2e26142c4543b7373a7d77c4fa65181efef845b8a1d3dd54cfeb5ec558858a12"
+  },
+  "schema": "radik.stage08.refresh05.documentation_independent_review.v01",
+  "source_status_exact_refs_verified": 75,
+  "status": "ACCEPTED_EXACT_CURRENT_SOURCE_DOSSIER"
+}

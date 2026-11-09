@@ -1,0 +1,154 @@
+{
+  "actual_acceptance_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/reviewer/owner_binding_install_review_48_01.json",
+    "sha256": "5c3a704faf0422e6cac272261dcb55b891c89aaf32f90e6fd2ebf902ee6f19b5",
+    "size_bytes": 50041
+  },
+  "application_imports_allowed": false,
+  "approved_executor": "/root",
+  "approved_invocation_count": 1,
+  "author": "/root",
+  "automatic_retry_allowed": false,
+  "conditions": [
+    "Every target must still be absent and all source references and source267 pins must be exact at installation.",
+    "Use exclusive creation and existing primary-preserving partial-install diagnostics; preserve any partial state on failure.",
+    "Command data is generated for review only; AUTH, ACK application, reservation, child launch, SAVE and publisher execution are forbidden in this phase."
+  ],
+  "final_isolated_entry_pending": true,
+  "helper_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/route/prepare_successor21_metadata_01.py",
+    "sha256": "2c89a893fc9899a15dacc606ab4fab62a5225d40ab4b894b429ef5be50c3bf46",
+    "size_bytes": 33770
+  },
+  "local_work_deadline_seconds": null,
+  "mechanism_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/reviewer/metadata21_recipe_review_01.json",
+    "sha256": "0784001e0b58d785ce9813ea06490b826d5030786c5f8845b3b5e59d66d0e464",
+    "size_bytes": 5389
+  },
+  "metadata_bind_actual_review_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/reviewer/metadata_bind21_actual_review_01.json",
+    "sha256": "727b7e5654920e8d59f53942dfbac94d20544dcb6da9c002c899685845653d6c",
+    "size_bytes": 2478
+  },
+  "metadata_installation_allowed": true,
+  "owner_command_executed": false,
+  "production_actions_allowed": false,
+  "record_author": "/root/step2a_recovery_reviewer",
+  "review_scope": "SOURCE_ONLY",
+  "reviewer": "/root/step2a_recovery_reviewer",
+  "rows": [
+    {
+      "destination": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_review_step2b_48.json",
+      "source_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/source48/metadata_01/source_review_step2b_48.json",
+        "sha256": "8f374b7c7cdfa317bbfb08671d6230749085c92eeeba76b0896f6aee551b567e",
+        "size_bytes": 100727
+      }
+    },
+    {
+      "destination": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_source_review_step2b_48.json",
+      "source_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/source48/metadata_01/auth_source_review_step2b_48.json",
+        "sha256": "cb87ad914d011f9c4cc16c9a210812250a33fa0140e9a9d1a637046f9e0466e0",
+        "size_bytes": 50617
+      }
+    },
+    {
+      "destination": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/auth_only_source_review_21.json",
+      "source_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/source48/metadata_01/auth_only_source_review_21.json",
+        "sha256": "0a08936abe5c3088af6f4274d1ce619e5a409e5e8396001648a4fcffa7956e2e",
+        "size_bytes": 5798
+      }
+    },
+    {
+      "destination": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/source_admission_successor_21.json",
+      "source_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/source48/metadata_01/source_admission_successor_21.json",
+        "sha256": "298d060b6085ad964a3774a8322a14c63d23b5509f9e5e4f403b5cf78e69b5f3",
+        "size_bytes": 461
+      }
+    },
+    {
+      "destination": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_21.json",
+      "source_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/source48/metadata_01/profile_manifest_successor_21.json",
+        "sha256": "6a962d92bc5f576d2b95fae0a66cd64a937953d0c723f9cf447f6b5071421400",
+        "size_bytes": 130031
+      }
+    },
+    {
+      "destination": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/refresh_policy_successor_21.json",
+      "source_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/source48/metadata_01/refresh_policy_successor_21.json",
+        "sha256": "ab277cf9aee36ec7e18b711a3f1193544da863e36f13576431f3fbccd7dadf84",
+        "size_bytes": 564
+      }
+    },
+    {
+      "destination": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/save_scope_successor_21.json",
+      "source_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/source48/metadata_01/save_scope_successor_21.json",
+        "sha256": "fbb531d0b3ab7124015001edd2b7526d80238233e7ee8ae0b95376379eefb5b7",
+        "size_bytes": 684
+      }
+    },
+    {
+      "destination": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/console_ACK_proposal_21.json",
+      "source_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/source48/metadata_01/console_ACK_proposal_21.json",
+        "sha256": "39cd4e25a980b258918abd0d22dd844ba85be7bbd5232634239bef084e199539",
+        "size_bytes": 239784
+      }
+    },
+    {
+      "destination": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/console_ACK_review_21.json",
+      "source_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/source48/metadata_01/console_ACK_review_21.json",
+        "sha256": "67a599d25b6c6e35910d6322e393dd9a2153c7abf47f5ba131b84037bcb63184",
+        "size_bytes": 577
+      }
+    },
+    {
+      "destination": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_return_review_successor_21.json",
+      "source_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/source48/metadata_01/owner_return_review_successor_21.json",
+        "sha256": "d01f21b4c142445129da9d91a69be0e80db6513462fa2aaa41682c6cd5cbdac5",
+        "size_bytes": 142151
+      }
+    },
+    {
+      "destination": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_command_review_successor_21.json",
+      "source_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/source48/metadata_01/owner_command_review_successor_21.json",
+        "sha256": "3d97f12098d80114fda473a4a91a5abb5deb8f4db5973b443511b30eb78e5050",
+        "size_bytes": 7242
+      }
+    },
+    {
+      "destination": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/owner_admission_successor_21.json",
+      "source_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/source48/metadata_01/owner_admission_successor_21.json",
+        "sha256": "2f71b25479f076d5222c6b71a679ec0684b7f6a26d120651fa0ee2b26df75aa9",
+        "size_bytes": 584735
+      }
+    },
+    {
+      "destination": "review/stage08_full_minimal_stand_passage/v01/save_scope_successor_21.json",
+      "source_ref": {
+        "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/source48/metadata_01/save_scope_successor_21.json",
+        "sha256": "fbb531d0b3ab7124015001edd2b7526d80238233e7ee8ae0b95376379eefb5b7",
+        "size_bytes": 684
+      }
+    }
+  ],
+  "schema": "radik.stage08.step2a.metadata_install_review.v01",
+  "source_proposal_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/owner_readiness_source13_01/provisional_source_48/source_proposal_48.json",
+    "sha256": "d9352bfb6a0062d0bd29605e909b28a5dd776178d01445a7809f181eb4b54645",
+    "size_bytes": 80735
+  },
+  "status": "APPROVED_EXACT_FINAL_METADATA_INSTALLATION",
+  "write_scope": "Only the thirteen exact absent metadata destinations, staged installation/command-data/result records, and required parent directories; no executable body or historical file replacement."
+}

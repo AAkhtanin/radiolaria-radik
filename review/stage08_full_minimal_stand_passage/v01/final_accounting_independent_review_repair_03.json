@@ -1,0 +1,73 @@
+{
+  "FULL_MINIMAL_STAND": false,
+  "allowance_refunded": false,
+  "author": "/root",
+  "before_budget_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/engineering_budget_before.json",
+    "sha256": "439339ba2aac8ce9076124fefff6d2cc724a1be65444733f7fa64c66d0f346a6",
+    "size_bytes": 41629
+  },
+  "budget_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/engineering_budget_final.json",
+    "sha256": "f31b37db9238233f1812364bcaa6f0e6ed8086d63c5c6b35c9386397ce63ba6e",
+    "size_bytes": 49883
+  },
+  "ceiling_seconds": 900,
+  "charged_seconds": 447.048786501,
+  "closed_checks": 23,
+  "closure_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/final_accounting_and_closure.json",
+    "sha256": "8180a0aaeff137853f16cb582600f570c0b8fc99e0fedeb54d22b12183774afb",
+    "size_bytes": 10217
+  },
+  "conservative_seconds": 226.2,
+  "current_guard_verifications": 60,
+  "current_unique_guard_files": 35,
+  "finalization_allowance_seconds": 25,
+  "fixture_reservation_copy_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/fixture_reservation_copy_readback.json",
+    "sha256": "c98746e0c145f0a9c24ac857d33307d0fbdce76cae5674dbfa5fad6b536a712c",
+    "size_bytes": 2068
+  },
+  "independent": true,
+  "ledger_entries": 173,
+  "measured_seconds": 220.848786501,
+  "open_engineering_reservations": 0,
+  "packaging_separate": true,
+  "predecessor_owner_actual_executed": true,
+  "predecessor_reaping_retroactively_claimed": false,
+  "preservation_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/preservation_after.json",
+    "sha256": "6eb1dc8919433b212c1cd599c12c512d021f277132bb8da1715bb3898a1ab60a",
+    "size_bytes": 1273
+  },
+  "preserved_prefix_entries": 138,
+  "record_author": "/root/stage07_recovery_reviewer",
+  "remaining_seconds": 452.951213499,
+  "repair_charged_seconds": 63.619703753,
+  "repair_model_AUTH_Work_E_production_SAVE_calls": 0,
+  "retained_failed_checks": 9,
+  "review_projection_failure_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/accounting_review_projection_failure_01.json",
+    "sha256": "ef1b40b9738152808066b06d9292cdd9344693bdb0395cb41be3293f5b9fb8ae",
+    "size_bytes": 591
+  },
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "root_auxiliary_projection_failure_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/repair_03/accounting_projection_failure_01.json",
+    "sha256": "c87d5dbe5d7a25fc08c1e669218c487c34ebe39e15cac133062083e80edf62fd",
+    "size_bytes": 346
+  },
+  "schema": "radik.stage08.independent_accounting_review.v01",
+  "scope_notes": [
+    "All138 previous entries remain exactly equal. All23 measured check receipts were rehashed and confirm reap/group/raw-tail closure. Failures remain recorded and charged.",
+    "Totals reconcile at the original nine-decimal-second ledger precision. Historical float representation residual is0.00000000000000232seconds; no original row or total was rewritten.",
+    "The25-second conservative finalization allowance is retained without refund; covered review/process/docs/Git work is not double charged or falsely described as fully measured. Packaging is separate.",
+    "Preservation comprises60 guard verifications/35 unique files. Original actual and reservation bytes were rehashed. The root process observation proves current absence/lock availability, not historical parent reaping.",
+    "Three synthetic fixture reservations have exact allowed-path copies and explicit original-to-copy mapping.",
+    "Engineering ledger owner_actual=false describes engineering execution only; a predecessor owner terminal attempt did fail. Its original cleanup exception remains unknown. No successor owner scenario ran."
+  ],
+  "status": "ACCEPTED_CUMULATIVE_ENGINEERING_ACCOUNTING_AND_CLOSED_REPAIR_CONTROLS",
+  "successful_checks": 14,
+  "successor_owner_actual_executed": false
+}

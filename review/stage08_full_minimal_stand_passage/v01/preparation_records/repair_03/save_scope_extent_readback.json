@@ -1,0 +1,42 @@
+{
+  "dispatches": 0,
+  "elapsed_seconds": 0.00062475,
+  "identity_scoped_changes": {
+    "operation_id": {
+      "prior": "71a8e4d5a6b2478e94b57d9c103f0821",
+      "successor": "ee00a10e6b764e0e9512da353cd87523"
+    },
+    "output_directory": {
+      "prior": "workspace/stage08_71a8e4d5a6b2478e94b57d9c103f0821/output",
+      "successor": "workspace/stage08_ee00a10e6b764e0e9512da353cd87523/output"
+    },
+    "quota_directory": {
+      "prior": "state/stage08_save_operations/71a8e4d5a6b2478e94b57d9c103f0821",
+      "successor": "state/stage08_save_operations/ee00a10e6b764e0e9512da353cd87523"
+    },
+    "root_id": {
+      "prior": "root:radik:stage08:71a8e4d5a6b2478e94b57d9c103f0821",
+      "successor": "root:radik:stage08:ee00a10e6b764e0e9512da353cd87523"
+    },
+    "target": {
+      "prior": "accepted_live_71a8e4d5a6b2.txt",
+      "successor": "accepted_live_ee00a10e6b76.txt"
+    }
+  },
+  "prior_scope_sha256": "7d49b056896d73942611eeb0d1abf9b53e2bb01668f4334f36f67065f522280d",
+  "schema": "radik.stage08.successor_SAVE_extent_comparison.v01",
+  "scope_executed": false,
+  "status": "PASS_IDENTICAL_EXTENT_DISTINCT_OPERATION",
+  "successor_scope_sha256": "0963adbc46a263758edbe3908f635ab76fc201e2cae23cf113be72871ca660a0",
+  "unchanged_fields": {
+    "adapter_id": "mock_adapter:radik_owned_output",
+    "automatic_retry": false,
+    "material_type": "text/plain; charset=utf-8",
+    "max_bytes": 262144,
+    "maximum_dispatch_attempts": 1,
+    "mode": "OWNER_STAGE08",
+    "overwrite": false,
+    "schema": "radik.stage08.single_save_scope.v01",
+    "validity_seconds": 7800
+  }
+}

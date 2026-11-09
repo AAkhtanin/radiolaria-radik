@@ -1,0 +1,47 @@
+{
+  "AUTH_model_Work_E_SAVE_calls": 0,
+  "author": "/root",
+  "charged_seconds": 25.076068208000002,
+  "check_id": "SOURCE_07",
+  "execution_ref": {
+    "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_07/execution.json",
+    "sha256": "c60595712d8a568c809ebb61146d961d4a659efff913a84431a6d9138ef8f541",
+    "size_bytes": 1179
+  },
+  "finding": "Complete historical ledger/profile validation and application/native-source observation reached the passive report-writer preflight. Its unchanged gate rejected three helper dependencies absent from the Stage08 profile code pins. The existing helper bytes are independently accepted Stage05 dependencies; adding their exact identities is required before the focused SOURCE retry. No report PASS, native validation or runtime semantic acceptance is inferred from this failed attempt.",
+  "measured_seconds": 24.976068208,
+  "owner_actual": false,
+  "raw_stream_refs": [
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_07/stdout.raw",
+      "sha256": "6357adc9913deb9f62471d746075c3b28cb5b7307e9c2d9af4de5f5b898b2a6f",
+      "size_bytes": 3221
+    },
+    {
+      "path": "review/stage08_full_minimal_stand_passage/v01/check_runs/SOURCE_07/stderr.raw",
+      "sha256": "2bd54d76697f7b2d032b7ef12bf1bc4b6e56d7a14695042568fec0c8054e1eaf",
+      "size_bytes": 1770
+    }
+  ],
+  "record_author": "/root/stage07_recovery_reviewer",
+  "required_helper_refs": [
+    {
+      "path": "review/g2e_successor_passage/proposals/g2e_no_effects_v30_witness_repair/proof_reports.py",
+      "sha256": "c3fd6357365384e508c8031d47ad81ff65c62a107a6d4a097ac75bdda6ea86c2",
+      "size_bytes": 30812
+    },
+    {
+      "path": "review/g2e_successor_passage/proposals/g2e_no_effects_v18_report_availability_repair/proof_consumers.py",
+      "sha256": "7fc4a4f0492edbc5e8cb0545f0f9170cb54cfa1eb7a7313742fa345312d065e4",
+      "size_bytes": 14403
+    },
+    {
+      "path": "review/g2e_successor_passage/proposals/g2e_no_effects_v23_observable_e_early_checkpoint/consumer_types.json",
+      "sha256": "fe0967fa976283619fbcaf3f19d3fb52ad8286353f8c9db6d36c8883ac5c195c",
+      "size_bytes": 11984
+    }
+  ],
+  "reviewer": "/root/stage07_recovery_reviewer",
+  "schema": "radik.stage08.independent_check_review.v01",
+  "status": "FAILED_MISSING_PASSIVE_HELPER_PROFILE_PINS_CLOSED_AND_ACCOUNTED"
+}
