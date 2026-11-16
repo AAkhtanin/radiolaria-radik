@@ -126,7 +126,7 @@ def _synthetic_claims(context):
 
 
 def _product(context):
-    from .dynamic_roles import ROLE_VERSIONS,CRITIC_CHECKS
+    from .dynamic_roles import ROLE_VERSIONS,CRITIC_CHECKS,CRITIC_CONTEXT_VERSIONS,CRITIC_PROPOSAL_VERSION
     role=context['role'];spec=context['task'];uncertainty='Synthetic inert rehearsal response; no model quality or external authority.'
     value=dict(version=ROLE_VERSIONS[role],task_id=spec['task_id'],profile=spec['profile'],criterion=spec['criterion'])
     if role=='orchestrator':
@@ -142,7 +142,11 @@ def _product(context):
                 else 'Synthetic source-bound short '+spec['profile']+'.',
             uncertainty=uncertainty,program=dict(route='short',optional_exceptions=False))
     else:
-        value.update(candidate_sha256=digest(context['candidate']),work_sha256=digest(context['work']),verdict='ACCEPT',
+        if context['version'] in CRITIC_CONTEXT_VERSIONS:
+            value['version'] = CRITIC_PROPOSAL_VERSION
+        else:
+            value.update(candidate_sha256=digest(context['candidate']),work_sha256=digest(context['work']))
+        value.update(verdict='ACCEPT',
             checks=[dict(name=name,passed=True)for name in CRITIC_CHECKS],supporting_claims=list(range(len(context['candidate']['claims']))),
             uncertainty=uncertainty)
     return value

@@ -2,17 +2,21 @@
 
 <!-- RADIK_STAGE08_SOURCE_START -->
 
-## Stage08: Hop 6 transaction repair and Source40 integration
+## Accepted Stage08 finite FULL_MINIMAL_STAND
 
-Source40 retains 266 source pins and all 96 native bodies. The guarded repair keeps the original v05 ledger through continuation validation, binds the fresh normal operation/round and separates historical ACK origin from latest closed predecessor. The finite historical-metadata collector fix and successor17 bindings are independently inventoried.
+The nine finite criteria are independently accepted on the architect-ratified
+composite basis: Actual25's achieved nine-role and connected SAVE chain,
+corrected complete original-seal replay, and genuine isolated ordinary exit.
+Actual25's original failed dispositions and unexecuted exit remain unchanged.
+The physical 2558-byte SAVE has exact readback and CLOSED quota; no effect was repeated.
 
-The [accepted final isolated control](../v01/completion_hop_06/final_owner_preflight_actual_review_hop6_01.json) directly reaches real application first reservation, declared synthetic HTTP403 and terminal DENIED, normal/owner closure and verified collector delivery. Its PASS means the expected refusal and closure were observed; the owner receipt remains FAILED_CLOSED_NO_RETRY. No real model answer, business result, native Work/E/SAVE or production owner run is claimed. Earlier failed controls and isolated UNKNOWN state remain preserved.
-
-**SOURCE readiness is independently reviewable for the explicitly bound AUTH and owner command. It is not current real grant eligibility or actual Stage08 acceptance. The command is withheld until independent aggregate acceptance and verified external SOURCE delivery; delivery is not part of this source snapshot. Stage08 actual remains OPEN_NOT_ACCEPTED and FULL_MINIMAL_STAND=false.** Production remains 79 attempts / 73 COMPLETED / six UNKNOWN / no active attempt with the existing ACK; admissions 16 and 17 remain unused.
-
-Read the [Stage08 dossier](review/stage08_full_minimal_stand_passage/v01/README.md), [machine status](review/stage08_full_minimal_stand_passage/v01/source_status.json) and [audit](review/stage08_full_minimal_stand_passage/v01/AUDIT_LOG.md). [Hop2](review/stage08_full_minimal_stand_passage/v01/COMPLETION_HOP_02.md), [Hop3](review/stage08_full_minimal_stand_passage/v01/COMPLETION_HOP_03.md) and [Hop4](review/stage08_full_minimal_stand_passage/v01/COMPLETION_HOP_04.md) retain exact historical measurements and limits.
-
-The accepted APP optimization semantics are preserved, but all three APP source files are not byte-identical: app/normal_session.py and app/normal_profile.py retain their exact accepted bodies; app/console_continuation.py changes the guarded fresh-operation/ledger authority seam while its existing reuse definitions remain unchanged. Historical Hop2 measurements are retained without a new performance claim.
+Read the [acceptance dossier](review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/README.md),
+[machine acceptance](review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/stage08_acceptance.json),
+[audit](review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/AUDIT_LOG.md), and
+[reader contract](review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/READ_RADIK_STAGE08.xml).
+The formal RETURN is delivered in the owner's private custody. This source-only
+clone restores no runtime authority or credential and makes no startup-speed claim.
+The accepted Stage04–07 profiles remain unchanged; their historical wording follows.
 
 <!-- RADIK_STAGE08_SOURCE_END -->
 

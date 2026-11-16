@@ -73,7 +73,16 @@ def _read(project,relative,cap=64*1024*1024,*,_notify=True):
     return raw
 
 
-def _historical_inventory_read(project, relative):
+def _historical_inventory_read(project, relative, *, expected_sha256=None):
+    if (relative == 'review/package_direct_plan_return.py'
+            and expected_sha256 == 'c94aafcd966692f389c13694059256639f9cf5d2cc2e496407fc38463008066e'):
+        from config import stage08_profile
+        custody = stage08_profile.current_historical_publisher_custody(project)
+        if custody is not None:
+            raw = _read(project, custody['path'])
+            require(len(raw) == custody['size_bytes'] and _sha(raw) == custody['sha256'],
+                'profile_gate_current_historical_custody_changed')
+            return raw
     # Config-only/legacy callers remain full and never import application code
     # merely to discover that no checked read scope exists.
     module = sys.modules.get('app.console_continuation')
@@ -190,7 +199,7 @@ def load_profile(project,reference):
     require(historical.get('status')=='VERIFIED_IMMUTABLE_HISTORICAL_SOURCE_INVENTORY'
         and historical.get('reviewer')==expected_reviewer and type(historical.get('files'))is dict,'profile_gate_historical_inventory')
     for ref in historical['files'].values():
-        require(_sha(_historical_inventory_read(project,ref['path']))==ref['sha256'],'profile_gate_historical_preimage_changed')
+        require(_sha(_historical_inventory_read(project,ref['path'], expected_sha256=ref['sha256']))==ref['sha256'],'profile_gate_historical_preimage_changed')
     selected=dict(profile_ref=reference,manifest=value,runtime_review=review,auth_review=auth,admission=admission)
     if reference['path']==MANIFEST:preserving_upgrade(project,selected)
     return selected
@@ -282,6 +291,9 @@ def select(project):
 
 def require_external_owner(project,action):
     require(action in ('AUTH','HTTP','MODEL','PRODUCTION_ACTIVATION'),'profile_gate_external_action')
+    from config import stage08_regular
+    if stage08_regular.auth_preflight_active():
+        return stage08_regular.require_auth_preflight(project, action)
     from config import stage08_profile
     if stage08_profile.current(project) is not None:
         require(action != 'PRODUCTION_ACTIVATION', 'stage08_global_activation_refused')

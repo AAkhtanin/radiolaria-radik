@@ -340,7 +340,8 @@ def _predicates(*, initializing_module=None):
     from . import dynamic_roles, dynamic_native, task_store, intake, runtime, budget, plan_auth, native_authority
     from config import stage08_profile, stage08_refresh
     from . import normal_session, normal_profile, task_budget, stage05_disposition, stage05_disposition_successor
-    from . import source_admission
+    # Complete mandatory historical membership before immutable enrollment.
+    from . import source_admission, console_continuation
     from config import application_profile_gate
     from review.transport import model_scope
     functions = (eligible, _reader_parts, _graph, _read, _cells, _function, _plain_binding, _code, _context_material, _refresh_material, _predicates,
@@ -373,7 +374,9 @@ def _predicates(*, initializing_module=None):
         plan_auth.PlanAuth._host_record, plan_auth.PlanAuth._check_registration,
         plan_auth._PrivateStore.read, plan_auth._PrivateStore.locked,
         plan_auth._PrivateStore.locked.__wrapped__,
-        stage08_profile.current, stage08_profile._lock, stage08_profile.current_owner_use)
+        stage08_profile.current, stage08_profile._lock, stage08_profile.current_owner_use,
+        stage08_profile.action_dependency_refs, stage08_profile._derived_action_dependencies,
+        stage08_profile._dependency_reference)
     historical_binding = normal_session._history_phase_predicate_binding()
     history_functions = (_historical_import_registry, _historical_module_member,
         *(row[0] for row in historical_binding[0]))
@@ -442,7 +445,7 @@ class _PreparedFirstRole:
             for reference in context.selected['manifest'].values():
                 if type(reference) is dict and {'path','sha256'} <= set(reference):
                     paths.add(project/reference['path'])
-            for reference in context.owner_admission['preserved_guard_refs']:
+            for reference in stage08_profile.action_dependency_refs(context.owner_admission, context.selected['manifest']):
                 paths.add(project/reference['path'])
         self.files = tuple((path, _read(path)) for path in sorted(paths))
         raw_files = dict(self.files)
@@ -450,7 +453,7 @@ class _PreparedFirstRole:
             require(digest(raw_files[project/name]) == expected, 'prepared_dispatch_admitted_source_changed')
         if self.context is not None:
             admitted_refs = [self.context.selected['profile_ref'], self.context.admission_ref,
-                *self.context.owner_admission['preserved_guard_refs']]
+                *stage08_profile.action_dependency_refs(self.context.owner_admission, self.context.selected['manifest'])]
             admitted_refs += [value for value in self.context.selected['manifest'].values()
                 if type(value) is dict and {'path','sha256'} <= set(value)]
             for reference in admitted_refs:

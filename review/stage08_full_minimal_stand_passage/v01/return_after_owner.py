@@ -17,12 +17,12 @@ import types
 PROJECT = Path('/Users/admin/Projects/RadiolariaRadik')
 CANDIDATE = 'review/stage08_full_minimal_stand_passage/candidate_checkout'
 PASSAGE = CANDIDATE + '/review/stage08_full_minimal_stand_passage/v01'
-OPERATION = 'ca402276-577f-4ec9-abff-7ebe0af3f4ca'
+OPERATION = 'e6eb5722-d473-4cbe-bac4-5e068fc67273'
 COMPACT = OPERATION.replace('-', '')
 RESERVATION = 'state/stage08_operations/' + COMPACT + '.json'
 PUBLISHER = 'review/package_direct_plan_return.py'
 PUBLISHER_SHA = 'c94aafcd966692f389c13694059256639f9cf5d2cc2e496407fc38463008066e'
-REVIEWER = '/root/step2a_recovery_reviewer'
+REVIEWER = '/root/source52_contract_reviewer'
 KEY = 'stage08_owner_' + COMPACT
 MAX_FILE = 64 * 1024 * 1024
 MAX_TOTAL = 512 * 1024 * 1024
@@ -171,7 +171,112 @@ def g34_subject_shape(kind, parent, location):
         'return_subject_typed_scope_values')
 
 
-def public_field(parent, key, pointer, location=()):
+def host_critic_subject(parent, location, ancestors):
+    """Privacy-only v02 domain; this never accepts a proposal or restores authority.
+
+    Only the original serialized context participates in the digest joins. A
+    parsed context object elsewhere is not an additional public-subject domain.
+    Every child and sibling still passes the unchanged recursive secret scan.
+    """
+    def shape(value, fields):
+        return type(value) is dict and set(value) == set(fields.split())
+    def hashed(value):
+        return type(value) is str and re.fullmatch('[0-9a-f]{64}', value) is not None
+    def text(value, maximum):
+        return type(value) is str and 0 < len(value.encode('utf-8')) <= maximum and '\x00' not in value
+    def check(value):
+        require(value, 'stage08_return_host_critic_public_shape')
+    try:
+        pipeline = len(location) >= 2 and location[-2:] == ('semantic_pipeline', 'critic')
+        claim_copy = (len(location) >= 8 and location[-8] in ('root', 'final_root')
+            and location[-7:-3] == ('input', 'root_review_packet', 'synthesis_proposal', 'normalized_claims')
+            and type(location[-3]) is int and location[-2:] == ('object_or_value', 'critic'))
+        check(pipeline or claim_copy)
+        owner = ancestors[-1]
+        if pipeline:
+            check(shape(owner, 'version family_ref intake memory_origin native_revision native_sha256 provenance critic')
+                and owner['version'] == 'radik.dynamic.pipeline.v01' and owner['critic'] is parent)
+        else:
+            claim = ancestors[-2]
+            check(shape(owner, 'task proposal_sha256 work business_sha256 actual_work_sha256 critic memory_origin native_revision intake temporal_binding')
+                and owner['critic'] is parent
+                and shape(claim, 'claim_id subject predicate object_or_value time_envelope_ref provenance_refs evidence_refs confidence_micros source_role source_mode authority_class')
+                and claim['object_or_value'] is owner and claim['predicate'] == 'radik_document_validation'
+                and claim['subject'] == 'radik:documents' and claim['source_role'] == 'deterministic_runtime'
+                and claim['source_mode'] == 'DETERMINISTIC' and claim['authority_class'] == 'NONE'
+                and type(claim['confidence_micros']) is int and claim['confidence_micros'] == 1000000)
+        check(shape(parent, 'version producer_kind subject request observation provenance assessment_sha256')
+            and parent['version'] == 'radik.dynamic.critic_assessment.v02'
+            and parent['producer_kind'] == 'HOST_VALIDATED_CRITIC_SUBJECT')
+        subject, request, observed, provenance = (parent[k] for k in ('subject', 'request', 'observation', 'provenance'))
+        check(shape(subject, 'version task_id candidate_sha256 work_sha256 source_scope_sha256')
+            and subject['version'] == 'radik.dynamic.critic_subject.v02'
+            and type(subject['task_id']) is str and re.fullmatch('radik-task:[0-9a-f]{32}', subject['task_id'])
+            and all(hashed(subject[k]) for k in ('candidate_sha256', 'work_sha256', 'source_scope_sha256')))
+        check(shape(request, 'role context wire_profile schema_sha256 body_sha256') and request['role'] == 'critic'
+            and text(request['context'], 131072) and hashed(request['schema_sha256']) and hashed(request['body_sha256'])
+            and shape(request['wire_profile'], 'model effort service_tier')
+            and all(text(v, 128) for v in request['wire_profile'].values()))
+        context = json.loads(request['context'])
+        extra = {'source_successor'} if context.get('version') == 'radik.dynamic.critic_delta_context.v02' else set()
+        check(type(context) is dict and set(context) == extra | set('version role task_id topic task sources policy source_scope_sha256 available_exact_spans span_unit product_limits intake predecessor candidate work subject'.split())
+            and context['version'] in ('radik.dynamic.critic_context.v02', 'radik.dynamic.critic_delta_context.v02')
+            and context['role'] == 'critic' and context['subject'] == subject
+            and context['task_id'] == context['task']['task_id'] == subject['task_id']
+            and sha(canonical(context['candidate'])) == subject['candidate_sha256']
+            and sha(canonical(context['work'])) == subject['work_sha256'])
+        check(type(context['sources']) is list and 1 <= len(context['sources']) <= 4)
+        source_rows = []
+        for row in context['sources']:
+            check(shape(row, 'source_ref revision sha256 text observed_at') and text(row['source_ref'], 256)
+                and type(row['revision']) is int and row['revision'] >= 1
+                and text(row['text'], 16384) and hashed(row['sha256'])
+                and sha(row['text'].encode('utf-8')) == row['sha256']
+                and type(row['observed_at']) is int and row['observed_at'] >= 0)
+            source_rows.append({k: row[k] for k in ('source_ref', 'revision', 'sha256')})
+        check(len({v['source_ref'] for v in source_rows}) == len(source_rows)
+            and sha(canonical(sorted(source_rows, key=lambda row: row['source_ref'])))
+                == context['source_scope_sha256'] == subject['source_scope_sha256'])
+        check(shape(observed, 'version value outcome context_sha256 response_id reservation_id requested_model requested_effort requested_service_tier wire_body_sha256 transport_version catalog_receipt_sha256 full_observation_sha256')
+            and observed['version'] == 'radik.dynamic.critic_terminal_evidence.v02'
+            and observed['outcome'] == 'COMPLETED' and observed['transport_version'] == 'radik.direct_plan_transport.v01'
+            and all(hashed(observed[k]) for k in ('context_sha256', 'wire_body_sha256', 'catalog_receipt_sha256', 'full_observation_sha256'))
+            and text(observed['response_id'], 256) and re.fullmatch('radik-call:[0-9a-f]{32}', observed['reservation_id'])
+            and all(observed['requested_' + k] == request['wire_profile'][k] for k in ('model', 'effort', 'service_tier')))
+        raw = observed['value']
+        check(shape(raw, 'version task_id profile criterion verdict checks supporting_claims uncertainty')
+            and raw['version'] == 'radik.dynamic.role.critic.v02' and raw['task_id'] == subject['task_id']
+            and raw['profile'] == context['task']['profile'] and raw['profile'] in ('compare', 'explain', 'verify')
+            and raw['criterion'] == context['task']['criterion'] and text(raw['criterion'], 2048)
+            and raw['verdict'] in ('ACCEPT', 'REVISE') and text(raw['uncertainty'], 512)
+            and len(raw['uncertainty']) <= 280 and len(canonical(raw)) <= 16384)
+        names = ('source_binding', 'candidate_binding', 'profile_contract', 'native_work_binding', 'uncertainty')
+        check(type(raw['checks']) is list and len(raw['checks']) == len(names)
+            and all(shape(v, 'name passed') and v['name'] == name and type(v['passed']) is bool
+                for v, name in zip(raw['checks'], names)))
+        indexes = raw['supporting_claims']
+        check(type(indexes) is list and len(indexes) <= 8 and all(type(i) is int and 0 <= i < len(context['candidate']['claims']) and i < 8 for i in indexes)
+            and len(set(indexes)) == len(indexes))
+        check(shape(provenance, 'producer_kind role task_id context_sha256 response_id reservation_id wire_body_sha256 observation_sha256 product_sha256')
+            and provenance == dict(producer_kind='DIRECT_PLAN_CRITIC_EMITTED', role='critic', task_id=subject['task_id'],
+                context_sha256=sha(request['context'].encode('utf-8')), response_id=observed['response_id'],
+                reservation_id=observed['reservation_id'], wire_body_sha256=request['body_sha256'],
+                observation_sha256=observed['full_observation_sha256'], product_sha256=sha(canonical(raw)))
+            and observed['context_sha256'] == provenance['context_sha256']
+            and observed['wire_body_sha256'] == provenance['wire_body_sha256']
+            and parent['assessment_sha256'] == sha(canonical({k: v for k, v in parent.items() if k != 'assessment_sha256'})))
+        if pipeline:
+            check(type(owner['provenance']) is dict and owner['provenance'].get('critic') == provenance)
+        else:
+            check(owner['task'] == context['task'] and owner['proposal_sha256'] == subject['candidate_sha256']
+                and owner['work'] == {k: v for k, v in context['work'].items() if k != 'business'}
+                and owner['business_sha256'] == sha(canonical(context['work']['business'])))
+        return True
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError, UnicodeError):
+        return False
+
+
+def public_field(parent, key, pointer, location=(), ancestors=()):
     """Finite existing native public shapes; never authentication credentials."""
     if key == 'nonce':
         fields = {
@@ -189,6 +294,7 @@ def public_field(parent, key, pointer, location=()):
             and parent['status'] in ('SUCCEEDED', 'REFUSED')
             and parent[key] == dict(encoding='base64', bytes='', sha256=sha(b''), size_bytes=0))
     if key != 'subject':return False
+    if host_critic_subject(parent, location, ancestors):return True
     for kind in ('G34_CURRENT_ROOT_CLAIM','G34_HISTORY_ROOT_CLAIM','G34_TYPED_CURRENT_CLAIM'):
         try:g34_subject_shape(kind,parent,location)
         except ValueError:pass
@@ -207,25 +313,188 @@ def public_field(parent, key, pointer, location=()):
             for k in ('provenance_refs','evidence_refs')))
 
 
-def scan_json(publisher, value, reference, annotations):
-    def walk(item, parts=(), depth=0):
+# Exact captured storage preflight, not a successful native validation report.
+WRITER_PREFLIGHT_ROOT = 'review/stage08_full_minimal_stand_passage/v01/owner_actual/e6eb5722d4734cbebac45e068fc67273/native_report_writer_preflight'
+WRITER_PREFLIGHT_REPORT_REF = {'path': 'review/stage08_full_minimal_stand_passage/v01/owner_actual/e6eb5722d4734cbebac45e068fc67273/native_report_writer_preflight/public_reports/d_cell_proposal_report_child.json', 'sha256': '418c8f7309c44f00854747df26bcba25c825d08fd05a8ef6d131129d3e598c3f', 'size_bytes': 734}
+WRITER_PREFLIGHT_RESULT_REF = {'path': 'review/stage08_full_minimal_stand_passage/v01/owner_actual/e6eb5722d4734cbebac45e068fc67273/native_report_writer_preflight/preflight_result.json', 'sha256': '658b7784b541c1b509dba1d1dcdbc8bf18f7c4a2a51b3424d4a01c449b11870f', 'size_bytes': 19535}
+
+
+def graph_storage_root_allowed(relative):
+    return relative.startswith('workspace/owner_documents/review/task_evidence/') or relative==WRITER_PREFLIGHT_ROOT
+
+
+def writer_preflight_root(value, containing):
+    require(containing==WRITER_PREFLIGHT_REPORT_REF['path']
+        and json.loads(exact(WRITER_PREFLIGHT_REPORT_REF))==value,
+        'stage08_return_writer_preflight_report_binding')
+    require(set(value)=={'schema','status','material_graph','native_validation_performed',
+        'useful_checkpoint','native_acceptance_inferred'}
+        and value['schema']=='radik.p28.report_writer_preflight.v02'
+        and value['status']=='FIXTURE_TYPED_FAILURE_REPORT_NOT_ACTUAL_NATIVE_REPORT'
+        and all(value[name]is False for name in ('native_validation_performed',
+            'useful_checkpoint','native_acceptance_inferred')),
+        'stage08_return_writer_preflight_shape')
+    result=json.loads(exact(WRITER_PREFLIGHT_RESULT_REF))
+    require(result['schema']=='radik.p28.native_report_writer_preflight_result.v01'
+        and result['status']=='PASS'and result['report_ref']==WRITER_PREFLIGHT_REPORT_REF
+        and result['report_status']=='FAIL'and all(result[name]==0 for name in
+            ('checkpoint_emissions','native_validator_calls','native_D_E_Work_calls','AUTH_provider_SAVE_calls')),
+        'stage08_return_writer_preflight_result_binding')
+    return WRITER_PREFLIGHT_ROOT
+
+
+class _GraphPrivacy:
+    """One administrative selection; encoded keys retain the old privacy rule.
+
+    A successful root scan covers its reachable nodes with the original logical
+    report/envelope ancestry. Complete-prefix nodes outside all selected roots
+    receive strict key checks without contextual public-field exemptions.
+    Nothing here is a current permission or a reusable proof after publication.
+    """
+    def __init__(self, publisher, codec, source_identity):
+        self.publisher, self.codec, self.source_identity = publisher, codec, source_identity
+        self.bodies, self.raw_bodies, self.nodes, self.covered = {}, {}, {}, {}
+        self.roots = []
+
+    def material(self, root, descriptor):
+        relative = root.relative_to(PROJECT).as_posix()
+        require(graph_storage_root_allowed(relative),
+            'stage08_return_privacy_graph_root')
+        def read_part(locator):
+            self.codec.body_reference(locator)
+            name = relative + '/' + locator['object_path']
+            ref = dict(path=name, sha256=locator['object_sha256'], size_bytes=locator['object_bytes'])
+            raw = self.codec.read_body(root, locator)
+            require(name not in self.bodies or self.bodies[name] == ref,
+                'stage08_return_privacy_graph_conflict')
+            self.bodies[name] = ref
+            return raw
+        nodes = self.codec.load_graph(root, descriptor, read_chunk=read_part)
+        stored = self.nodes.setdefault(relative, {})
+        for key, node in nodes.items():
+            require(key not in stored or stored[key] == node,
+                'stage08_return_privacy_graph_conflict')
+            stored[key] = node
+        reachable, pending = set(), [descriptor['root_node']]
+        while pending:
+            key = pending.pop()
+            if key in reachable:continue
+            reachable.add(key);pending.extend(self.codec.node_children(nodes[key]))
+        value = self.codec.decode(b''.join(self.codec.canonical_parts(nodes, descriptor['root_node'])))
+        return value, (relative, reachable, descriptor['root_node'])
+
+    def project(self, value, reference):
+        # Only standalone report headers and the native producer's portable
+        # envelope have graph semantics. Model/document dictionaries are data,
+        # never implicit requests to open another graph or historical archive.
+        if type(value) is not dict:return value, []
+        if value.get('schema')=='radik.p28.report_writer_preflight.v02':
+            require(reference==WRITER_PREFLIGHT_REPORT_REF,'stage08_return_writer_preflight_reference')
+            root=owned(writer_preflight_root(value,reference['path']))
+            material,coverage=self.material(root,value['material_graph'])
+            require(type(material)is dict and material.get('status')=='FAIL'and material.get('failure_stage')=='P28_FIXTURE'
+                and material.get('reason_codes')==['FIXTURE_NOT_NATIVE_RESULT'],
+                'stage08_return_writer_preflight_nominal_failure')
+            logical={key:child for key,child in value.items()if key!='material_graph'}
+            logical['material']=material
+            return logical,[coverage]
+        if value.get('schema') in ('radik.g2e.passive_produced_consumer.v02',
+                'radik.g2e.selected_native_report.v02'):
+            root = owned(reference['path']).parent.parent
+            self.codec.verify_report(root, value, expected_source_identity=self.source_identity)
+            material, coverage = self.material(root, value['material_graph'])
+            logical = {key: child for key, child in value.items()
+                if key not in ('material_graph', 'reporting_profile', 'reporting_binding')}
+            logical['schema'] = self.codec.REPORT_SCHEMAS[value['schema']]
+            logical['material'] = material
+            return logical, [coverage]
+        if (set(value) == {'classification','type','body'}
+                and value['classification'] == 'PORTABLE_EVIDENCE_NOT_LIVE_AUTHORITY'
+                and value['type'] == 'builtins.dict' and type(value['body']) is dict
+                and value['body'].get('schema') == 'radik.dynamic_delta.native_witness.v02'):
+            body = value['body']
+            require(set(body) == {'schema','graph_storage_root','material_graph','live_authority_restored'}
+                and body['live_authority_restored'] is False,
+                'stage08_return_privacy_native_witness')
+            material, coverage = self.material(owned(body['graph_storage_root']), body['material_graph'])
+            require(type(material) is dict and set(material) == {'bundle','consumer'},
+                'stage08_return_privacy_native_material')
+            return dict(value, body=material), [coverage]
+        return value, []
+
+    def accepted(self, coverage, reference):
+        for root, reachable, node in coverage:
+            self.covered.setdefault(root, set()).update(reachable)
+            self.roots.append(dict(file_ref=reference, graph_root=root, root_node=node,
+                reachable_nodes=len(reachable), privacy='EXISTING_LOGICAL_ANCESTRY_CLASSIFIER'))
+
+    def observe_raw(self, value, reference):
+        if type(value) is dict and value.get('schema') in (
+                'radik.archival_json_graph.v01', 'radik.archival_json_graph_manifest.v01'):
+            self.raw_bodies[reference['path']] = reference
+
+    def finish(self, payload=None):
+        require(all(self.bodies.get(name) == ref for name, ref in self.raw_bodies.items()),
+            'stage08_return_privacy_unbound_graph_body')
+        if payload is not None:
+            require(all(name in payload and len(payload[name]) == ref['size_bytes']
+                and sha(payload[name]) == ref['sha256'] for name, ref in self.bodies.items()),
+                'stage08_return_privacy_graph_payload_incomplete')
+        uncovered = 0
+        for root, nodes in self.nodes.items():
+            covered = self.covered.get(root, set())
+            for key, node in nodes.items():
+                if key in covered:continue
+                uncovered += 1
+                if node['kind'] == 'object':
+                    # Values are checked in the exact raw bodies too. This
+                    # strict key probe intentionally supplies no fake ancestry
+                    # or public subject/nonce/stderr exception for orphan nodes.
+                    self.publisher._no_secrets({name: None for name, _child in node['value']})
+        return dict(roots=self.roots, body_refs=list(self.bodies.values()),
+            complete_prefix_uncovered_nodes_strictly_checked=uncovered,
+            current_authority_restored=False)
+
+
+def _graph_privacy(publisher, code_pins):
+    name = CANDIDATE + '/app/witness_graph.py'
+    raw = read(name)
+    require(code_pins.get(name) == sha(raw), 'stage08_return_privacy_codec_pin')
+    # Same independently admitted pure-data codec namespace as parent readback.
+    codec = types.ModuleType('radik_parent_witness_graph')
+    codec.__file__ = str(PROJECT/name);sys.modules[codec.__name__] = codec
+    exec(compile(raw, codec.__file__, 'exec', dont_inherit=True), codec.__dict__)
+    return _GraphPrivacy(publisher, codec, sha(canonical(code_pins)))
+
+
+def scan_json(publisher, value, reference, annotations, *, graph_privacy=None):
+    def walk(item, parts=(), depth=0, ancestors=()):
         require(depth <= 96, 'stage08_return_json_depth')
-        if type(item) is list:return [walk(child, parts+(i,), depth+1) for i,child in enumerate(item)]
+        if type(item) is list:return [walk(child, parts+(i,), depth+1, ancestors+(item,)) for i,child in enumerate(item)]
         if type(item) is not dict:return item
         result = {}
         for key,child in item.items():
             pointer = '/'+'/'.join(str(p).replace('~','~0').replace('/','~1') for p in parts+(key,))
-            if key in ('subject','nonce','stderr') and public_field(item,key,pointer,parts):
+            if key in ('subject','nonce','stderr') and public_field(item,key,pointer,parts,ancestors):
                 annotations.append(dict(file_ref=reference,json_pointer=pointer,
                     value_sha256=sha(canonical(child)),containing_object_sha256=sha(canonical(item)),
-                    basis='EXACT_FINITE_NATIVE_PUBLIC_SHAPE'))
-                publisher._no_secrets(walk(child,parts+(key,),depth+1))
-            else:result[key] = walk(child,parts+(key,),depth+1)
+                    basis=('EXACT_CLOSED_HOST_CRITIC_V02_PUBLIC_SHAPE' if key == 'subject'
+                        and host_critic_subject(item, parts, ancestors) else 'EXACT_FINITE_NATIVE_PUBLIC_SHAPE')))
+                publisher._no_secrets(walk(child,parts+(key,),depth+1,ancestors+(item,)))
+            else:result[key] = walk(child,parts+(key,),depth+1,ancestors+(item,))
         return result
     publisher._no_secrets(walk(value))
+    if graph_privacy is not None:
+        graph_privacy.observe_raw(value, reference)
+        logical, coverage = graph_privacy.project(value, reference)
+        if coverage:
+            # Scan the original logical location, including the envelope and
+            # report material parents. Raw node dictionaries cannot replace it.
+            publisher._no_secrets(walk(logical))
+            graph_privacy.accepted(coverage, reference)
 
 
-def references(value, depth=0):
+def references(value, depth=0, *, containing=None):
     require(depth <= 96, 'stage08_return_reference_depth')
     if type(value) is dict:
         if set(value) == {'path', 'sha256', 'bytes', 'classification'} and value.get('classification') == 'PORTABLE_EVIDENCE_NOT_LIVE_AUTHORITY':
@@ -243,9 +512,89 @@ def references(value, depth=0):
                 and type(value['sha256']) is str and re.fullmatch('[0-9a-f]{64}',value['sha256']) \
                 and type(value['size_bytes']) is int:
             yield {key:value[key] for key in ('path','sha256','size_bytes')}
-        for child in value.values():yield from references(child,depth+1)
+        if value.get('schema')=='radik.dynamic_delta.current_consumer.v02':
+            # Explicit custody edges; the live service reader does not open them.
+            schemas = dict(capture='dynamic_delta_current_capture', native_input='dynamic_delta_native_input',
+                archival_witness='radik.dynamic_delta.native_witness.v02')
+            for name, schema in schemas.items():
+                item = value[name]
+                require(type(item) is dict and set(item) == {'artifact_path','artifact_sha256',
+                    'artifact_bytes','artifact_schema','purpose'}
+                    and item['purpose'] == 'ARCHIVAL_WITNESS_NO_CURRENT_AUTHORITY'
+                    and item['artifact_schema'] == schema
+                    and type(item['artifact_path']) is str and item['artifact_path']
+                    and type(item['artifact_sha256']) is str
+                    and re.fullmatch('[0-9a-f]{64}', item['artifact_sha256']) is not None
+                    and type(item['artifact_bytes']) is int and 0 <= item['artifact_bytes'] <= MAX_FILE,
+                    'stage08_return_native_custody_edge')
+                path = Path(item['artifact_path'])
+                require(path.as_posix() == item['artifact_path'], 'stage08_return_native_custody_path')
+                if path.is_absolute():
+                    require(path.is_relative_to(PROJECT), 'stage08_return_native_custody_owner')
+                    path = path.relative_to(PROJECT)
+                relative = path.as_posix()
+                require(relative.startswith('workspace/owner_documents/review/task_evidence/'),
+                    'stage08_return_native_custody_scope')
+                owned(relative)
+                # The sealed tuple stays unchanged. Its normalized selection edge
+                # is exact-checked even if another edge already selected the body.
+                yield dict(path=relative, sha256=item['artifact_sha256'], size_bytes=item['artifact_bytes'])
+        if value.get('schema')=='radik.dynamic_delta.native_witness.v02':
+            root=Path(value['graph_storage_root'])
+            require(not root.is_absolute()and '..'not in root.parts
+                and str(root).startswith('workspace/owner_documents/review/task_evidence/'),
+                'stage08_return_graph_storage_root')
+            graph=value['material_graph']
+            require(graph['schema']=='radik.archival_json_graph_root.v02'
+                and graph['closure_mode']=='COMPLETE_OWNED_CAPTURE_PREFIX',
+                'stage08_return_graph_closure')
+            item=graph['manifest']
+            require(set(item)=={'object_path','object_sha256','object_bytes'}
+                and re.fullmatch(r'witness_manifests/[0-9]{3}_'+item['object_sha256']+r'\.json',item['object_path'])is not None,
+                'stage08_return_graph_manifest_edge')
+            yield dict(path=str(root/item['object_path']),sha256=item['object_sha256'],size_bytes=item['object_bytes'])
+        if value.get('schema')in ('radik.g2e.passive_produced_consumer.v02','radik.g2e.selected_native_report.v02'):
+            require(type(containing)is str and value.get('reporting_profile')=='FULL_WITNESS_GRAPH_V02',
+                'stage08_return_report_graph_profile')
+            root=Path(containing).parent.parent
+            require(str(root).startswith('workspace/owner_documents/review/task_evidence/'),
+                'stage08_return_report_graph_root')
+            graph=value['material_graph'];item=graph['manifest']
+            require(graph['schema']=='radik.archival_json_graph_root.v02'
+                and graph['closure_mode']=='COMPLETE_OWNED_CAPTURE_PREFIX'
+                and set(item)=={'object_path','object_sha256','object_bytes'}
+                and re.fullmatch(r'witness_manifests/[0-9]{3}_'+item['object_sha256']+r'\.json',item['object_path'])is not None,
+                'stage08_return_report_graph_manifest')
+            yield dict(path=str(root/item['object_path']),sha256=item['object_sha256'],size_bytes=item['object_bytes'])
+            if value.get('kind') == 'D_TERMINAL_VALIDATION':
+                previous = value['preceding_produced_bundle_verified_ref']
+                require(previous.get('path') == 'public_consumers/produced_retained_bundle.json',
+                    'stage08_return_report_predecessor')
+                yield dict(path=str(root/previous['path']), sha256=previous['sha256'],
+                    size_bytes=previous['size_bytes'])
+        if value.get('schema')=='radik.p28.report_writer_preflight.v02':
+            root=Path(writer_preflight_root(value,containing));graph=value['material_graph']
+            require(graph['schema']=='radik.archival_json_graph_root.v02'
+                and graph['closure_mode']=='COMPLETE_OWNED_CAPTURE_PREFIX','stage08_return_writer_preflight_closure')
+            item=graph['manifest']
+            require(set(item)=={'object_path','object_sha256','object_bytes'}
+                and re.fullmatch(r'witness_manifests/[0-9]{3}_'+item['object_sha256']+r'\.json',item['object_path'])is not None,
+                'stage08_return_writer_preflight_manifest')
+            yield dict(path=str(root/item['object_path']),sha256=item['object_sha256'],size_bytes=item['object_bytes'])
+        if value.get('schema')=='radik.archival_json_graph_manifest.v01':
+            require(type(containing)is str,'stage08_return_graph_containing_required')
+            root=Path(containing).parent.parent
+            require(graph_storage_root_allowed(str(root))
+                and set(value)=={'schema','chunks','node_count'}and type(value['chunks'])is list
+                and 0<len(value['chunks'])<=128,'stage08_return_graph_manifest_shape')
+            for item in value['chunks']:
+                require(set(item)=={'object_path','object_sha256','object_bytes'}
+                    and re.fullmatch(r'witness_bodies/[0-9]{3}_'+item['object_sha256']+r'\.json',item['object_path'])is not None,
+                    'stage08_return_graph_body_edge')
+                yield dict(path=str(root/item['object_path']),sha256=item['object_sha256'],size_bytes=item['object_bytes'])
+        for child in value.values():yield from references(child,depth+1,containing=containing)
     elif type(value) is list:
-        for child in value:yield from references(child,depth+1)
+        for child in value:yield from references(child,depth+1,containing=containing)
 
 
 def historical_state_metadata(value, reference, review):
@@ -300,6 +649,42 @@ def historical_state_metadata(value, reference, review):
         original_metadata_bytes_unchanged=True, privacy_scanned=True,
         current_path_bytes_not_asserted=True, saved_pair_count=len(observations),
         verified_saved_pairs=observations)
+
+HISTORICAL_PRIVACY_REPORT = 'review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/actual21_pure_tail_repair_01/actual24_peer_save_return_repair_01/postcut02_save_lifecycle_repair_01/first_role_anchor_repair_01/data_contract_repair_01/reviewer/RETURN_graph_privacy_actual_review_root_02.json'
+HISTORICAL_PRIVACY_REPORT_HASH = '7b39f16ae925a99693cd47a13cdb3f85fef5d31dcd6335f4469c5ff46ae83d17'
+HISTORICAL_PRIVACY_FIXTURE = 'review/stage08_full_minimal_stand_passage/isolated/SOURCE60_RETURN_GRAPH_PRIVACY_02/owned_simulated_project'
+HISTORICAL_PRIVACY_FIXTURE_FILES = {'workspace/owner_documents/review/task_evidence/native_e_public_data/fixture_native_witness.json': {'sha256': '2204908f75876adb3e7ad85799f0ed9b89e6cdeca00608ac3941b747ff4f10ae', 'size_bytes': 784}, 'workspace/owner_documents/review/task_evidence/native_e_public_data/witness_manifests/001_35058da3963a830bb8389fa9056202782be1513582eba8f93eb85579aa6234ce.json': {'sha256': '35058da3963a830bb8389fa9056202782be1513582eba8f93eb85579aa6234ce', 'size_bytes': 288}, 'workspace/owner_documents/review/task_evidence/native_e_public_data/witness_bodies/001_b8ecadef4848322761dfc6702452e094e757972f2377729da387394f8d15753a.json': {'sha256': 'b8ecadef4848322761dfc6702452e094e757972f2377729da387394f8d15753a', 'size_bytes': 6290}, 'workspace/owner_documents/review/task_evidence/native_e_saved_d_c/witness_manifests/001_7a9dd4eeaf2ad7235efcf2cb99758d2c5039e52de530b63d4247d238be9fa9e3.json': {'sha256': '7a9dd4eeaf2ad7235efcf2cb99758d2c5039e52de530b63d4247d238be9fa9e3', 'size_bytes': 293}, 'workspace/owner_documents/review/task_evidence/native_e_saved_d_c/witness_bodies/001_4261c8576d860594b73dd0c7b6958078d0a30f6ac53beff82c1771b70784faad.json': {'sha256': '4261c8576d860594b73dd0c7b6958078d0a30f6ac53beff82c1771b70784faad', 'size_bytes': 2738604}, 'workspace/owner_documents/review/task_evidence/native_e_saved_d_c/public_reports/d_stage_validation_stage_d_c.json': {'sha256': '06487594513f9ac8fe2de31cb13a61da0fe3b5d64f431f994f918b48e5b2a0cf', 'size_bytes': 2860}, 'workspace/owner_documents/review/task_evidence/native_e_saved_native_return/witness_manifests/001_0818c84f5e145e8a6bc8f8bc21e112762e392eba3b530d704ab23a325ebfbb49.json': {'sha256': '0818c84f5e145e8a6bc8f8bc21e112762e392eba3b530d704ab23a325ebfbb49', 'size_bytes': 293}, 'workspace/owner_documents/review/task_evidence/native_e_saved_native_return/witness_bodies/001_620cde854032a84807cbaa280c98da67f01e27890c1c42d07162bab78c76639e.json': {'sha256': '620cde854032a84807cbaa280c98da67f01e27890c1c42d07162bab78c76639e', 'size_bytes': 3432286}, 'workspace/owner_documents/review/task_evidence/native_e_saved_native_return/fixture_native_witness.json': {'sha256': '1ad3b2596f466e35164fc96f480f1dcdcdc73fce8c72816e67ae8f2656ab8fa0', 'size_bytes': 797}}
+
+
+def historical_fixture_custody(value, reference, review):
+    """One exact reviewed test report; its observed paths live in its fixture."""
+    if reference['path']!=HISTORICAL_PRIVACY_REPORT:return None
+    require(reference==dict(path=HISTORICAL_PRIVACY_REPORT,sha256=HISTORICAL_PRIVACY_REPORT_HASH,size_bytes=39636)
+        and reference in review['metadata_refs'] and reference['path']not in review['code_source_pins'],
+        'stage08_return_historical_fixture_report_pin')
+    require(value.get('schema')=='radik.source60.r2.graph_privacy.actual_harness_review.v01'
+        and value.get('status')=='ACCEPTED_GRAPH_PRIVACY_DATA_CONTROL_HARNESS_ACTUAL'
+        and value.get('production_actions')is False,'stage08_return_historical_fixture_schema')
+    grant=value['grant_ref'];require(grant['sha256']=='cd29e2d83535833139fc7268e558a46079b411b98ffcf0e3f7cc5c4627e2b11d',
+        'stage08_return_historical_fixture_grant')
+    grant_body=json.loads(exact(grant))
+    helper=grant_body['helper_ref'];require(helper['sha256']=='cf74ddaae24bc40aee50740dedc28d0f26698ba7028681376e7ffa2cebaecc13',
+        'stage08_return_historical_fixture_producer')
+    exact(helper)
+    observed=[];names=set()
+    for linked in references(value,containing=reference['path']):
+        rule=HISTORICAL_PRIVACY_FIXTURE_FILES.get(linked['path'])
+        if rule is None:continue
+        require(linked==dict(path=linked['path'],**rule),'stage08_return_historical_fixture_tuple')
+        custody=dict(linked,path=HISTORICAL_PRIVACY_FIXTURE+'/'+linked['path'])
+        exact(custody);names.add(linked['path'])
+        observed.append(dict(original_fixture_ref=linked,verified_owned_custody_ref=custody))
+    require(len(observed)==12 and names==set(HISTORICAL_PRIVACY_FIXTURE_FILES),
+        'stage08_return_historical_fixture_complete_custody')
+    return dict(file_ref=reference,classification='EXACT_HISTORICAL_FIXTURE_OBSERVATIONS_NOT_PRODUCTION_EDGES',
+        fixture_root=HISTORICAL_PRIVACY_FIXTURE,verified_custody=observed,
+        body_selection='CUSTODY_VERIFIED_NOT_INCLUDED_HISTORICAL_TEST_INPUTS',
+        original_report_bytes_unchanged=True,privacy_scanned=True,current_dependency_exemption=False)
 
 
 def current_ordinary_results(tasks, started_utc, *, operation_id=OPERATION):
@@ -461,8 +846,27 @@ def current_operation_evidence(tasks, ledger, receipt, manifest):
     return refs, observations
 
 
-def select_payload(*, publisher, admission_ref, admission, review_ref, review, receipt_ref):
+def select_payload(*, publisher, admission_ref, admission, review_ref, review, receipt_ref, source_captures=()):
     """Pure selection plus exact reads; suitable for an admitted mock-publisher fixture."""
+    # A reporting-only recovery may hold exact original-run source bytes. These
+    # are archival source custody, never an override of current executable pins.
+    captured_sources={}
+    for item in source_captures:
+        require(type(item)is dict and set(item)=={'historical_ref','captured_ref'},'stage08_return_source_custody_shape')
+        old,saved=item['historical_ref'],item['captured_ref']
+        require(type(old)is dict and set(old)=={'path','sha256','size_bytes'}
+            and old['path']in review['code_source_pins'] and review['code_source_pins'][old['path']]==old['sha256']
+            and type(saved)is dict and set(saved)==set(old)
+            and (saved['sha256'],saved['size_bytes'])==(old['sha256'],old['size_bytes'])
+            and old['path']not in captured_sources,'stage08_return_source_custody_binding')
+        captured_sources[old['path']]=(old,saved,exact(saved))
+    def selected_read(name, reference=None):
+        if name in captured_sources:
+            old,saved,body=captured_sources[name]
+            require(reference is None or reference==old,'stage08_return_source_custody_reference')
+            require(exact(saved)==body,'stage08_return_source_custody_changed')
+            return body
+        return exact(reference)if reference is not None else read(name)
     receipt = json.loads(exact(receipt_ref))
     reservation = json.loads(read(RESERVATION))
     require(receipt.get('schema') == 'radik.stage08.owner_terminal_receipt.v01'
@@ -482,9 +886,11 @@ def select_payload(*, publisher, admission_ref, admission, review_ref, review, r
     require(set(review['current_observation_paths']) <= allowed_current,
         'stage08_return_current_observation_scope')
     payload = {}; annotations = []; omitted = []; pending = []; seen = set(); total = 0
+    graph_privacy = _graph_privacy(publisher, review['code_source_pins'])
     omitted_source_paths=set()
     source_json_documents=[]
     historical_metadata_documents=[]
+    historical_fixture_documents=[]
     actual_reference_observations=[]
     round_companion_observations=[]
     observed_round_companions=set()
@@ -506,7 +912,7 @@ def select_payload(*, publisher, admission_ref, admission, review_ref, review, r
         # reference. Check every encountered identity, including duplicates.
         if reference is not None:
             require(reference['path'] == name, 'stage08_return_reference_path')
-            exact(reference)
+            selected_read(name,reference)
         if name not in seen:pending.append((name,reference));seen.add(name)
     enqueue(admission_ref['path'], admission_ref);enqueue(review_ref['path'],review_ref)
     enqueue(receipt_ref['path'],receipt_ref);enqueue(RESERVATION)
@@ -520,7 +926,7 @@ def select_payload(*, publisher, admission_ref, admission, review_ref, review, r
         json.loads(read('state/console_model_turns.json')), receipt, json.loads(exact(admission['profile_ref'])))
     for reference in current_refs:enqueue(reference['path'], reference)
     for name,pin in review['code_source_pins'].items():
-        data=read(name);require(sha(data)==pin,'stage08_return_source_changed')
+        data=selected_read(name);require(sha(data)==pin,'stage08_return_source_changed')
         if name in SCHEMA_DEFINITION_OMISSIONS:
             expected,size=SCHEMA_DEFINITION_OMISSIONS[name]
             manifest=json.loads(exact(admission['profile_ref']))
@@ -588,7 +994,10 @@ def select_payload(*, publisher, admission_ref, admission, review_ref, review, r
             or name.startswith('workspace/owner_documents/')
             or name.startswith(('state/normal_operations/','state/normal_rounds/')))
     def enqueue_actual(reference):
-        data=read(reference['path'])
+        try:data=read(reference['path'])
+        except (OSError,ValueError)as error:
+            error.return_failure_context=dict(phase='CURRENT_REFERENCE',reference_path=reference['path'],expected_sha256=reference['sha256'],errno=getattr(error,'errno',None))
+            raise
         require(sha(data)==reference['sha256'] and ('size_bytes' not in reference
             or len(data)==reference['size_bytes']), 'stage08_return_reference_changed')
         observed=dict(path=reference['path'],sha256=reference['sha256'],size_bytes=len(data))
@@ -614,7 +1023,7 @@ def select_payload(*, publisher, admission_ref, admission, review_ref, review, r
         name,reference=pending.pop(0)
         if name in omitted_source_paths:continue
         require(len(payload)<4096,'stage08_return_file_count')
-        data=exact(reference) if reference is not None else read(name)
+        data=selected_read(name,reference)
         source_ref=dict(path=name,sha256=sha(data),size_bytes=len(data))
         require(not publisher.excluded(Path(name).parts),'stage08_return_publisher_path_exclusion')
         suffix=Path(name).suffix
@@ -622,7 +1031,7 @@ def select_payload(*, publisher, admission_ref, admission, review_ref, review, r
         if suffix in ('.json','.jsonl') or closed_json:
             values=[json.loads(data)] if suffix=='.json' or closed_json else [json.loads(line) for line in data.splitlines() if line.strip()]
             for value in values:
-                scan_json(publisher,value,source_ref,annotations)
+                scan_json(publisher,value,source_ref,annotations,graph_privacy=graph_privacy)
                 # Pinned source/scenario/predecessor data can describe old
                 # observations. Preserve it exactly; it is not a new actual
                 # causal assertion about the current owner state.
@@ -630,11 +1039,24 @@ def select_payload(*, publisher, admission_ref, admission, review_ref, review, r
                 if historical is not None:
                     historical_metadata_documents.append(historical)
                 elif name not in review['code_source_pins']:
+                    fixture=historical_fixture_custody(value,source_ref,review)
+                    fixture_refs={}
+                    if fixture is not None:
+                        historical_fixture_documents.append(fixture)
+                        fixture_refs={r['original_fixture_ref']['path']:r['original_fixture_ref']for r in fixture['verified_custody']}
                     if name == 'workspace/owner_documents/state/dynamic_tasks.json':
                         for linked in current_ordinary_results(value, receipt['started_utc']):
                             enqueue_actual(linked)
-                    for linked in references(value):
-                        if followable(linked['path']):enqueue_actual(linked)
+                    try:linked_references=list(references(value,containing=name))
+                    except ValueError as error:
+                        error.return_failure_context=dict(phase='DECLARED_REFERENCE_BODY',containing_path=name,
+                            schema=(value['schema']if type(value)is dict and type(value.get('schema'))is str
+                                and re.fullmatch(r'[A-Za-z0-9_.:-]{1,160}',value['schema'])is not None else None))
+                        raise
+                    for linked in linked_references:
+                        if linked['path']in fixture_refs:
+                            require(linked==fixture_refs[linked['path']],'stage08_return_historical_fixture_tuple')
+                        elif followable(linked['path']):enqueue_actual(linked)
             if name in review['code_source_pins']:
                 source_json_documents.append(dict(file_ref=source_ref,
                     classification='EXACT_PINNED_SOURCE_DOCUMENT_NOT_CURRENT_ACTUAL_EDGE',
@@ -643,13 +1065,17 @@ def select_payload(*, publisher, admission_ref, admission, review_ref, review, r
         else:require(suffix in ('.py','.md','.txt','.xml','.toml'), 'stage08_return_suffix')
         total+=len(data);require(total<=MAX_TOTAL,'stage08_return_total_bytes')
         payload[name]=data
+    graph_privacy_observation = graph_privacy.finish(payload)
     note=dict(schema='radik.stage08.owner_return_selection.v01',operation_id=OPERATION,
         actual_acceptance='PENDING_INDEPENDENT_REVIEW',source_review_ref=review_ref,
         terminal_receipt_ref=receipt_ref,selected_count=len(payload),selected_bytes=total,
         selected_files=[dict(path=name,sha256=sha(data),size_bytes=len(data)) for name,data in sorted(payload.items())],
         excluded_files=omitted,public_field_annotations=annotations,
+        graph_logical_privacy=graph_privacy_observation,
         source_json_documents=source_json_documents,
         historical_metadata_documents=historical_metadata_documents,
+        historical_fixture_documents=historical_fixture_documents,
+        original_source_custody=[dict(historical_ref=old,captured_ref=saved)for old,saved,_raw in captured_sources.values()],
         actual_reference_observations=actual_reference_observations,
         round_companion_observations=round_companion_observations,
         producer_evidence_observations=producer_evidence_observations,
@@ -684,7 +1110,7 @@ def main():
     args=parser.parse_args()
     require(sys.dont_write_bytecode and sys.flags.isolated and sys.flags.no_site,
         'stage08_return_interpreter_flags')
-    require(args.admission==PASSAGE+'/owner_admission_successor_21.json','stage08_return_admission_path')
+    require(args.admission==PASSAGE+'/owner_admission_successor_25.json','stage08_return_admission_path')
     data=read(args.admission);admission_ref=dict(path=args.admission,sha256=args.sha256,size_bytes=len(data))
     admission=json.loads(exact(admission_ref));review_ref=admission['return_review_ref']
     review_raw=exact(review_ref);review=json.loads(review_raw)

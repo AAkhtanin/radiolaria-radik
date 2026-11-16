@@ -492,6 +492,8 @@ STAGE08_SUCCESSOR_BOUND_PROFILE = ('review/stage08_full_minimal_stand_passage/ca
     'review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_20.json')
 STAGE08_OWNER_SOURCE13_BOUND_PROFILE = ('review/stage08_full_minimal_stand_passage/candidate_checkout/'
     'review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_21.json')
+STAGE08_OWNER22_BOUND_PROFILE = ('review/stage08_full_minimal_stand_passage/candidate_checkout/'
+    'review/stage08_full_minimal_stand_passage/v01/profile_manifest_successor_22.json')
 STAGE08_CURRENT_BOUND_REVIEWER = '/root/step2a_recovery_reviewer'
 STAGE08_SOURCE_BASIS_VERSION = 'radik.stage08.continuation_source_basis.v02'
 # Fixed full-match semantics; validation does not consult mutable regex caches.
@@ -639,7 +641,7 @@ def _stage08_bound_reviewer(basis):
     profile = basis.get('profile_ref') if type(basis) is dict else None
     if type(profile) is dict and profile.get('path') in (
             STAGE08_CURRENT_BOUND_PROFILE, STAGE08_SUCCESSOR_BOUND_PROFILE,
-            STAGE08_OWNER_SOURCE13_BOUND_PROFILE):
+            STAGE08_OWNER_SOURCE13_BOUND_PROFILE, STAGE08_OWNER22_BOUND_PROFILE):
         return STAGE08_CURRENT_BOUND_REVIEWER
     return STAGE08_BOUND_REVIEWER
 
@@ -975,6 +977,64 @@ def stage08_acknowledged_state(project, proposal_ref, review_ref, receipt_ref,
         historical_owner_operation_id=context['receipt']['owner_operation_id'],
         historical_run_id=context['receipt']['run_id'],
         historical_operation_allowance_reused=False,
+        ledger_ref=dict(path='state/console_model_turns.json', sha256=digest(raw), size_bytes=len(raw)))
+
+
+def stage08_acknowledged_current_state(project, proposal_ref, review_ref, receipt_ref,
+        baseline_ledger_ref, baseline_task_ref, *, ongoing=False):
+    """Separate an immutable historical ACK from a later exact current baseline.
+
+    The historical receipt releases only its original occupancy. The new owner
+    obtains its own current operation and round authority outside this reader.
+    """
+    require(type(ongoing) is bool, 'stage08_ack_current_baseline_phase')
+    context = _stage08_receipt(project, receipt_ref)
+    require(context['proposal_ref'] == proposal_ref and context['review_ref'] == review_ref
+        and context['proposal']['schema'] == STAGE08_BOUND_PROPOSAL_VERSION,
+        'stage08_ack_current_baseline_origin')
+    before = context['before']; count = len(before['attempts'])
+    pair = dict(path=receipt_ref['path'], sha256=receipt_ref['sha256'])
+    expected = dict(before, active_attempt_id=None,
+        console_continuation_chain=before['console_continuation_chain'] + [pair])
+    baseline_raw, baseline = _stage08_reference(project, baseline_ledger_ref)
+    require(baseline_raw == canonical(baseline) and set(baseline) == set(before)
+        and baseline['ledger_sha256'] == digest({key: value for key, value in baseline.items()
+            if key != 'ledger_sha256'})
+        and type(baseline['attempts']) is list and len(baseline['attempts']) >= count
+        and baseline['attempts'][:count] == before['attempts']
+        and baseline['active_attempt_id'] is None
+        and {key: value for key, value in baseline.items() if key not in
+            ('attempts', 'active_attempt_id', 'ledger_sha256')} ==
+            {key: value for key, value in expected.items() if key not in
+            ('attempts', 'active_attempt_id', 'ledger_sha256')},
+        'stage08_ack_current_baseline_prefix')
+    task_raw, tasks = _stage08_reference(project, baseline_task_ref)
+    require(task_raw == canonical(tasks) and tasks['active_task_id'] is None
+        and all(tid in tasks['tasks'] and all(tasks['tasks'][tid][key][:len(row[key])] == row[key]
+            for key in ('history', 'spec_history', 'results'))
+            for tid, row in context['tasks']['tasks'].items())
+        and all(tasks['sources'].get(key) == value for key, value in context['tasks']['sources'].items()),
+        'stage08_ack_current_baseline_task_history')
+    raw = _stage08_read(project, 'state/console_model_turns.json'); ledger = json.loads(raw)
+    require(raw == canonical(ledger) and ledger['ledger_sha256'] == digest(
+        {key: value for key, value in ledger.items() if key != 'ledger_sha256'})
+        and ledger['attempts'][:len(baseline['attempts'])] == baseline['attempts']
+        and {key: value for key, value in ledger.items() if key not in
+            ('attempts', 'active_attempt_id', 'ledger_sha256')} ==
+            {key: value for key, value in baseline.items() if key not in
+            ('attempts', 'active_attempt_id', 'ledger_sha256')}, 'stage08_ack_current_ongoing_prefix')
+    if not ongoing:
+        require(raw == baseline_raw and _stage08_read(project,
+            'workspace/owner_documents/state/dynamic_tasks.json') == task_raw
+            and not (Path(project) / 'state/normal_session_active.json').exists(),
+            'stage08_ack_current_before_state_changed')
+    return dict(phase='ACKNOWLEDGED_CURRENT_BASELINE', receipt_ref=dict(pair,
+        size_bytes=len(_stage08_read(project, pair['path']))),
+        selected_attempt_id=context['proposal']['selected_attempt_id'],
+        counted=len(ledger['attempts']), active_attempt_id=ledger['active_attempt_id'],
+        unknown_attempt_ids=[row['attempt_id'] for row in ledger['attempts'] if row['outcome'] == 'UNKNOWN'],
+        historical_count=count, historical_owner_operation_id=context['receipt']['owner_operation_id'],
+        historical_run_id=context['receipt']['run_id'], historical_operation_allowance_reused=False,
         ledger_ref=dict(path='state/console_model_turns.json', sha256=digest(raw), size_bytes=len(raw)))
 
 
@@ -1717,7 +1777,7 @@ def _make_request_ack_read_domain():
             '_stage08_source_basis', '_stage08_source_basis_full', '_stage08_reference',
             'digest', 'canonical', 'json', 'hashlib', 're', '_STAGE08_SHA256_PATTERN', 'STAGE08_SOURCE_BASIS_VERSION',
             'STAGE08_BOUND_REVIEWER', 'STAGE08_REVIEWER', '_stage08_bound_reviewer',
-            'STAGE08_CURRENT_BOUND_PROFILE', 'STAGE08_SUCCESSOR_BOUND_PROFILE', 'STAGE08_OWNER_SOURCE13_BOUND_PROFILE', 'STAGE08_CURRENT_BOUND_REVIEWER')]
+            'STAGE08_CURRENT_BOUND_PROFILE', 'STAGE08_SUCCESSOR_BOUND_PROFILE', 'STAGE08_OWNER_SOURCE13_BOUND_PROFILE', 'STAGE08_OWNER22_BOUND_PROFILE', 'STAGE08_CURRENT_BOUND_REVIEWER')]
         owners += [(vars(_CheckedHistoryReads), name) for name in ('__init__', '__enter__', '__exit__')]
         if profile_gate is not None:
             owners += [(vars(profile_gate), name) for name in ('_read', '_historical_inventory_read',

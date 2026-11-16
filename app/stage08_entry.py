@@ -152,6 +152,14 @@ def _run(context):
         export('stage08_existing_grant', grant.public_receipt())
         from app.runtime import make_client
         client = make_client(auth, scope='console')
+        # A public, exact operation/source binding for pre-reservation catalog
+        # diagnostics. This declares an observation route, never permission.
+        export('stage08_transport_observation_scope', dict(
+            schema='radik.stage08.operation_transport_scope.v01',
+            owner_operation_id=context.owner_admission['owner_operation_id'],
+            run_id=context.owner_admission['run_id'], source_identity_sha256=profile.digest(pins),
+            observation_directory=client.observation_directory,
+            observation_route_only=True, authority_restored=False))
         client.owner_event_sink = emit
         client._ordinary_profile_manifest = manifest
         client._ordinary_operation_deadline_utc = (None if context.deadline_ns is None else

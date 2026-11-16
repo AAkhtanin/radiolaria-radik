@@ -57,10 +57,16 @@ def _event(callback, label, value):
     return None
 
 
-def contexts():
-    return {TASKS[key]:dict(requester=ROOT_B, object_id=OBJECT, source_revision=1 if key in ('revision1','denied') else 2,
+def contexts(*, issuance_profile=pure.LEGACY_ISSUANCE):
+    pure.work_lifetime(issuance_profile)
+    result = {TASKS[key]:dict(requester=ROOT_B, object_id=OBJECT, source_revision=1 if key in ('revision1','denied') else 2,
         uses=['AUDIT'] if key == 'denied' else ['LOCAL_CONTEXT'], purpose='STAGE06_' + key.upper(),
         owner_epoch='radik.stage06.prospective.v01') for key in TASKS}
+    if issuance_profile == pure.STAGE08_ISSUANCE:
+        # Reuse the finite existing close context, not another disclosure budget.
+        result[TASKS['restart']].update(purpose='STAGE08_EXPLICIT_REVOKE_AND_CLOSE',
+            owner_epoch='radik.stage08.prospective.v03')
+    return result
 
 
 def policies(a_public_keys, *, issuance_profile=pure.LEGACY_ISSUANCE):
@@ -69,7 +75,7 @@ def policies(a_public_keys, *, issuance_profile=pure.LEGACY_ISSUANCE):
     stage08 = issuance_profile == pure.STAGE08_ISSUANCE
     lifetime = 3000 if stage08 else 300
     base = dict(source_record_ref=SOURCE_REF, source_policy_ref=(
-        'policy:stage08:rowan_support:v02' if stage08 else 'policy:stage06:rowan_support'),
+        'policy:stage08:rowan_support:v03' if stage08 else 'policy:stage06:rowan_support'),
         max_source_age=lifetime, max_validity_horizon=lifetime, domain='RADIK_SUPPORT', currency='USD')
     a = dict(base, policy_version='radik.stage06.publisher.v01', local_root=ROOT_A, peer_root=ROOT_B,
         publish_enabled=True, recipients=[ROOT_B], release_uses=['LOCAL_CONTEXT'])
@@ -78,9 +84,9 @@ def policies(a_public_keys, *, issuance_profile=pure.LEGACY_ISSUANCE):
         transport_scope='owner:stage06:inherited_pipes', schemas=[SCHEMA], uses=['LOCAL_CONTEXT','AUDIT'],
         accept_support_terms=True, status_max_age=60)
     if stage08:
-        a['policy_version'] = 'radik.stage08.publisher.v02'
-        b['policy_version'] = 'radik.stage08.recipient.v02'
-        b['transport_scope'] = 'owner:stage08:inherited_pipes:v02'
+        a['policy_version'] = 'radik.stage08.publisher.v03'
+        b['policy_version'] = 'radik.stage08.recipient.v03'
+        b['transport_scope'] = 'owner:stage08:inherited_pipes:v03'
     return dict(producer=a, recipient=b)
 
 
@@ -236,7 +242,9 @@ class Producer:
 
     def serve(self, channel, bootstrap, session):
         policy, recipient_policy = bootstrap['own_policy'], bootstrap['requester_policy']
-        budget = exchange.PublisherBudget(self.folder/'publisher_budget.json', contexts())
+        trusted_contexts = contexts(issuance_profile=self.issuance_profile)
+        c.require(bootstrap['contexts'] == trusted_contexts, 'stage06_publisher_context_binding')
+        budget = exchange.PublisherBudget(self.folder/'publisher_budget.json', trusted_contexts)
         self.build(1, policy)
         _line('READY', 'producer', session)
         for _ in range(32):
@@ -244,12 +252,14 @@ class Producer:
             req = c.verify(msg['value'], bootstrap['peer_keys'], 'REQUEST', c.sha(recipient_policy)); c.validate('request',req)
             c.require(req['requester'] == ROOT_B and req['publisher'] == ROOT_A and req['issued_at'] <= int(time.time()) < req['deadline'], 'stage06_request_identity_or_time')
             c.require(req['trust_profile_hash'] == c.sha(recipient_policy) and req['owner_transport_scope'] == recipient_policy['transport_scope'], 'stage06_request_policy')
+            if self.issuance_profile == pure.STAGE08_ISSUANCE and req['task_ref'] == TASKS['restart']:
+                c.require(req['op'] in ('STATUS', 'CLOSE'), 'stage08_peer_revocation_context_metadata_only')
             reserved = budget.reserve(req)
             if req['op'] == 'CLOSE':
                 c.require(reserved, 'stage06_publisher_attempt_budget')
                 channel.send('CLOSED', c.sign(self.cap,self.keys,'CLOSE',dict(request_ref=req['request_id'],session=session),c.sha(recipient_policy)))
                 _line('SESSION_CLOSED','producer',session);return
-            revision = contexts()[req['task_ref']]['source_revision']
+            revision = trusted_contexts[req['task_ref']]['source_revision']
             if req['op'] == 'DESCRIBE':
                 c.require(reserved, 'stage06_publisher_attempt_budget')
                 source = self.build(revision, policy)
@@ -261,7 +271,15 @@ class Producer:
             if req['op'] == 'STATUS':
                 c.require(reserved and budget.matches_source(req,body['source_revision']), 'stage06_status_context')
                 c.require(self.current_source(source), 'stage06_producer_source_changed')
-                if body['source_revision'] == 2 and budget.read()['tasks'][TASKS['revision2']]['bodies'] == 1 and source['entry']['state'] == 'ACTIVE':
+                explicit = (self.issuance_profile == pure.STAGE08_ISSUANCE
+                    and req['task_ref'] == TASKS['restart'])
+                if explicit:
+                    c.require(body['source_revision'] == 2
+                        and budget.read()['tasks'][TASKS['revision2']]['bodies'] == 2,
+                        'stage08_peer_revocation_after_current_use')
+                legacy = (self.issuance_profile == pure.LEGACY_ISSUANCE and body['source_revision'] == 2
+                    and budget.read()['tasks'][TASKS['revision2']]['bodies'] == 1)
+                if (explicit or legacy) and source['entry']['state'] == 'ACTIVE':
                     self.terminal(2,'REVOKED')
                 now = int(time.time())
                 status = dict(version='g51.status.v01', entry=source['entry'], requested_pointer_hash=c.sha(pointer), requester=ROOT_B,
@@ -301,7 +319,10 @@ class Recipient:
         self.controls = []
 
     def io(self, req):
-        c.require(req['task_ref'] in contexts() and req['use_class'] in contexts()[req['task_ref']]['uses'], 'stage06_receiver_context')
+        trusted_contexts = contexts(issuance_profile=self.issuance_profile)
+        c.require(req['task_ref'] in trusted_contexts and req['use_class'] in trusted_contexts[req['task_ref']]['uses'], 'stage06_receiver_context')
+        if self.issuance_profile == pure.STAGE08_ISSUANCE and req['task_ref'] == TASKS['restart']:
+            c.require(req['op'] in ('STATUS', 'CLOSE'), 'stage08_peer_revocation_context_metadata_only')
         review = _review(ROOT_B,'retrieval',req,dict(pinned_endpoint=self.policy['endpoint'] == 'endpoint:gate5:A',
             admitted_use=req['use_class'] in self.policy['uses'], owner_transport=req['owner_transport_scope'] == self.policy['transport_scope']),
             window=(req['issued_at'],req['deadline']))

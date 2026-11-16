@@ -369,7 +369,34 @@ def continue_sources(controller, sources, *, store, source_transition):
             bundle,validation=native_entrypoint(**arguments)
         observer.native_return(validation)
         native=_validate_native_return(context,arguments,bundle,validation,plan)
-        native_ref=controller._persist('dynamic_delta_native_return',dict(bundle=bundle,consumer=native))
+        # Full native arguments/results remain live validator inputs. Only their
+        # archival public projection is normalized after genuine validation.
+        from . import native_consumer
+        graph = observer.consumers.project(dict(bundle=bundle, consumer=native))
+        archive_ref = controller._persist('dynamic_delta_native_witness', dict(
+            schema='radik.dynamic_delta.native_witness.v02',
+            graph_storage_root=str(report_workspace.relative_to(controller.client.project)),
+            material_graph=graph, live_authority_restored=False))
+        operation = controller.client.budget._console_operation
+        require(type(operation)is dict, 'dynamic_delta_current_consumer_operation')
+        consumer = dict(schema=native_consumer.SCHEMA, task_id=controller.spec.task_id,
+            owner_operation_id=operation['owner_operation_id'],e_call_id=e_call_id,
+            source_identity_sha256=digest(profile['pins']),consumer=native,
+            observed_validation=authority.plain(validation),
+            native_binding=dict(runtime_report_id=bundle.runtime_report.report_id,
+                recomputation_result_id=bundle.recomputation_result.recomputation_result_id,
+                recomputation_plan_id=bundle.recomputation_plan.recomputation_plan_id,
+                final_root_decision_id=bundle.final_root_decision_result.decision_id,
+                trace_id=bundle.runtime_report.trace_id,delta_id=bundle.runtime_report.delta_id),
+            capture=native_consumer.custody(capture_ref,schema='dynamic_delta_current_capture'),
+            native_input=native_consumer.custody(input_ref,schema='dynamic_delta_native_input'),
+            archival_witness=native_consumer.custody(archive_ref,schema='radik.dynamic_delta.native_witness.v02'),
+            proof_scope='ACTUAL_VALIDATED_NATIVE_RETURN_SUMMARY_NOT_FULL_WITNESS')
+        native_consumer.validate(consumer,task_id=controller.spec.task_id,
+            operation_id=operation['owner_operation_id'])
+        native_ref=controller._persist('dynamic_delta_native_consumer',consumer)
+        require(native_ref['bytes']<=native_consumer.MAX_BYTES,'dynamic_delta_current_consumer_bound')
+        controller._checked_native_consumer=(native_ref,digest(consumer),dict(native))
     controller.emit('DYNAMIC_NATIVE_E_RETURN',e_call_id=e_call_id,native_return_ref=native_ref)
     business=_revise_business(controller,plan)
     projection=controller.projection()

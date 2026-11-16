@@ -18,12 +18,12 @@ import time
 import types
 
 
-P18 = 'review/g2e_successor_passage/proposals/g2e_no_effects_v18_report_availability_repair'
-P30 = 'review/g2e_successor_passage/proposals/g2e_no_effects_v30_witness_repair'
+P18 = 'review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/reporting_v02/passive'
+P30 = 'review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/reporting_v02/selected'
 P23 = 'review/g2e_successor_passage/proposals/g2e_no_effects_v23_observable_e_early_checkpoint'
 HELPER_PINS = {
-    P30+'/proof_reports.py': 'c3fd6357365384e508c8031d47ad81ff65c62a107a6d4a097ac75bdda6ea86c2',
-    P18+'/proof_consumers.py': '7fc4a4f0492edbc5e8cb0545f0f9170cb54cfa1eb7a7313742fa345312d065e4',
+    P30+'/proof_reports.py': '04fd4ca80e704f893c69deb3f2c67c60bf370b7fd58e649808c6a1138dfa7c30',
+    P18+'/proof_consumers.py': '4aa7fe1756e3ee2f0f2823420ea9d14c96164b95d48066cf1c200612d5b20418',
     P23+'/consumer_types.json': 'fe0967fa976283619fbcaf3f19d3fb52ad8286353f8c9db6d36c8883ac5c195c'}
 EMERGENCY_IO_EXIT = 86
 MAX_BYTES = 67108864
@@ -263,14 +263,16 @@ def preflight_report_writer(project,profile,workspace):
         authority_created=False,permission_created=False,action_commit_packet_created=False,
         final_output_created=False,drs_write_created=False,real_world_effects_count=0)
     projector.nominal(report,'hedgehog.kernel.fractal_runtime_v02.FractalRuntimeValidationReportV02')
-    record=dict(schema='radik.p28.report_writer_preflight.v01',
+    record=dict(schema='radik.p28.report_writer_preflight.v02',
         status='FIXTURE_TYPED_FAILURE_REPORT_NOT_ACTUAL_NATIVE_REPORT',
-        material=projector.project(report),native_validation_performed=False,
+        material_graph=projector.project(report),native_validation_performed=False,
         useful_checkpoint=False,native_acceptance_inferred=False)
     raw=canonical(record)
     reference=reports.storage.persist('d_cell_proposal_report_child.json',raw)
     bound=dict(path=str((workspace/reference['path']).relative_to(project)),
         sha256=reference['sha256'],size_bytes=reference['size_bytes'])
+    from .witness_graph import load_graph
+    load_graph(workspace,record['material_graph'])
     require(read_raw(project,bound['path'])==raw and report.status!='PASS',
         'native_observer_preflight_readback')
     return put(project,workspace,'preflight_result.json',dict(
@@ -418,6 +420,10 @@ class ReportObserver:
             self.reports=self.registry['reports'].ProducedReports(self.workspace,self.consumers,
                 budget,refs,entrypoint=self.entrypoint_binding['contract']['entrypoint'],
                 availability=self.availability)
+            self.consumers.reporting_binding=dict(e_call_id=self.e_call_id,
+                source_identity_sha256=hashlib.sha256(canonical(profile['pins'])).hexdigest(),
+                nominal_registry_ref=dict(self.registry_ref),
+                entrypoint=self.entrypoint_binding['contract']['entrypoint'])
             self._install_cost_wrappers()
     
         except RequiredNativeWitnessLoss:
@@ -544,10 +550,12 @@ class ReportObserver:
         return dict(status='NOT_INITIALIZED')if self.budget is None else self.budget.snapshot()
 
     def snapshot(self,*,body_failed):
-        return dict(schema='radik.p30.native_report_observer_inventory.v02',
+        return dict(schema='radik.p30.native_report_observer_inventory.v03',
             status='PARTIAL_BODY_FAILED'if body_failed else'REPORTS_READ_BACK_NOT_SEMANTIC_ACCEPTANCE'
                 if self.native_status=='PASS'else'RETURNED_NONPASS_REPORT',
             registry_ref=self.registry_ref,entrypoint_binding=self.entrypoint_binding,body_failed=body_failed,
+            reporting_profile='FULL_WITNESS_GRAPH_V02',
+            witness_graph_counts=None if self.consumers is None else dict(self.consumers.graph_store.counters),
             native_overall_report_status=self.native_status,consumer_refs=[]if self.consumers is None else list(self.consumers.files),
             passive_attempted_kinds=[]if self.consumers is None else sorted(self.consumers.attempted),
             report_state=self.report_snapshot(),
@@ -687,6 +695,12 @@ class ReportObserver:
                 raw=self._cost_call('REPORT_IO','COMPLETED_REPORT_READBACK',read_raw,self.project,name)
                 require(len(raw)==ref['size_bytes'] and hashlib.sha256(raw).hexdigest()==ref['sha256'],
                     'native_observer_completed_report_readback')
+                # Availability covers the entire typed archive graph. Parent repeats
+                # this check on the exact header before crediting its ACK.
+                from .witness_graph import verify_report
+                self._cost_call('REPORT_IO','COMPLETED_WITNESS_CLOSURE_READBACK',
+                    verify_report,self.workspace,json.loads(raw),
+                    expected_source_identity=self.consumers.reporting_binding['source_identity_sha256'])
                 bound=dict(path=name,sha256=ref['sha256'],size_bytes=ref['size_bytes'])
                 self.completed_report_refs.append(bound)
                 try:

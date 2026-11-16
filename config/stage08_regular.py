@@ -8,9 +8,18 @@ This module creates no authority records and performs no application imports.
 import hashlib
 import json
 import re
+import contextlib
+from contextvars import ContextVar
+from dataclasses import dataclass
+import fcntl
+import os
+from pathlib import Path
+import stat
+import threading
+import time
 
-EXAM_ID = 'ca402276577f4ec9abff7ebe0af3f4ca'
-REVIEWER = '/root/step2a_recovery_reviewer'
+EXAM_ID = 'e6eb5722d4734cbebac45e068fc67273'
+REVIEWER = '/root/source52_contract_reviewer'
 
 
 def require(value, code):
@@ -42,6 +51,205 @@ def validate_elapsed_limits(limits):
     require(type(limits) is dict and limits == expected
         and type(limits['model_seconds']) is int and type(limits['cleanup_seconds']) is int,
         'stage08_regular_elapsed_limits')
+
+
+APPLICABILITY_PROFILE = 'ACTUAL25_CURRENT_SOURCE_APPLICABILITY_V01'
+_AUTH_KEY = object()
+_AUTH_PREFLIGHT = ContextVar('radik_current_regular_AUTH_preflight', default=None)
+
+
+@dataclass(frozen=True)
+class _AuthPreflight:
+    project: Path
+    admission_ref_bytes: bytes
+    lock_fd: int
+    process_id: int
+    thread_id: int
+    key: object
+
+
+def _auth_scope_identity(project, scope):
+    """A locator under a held lock, never a cached eligibility decision."""
+    require(type(scope) is _AuthPreflight and scope.key is _AUTH_KEY
+        and scope.project == Path(project) and scope.process_id == os.getpid()
+        and scope.thread_id == threading.get_ident() and type(scope.lock_fd) is int
+        and scope.lock_fd >= 0, 'stage08_regular_AUTH_scope_origin')
+    from config import stage08_profile as profile
+    require(Path(project) == profile.REAL_PROJECT and profile.current(project) is None,
+        'stage08_regular_AUTH_no_operation_context')
+    observed = os.fstat(scope.lock_fd)
+    named = profile.owned(project, profile.OWNER_LOCK).lstat()
+    require(stat.S_ISREG(observed.st_mode) and observed.st_nlink == named.st_nlink == 1
+        and (observed.st_dev, observed.st_ino) == (named.st_dev, named.st_ino),
+        'stage08_regular_AUTH_named_lock')
+    # A second open description must be excluded by the original exclusive
+    # lock. Do not silently reacquire a lock released by a callback.
+    probe = os.open(profile.owned(project, profile.OWNER_LOCK), os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        held = False
+        try:
+            fcntl.flock(probe, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            held = True
+        require(held, 'stage08_regular_AUTH_lock_released')
+        profile._lock(project, scope.lock_fd)
+    finally:
+        os.close(probe)
+    return profile
+
+
+def _fresh_auth_source(project, scope, *, verify_sources):
+    profile = _auth_scope_identity(project, scope)
+    reference = json.loads(scope.admission_ref_bytes)
+    admission = profile.reference(project, reference)
+    require(qualified_applicability(admission), 'stage08_regular_AUTH_qualified_admission')
+    binding = validate(admission, reference, read_ref=lambda row: profile.reference(project, row),
+        read_bytes=lambda name: profile.read(project, name), now=int(time.time()))
+    selected = profile.load_profile(project, admission['profile_ref'], verify_sources=verify_sources)
+    require(profile.read(project, 'state/console_model_turns.json')
+            == profile.read(project, admission['baseline_console_ledger_ref']['path'])
+        and profile.read(project, 'workspace/owner_documents/state/dynamic_tasks.json')
+            == profile.read(project, admission['baseline_task_state_ref']['path'])
+        and not profile.owned(project, 'state/normal_session_active.json').exists()
+        and not profile.owned(project, 'state/normal_session_active.json').is_symlink(),
+        'stage08_regular_AUTH_current_baseline')
+    for name in (binding['reservation'], binding['workspace'], admission['terminal_directory'],
+            admission['evidence_directory'], 'state/stage08_save_operations/' + binding['compact_id']):
+        path = profile.owned(project, name)
+        require(not path.exists() and not path.is_symlink(), 'stage08_regular_AUTH_consumed_admission')
+    return selected
+
+
+def auth_preflight_active():
+    return _AUTH_PREFLIGHT.get() is not None
+
+
+def require_auth_preflight(project, action):
+    require(action == 'AUTH', 'stage08_regular_AUTH_only_action')
+    return _fresh_auth_source(project, _AUTH_PREFLIGHT.get(), verify_sources=True)
+
+
+def auth_preflight_manifest(project):
+    """Current checked locator for historical custody, not authorization."""
+    scope = _AUTH_PREFLIGHT.get()
+    if scope is None:
+        return None
+    profile = _auth_scope_identity(project, scope)
+    admission = profile.reference(project, json.loads(scope.admission_ref_bytes))
+    require(qualified_applicability(admission), 'stage08_regular_AUTH_qualified_admission')
+    return profile.reference(project, admission['profile_ref'])
+
+
+@contextlib.contextmanager
+def auth_preflight(project, admission_ref, *, lock_fd):
+    require(_AUTH_PREFLIGHT.get() is None, 'stage08_regular_AUTH_scope_nested')
+    reference = _dependency_ref(admission_ref)
+    scope = _AuthPreflight(Path(project), json.dumps(reference, sort_keys=True,
+        separators=(',', ':')).encode(), lock_fd, os.getpid(), threading.get_ident(), _AUTH_KEY)
+    _fresh_auth_source(project, scope, verify_sources=True)
+    token = _AUTH_PREFLIGHT.set(scope)
+    primary = None
+    try:
+        yield scope
+        _fresh_auth_source(project, scope, verify_sources=True)
+    except BaseException as error:
+        primary = error
+        raise
+    finally:
+        # No scope survives cancellation, a failed callback, or a normal exit.
+        try:
+            if primary is not None:
+                try:
+                    _fresh_auth_source(project, scope, verify_sources=True)
+                except BaseException:
+                    try:
+                        primary.add_note('stage08_regular_AUTH_exit_revalidation_failed')
+                    except BaseException:
+                        pass
+        finally:
+            _AUTH_PREFLIGHT.reset(token)
+
+
+def qualified_applicability(admission):
+    value = admission.get('applicability_profile')
+    if value is None:
+        require('current_source_applicability_ref' not in admission,
+            'stage08_regular_unqualified_applicability')
+        return False
+    require(value == APPLICABILITY_PROFILE
+        and admission.get('schema') == 'radik.stage08.regular_admission.v02',
+        'stage08_regular_applicability_profile')
+    return True
+
+
+def _dependency_ref(value):
+    require(type(value) is dict and set(value) == {'path', 'sha256', 'size_bytes'}
+        and type(value['path']) is str and value['path'] and not value['path'].startswith('/')
+        and '\\' not in value['path'] and all(p not in ('', '.', '..') for p in value['path'].split('/'))
+        and type(value['sha256']) is str and re.fullmatch('[0-9a-f]{64}', value['sha256'])
+        and type(value['size_bytes']) is int and value['size_bytes'] >= 0,
+        'stage08_regular_dependency_reference')
+    return dict(value)
+
+
+def current_dependency_refs(admission, manifest):
+    """Closed current consumer roots; old archive bodies are not hot guards.
+
+    Source/profile/schema, accepted historical basis and exact selected inputs
+    remain bound. Actual ledger/round/task/source/Root/AUTH/revocation decisions
+    are checked fresh by their consumers; these descriptors do not cache them.
+    Command review joins the admission excluding its own field and therefore is
+    deliberately not inserted into this admission's guard vector.
+    """
+    require(qualified_applicability(admission) and type(manifest) is dict,
+        'stage08_regular_qualified_dependencies')
+    rows = {}
+    for owner, fields in ((admission, ('profile_ref', 'actual_acceptance_ref',
+            'current_source_applicability_ref', 'baseline_console_ledger_ref',
+            'baseline_task_state_ref', 'save_scope_ref', 'input_catalog_ref')),
+            (manifest, ('source_review_ref', 'auth_source_review_ref', 'source_admission_ref',
+            'auth_only_review_ref', 'source_inventory_ref', 'worker_manifest_ref',
+            'historical_source_inventory_ref', 'native_observer_type_inventory_ref'))):
+        for field in fields:
+            row = _dependency_ref(owner.get(field))
+            require(row['path'] not in rows or rows[row['path']] == row,
+                'stage08_regular_dependency_conflict')
+            rows[row['path']] = row
+    return [rows[name] for name in sorted(rows)]
+
+
+def _current_applicability(admission, accepted, read_ref):
+    manifest = read_ref(admission['profile_ref'])
+    proof = read_ref(_dependency_ref(admission['current_source_applicability_ref']))
+    require(proof.get('schema') == 'radik.stage08.current_source_applicability.v01'
+        and proof.get('status') == 'ACCEPTED_CURRENT_SOURCE_APPLICABILITY'
+        and proof.get('reviewer') == REVIEWER and type(proof.get('author')) is str
+        and proof['author'].strip() and proof['author'] != REVIEWER
+        and proof.get('historical_acceptance_ref') == admission['actual_acceptance_ref']
+        and proof.get('accepted_profile_ref') == accepted.get('profile_ref')
+        and proof.get('accepted_actual_source_identity_sha256') == accepted.get('actual_source_identity_sha256')
+        and proof.get('current_profile_ref') == admission['profile_ref']
+        and proof.get('current_source_identity_sha256') == digest(manifest['pins'])
+        and proof.get('current_source_review_ref') == manifest['source_review_ref']
+        and proof.get('current_source_inventory_ref') == manifest['source_inventory_ref']
+        and proof.get('live_authority_restored') is False
+        and proof.get('exam_admission_reopened') is False
+        and proof.get('ordinary_refresh_authority') == 'NONE_NO_EXAM_REFRESH_CONSENT',
+        'stage08_regular_current_source_applicability')
+    require(admission.get('preserved_guard_refs') == current_dependency_refs(admission, manifest),
+        'stage08_regular_exact_current_dependencies')
+    descriptor = admission.get('archival_preservation')
+    require(type(descriptor) is dict and set(descriptor) ==
+            {'schema', 'inventory_ref', 'reference_count', 'total_bytes'}
+        and descriptor.get('schema') == 'radik.stage08.archive_preservation_descriptor.v01'
+        and descriptor == proof.get('archival_preservation')
+        and type(descriptor['reference_count']) is int and descriptor['reference_count'] > 0
+        and type(descriptor['total_bytes']) is int and descriptor['total_bytes'] >= 0,
+        'stage08_regular_archival_descriptor')
+    _dependency_ref(descriptor['inventory_ref'])
+    require('refresh_consent' not in admission and 'refresh_policy_ref' not in admission,
+        'stage08_regular_no_exam_refresh_authority')
+    return proof
 
 
 def validate(admission, admission_ref, *, read_ref, read_bytes, now, expected_profile_ref=None):
@@ -81,9 +289,11 @@ def validate(admission, admission_ref, *, read_ref, read_bytes, now, expected_pr
         and accepted.get('reviewer') == REVIEWER and type(accepted.get('author')) is str
         and bool(accepted['author'].strip()) and accepted['author'] != REVIEWER
         and accepted.get('FULL_MINIMAL_STAND') is True and accepted.get('all_applicable_criteria_passed') is True
-        and accepted.get('profile_ref') == admission['profile_ref']
+        and (qualified_applicability(admission) or accepted.get('profile_ref') == admission['profile_ref'])
         and accepted.get('owner_operation_id', '').replace('-', '') == EXAM_ID,
         'stage08_regular_actual_acceptance_required')
+    if qualified_applicability(admission):
+        _current_applicability(admission, accepted, read_ref)
     baseline = read_ref(admission['baseline_console_ledger_ref'])
     accepted_ledger = read_ref(accepted['final_console_ledger_ref'])
     require(type(baseline.get('attempts')) is list and type(accepted_ledger.get('attempts')) is list

@@ -74,7 +74,7 @@ def load(admission_ref, consent):
     review = reference(manifest['source_review_ref'])
     require(manifest.get('profile_id') == 'stage08_connected_finite_minimal_stand_v01'
         and manifest.get('source_root') == CANDIDATE
-        and review.get('reviewer') == '/root/step2a_recovery_reviewer'
+        and review.get('reviewer') == '/root/source52_contract_reviewer'
         and type(review.get('author')) is str and bool(review['author'].strip())
         and review['author'] != review.get('reviewer')
         and review.get('status') == 'STAGE08_SOURCE_READY_FOR_BOUNDED_OWNER_OPERATION'
@@ -87,6 +87,15 @@ def load(admission_ref, consent):
     binding = gate.validate(admission, admission_ref, read_ref=reference, read_bytes=read, now=int(time.time()))
     require(reference(admission['command_review_ref']).get('source_review_ref') == manifest['source_review_ref'],
         'stage08_regular_command_source_review')
+    if gate.qualified_applicability(admission):
+        descriptor = admission['archival_preservation']
+        archived = reference(descriptor['inventory_ref'])
+        require(archived.get('schema') == 'radik.stage08.archive_preservation_inventory.v01'
+            and type(archived.get('files')) is list
+            and len(archived['files']) == descriptor['reference_count']
+            and sum(gate._dependency_ref(row)['size_bytes'] for row in archived['files'])
+                == descriptor['total_bytes'], 'stage08_regular_archive_descriptor_binding')
+        # Administrative metadata only; current decisions do not open these archive bodies.
     common = source_module(PASSAGE+'/owner_terminal.py', manifest['pins'], 'stage08_regular_monitor')
     for preserved in admission['preserved_guard_refs']:
         raw = read(preserved['path'])
@@ -94,6 +103,12 @@ def load(admission_ref, consent):
             and len(raw) == preserved['size_bytes'], 'stage08_regular_preserved_guard_changed')
     require(read('state/console_model_turns.json') == read(admission['baseline_console_ledger_ref']['path']),
         'stage08_regular_current_ledger_changed')
+    if gate.qualified_applicability(admission):
+        require(read('workspace/owner_documents/state/dynamic_tasks.json')
+                == read(admission['baseline_task_state_ref']['path'])
+            and not (PROJECT / 'state/normal_session_active.json').exists()
+            and not (PROJECT / 'state/normal_session_active.json').is_symlink(),
+            'stage08_regular_current_task_baseline_changed')
     raw = read(common.TIMING)
     require(hashlib.sha256(raw).hexdigest() == common.TIMING_SHA, 'stage08_regular_clock_changed')
     timing = types.ModuleType('stage08_regular_clock')
@@ -103,6 +118,59 @@ def load(admission_ref, consent):
     return admission, binding, common, timing
 
 
+def check_current_auth(admission, *, admission_ref, lock_fd):
+    """Fresh no-network grant eligibility before consuming the ordinary scope."""
+    manifest = reference(admission['profile_ref'])
+    review_ref = admission['auth_only_review_ref']
+    require(review_ref == manifest['auth_only_review_ref'], 'stage08_regular_AUTH_source_review')
+    auth = source_module(CANDIDATE + '/config/plan_auth_only.py', manifest['pins'],
+        'stage08_regular_AUTH_inspection')
+    require(review_ref['path'] == str(auth.REVIEW.relative_to(PROJECT)),
+        'stage08_regular_AUTH_review_path')
+    observed = auth.check_existing(PROJECT, PROJECT / CANDIDATE,
+        review_sha256=review_ref['sha256'], regular_admission_ref=admission_ref,
+        owner_lock_fd=lock_fd)
+    print('STAGE08 ' + json.dumps(dict(kind='REGULAR_AUTH_PRECHECK', **observed), sort_keys=True), flush=True)
+    require(observed.get('status') == 'OWN_PLAN_GRANT_VERIFIED'
+        and observed.get('eligible') is True and observed.get('current_grant_usable') is True
+        and observed.get('grant_present') is True and observed.get('required_scopes_present') is True
+        and type(observed.get('expires_at')) is int
+        and observed['expires_at'] >= int(time.time()) + auth.OWNER_MINIMUM_SECONDS,
+        'stage08_regular_current_grant_required')
+    return observed
+
+
+def recheck_before_reservation(admission_ref, admission, binding):
+    """Finish the AUTH-read boundary with fresh bounded current observations."""
+    require(reference(admission_ref) == admission
+        and admission['issued_at'] <= int(time.time()) < admission['expires_at'],
+        'stage08_regular_admission_changed_after_AUTH')
+    require(read('state/console_model_turns.json') == read(admission['baseline_console_ledger_ref']['path']),
+        'stage08_regular_ledger_changed_after_AUTH')
+    if admission.get('applicability_profile') is not None:
+        require(read('workspace/owner_documents/state/dynamic_tasks.json')
+                == read(admission['baseline_task_state_ref']['path'])
+            and not (PROJECT / 'state/normal_session_active.json').exists()
+            and not (PROJECT / 'state/normal_session_active.json').is_symlink(),
+            'stage08_regular_tasks_changed_after_AUTH')
+    for guard in admission['preserved_guard_refs']:
+        raw = read(guard['path'])
+        require(len(raw) == guard['size_bytes']
+            and hashlib.sha256(raw).hexdigest() == guard['sha256'],
+            'stage08_regular_dependency_changed_after_AUTH')
+    # Recheck direct executable bytes across the AUTH callback, not a full
+    # deployment inventory or a traversal of historical evidence. The child
+    # independently admits its own loaded code before application execution.
+    for name, expected in reference(admission['profile_ref'])['pins'].items():
+        require(hashlib.sha256(read(name)).hexdigest() == expected,
+            'stage08_regular_source_changed_after_AUTH')
+    for name in (binding['reservation'], binding['workspace'], admission['terminal_directory'],
+            admission['evidence_directory'], 'state/stage08_save_operations/' + binding['compact_id']):
+        target = PROJECT / name
+        require(not target.exists() and not target.is_symlink(),
+            'stage08_regular_scope_consumed_after_AUTH')
+
+
 def child_command(common, admission_ref, consent, **clock):
     return common.child_command(admission_ref, consent, regular=True, **clock)
 
@@ -110,16 +178,20 @@ def child_command(common, admission_ref, consent, **clock):
 def supervise(admission_ref, consent):
     admission, binding, common, timing = load(admission_ref, consent)
     lock_fd = os.open(common.path('review/direct_plan_passage/owner_start.lock'), os.O_RDWR | os.O_NOFOLLOW)
-    fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    locked = False
     child, monitored, receipt, reservation = None, False, None, None
     folder = admission['terminal_directory']
     try:
+        fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        locked = True
         require(not common.path(binding['reservation']).exists() and not common.path(folder).exists()
             and not common.path(binding['workspace']).exists()
             and not common.path('state/stage08_save_operations/'+binding['compact_id']).exists(),
             'stage08_regular_previous_attempt_present')
         # Recheck the current ledger and eligibility after acquiring the owner lock.
         admission, binding, common, timing = load(admission_ref, consent)
+        auth_diagnostic = check_current_auth(admission, admission_ref=admission_ref, lock_fd=lock_fd)
+        recheck_before_reservation(admission_ref, admission, binding)
         started, started_utc = time.monotonic_ns(), int(time.time())
         if admission['schema'] == 'radik.stage08.regular_admission.v01':
             require(started_utc + admission['limits']['operation_seconds'] <= admission['expires_at'],
@@ -135,30 +207,17 @@ def supervise(admission_ref, consent):
             admission_ref=admission_ref, run_binding=run_binding, started_utc=started_utc,
             operation_started_ns=started, source_accepted=True, input_mode='INTERACTIVE',
             actual_acceptance='NOT_ASSERTED', automatic_retry=False, first_failure=None,
+            AUTH_precheck=auth_diagnostic, owner_operation_id=admission['owner_operation_id'],
+            session_mode='INTERACTIVE', failure_context='CURRENT_REGULAR_OPERATION_NOT_HISTORICAL_EXAM',
             children_reaped=False, process_group_closed=False, lock_released=False, events=[], signal_history=[])
         reservation = dict(schema='radik.stage08.owner_reservation.v01', state='RESERVED',
             admission_ref=admission_ref, run_binding=run_binding, operation_started_ns=started,
             owner_pid=os.getpid(), automatic_retry=False)
-        def fail(code, error_class='RuntimeError', at_ns=None):
-            if receipt['first_failure'] is not None:
-                return
-            observed = time.monotonic_ns()
-            stop = observed if at_ns is None else at_ns
-            require(started <= stop <= observed, 'stage08_regular_failure_clock')
-            cleanup.begin(observed, known_stop_ns=stop)
-            if type(code) is not str or not re.fullmatch('[A-Za-z][A-Za-z0-9_]{0,159}', code):
-                code = 'stage08_regular_failure'
-            receipt['first_failure'] = dict(phase='STAGE08_REGULAR_TERMINAL', code=code,
-                error_class=error_class, at_monotonic_ns=stop)
-            try:
-                common.put(folder+'/first_failure.json', receipt['first_failure'])
-                receipt['primary_failure_persisted'] = True
-            except BaseException:
-                receipt['primary_failure_persisted'] = False
-            try:
-                console.failure(receipt['first_failure'], persisted=receipt['primary_failure_persisted'])
-            except BaseException as display_error:
-                receipt['failure_display_error_class'] = type(display_error).__name__
+        fail = common.FailureRecorder(started_ns=started, receipt=receipt, cleanup=cleanup,
+            persist_primary=lambda value: common.put(folder + '/first_failure.json', value),
+            persist_secondary=lambda value: common.put(folder + '/secondary_failure_diagnostics.json',
+                value, replace=common.path(folder + '/secondary_failure_diagnostics.json').exists()),
+            console=console)
         try:
             console.start()
             commands = source_module(CANDIDATE+'/config/stage08_commands.py',
@@ -201,7 +260,8 @@ def supervise(admission_ref, consent):
                     elapsed_parent_cpu_ns=time.process_time_ns()-console.started_cpu_ns)
     finally:
         try:
-            fcntl.flock(lock_fd, fcntl.LOCK_UN)
+            if locked:
+                fcntl.flock(lock_fd, fcntl.LOCK_UN)
         finally:
             os.close(lock_fd)
     receipt['lock_released'] = True

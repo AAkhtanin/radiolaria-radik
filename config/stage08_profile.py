@@ -19,8 +19,16 @@ import types
 REAL_PROJECT = Path('/Users/admin/Projects/RadiolariaRadik')
 CANDIDATE = 'review/stage08_full_minimal_stand_passage/candidate_checkout'
 PASSAGE = CANDIDATE + '/review/stage08_full_minimal_stand_passage/v01'
-MANIFEST = PASSAGE + '/profile_manifest_successor_21.json'
+MANIFEST = PASSAGE + '/profile_manifest_regular_01.json'
 HISTORICAL_MANIFESTS = {
+    PASSAGE + '/profile_manifest_successor_25.json':
+        '4a0e9d6ca781f834bc71a5ca9e15850cd1dbbedac9a257829aaeb81506d3d48b',
+    PASSAGE + '/profile_manifest_successor_24.json':
+        'd4ce7961407331352463d62c78296ea0fd3c75b4afb1afc0dc7ba43ddd040a0b',
+    PASSAGE + '/profile_manifest_successor_23.json':
+        '2890245659b1a599358899ca5bfede4e9c17f379b499a677861a53267932a25e',
+    PASSAGE + '/profile_manifest_successor_21.json':
+        '6a962d92bc5f576d2b95fae0a66cd64a937953d0c723f9cf447f6b5071421400',
     PASSAGE + '/profile_manifest_successor_20.json':
         'fdeecb1680084f8ebc054f2aec66de190a3f60e6990730a722d83d970fb6aab4',
     PASSAGE + '/profile_manifest_successor_19.json':
@@ -40,23 +48,28 @@ HISTORICAL_MANIFESTS = {
     PASSAGE + '/profile_manifest_successor_05.json':
         '9c1f6213c27fd30ba0c34a04e2e1084386c2987d67040d1e75c5b97e910f2f7f',
 }
-ADMISSION = PASSAGE + '/owner_admission_successor_21.json'
-REVIEWER = '/root/step2a_recovery_reviewer'
+ADMISSION = PASSAGE + '/owner_admission_successor_25.json'
+REVIEWER = '/root/source52_contract_reviewer'
 HISTORICAL_REVIEWER = '/root/stage07_recovery_reviewer'
 HISTORICAL_REVIEWERS = {
+    PASSAGE + '/profile_manifest_successor_25.json': '/root/source52_contract_reviewer',
+    PASSAGE + '/profile_manifest_successor_24.json': '/root/source52_contract_reviewer',
+    PASSAGE + '/profile_manifest_successor_23.json': '/root/source52_contract_reviewer',
+    PASSAGE + '/profile_manifest_successor_21.json': '/root/step2a_recovery_reviewer',
     PASSAGE + '/profile_manifest_successor_20.json': '/root/step2a_recovery_reviewer',
     PASSAGE + '/profile_manifest_successor_19.json': '/root/step2a_recovery_reviewer',
     PASSAGE + '/profile_manifest_successor_18.json': '/root/hop7_reviewer',
 }
 PROFILE = 'stage08_connected_finite_minimal_stand_v01'
-OPERATION = 'ca402276-577f-4ec9-abff-7ebe0af3f4ca'
-RUN_ID = 'ca402276577f'
+OPERATION = 'e6eb5722-d473-4cbe-bac4-5e068fc67273'
+RUN_ID = 'e6eb5722d473'
 OWNER_LOCK = 'review/direct_plan_passage/owner_start.lock'
 RESERVATION = 'state/stage08_operations/' + OPERATION.replace('-', '') + '.json'
 _ACTIVE = None
 _KEY = object()
 ACK_ATTEMPT = 'radik-call:394c4d77d5d04590bbff91f24ce2a80a'
 BOUND_ACK_MODE = 'EXPLICIT_SELECTED_UNKNOWN_V02'
+ACKNOWLEDGED_BASELINE_MODE = 'ACKNOWLEDGED_CURRENT_BASELINE_V03'
 
 
 _PREPARED_READ_OBSERVER = ContextVar('radik_prepared_config_stage08_profile_py', default=None)
@@ -73,6 +86,154 @@ def canonical(value):
 
 def digest(value):
     return hashlib.sha256(value if type(value) is bytes else canonical(value)).hexdigest()
+
+
+
+OWNER_DEPENDENCY_SCHEMA = 'radik.stage08.owner_admission.v03'
+OWNER_PARTITIONED_SCHEMA = 'radik.stage08.owner_admission.v04'
+ARCHIVE_INVENTORY_SCHEMA = 'radik.stage08.archive_preservation_inventory.v01'
+ARCHIVE_DESCRIPTOR_SCHEMA = 'radik.stage08.archive_preservation_descriptor.v01'
+_CURRENT_ADMISSION_REFS = ('profile_ref', 'auth_only_review_ref', 'refresh_policy_ref',
+    'save_scope_ref', 'worker_manifest_ref', 'ack_proposal_ref', 'ack_review_ref', 'ack_receipt_ref',
+    'baseline_console_ledger_ref', 'baseline_task_state_ref', 'predecessor_reservation_ref',
+    'predecessor_normal_closed_ref', 'predecessor_receipt_ref')
+_CURRENT_PROFILE_REFS = ('source_review_ref', 'auth_source_review_ref', 'source_admission_ref',
+    'auth_only_review_ref', 'source_inventory_ref', 'worker_manifest_ref',
+    'historical_source_inventory_ref', 'native_observer_type_inventory_ref', 'refresh_policy_ref')
+
+
+def _dependency_reference(value):
+    require(type(value) is dict and set(value) == {'path', 'sha256', 'size_bytes'}
+        and type(value['path']) is str and value['path'] and not value['path'].startswith('/')
+        and '\\' not in value['path'] and all(part not in ('', '.', '..') for part in value['path'].split('/'))
+        and type(value['sha256']) is str and re.fullmatch('[0-9a-f]{64}', value['sha256'])
+        and type(value['size_bytes']) is int and value['size_bytes'] >= 0,
+        'stage08_current_dependency_reference')
+    return dict(value)
+
+
+def _derived_action_dependencies(admission, manifest):
+    """Exact static roots; dynamic authority/source/result checks remain separate.
+
+    This is a closed semantic selection by field, never by path category, size,
+    archive location or equal-content deduplication. Readers of selected ACK,
+    ledger/task history, Work and source material retain their transitive checks.
+    Command/RETURN reviews are checked by their own entry/publisher consumers;
+    they are not added here through a circular admission-review digest.
+    """
+    require(type(manifest) is dict and admission.get('ack_mode') == ACKNOWLEDGED_BASELINE_MODE,
+        'stage08_current_dependency_profile')
+    rows = {}
+    for owner, names in ((admission, _CURRENT_ADMISSION_REFS), (manifest, _CURRENT_PROFILE_REFS)):
+        for name in names:
+            row = _dependency_reference(owner.get(name))
+            require(row['path'] not in rows or rows[row['path']] == row,
+                'stage08_current_dependency_conflict')
+            rows[row['path']] = row
+    return [rows[name] for name in sorted(rows)]
+
+
+_CURRENT_USE_FIELDS=('save_scope_ref','refresh_policy_ref','ack_receipt_ref')
+_HISTORICAL_BASIS_FIELDS=('ack_proposal_ref','ack_review_ref','baseline_console_ledger_ref',
+    'baseline_task_state_ref','predecessor_reservation_ref','predecessor_normal_closed_ref','predecessor_receipt_ref')
+
+
+def partitioned_dependencies(admission,manifest):
+    """Closed field semantics, not a size/path heuristic or caller hash."""
+    all_rows={row['path']:row for row in _derived_action_dependencies(admission,manifest)}
+    current={admission[name]['path'] for name in _CURRENT_USE_FIELDS}
+    historical={admission[name]['path'] for name in _HISTORICAL_BASIS_FIELDS}
+    require(not(current&historical) and current|historical<=set(all_rows),
+        'stage08_dependency_partition_overlap')
+    return dict(current_action_dependency_refs=[all_rows[name]for name in sorted(current)],
+        historical_basis_dependency_refs=[all_rows[name]for name in sorted(historical)],
+        implementation_dependency_refs=[all_rows[name]for name in sorted(set(all_rows)-current-historical)])
+
+
+def stable_dependency_refs(admission,manifest):
+    if admission.get('schema')!=OWNER_PARTITIONED_SCHEMA:return []
+    expected=partitioned_dependencies(admission,manifest)
+    require(all(admission.get(name)==rows for name,rows in expected.items()),
+        'stage08_exact_dependency_partition')
+    return expected['implementation_dependency_refs']+expected['historical_basis_dependency_refs']
+
+
+def action_dependency_refs(admission, manifest=None):
+    """Read the versioned current-action domain, not administrative archive bodies."""
+    schema = admission.get('schema')
+    if admission.get('applicability_profile') is not None:
+        from config.stage08_regular import current_dependency_refs
+        expected = current_dependency_refs(admission, manifest)
+        require(admission.get('preserved_guard_refs') == expected, 'stage08_regular_exact_current_dependencies')
+        return expected
+    if schema in ('radik.stage08.owner_admission.v01', 'radik.stage08.owner_admission.v02',
+            'radik.stage08.regular_admission.v01', 'radik.stage08.regular_admission.v02'):
+        # Keep legacy guard bytes and interpretation, including refusal ordering.
+        return admission['preserved_guard_refs']
+    require(schema in (OWNER_DEPENDENCY_SCHEMA,OWNER_PARTITIONED_SCHEMA) and 'preserved_guard_refs' not in admission,
+        'stage08_dependency_contract_version')
+    expected = _derived_action_dependencies(admission, manifest)
+    if schema==OWNER_PARTITIONED_SCHEMA:
+        partition=partitioned_dependencies(admission,manifest)
+        require(all(admission.get(name)==rows for name,rows in partition.items()),'stage08_exact_dependency_partition')
+        expected=partition['current_action_dependency_refs']
+    require(type(admission.get('current_action_dependency_refs')) is list
+        and admission['current_action_dependency_refs'] == expected and bool(expected),
+        'stage08_current_dependency_set')
+    descriptor = admission.get('archival_preservation')
+    require(type(descriptor) is dict and set(descriptor) == {'schema', 'inventory_ref', 'reference_count', 'total_bytes'}
+        and descriptor['schema'] == ARCHIVE_DESCRIPTOR_SCHEMA
+        and type(descriptor['reference_count']) is int and descriptor['reference_count'] > 0
+        and type(descriptor['total_bytes']) is int and descriptor['total_bytes'] >= 0,
+        'stage08_archival_preservation_descriptor')
+    _dependency_reference(descriptor['inventory_ref'])
+    return expected
+
+
+def validate_dependency_contract(project, admission, manifest):
+    """Entry validates the explicit archive inventory, without opening its bodies.
+
+    The descriptor is consent-bound archival provenance, not a cached current
+    authorization. Body preservation is independently/administratively checked.
+    A selected historical action dependency stays in the current domain even
+    when it is also a member of the archival inventory.
+    """
+    selected = action_dependency_refs(admission, manifest)
+    if admission['schema'] not in (OWNER_DEPENDENCY_SCHEMA,OWNER_PARTITIONED_SCHEMA):
+        return selected
+    if admission['schema']==OWNER_PARTITIONED_SCHEMA:
+        for row in selected+stable_dependency_refs(admission,manifest):
+            reference(project,row)
+    descriptor = admission['archival_preservation']
+    inventory = reference(project, descriptor['inventory_ref'])
+    require(type(inventory) is dict and set(inventory) == {'schema', 'purpose', 'parent_admission_ref', 'files'}
+        and inventory['schema'] == ARCHIVE_INVENTORY_SCHEMA
+        and inventory['purpose'] == 'ADMINISTRATIVE_PRESERVATION_NOT_CURRENT_AUTHORITY'
+        and type(inventory['files']) is list, 'stage08_archival_inventory_shape')
+    rows = [_dependency_reference(row) for row in inventory['files']]
+    require(len(rows) == descriptor['reference_count'] and len({row['path'] for row in rows}) == len(rows)
+        and sum(row['size_bytes'] for row in rows) == descriptor['total_bytes'],
+        'stage08_archival_inventory_descriptor_binding')
+    parent = reference(project, _dependency_reference(inventory['parent_admission_ref']))
+    require(parent.get('schema') in ('radik.stage08.owner_admission.v01', 'radik.stage08.owner_admission.v02')
+        and parent.get('preserved_guard_refs') == rows,
+        'stage08_archival_inventory_exact_predecessor')
+    return selected
+
+
+def verify_archival_preservation(project, admission, manifest):
+    """Explicit administrative read; never invoked by current eligibility."""
+    validate_dependency_contract(project, admission, manifest)
+    rows = (reference(project, admission['archival_preservation']['inventory_ref'])['files']
+        if admission['schema'] in (OWNER_DEPENDENCY_SCHEMA,OWNER_PARTITIONED_SCHEMA) else admission['preserved_guard_refs'])
+    count, size = 0, 0
+    for row in rows:
+        raw = read(project, row['path'])
+        require(digest(raw) == row['sha256'] and len(raw) == row['size_bytes'],
+            'stage08_archival_preservation_changed')
+        count += 1; size += len(raw)
+    return dict(schema='radik.stage08.administrative_preservation_observation.v01',
+        references=count, bytes=size, current_authorization=False)
 
 
 def owned(project, relative):
@@ -141,6 +302,65 @@ def verify_inventory(project, inventory_ref):
     return inventory
 
 
+HISTORICAL_CUSTODY_PROFILE = 'CURRENT_REGULAR_HISTORICAL_CUSTODY_V01'
+HISTORICAL_PUBLISHER_CUSTODY = CANDIDATE + '/review/stage08_full_minimal_stand_passage/v01/historical_sources/publisher_c94.py'
+_PUBLISHER_C94 = 'c94aafcd966692f389c13694059256639f9cf5d2cc2e496407fc38463008066e'
+_ORIGINAL_HISTORICAL_INVENTORY = dict(
+    path='review/stage05_qualified_experience_passage/v07/integration/historical_source_inventory.json',
+    sha256='2377ac51d8525d4c27a80ae3c09d6f39d027b767c004e69ac6f78687a2455a4d', size_bytes=171152)
+
+
+def historical_source_inventory(project, manifest):
+    value = reference(project, manifest['historical_source_inventory_ref'])
+    require(type(value.get('files')) is dict, 'stage08_historical_inventory')
+    qualified = manifest.get('historical_source_profile')
+    if qualified is None:
+        require(value.get('schema') != 'radik.stage08.current_historical_source_custody.v01',
+            'stage08_unqualified_historical_custody')
+        return value
+    require(qualified == HISTORICAL_CUSTODY_PROFILE
+        and set(value) == {'schema', 'original_inventory_ref', 'files', 'relocations'}
+        and value['schema'] == 'radik.stage08.current_historical_source_custody.v01'
+        and value['original_inventory_ref'] == _ORIGINAL_HISTORICAL_INVENTORY,
+        'stage08_current_historical_custody_profile')
+    original = reference(project, _ORIGINAL_HISTORICAL_INVENTORY)
+    require(type(original.get('files')) is dict and len(original['files']) == 594
+        and set(value['files']) == set(original['files']), 'stage08_current_historical_custody_domain')
+    keys = ['review/package_direct_plan_return.py',
+        'stage05_v02_preimage:review/package_direct_plan_return.py']
+    logical = dict(path='review/package_direct_plan_return.py', sha256=_PUBLISHER_C94)
+    custody = dict(path=HISTORICAL_PUBLISHER_CUSTODY, sha256=_PUBLISHER_C94, size_bytes=145066)
+    require(value['relocations'] == [dict(logical_keys=keys, logical_ref=logical, custody_ref=custody)],
+        'stage08_current_historical_custody_relocation')
+    for key, old in original['files'].items():
+        expected = dict(old)
+        if key in keys:
+            require(old == logical, 'stage08_current_historical_custody_preimage')
+            expected['path'] = custody['path']
+        require(value['files'][key] == expected, 'stage08_current_historical_custody_exact_relation')
+    return value
+
+
+def current_historical_publisher_custody(project):
+    """Locate exact historical bytes; this never declares current eligibility."""
+    context = current(project)
+    if context is not None:
+        from config.stage08_regular import qualified_applicability
+        if (context.owner_admission.get('session_mode') != 'INTERACTIVE'
+                or not qualified_applicability(context.owner_admission)):
+            return None
+        manifest = reference(project, context.owner_admission['profile_ref'])
+    else:
+        from config.stage08_regular import auth_preflight_manifest
+        manifest = auth_preflight_manifest(project)
+        if manifest is None:
+            return None
+    require(manifest.get('historical_source_profile') == HISTORICAL_CUSTODY_PROFILE,
+        'stage08_current_historical_custody_required')
+    inventory = historical_source_inventory(project, manifest)
+    return dict(inventory['relocations'][0]['custody_ref'])
+
+
 def load_profile(project, profile_ref, *, verify_sources=False):
     relative = profile_ref.get('path')
     historical = relative in HISTORICAL_MANIFESTS
@@ -190,8 +410,7 @@ def load_profile(project, profile_ref, *, verify_sources=False):
         'review/transport/direct_plan_gate.py')}
     require(type(pins) is dict and required <= set(pins) and len(pins) <= 4096,
         'stage08_source_closure')
-    historical_inventory = reference(project, manifest['historical_source_inventory_ref'])
-    require(type(historical_inventory.get('files')) is dict, 'stage08_historical_inventory')
+    historical_inventory = historical_source_inventory(project, manifest)
     if verify_sources:
         for relative, pin in pins.items():
             require(digest(read(project, relative)) == pin, 'stage08_source_changed')
@@ -264,17 +483,17 @@ def validate_refresh_policy(project, selected, admission, consent):
 
 def validate_elapsed_limits(limits, *, admission_schema='radik.stage08.owner_admission.v01'):
     require(admission_schema in ('radik.stage08.owner_admission.v01',
-        'radik.stage08.owner_admission.v02'), 'stage08_owner_limit_version')
+        'radik.stage08.owner_admission.v02', OWNER_DEPENDENCY_SCHEMA,OWNER_PARTITIONED_SCHEMA), 'stage08_owner_limit_version')
     expected = dict(clock_mode='ELAPSED_ONLY', operation_seconds=None, native_seconds=None,
         early_checkpoint_seconds=None, semantic_idle_seconds=None,
-        model_seconds=(6000 if admission_schema == 'radik.stage08.owner_admission.v02' else 600), cleanup_seconds=30)
+        model_seconds=(6000 if admission_schema in ('radik.stage08.owner_admission.v02', OWNER_DEPENDENCY_SCHEMA,OWNER_PARTITIONED_SCHEMA) else 600), cleanup_seconds=30)
     require(type(limits) is dict and limits == expected
         and type(limits['model_seconds']) is int and type(limits['cleanup_seconds']) is int,
         'stage08_owner_budget_bounds')
 
 
-def elapsed_only(project):
-    """Only an exact current exam or regular-v02 context omits local cutoffs."""
+def _elapsed_context(project):
+    """Check only the live context's elapsed-mode shape; this grants no authority."""
     context = current(project)
     if context is None or context.mode != 'OWNER' or context.owner_admission['limits'].get('clock_mode') != 'ELAPSED_ONLY':
         return False
@@ -286,8 +505,21 @@ def elapsed_only(project):
     else:
         validate_elapsed_limits(context.owner_admission['limits'], admission_schema=context.owner_admission['schema'])
     require(context.deadline_ns is None, 'stage08_elapsed_clock_binding')
+    return True
+
+
+def elapsed_only(project):
+    """Only an exact current exam or regular-v02 context omits local cutoffs."""
+    if not _elapsed_context(project):
+        return False
     require_eligible(project)
     return True
+
+
+def _require_elapsed_eligible(project):
+    """One fresh decision for the private SAVE authority/consent prefix."""
+    require(_elapsed_context(project), 'stage08_save_current_elapsed_owner_required')
+    return require_eligible(project)
 
 
 def _owner_ack_module(project, selected):
@@ -302,9 +534,42 @@ def _owner_ack_module(project, selected):
     return module
 
 
+def _owner_current_baseline_ack_state(project, selected, admission, receipt_ref):
+    """Inspect the prior ACK; fresh owner admission never reuses its allowance."""
+    require(admission.get('ack_mode') == ACKNOWLEDGED_BASELINE_MODE
+        and admission.get('ack_consent') is None
+        and (receipt_ref is None or receipt_ref == admission['ack_receipt_ref'])
+        and type(admission.get('ack_selected_attempt_id')) is str
+        and re.fullmatch('radik-call:[0-9a-f]{32}', admission['ack_selected_attempt_id'])
+        and type(admission.get('ack_origin_owner_operation_id')) is str
+        and re.fullmatch('[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}',
+            admission['ack_origin_owner_operation_id'])
+        and type(admission.get('ack_origin_run_id')) is str
+        and re.fullmatch('[0-9a-f]{12}', admission['ack_origin_run_id']),
+        'stage08_current_baseline_ACK_admission')
+    module = _owner_ack_module(project, selected)
+    state = module.stage08_acknowledged_current_state(project, admission['ack_proposal_ref'],
+        admission['ack_review_ref'], admission['ack_receipt_ref'],
+        admission['baseline_console_ledger_ref'], admission['baseline_task_state_ref'])
+    require(state['receipt_ref'] == admission['ack_receipt_ref']
+        and state['selected_attempt_id'] == admission['ack_selected_attempt_id']
+        and state['historical_owner_operation_id'] == admission['ack_origin_owner_operation_id']
+        and state['historical_run_id'] == admission['ack_origin_run_id']
+        and state['historical_owner_operation_id'] != admission['owner_operation_id']
+        and state['historical_run_id'] != admission['run_id']
+        and state['counted'] == admission['baseline_console_count']
+        and len(state['unknown_attempt_ids']) == admission['baseline_unknown_count']
+        and state['active_attempt_id'] is None
+        and state['historical_operation_allowance_reused'] is False,
+        'stage08_current_baseline_ACK_state_binding')
+    return state
+
+
 def owner_ack_state(project, selected, admission, *, phase, receipt_ref=None):
     """Bind historical ACK origin separately from the latest closed predecessor."""
     require(phase in ('BEFORE_ACK', 'AFTER_ACK'), 'stage08_ACK_phase')
+    if admission.get('ack_mode') == ACKNOWLEDGED_BASELINE_MODE:
+        return _owner_current_baseline_ack_state(project, selected, admission, receipt_ref)
     if admission.get('ack_mode') == BOUND_ACK_MODE:
         proposal_ref, review_ref = admission.get('ack_proposal_ref'), admission.get('ack_review_ref')
         require(type(proposal_ref) is dict and type(review_ref) is dict
@@ -395,7 +660,8 @@ def owner_ack_state(project, selected, admission, *, phase, receipt_ref=None):
 def apply_owner_ack(project, selected, admission, *, lock_fd, ack_unknown, ack_consent):
     """One explicit owner ACK after AUTH, before any Stage08 reservation."""
     _lock(project, lock_fd)
-    require(admission.get('ack_mode') != 'ALREADY_ACKNOWLEDGED', 'stage08_ACK_already_recorded')
+    require(admission.get('ack_mode') not in ('ALREADY_ACKNOWLEDGED', ACKNOWLEDGED_BASELINE_MODE),
+        'stage08_ACK_already_recorded')
     require(ack_unknown == admission['ack_selected_attempt_id']
         and (admission.get('ack_mode') == BOUND_ACK_MODE or ack_unknown == ACK_ATTEMPT)
         and ack_consent == admission['ack_consent'] == admission['ack_proposal_ref']['sha256'],
@@ -432,7 +698,7 @@ This function imports no application and creates no reservation or authority.
     require(review.get('schema') == 'radik.stage08.owner_command_review.v02'
         and review.get('owner_operation_id') == OPERATION and 'operation_id' not in review,
         'stage08_owner_command_identity')
-    require(admission.get('schema') in ('radik.stage08.owner_admission.v01', 'radik.stage08.owner_admission.v02')
+    require(admission.get('schema') in ('radik.stage08.owner_admission.v01', 'radik.stage08.owner_admission.v02', OWNER_DEPENDENCY_SCHEMA,OWNER_PARTITIONED_SCHEMA)
         and admission.get('status') == 'SOURCE_ADMITTED_FOR_EXPLICIT_OWNER_COMMAND'
         and admission.get('owner_operation_id') == OPERATION and admission.get('run_id') == RUN_ID
         and admission.get('session_mode', 'EXAM_INPUT') == 'EXAM_INPUT'
@@ -452,7 +718,7 @@ This function imports no application and creates no reservation or authority.
     limits = admission['limits']
     validate_elapsed_limits(limits, admission_schema=admission['schema'])
     scope = reference(project, admission['save_scope_ref'])
-    require(admission['save_scope_ref']['path'] == 'review/stage08_full_minimal_stand_passage/v01/save_scope_successor_21.json'
+    require(admission['save_scope_ref']['path'] == 'review/stage08_full_minimal_stand_passage/v01/save_scope_successor_25.json'
         and scope == dict(schema='radik.stage08.single_save_scope.v02', mode='OWNER_STAGE08',
             operation_id=compact, root_id=admission['save_root_id'], output_directory=workspace + '/output',
             target='accepted_live_' + RUN_ID + '.txt', quota_directory='state/stage08_save_operations/' + compact,
@@ -462,6 +728,8 @@ This function imports no application and creates no reservation or authority.
         'stage08_owner_exact_SAVE_scope')
     selected = load_profile(project, admission['profile_ref'], verify_sources=True)
     validate_refresh_policy(project, selected, admission, refresh_consent)
+    if admission['schema'] in (OWNER_DEPENDENCY_SCHEMA,OWNER_PARTITIONED_SCHEMA):
+        validate_dependency_contract(project, admission, selected['manifest'])
     require(review.get('schema') == 'radik.stage08.owner_command_review.v02'
         and review.get('reviewer') == REVIEWER and type(review.get('author')) is str
         and bool(review['author'].strip()) and review['author'] != REVIEWER
@@ -502,7 +770,7 @@ This function imports no application and creates no reservation or authority.
         and reservation.get('retry_allowed') is False
         and receipt.get('automatic_retry') is False and receipt.get('first_failure') is not None,
         'stage08_predecessor_failed_history_required')
-    if admission.get('ack_mode') in ('ALREADY_ACKNOWLEDGED', BOUND_ACK_MODE):
+    if admission.get('ack_mode') in ('ALREADY_ACKNOWLEDGED', BOUND_ACK_MODE, ACKNOWLEDGED_BASELINE_MODE):
         closed_ref = admission['predecessor_normal_closed_ref']
         require(closed_ref['path'] == 'state/normal_operations/' + predecessor_compact + '.json.closed',
             'stage08_predecessor_normal_close_path')
@@ -523,16 +791,22 @@ This function imports no application and creates no reservation or authority.
             and opening.get('run_id') == predecessor_compact[:12], 'stage08_predecessor_normal_opening_changed')
     before = reference(project, admission['baseline_console_ledger_ref'])
     bound_ack = admission.get('ack_mode') == BOUND_ACK_MODE
-    require(admission.get('ack_mode') in (None, 'ALREADY_ACKNOWLEDGED', BOUND_ACK_MODE)
+    current_ack = admission.get('ack_mode') == ACKNOWLEDGED_BASELINE_MODE
+    require(admission.get('ack_mode') in (None, 'ALREADY_ACKNOWLEDGED', BOUND_ACK_MODE, ACKNOWLEDGED_BASELINE_MODE)
         and type(admission['baseline_console_count']) is int
         and len(before['attempts']) == admission['baseline_console_count']
         and (admission['baseline_console_count'] > 0 and type(admission['baseline_unknown_count']) is int
             and admission['baseline_unknown_count'] > 0
             and sum(row['outcome'] == 'UNKNOWN' for row in before['attempts']) == admission['baseline_unknown_count']
-            if bound_ack else admission['baseline_console_count'] == 79)
+            if bound_ack or current_ack else admission['baseline_console_count'] == 79)
         and before['active_attempt_id'] == (admission['ack_selected_attempt_id'] if bound_ack else
-            None if admission.get('ack_mode') == 'ALREADY_ACKNOWLEDGED' else ACK_ATTEMPT),
+            None if admission.get('ack_mode') == 'ALREADY_ACKNOWLEDGED' or current_ack else ACK_ATTEMPT),
         'stage08_owner_before_ACK_baseline')
+    if current_ack:
+        require(closed.get('final_head') == before['ledger_sha256']
+            and all(row['owner_operation_id'] != admission['owner_operation_id']
+                and row['run_id'] != admission['run_id'] for row in before['attempts']),
+            'stage08_current_baseline_fresh_operation')
     owner_ack_state(project, selected, admission, phase=ledger_phase, receipt_ref=ack_receipt_ref)
     require(not owned(project, 'state/normal_session_active.json').exists(), 'stage08_owner_active_operation')
     return admission, selected
@@ -565,7 +839,7 @@ def prepare(admission_ref, *, consent, lock_fd, started_ns, deadline_ns, started
         require(review.get('source_review_ref') == selected['manifest']['source_review_ref'],
             'stage08_regular_source_review_binding')
     else:
-        if admission.get('ack_mode') == 'ALREADY_ACKNOWLEDGED':
+        if admission.get('ack_mode') in ('ALREADY_ACKNOWLEDGED', ACKNOWLEDGED_BASELINE_MODE):
             require(ack_unknown is None and ack_consent is None
                 and ack_receipt_ref == admission.get('ack_receipt_ref'),
                 'stage08_child_existing_ACK_required')
@@ -704,7 +978,14 @@ def require_eligible(project):
         # operation. Later task/model writes are checked by normal-session and
         # task-budget history; the ACK receipt itself stays immutable.
         reference(project, context.ack_receipt_ref)
-        if context.owner_admission.get('ack_mode') == 'ALREADY_ACKNOWLEDGED':
+        if context.owner_admission.get('ack_mode') == ACKNOWLEDGED_BASELINE_MODE:
+            admission = context.owner_admission
+            require(context.ack_receipt_ref == admission['ack_receipt_ref'],
+                'stage08_current_baseline_ACK_receipt_changed')
+            _owner_ack_module(project, context.selected).stage08_acknowledged_current_state(project,
+                admission['ack_proposal_ref'], admission['ack_review_ref'], context.ack_receipt_ref,
+                admission['baseline_console_ledger_ref'], admission['baseline_task_state_ref'], ongoing=True)
+        elif context.owner_admission.get('ack_mode') == 'ALREADY_ACKNOWLEDGED':
             admission = context.owner_admission
             _owner_ack_module(project, context.selected).stage08_acknowledged_state(project,
                 admission['ack_proposal_ref'], admission['ack_review_ref'], context.ack_receipt_ref,
@@ -714,7 +995,7 @@ def require_eligible(project):
             _owner_ack_module(project, context.selected).stage08_bound_ongoing_state(project,
                 admission['ack_proposal_ref'], admission['ack_review_ref'], context.ack_receipt_ref,
                 admission['baseline_console_ledger_ref'], admission['baseline_task_state_ref'])
-    for ref in context.owner_admission['preserved_guard_refs']:
+    for ref in action_dependency_refs(context.owner_admission, context.selected['manifest']):
         raw = read(project, ref['path'])
         require(digest(raw) == ref['sha256'] and len(raw) == ref['size_bytes'],
             'stage08_preserved_guard_changed')

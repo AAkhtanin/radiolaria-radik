@@ -611,8 +611,8 @@ def _closed_schema(role, context, output_schema):
                 inspect(nested, depth + 1)
     inspect(fixed)
     material = _json(context)
-    from .dynamic_roles import CONTEXT_VERSION as DYNAMIC_CONTEXT_VERSION, closed_role_schema
-    if type(material) is dict and material.get('version') in (DYNAMIC_CONTEXT_VERSION, 'radik.dynamic.role_context.v02'):
+    from .dynamic_roles import DYNAMIC_CONTEXT_VERSIONS, closed_role_schema
+    if type(material) is dict and material.get('version') in DYNAMIC_CONTEXT_VERSIONS:
         try:
             expected = closed_role_schema(role, material)
         except Exception:
@@ -1658,7 +1658,7 @@ class OpenAIPlanTransport:
         _check(type(seconds) is int and (
             schema == 'radik.stage08.owner_admission.v01' and seconds == 600
             or schema == 'radik.stage08.regular_admission.v01' and 0 < seconds <= 600
-            or schema in ('radik.stage08.owner_admission.v02', 'radik.stage08.regular_admission.v02')
+            or schema in ('radik.stage08.owner_admission.v02', 'radik.stage08.owner_admission.v03', 'radik.stage08.owner_admission.v04', 'radik.stage08.regular_admission.v02')
                 and seconds == 6000), 'plan_stage08_network_wait_profile')
         return seconds
 

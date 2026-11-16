@@ -309,8 +309,8 @@ class CurrentDocumentSource:
         self.dependencies = {}
 
     def current(self):
-        now = self.clock()
-        require(type(now) is int and now >= self.snapshot.evaluation_time, "clock_regression")
+        before = self.clock()
+        require(type(before) is int and before >= self.snapshot.evaluation_time, "clock_regression")
         sources = normalize_sources(self.source_reader())
         policy = self.policy_reader()
         require(type(policy) is dict and set(policy) == {"save_allowed", "consent_ref", "valid_to", "revision", "workspace_ref"}, "policy_shape")
@@ -318,13 +318,21 @@ class CurrentDocumentSource:
             "policy_types")
         require(policy["consent_ref"] is None or type(policy["consent_ref"]) is str, "policy_consent")
         require(policy["workspace_ref"] == "radik:owned:output" and policy["revision"] >= 1, "policy_owned_workspace")
+        # Source/policy callbacks can be expensive. Their entry sample is not
+        # current execution time and must never conceal an expired issuer.
+        now = self.clock()
+        require(type(now) is int and now >= before, "clock_regression")
         return dict(sources=descriptors(sources), full_sources=sources, policy=dict(policy), now=now)
 
     def scope_sha256(self, current):
         return digest(dict(sources=current["sources"], policy=current["policy"]))
 
     def read_current_v01(self):
-        current = self.current()
+        return self._snapshot_current(self.current())
+
+    def _snapshot_current(self, current):
+        # Host rereads retain the invocation's explicit evaluation triad.
+        # current() still observes real UTC after every source/policy callback.
         observed = []
         for record, start, end in self.dependencies.values():
             sha = self.scope_sha256(current)
@@ -342,10 +350,12 @@ class CurrentDocumentSource:
         return self.snapshot
 
     def sample(self):
-        # One integer UTC sample binds a native invocation. read_current still
-        # re-reads actual source/policy bytes; input validation checks live expiry.
-        self.evaluation_time = self.clock()
-        return self.read_current_v01()
+        # Only a new invocation sample advances its native evaluation triad.
+        # Use the observation already obtained after callbacks, without another
+        # callback gap between the sampled UTC and the returned snapshot.
+        current = self.current()
+        self.evaluation_time = current['now']
+        return self._snapshot_current(current)
 
     def add_dependency(self, record, start, end):
         self.dependencies[record.dependency_id] = record, start, end

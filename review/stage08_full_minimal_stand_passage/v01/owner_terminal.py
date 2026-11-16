@@ -27,12 +27,12 @@ _LAUNCH_CPU_NS = time.process_time_ns()
 PROJECT = Path('/Users/admin/Projects/RadiolariaRadik')
 CANDIDATE = 'review/stage08_full_minimal_stand_passage/candidate_checkout'
 PASSAGE = CANDIDATE + '/review/stage08_full_minimal_stand_passage/v01'
-ADMISSION = PASSAGE + '/owner_admission_successor_21.json'
-OPERATION = 'ca402276-577f-4ec9-abff-7ebe0af3f4ca'
+ADMISSION = PASSAGE + '/owner_admission_successor_25.json'
+OPERATION = 'e6eb5722-d473-4cbe-bac4-5e068fc67273'
 RESERVATION = 'state/stage08_operations/' + OPERATION.replace('-', '') + '.json'
 TIMING = PASSAGE + '/supervisor_timing.py'
 TIMING_SHA = '2c44abcc2050d12952b81ed299e37115ea2f85b54fec24c9224567ef4b97edde'
-REVIEWER = '/root/step2a_recovery_reviewer'
+REVIEWER = '/root/source52_contract_reviewer'
 MAX_REPORT = 64 * 1024 * 1024
 RETURN_TAIL = PASSAGE + '/return_after_owner.py'
 RETURN_PUBLISHER = 'review/package_direct_plan_return.py'
@@ -75,11 +75,32 @@ def read(relative, cap=MAX_REPORT):
     return result
 
 
-def ref(value):
-    result = read(value['path'])
+WITNESS_GRAPH_SOURCE_SHA256 = 'dbc7b367c4f12bb65d7abbced57b1f4bb1fed3b94b64fa61ae7452c33f0d93cb'
+
+def ref(value, *, profile_ref=None):
+    reference_path = value['path']
+    result = read(reference_path)
     require(sha(result) == value['sha256'] and len(result) == value['size_bytes'],
         'stage08_terminal_reference_changed')
-    return json.loads(result)
+    value = json.loads(result)
+    if type(value)is dict and value.get('schema') in (
+            'radik.g2e.passive_produced_consumer.v02', 'radik.g2e.selected_native_report.v02'):
+        # This is a full-witness availability check; a small header alone earns
+        # no checkpoint. No application/native authority is reconstructed.
+        codec_name='review/stage08_full_minimal_stand_passage/candidate_checkout/app/witness_graph.py'
+        codec_raw=read(codec_name)
+        require(sha(codec_raw)==WITNESS_GRAPH_SOURCE_SHA256,'stage08_terminal_witness_codec_changed')
+        codec=types.ModuleType('radik_parent_witness_graph')
+        codec.__file__=str(path(codec_name))
+        sys.modules[codec.__name__]=codec
+        exec(compile(codec_raw,codec.__file__,'exec',dont_inherit=True),codec.__dict__)
+        require(type(profile_ref)is dict,'stage08_terminal_report_profile_required')
+        admitted_profile=ref(profile_ref)
+        source_identity=sha(json.dumps(admitted_profile['pins'],sort_keys=True,
+            separators=(',',':'),ensure_ascii=False,allow_nan=False).encode())
+        codec.verify_report(path(reference_path).parent.parent,value,
+            expected_source_identity=source_identity)
+    return value
 
 
 def put(relative, value, *, replace=False):
@@ -173,14 +194,14 @@ def load(admission_ref, consent, refresh_consent=None, *, ack_unknown=None, ack_
     require(profile.ADMISSION == ADMISSION and profile.OPERATION == OPERATION
         and profile.RESERVATION == RESERVATION and selected['manifest'] == manifest,
         'stage08_terminal_child_gate_identity')
-    if admission.get('ack_mode') == 'ALREADY_ACKNOWLEDGED':
+    if admission.get('ack_mode') in ('ALREADY_ACKNOWLEDGED', profile.ACKNOWLEDGED_BASELINE_MODE):
         require(ack_unknown is None and ack_consent is None, 'stage08_existing_ACK_no_reack_flags')
     else:
         require(ack_unknown == admission['ack_selected_attempt_id']
             and ack_consent == admission['ack_consent'] == admission['ack_proposal_ref']['sha256'],
             'stage08_explicit_ACK_consent_required')
     validate_return_admission(admission,manifest)
-    for reference in admission['preserved_guard_refs']:
+    for reference in profile.action_dependency_refs(admission, manifest):
         data = read(reference['path'])
         require(sha(data) == reference['sha256'] and len(data) == reference['size_bytes'],
             'stage08_terminal_preserved_guard_changed')
@@ -188,7 +209,7 @@ def load(admission_ref, consent, refresh_consent=None, *, ack_unknown=None, ack_
     require(limits.get('clock_mode') == 'ELAPSED_ONLY'
         and all(limits.get(field) is None for field in ('operation_seconds', 'native_seconds',
             'early_checkpoint_seconds', 'semantic_idle_seconds'))
-        and limits['model_seconds'] == (6000 if admission['schema'] == 'radik.stage08.owner_admission.v02' else 600)
+        and limits['model_seconds'] == (6000 if admission['schema'] in ('radik.stage08.owner_admission.v02', profile.OWNER_DEPENDENCY_SCHEMA,profile.OWNER_PARTITIONED_SCHEMA) else 600)
         and limits['cleanup_seconds'] == 30,
         'stage08_terminal_budget')
     timing_raw = read(TIMING)
@@ -215,7 +236,7 @@ def check_owner_auth(admission, *, admission_ref=None, lock_fd=None, started_ns=
     ref(refresh_ref)
     auth_review_ref = manifest.get('auth_only_review_ref')
     require(type(auth_review_ref) is dict
-        and auth_review_ref.get('path') == PASSAGE + '/auth_only_source_review_21.json'
+        and auth_review_ref.get('path') == PASSAGE + '/auth_only_source_review_25.json'
         and admission.get('auth_only_review_ref') == auth_review_ref,
         'stage08_terminal_AUTH_review_binding')
     # The future admission and manifest bind the exact independent AUTH review.
@@ -813,7 +834,7 @@ def return_failure_diagnostic(output, error, exit_code, manifest):
         raw_streams_retained=False, original_exception_message_retained=False)
     classes = {'ValueError', 'TypeError', 'KeyError', 'AssertionError', 'RuntimeError',
         'FileNotFoundError', 'FileExistsError', 'PermissionError', 'OSError',
-        'JSONDecodeError', 'ImportError', 'ModuleNotFoundError'}
+        'JSONDecodeError', 'ImportError', 'ModuleNotFoundError', 'ReturnRefusal'}
     codes = set()
     for relative in (RETURN_TAIL, RETURN_PUBLISHER):
         source = read(relative)
@@ -827,9 +848,9 @@ def return_failure_diagnostic(output, error, exit_code, manifest):
                         codes.add(value.value)
     lines = error[-65536:].decode('utf-8', errors='replace').splitlines()
     for line in lines:
-        match = re.fullmatch(r'([A-Za-z]+): (.*)', line)
-        if match and match[1] in classes:
-            result['exception_class'] = match[1]
+        match = re.fullmatch(r'([A-Za-z_][A-Za-z0-9_.]*): (.*)', line)
+        if match and (match[1] in classes or match[1] == 'stage08_unchanged_return_publisher.ReturnRefusal'):
+            result['exception_class'] = match[1].rsplit('.', 1)[-1]
             result['whitelisted_code'] = match[2] if match[2] in codes else None
         frame = re.fullmatch(r'  File "([^"\n]+)", line ([0-9]{1,7}), in ([A-Za-z_][A-Za-z0-9_]*|<module>)', line)
         if frame:
@@ -1032,7 +1053,7 @@ def supervise(admission_ref, consent, refresh_consent, *, ack_unknown=None, ack_
             lock_fd=lock_fd, started_ns=started)
         precheck_phase='ACK'
         acknowledged = gate.owner_ack_state(PROJECT, selected, admission, phase='BEFORE_ACK')
-        if (admission.get('ack_mode') == 'ALREADY_ACKNOWLEDGED'
+        if (admission.get('ack_mode') in ('ALREADY_ACKNOWLEDGED', gate.ACKNOWLEDGED_BASELINE_MODE)
                 or admission.get('ack_mode') == gate.BOUND_ACK_MODE and acknowledged.get('already_applied') is True):
             # The exact committed receipt can precede a still-unused admission
             # after interruption. Verify it; never apply the acknowledgement again.
@@ -1138,7 +1159,7 @@ def supervise(admission_ref, consent, refresh_consent, *, ack_unknown=None, ack_
         monitored = True
         supervise_child(child=child,timing=timing,clock=clock,cleanup=cleanup,
             run_binding=run_binding,receipt=receipt,output_paths=output_paths,
-            readback=ref,persist=lambda value:put(folder+'/receipt.json',value,replace=True),
+            readback=lambda value:ref(value,profile_ref=admission['profile_ref']),persist=lambda value:put(folder+'/receipt.json',value,replace=True),
             fail=fail,console=console)
     except BaseException as error:
         code = error.args[0] if error.args and type(error.args[0]) is str else 'stage08_terminal_failure'

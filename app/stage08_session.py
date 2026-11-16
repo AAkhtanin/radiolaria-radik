@@ -20,7 +20,7 @@ from .contracts import canonical, digest, require
 from .owner_scenario import (DOCUMENT_A, DOCUMENT_B, DOCUMENT_A_UPDATED, GOAL, CRITERION,
     SelectiveScenarioGuard, _checked_result, _latest, _document)
 from .qualified_experience import QualifiedExperience, validate_strategy_history
-from .stage08_effect import AcceptedFinal, Stage08Effect
+from .stage08_effect import AcceptedFinal, Stage08Effect, _OwnerSaveConsent
 from .stage08_composition import compose
 
 def run(*, project, client, operation, scope, emit):
@@ -60,6 +60,8 @@ class Stage08Session:
         self.catalog = self._catalog()
         self.initial_count = len(client.budget.snapshot()['attempts'])
         self.evidence = []
+        from .stage08_replay_contract import _SessionCapture
+        self._replay_capture = _SessionCapture(self.project, context.selected['manifest'], self.operation_id)
         self.experience = QualifiedExperience(self.workspace / 'qualified_experience', on_event=client.owner_event_sink)
         self.report = dict(schema='radik.stage08.connected_session.v01', status='OPEN',
             operation_id=self.operation_id, commands=[], input_mode=self.input_mode,
@@ -67,8 +69,16 @@ class Stage08Session:
             FULL_MINIMAL_STAND=False, inherited_controls='ACCEPTED_DEPENDENCIES_NOT_RERUN')
 
     def put(self, label, value):
-        reference = self.emit('stage08_' + label, authority.plain(value))
+        from .stage08_save_preparation import active
+        prepared = active(self)
+        caller = sys._getframe(1)
+        if prepared is None:
+            reference = self.emit('stage08_' + label, authority.plain(value))
+        else:
+            with prepared.callback():
+                reference = self.emit('stage08_' + label, authority.plain(value))
         require(type(reference) is dict, 'stage08_evidence_reference')
+        self._replay_capture.record(label, reference, caller)
         self.evidence.append(reference)
         return reference
 
@@ -107,6 +117,10 @@ class Stage08Session:
         return self.controllers[self.primary]
 
     def current_documents(self):
+        from .stage08_save_preparation import active
+        prepared = active(self)
+        if prepared is not None:
+            return prepared.document()
         controller = self.controller()
         controller.current()
         accepted = _checked_result(self.store, self.primary, controller)
@@ -302,7 +316,8 @@ class Stage08Session:
             'stage08_one_selective_E')
         current = self.current_documents()
         self.put('continued_current_actual', current)
-        native_ref, native = _latest(controller, 'dynamic_delta_native_return')
+        from .native_consumer import read_current as read_current_native_consumer
+        native_ref, native = read_current_native_consumer(controller)
         business_ref, business = _latest(controller, 'dynamic_delta_business_consumer')
         require(native['consumer']['native_E'] == native['consumer']['native_retained_consumer'] == 'PASS'
             and business['status'] == 'PASS' and business['unchanged_business_outputs_consumed'] == 1
@@ -361,17 +376,21 @@ class Stage08Session:
         attempt, package = pure.pure.admit_pure_candidate_v01(task['host'], need=task['need'],
             source=proposal.wat, source_format='wat', contract_version=pure.pure.CONTRACT_VERSION,
             expected_revision=task['host'].state_revision)
-        self.put('archive_admission', dict(attempt=attempt, package=package))
+        self.put('archive_admission', pure.plain(dict(attempt=attempt, package=package)))
         self.archive_attempt = attempt
         require(attempt.admitted and package is not None and len(attempt.worker_result.trials) == 256,
             'stage08_archive_admission_failed')
         self.archive_result = pure.continue_task(task, package)
-        self.put('archive_same_task_consumption', dict(task=pure.task_witness(task),
-            continuation={k: v for k,v in self.archive_result.items() if k != 'common'}))
+        self.put('archive_same_task_consumption', pure.plain(dict(task=pure.task_witness(task),
+            continuation={k: v for k,v in self.archive_result.items() if k != 'common'})))
 
-    def input_bindings(self):
+    def input_bindings(self, *, informational=False):
+        from .stage08_save_preparation import active
+        prepared = active(self)
+        if prepared is not None:
+            return prepared.bindings(informational=informational)
         document = self.current_documents()
-        self.peer.current()
+        self.peer.informational_current() if informational else self.peer.current()
         peer = self.peer_material
         require(peer is self.peer.material and peer.owner_task_id == self.primary
             and peer.owner_input_binding == dict(result_id=document['result_id'], sha256=digest(document)),
@@ -399,24 +418,27 @@ class Stage08Session:
             retained_child=bound('retained_child', self.retained['historical']['result_id'], self.retained))
 
     def compose_final(self, *, task):
-        bindings = self.input_bindings()
+        # Composition consumes exact retained information. Its old transport
+        # lease is historical evidence, never prospective SAVE permission.
+        bindings = self.input_bindings(informational=True)
         self.composition = compose(task_id=self.primary, root_id=self.scope['save_root_id'],
             source_context=self.controller().family.source_context, bindings=bindings,
-            current_reader=lambda: dict(bindings=self.input_bindings(), task=self.primary, revision=1), evidence_sink=self.put,
-            issuance_profile='radik.stage08.composition_issuance.v02',
-            issuer_valid_to=min(self.current_documents()['valid_to'], self.peer.current_valid_until()))
+            current_reader=lambda: dict(bindings=self.input_bindings(informational=True), task=self.primary, revision=1), evidence_sink=self.put,
+            issuance_profile='radik.stage08.composition_issuance.v03',
+            issuer_valid_to=min(self.current_documents()['valid_to'], self.peer.informational_current()['informational_valid_to']))
         output = self.composition.validate()
         now = int(time.time())
-        material = dict(schema='radik.stage08.final_material.v01', operation_id=self.operation_id, task_id=self.primary, revision=1,
+        material = dict(schema='radik.stage08.final_material.v02', purpose='INFORMATIONAL_COMPOSITION',
+            operation_id=self.operation_id, task_id=self.primary, revision=1,
             sources=self.current_documents()['sources'], **output)
         transaction = 'transaction:' + self.primary
         root = authority.root_review('radik:stage08:final:' + digest(material), material,
-            dict(current_inputs=bindings == self.input_bindings(), actual_work=True, selective_E=True), now,
+            dict(current_inputs=bindings == self.input_bindings(informational=True), actual_work=True, selective_E=True), now,
             transaction_id=transaction, owning_root_id=self.scope['save_root_id'])
         require(root[2].decision == 'ACCEPT', 'stage08_final_root_refused')
         identity = 'radik:stage08:accepted:' + digest(dict(material_sha256=digest(material), root_decision_id=root[2].decision_id))
         self.final = AcceptedFinal(self.operation_id, self.primary, 1, self.scope['save_root_id'], transaction,
-            identity, material['content'], material, root, now, min(self.composition.valid_to, self.current_documents()['valid_to'], self.peer.current_valid_until()))
+            identity, material['content'], material, root, now, min(self.composition.valid_to, self.current_documents()['valid_to']))
         self.validate_final(self.final)
         self.put('final_accepted_material', dict(material=material, result_id=identity, root=authority.root_plain(root),
             task_id=self.primary, current_valid_to=self.final.valid_to))
@@ -428,45 +450,110 @@ class Stage08Session:
             semantic_keys=('comparison', 'support', 'archive')))
 
     def validate_final(self, value):
+        from .stage08_save_preparation import active
+        prepared = active(self)
+        if prepared is not None:
+            return prepared.validate_final(value)
         require(value is self.final and value is not None and self.composition is not None, 'stage08_live_final_identity')
         actual = self.composition.validate()
         require(value.content == actual['content'] and value.material['input_bindings'] == actual['input_bindings']
             and value.material['work_result_id'] == actual['work_result_id'], 'stage08_final_native_binding')
+        if value.material.get('purpose') == 'SAVE_AUTHORIZED':
+            self.peer.current()
+            require(value.material['peer_current_use'] == self.peer.current_use()
+                and value.material['predecessor_result_id'] == self.informational_final.result_id
+                and value.material['predecessor_material_sha256'] == digest(self.informational_final.material)
+                and int(time.time()) < min(self.composition.valid_to, self.peer.current_valid_until(),
+                    self.current_documents()['valid_to']), 'stage08_final_fresh_authorization')
         return value
 
-    def save_once(self, *, scope_sha256):
-        from config import stage08_profile
-        def current_consent():
-            current = stage08_profile.require_eligible(self.project)
-            require(current == self.scope, 'stage08_save_current_session_admission')
-            return current['save_consent']
-        legacy_clock = {} if stage08_profile.elapsed_only(self.project) else dict(
-            operation_started_utc=self.context.started_utc,
-            operation_deadline_utc=self.context.started_utc + self.scope['limits']['operation_seconds'])
-        effect = Stage08Effect(project=self.project, scope_ref=self.scope['save_scope_ref'],
-            explicit_consent=self.context.save_consent, **legacy_clock,
-            current_result_reader=lambda: self.final, validate_current_result=self.validate_final,
-            source_reader=self.controller().source_reader, current_consent_reader=current_consent,
-            evidence_sink=self.put)
-        self.save_receipt = effect.save()
-        self.saved = True
-        self.put('one_save_receipt', self.save_receipt)
-        host = effect.pending['effect_host']
-        starts = sum(event[0] == 'EXECUTOR_STARTED' for event in host.events)
-        quota_bytes = effect.quota.path.read_bytes()
-        require(starts == 1 and effect.quota.state() == 'CLOSED', 'stage08_save_actual_closed')
-        try:
-            effect.save()
-        except ValueError as error:
-            require(error.args == ('quota_consumed_or_unknown',)
-                and effect.quota.path.read_bytes() == quota_bytes and effect.quota.state() == 'CLOSED'
-                and sum(event[0] == 'EXECUTOR_STARTED' for event in host.events) == starts,
-                'stage08_repeat_save_exact_refusal')
-            self.put('repeated_save_refused', dict(reason=error.args[0], second_effect=False,
-                executor_starts_before=starts, executor_starts_after=starts,
-                quota_before_sha256=digest(quota_bytes), quota_after_sha256=digest(effect.quota.path.read_bytes())))
+    def _authorize_save(self):
+        """Derive a distinct final Root after immutable SAVE preparation.
+
+        This shared ordinary consumer performs no effect or quota reservation.
+        Its coherent peer refresh is single-use within the existing budget.
+        """
+        # Immutable composition validation, scope preparation and capability
+        # admission above precede the fresh Gate5 cut. No quota/effect exists.
+        from .stage08_save_preparation import active
+        prepared = active(self)
+        values=None
+        self.informational_final = self.final
+        if prepared is None:
+            self.peer_use = self.peer.refresh_for_save()
+            output = self.composition.validate()
         else:
-            raise ValueError('stage08_repeated_save_not_refused')
+            # An external interaction owns no prepared consumer view. Re-entry
+            # checks actual selected data; immutable computation stays held.
+            with prepared.callback():
+                self.peer_use = self.peer.refresh_for_save()
+                # Preserve the cut even if callback-exit revalidation refuses.
+                prepared.mark_peer_refresh()
+            values=prepared.current_values()
+            require(values['peer_use']==self.peer_use,'stage08_save_fresh_projection_peer_join')
+            output = values['output']
+        if prepared is not None:
+            require(_OwnerSaveConsent(self.project, canonical(self.scope))() == self.context.save_consent,
+                'stage08_save_consent_withdrawn')
+        bindings = self.input_bindings() if values is None else values['bindings']
+        now = int(time.time())
+        material = dict(schema='radik.stage08.final_material.v02', purpose='SAVE_AUTHORIZED',
+            operation_id=self.operation_id, task_id=self.primary, revision=1,
+            predecessor_result_id=self.informational_final.result_id,
+            predecessor_material_sha256=digest(self.informational_final.material), peer_current_use=self.peer_use,
+            sources=(self.current_documents() if values is None else values['document'])['sources'], **output)
+        root = authority.root_review('radik:stage08:final:' + digest(material), material,
+            dict(current_inputs=output['input_bindings'] == {k: {n: row[n] for n in ('result_id', 'sha256')}
+                for k, row in bindings.items()}, fresh_peer_current_use=True, actual_work=True, exact_owner_consent=True),
+            now, transaction_id=self.informational_final.transaction_id, owning_root_id=self.scope['save_root_id'])
+        require(root[2].decision == 'ACCEPT', 'stage08_final_save_root_refused')
+        identity = 'radik:stage08:accepted:' + digest(dict(material_sha256=digest(material), root_decision_id=root[2].decision_id))
+        self.final = AcceptedFinal(self.operation_id, self.primary, 1, self.scope['save_root_id'],
+            self.informational_final.transaction_id, identity, material['content'], material, root, now,
+            min(self.composition.valid_to, self.current_documents()['valid_to'], self.peer.current_valid_until())
+                if values is None else min(self.composition.valid_to,values['document']['valid_to'],values['validity']))
+        if prepared is not None:
+            prepared.bind_final(self.final)
+        self.validate_final(self.final)
+        self.put('save_authorized_material', dict(material=material, result_id=identity,
+            root=authority.root_plain(root), task_id=self.primary, current_valid_to=self.final.valid_to))
+
+    def save_once(self, *, scope_sha256):
+        from .stage08_save_preparation import prepared_save
+        require(scope_sha256 == self.context.save_consent == self.scope['save_scope_ref']['sha256'],
+            'stage08_save_explicit_consent_required')
+        with prepared_save(self) as prepared:
+            from config import stage08_profile
+            current_consent = _OwnerSaveConsent(self.project, canonical(self.scope))
+            legacy_clock = {} if stage08_profile.elapsed_only(self.project) else dict(
+                operation_started_utc=self.context.started_utc,
+                operation_deadline_utc=self.context.started_utc + self.scope['limits']['operation_seconds'])
+            effect = Stage08Effect(project=self.project, scope_ref=self.scope['save_scope_ref'],
+                explicit_consent=self.context.save_consent, **legacy_clock,
+                current_result_reader=lambda: self.final, validate_current_result=self.validate_final,
+                source_reader=prepared.sources, current_consent_reader=current_consent,
+                evidence_sink=self.put)
+            prepared.bind_effect(effect)
+            self._authorize_save()
+            self.save_receipt = effect.save()
+            self.saved = True
+            self.put('one_save_receipt', self.save_receipt)
+            host = effect.pending['effect_host']
+            starts = sum(event[0] == 'EXECUTOR_STARTED' for event in host.events)
+            quota_bytes = effect.quota.path.read_bytes()
+            require(starts == 1 and effect.quota.state() == 'CLOSED', 'stage08_save_actual_closed')
+            try:
+                effect.save()
+            except ValueError as error:
+                require(error.args == ('quota_consumed_or_unknown',)
+                    and effect.quota.path.read_bytes() == quota_bytes and effect.quota.state() == 'CLOSED'
+                    and sum(event[0] == 'EXECUTOR_STARTED' for event in host.events) == starts,
+                    'stage08_repeat_save_exact_refusal')
+                self.put('repeated_save_refused', dict(reason=error.args[0], second_effect=False,
+                    executor_starts_before=starts, executor_starts_after=starts,
+                    quota_before_sha256=digest(quota_bytes), quota_after_sha256=digest(effect.quota.path.read_bytes())))
+            else:
+                raise ValueError('stage08_repeated_save_not_refused')
 
     def peer_revoke(self, *, source):
         self.put('peer_revoked_current_use', self.peer.revoke())
@@ -482,11 +569,15 @@ class Stage08Session:
 
     def replay(self, *, evidence):
         from .stage08_replay import replay, seal_records
-        references = tuple({(ref['path'], ref['sha256']): ref for ref in self.evidence}.values())
-        seal = seal_records(self.project, references, transaction_id=self.final.transaction_id,
+        from .stage08_replay_contract import _context_from_session_seal
+        references = tuple(self.evidence)
+        context_body = self._replay_capture.body(references, transaction_id=self.final.transaction_id,
             owner_root_id=self.final.root_id)
+        seal = seal_records(self.project, references, transaction_id=self.final.transaction_id,
+            owner_root_id=self.final.root_id, capture_context=context_body)
         seal_ref = self.put('evidence_seal', seal)
-        self.put('offline_replay', replay(self.project, references, seal_ref=seal_ref))
+        context = _context_from_session_seal(context_body, seal_ref)
+        self.put('offline_replay', replay(self.project, references, seal_ref=seal_ref, capture_context=context))
 
     def exit(self):
         require(self.store.state['active_task_id'] is None, 'stage08_active_task_on_exit')

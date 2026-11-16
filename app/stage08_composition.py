@@ -168,6 +168,7 @@ class CurrentComposition:
 
 LEGACY_ISSUANCE = 'radik.stage08.composition_issuance.v01'
 CURRENT_ISSUANCE = 'radik.stage08.composition_issuance.v02'
+INFORMATIONAL_ISSUANCE = 'radik.stage08.composition_issuance.v03'
 
 
 def compose(*, task_id, root_id, source_context, bindings, current_reader, evidence_sink,
@@ -178,10 +179,12 @@ def compose(*, task_id, root_id, source_context, bindings, current_reader, evide
         checked_input(kind, raw[kind])
     baseline = current_reader()
     now = int(time.time())
-    require(issuance_profile in (LEGACY_ISSUANCE, CURRENT_ISSUANCE), 'stage08_composition_issuance_profile')
-    if issuance_profile == CURRENT_ISSUANCE:
+    require(issuance_profile in (LEGACY_ISSUANCE, CURRENT_ISSUANCE, INFORMATIONAL_ISSUANCE), 'stage08_composition_issuance_profile')
+    if issuance_profile in (CURRENT_ISSUANCE, INFORMATIONAL_ISSUANCE):
         require(type(issuer_valid_to) is int and now < issuer_valid_to, 'stage08_composition_current_issuer_required')
-        valid_to = min(now + 450, issuer_valid_to)
+        # Informational Work is bounded by its real content/Work issuers. A
+        # later effect requires a distinct fresh peer-use and final Root.
+        valid_to = issuer_valid_to if issuance_profile == INFORMATIONAL_ISSUANCE else min(now + 450, issuer_valid_to)
     else:
         require(issuer_valid_to is None, 'stage08_composition_legacy_issuance')
         valid_to = now + 45
@@ -226,9 +229,10 @@ def compose(*, task_id, root_id, source_context, bindings, current_reader, evide
         transaction_id='transaction:' + task_id, owning_root_id=root_id,
         topology_ref=program.topology_artifact.artifact_id)
     require(review[2].decision == 'ACCEPT', 'stage08_composition_pre_root')
-    if issuance_profile == CURRENT_ISSUANCE:
+    if issuance_profile in (CURRENT_ISSUANCE, INFORMATIONAL_ISSUANCE):
         evidence_sink('composition_fresh_issuance', dict(profile=issuance_profile, issued_at=now,
-            local_maximum_seconds=450, issuer_valid_to=issuer_valid_to, effective_valid_to=valid_to))
+            local_maximum_seconds=None if issuance_profile == INFORMATIONAL_ISSUANCE else 450,
+            issuer_valid_to=issuer_valid_to, effective_valid_to=valid_to))
     evidence_sink('composition_pre_root', authority.root_plain(review))
     results = work.advance_work_program_v01(program, **common, host_map={root_id: host})
     retained = CurrentComposition(program, results, common, host, root_id, bindings, current_reader, baseline, valid_to)

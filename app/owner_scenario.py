@@ -388,7 +388,8 @@ def run_owner_scenario(*, store, run_task, controllers, client, operation, repor
         current_result = _checked_result(store, task_id, controller)
         require(current_result['result_id'] != cold['result_id'] and controller.native_revision == 1,
             'owner_scenario_fresh_changed_result')
-        native_ref, native = _latest(controller, 'dynamic_delta_native_return')
+        from .native_consumer import read_current as read_current_native_consumer
+        native_ref, native = read_current_native_consumer(controller)
         business_ref, business = _latest(controller, 'dynamic_delta_business_consumer')
         final_ref, final = _latest(controller, 'dynamic_delta_final_consumers')
         require(native['consumer']['native_E'] == 'PASS'
@@ -462,7 +463,7 @@ def run_owner_scenario(*, store, run_task, controllers, client, operation, repor
             # Completed lower consumers retain their own status when a later
             # consumer, Critic, Root, memory or report stops the whole scenario.
             for label, field, predicate, status in (
-                ('dynamic_delta_native_return', 'native_E_status',
+                ('dynamic_delta_native_consumer', 'native_E_status',
                     lambda value: value['consumer']['native_E'] == 'PASS',
                     'PASS_ACTUAL_NATIVE_RETURN_WHOLE_SCENARIO_INCOMPLETE'),
                 ('dynamic_delta_business_consumer', 'business_consumer_status',

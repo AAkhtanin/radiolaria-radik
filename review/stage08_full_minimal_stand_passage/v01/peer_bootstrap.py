@@ -65,7 +65,7 @@ def main():
             'stage08_peer_engineering_independent_admission')
     source=manifest['source_review_ref']
     review=json.loads(read(PROJECT/source['path'],source['sha256'],source['size_bytes']))
-    require(review.get('reviewer')=='/root/step2a_recovery_reviewer'
+    require(review.get('reviewer')==('/root/step2a_recovery_reviewer' if engineering is not None else '/root/source52_contract_reviewer')
         and review.get('author')!=review.get('reviewer')
         and (review.get('status')=='STAGE08_SOURCE_READY_FOR_BOUNDED_OWNER_OPERATION'
             or engineering is not None and review.get('status')=='SOURCE_ACCEPTED_FOR_ISOLATED_STAGE08_CHECKS')
@@ -109,7 +109,7 @@ def main():
     require(folder.resolve(strict=True)==folder and not folder.is_symlink() and folder.name=='producer',
         'stage08_peer_private_folder')
     if engineering is None:
-        expected = (PROJECT/'workspace/stage08_ca402276577f4ec9abff7ebe0af3f4ca/peer/producer'
+        expected = (PROJECT/'workspace/stage08_e6eb5722d4734cbebac45e068fc67273/peer/producer'
             if regular is None else PROJECT/regular['workspace']/'peer/producer')
         require(folder == expected,
             'stage08_peer_private_folder')

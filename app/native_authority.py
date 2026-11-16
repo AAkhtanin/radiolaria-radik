@@ -13,6 +13,8 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
+import time
 
 from hedgehog import action_commit_packet_v02 as action
 from hedgehog import avf_v02 as avf
@@ -371,20 +373,45 @@ def validate_save_inputs(definition, inputs):
 def execute_save(invocation):
     job = CURRENT_SAVE.get()
     require(job is not None and invocation.packet_id == job["packet_id"] and invocation.owning_root_id == job["root_id"], "save_invocation_scope")
+    from .stage08_save_preparation import execution_boundary
+    execution_boundary(job)
     require(validate_save_inputs(job["definition"], invocation.inputs).valid, "save_current_validation")
     data = values(invocation.inputs)
     directory = job["directory"]
-    require(not directory.is_symlink() and directory.resolve() == job["directory_identity"], "save_directory_changed")
-    target = directory / data["target"]
-    require(not target.is_symlink() and target.parent.resolve() == job["directory_identity"], "save_owned_target")
     payload = data["content"].encode("utf-8")
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
-    fd = os.open(target, flags, 0o600)
-    with os.fdopen(fd, "wb") as stream:
-        stream.write(payload)
-        stream.flush()
-        os.fsync(stream.fileno())
-    readback = target.read_bytes()
+    # The final authority check can invoke callbacks. Anchor and verify the
+    # owned directory afterwards; no callback runs between that and creation.
+    require(validate_save_inputs(job["definition"], invocation.inputs).valid, "save_current_validation")
+    execution_boundary(job)
+    require(invocation.packet_id == job["packet_id"] and invocation.owning_root_id == job["root_id"]
+        and values(invocation.inputs) == data == job["inputs"], "save_exact_result_binding")
+    require(int(time.time()) < job['expires'], "save_expired")
+    require(not directory.is_symlink() and directory.resolve(strict=True) == job["directory_identity"]
+        and all(not parent.is_symlink() for parent in directory.parents), "save_directory_changed")
+    directory_fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        opened = os.fstat(directory_fd)
+        named = directory.lstat()
+        require(stat.S_ISDIR(opened.st_mode) and (opened.st_dev, opened.st_ino) == (named.st_dev, named.st_ino)
+            and directory.resolve(strict=True) == job["directory_identity"], "save_directory_changed")
+        require(int(time.time()) < job['expires'], "save_expired")
+        fd = os.open(data["target"], flags, 0o600, dir_fd=directory_fd)
+        with os.fdopen(fd, "wb") as stream:
+            created = os.fstat(stream.fileno())
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        read_fd = os.open(data["target"], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory_fd)
+        with os.fdopen(read_fd, "rb") as stream:
+            observed = os.fstat(stream.fileno())
+            readback = stream.read(len(payload) + 1)
+        named = os.stat(data["target"], dir_fd=directory_fd, follow_symlinks=False)
+        require(stat.S_ISREG(observed.st_mode)
+            and (created.st_dev, created.st_ino) == (observed.st_dev, observed.st_ino) == (named.st_dev, named.st_ino),
+            "save_readback_mismatch")
+    finally:
+        os.close(directory_fd)
     require(readback == payload, "save_readback_mismatch")
     job["readback"] = dict(target=data["target"], sha256=digest(readback), bytes=len(readback), invocation_id=invocation.invocation_id)
     return records(dict(sha256=("TEXT", digest(readback))))

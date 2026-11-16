@@ -33,6 +33,7 @@ MAX_NATIVE_CHILD_RESERVATIONS, MAX_NATIVE_CHILD_BUDGET, MAX_COMPUTE_UNITS = 20, 
 MAX_RESULT_BYTES = 32768
 E_INFORMATION_BLOCKER = 'dynamic_g2e_information_packet_unavailable'
 _PROJECTION_SEAL = object()
+_NATIVE_REVISION_ACCEPT_SEAL = object()
 
 
 def _copy(value):
@@ -170,6 +171,7 @@ class DynamicDocumentController:
         self.results, self.review_bindings, self.evidence_refs = (), (), []
         self.accepted, self.control_source, self.control_bundle, self.artifact = None, None, None, None
         self.intake_review = None
+        self._native_revision_acceptance = None
         self.memory_origin, self.memory_saved, self.native_revision = None, None, 0
         self.evidence_directory = self.project / 'review' / 'task_evidence' / digest(task_spec.task_id)
         self.evidence_directory.mkdir(parents=True, exist_ok=True)
@@ -515,7 +517,30 @@ class DynamicDocumentController:
         projection.validate(self.spec, self.candidate, self.family)
         work_plain = projection.plain()
         now = self.now()
-        if critic is not None:
+        from .dynamic_roles import CRITIC_ASSESSMENT_VERSION, ROLE_VERSIONS
+        if self.role_run is not None:
+            if critic is None:
+                ticket = self._native_revision_acceptance
+                require(type(ticket) is tuple and len(ticket) == 5
+                    and ticket[0] is _NATIVE_REVISION_ACCEPT_SEAL
+                    and ticket[1] is self.accepted and ticket[1].controller is self
+                    and canonical(ticket[1].plain) == ticket[2] and ticket[3] is projection
+                    and self.native_revision == ticket[4] + 1
+                    and self.role_run.stage == 3 and self.role_run._critic_assessment_used
+                    and ticket[1].plain['root'] == authority.root_plain(self.final_root),
+                    'dynamic_critic_assessment_required')
+                # Only revise(), after genuine native revision Work and an
+                # accepted live predecessor, issues this process-local ticket.
+                self._native_revision_acceptance = None
+            else:
+                require(type(critic) is dict and critic.get('version') == CRITIC_ASSESSMENT_VERSION,
+                    'dynamic_critic_assessment_required')
+        if critic is not None and critic.get('version') == CRITIC_ASSESSMENT_VERSION:
+            require(self.role_run is not None, 'dynamic_critic_assessment_run_missing')
+            critic = self.role_run.accept_critic_assessment(critic, projection)
+        elif critic is not None:
+            require(critic.get('version') == ROLE_VERSIONS['critic'] and self.role_run is None,
+                'dynamic_critic_legacy_domain')
             require(critic['verdict'] == 'ACCEPT' and all(check['passed'] for check in critic['checks'])
                 and critic['candidate_sha256'] == digest(self.candidate)
                 and critic['work_sha256'] == digest(work_plain), 'dynamic_critic_refused')
@@ -668,6 +693,14 @@ class DynamicDocumentController:
         """Consume the exact latest native output under the original U2 policy."""
         require(self.accepted is not None and self.memory_origin is None, 'dynamic_revision_requires_live_task')
         self.current()
+        previous_acceptance = self.accepted
+        previous_acceptance.projection.validate(self.spec, self.candidate, self.family)
+        require(previous_acceptance.controller is self
+            and previous_acceptance.plain['root'] == authority.root_plain(self.final_root)
+            and previous_acceptance.plain['accepted_at'] <= self.now() < previous_acceptance.plain['valid_to'],
+            'dynamic_revision_live_accepted_predecessor')
+        previous_acceptance_bytes = canonical(previous_acceptance.plain)
+        previous_native_revision = self.native_revision
         previous_revision = self.program.candidate.revision_id
         prior = self.results[-1]
         historical = work.build_work_historical_output_v01(self._context(), revision_id=previous_revision,
@@ -736,7 +769,10 @@ class DynamicDocumentController:
             self.control_bundle = observed[2]
             self._persist('dynamic_native_control', self.control_bundle)
         self._advance(proposed.program)
-        outcome = self._accept(self.projection(), provenance=dict(producer_kind='NATIVE_U2_ZERO_CALL_ONLY',
+        projection = self.projection()
+        self._native_revision_acceptance = (_NATIVE_REVISION_ACCEPT_SEAL, previous_acceptance,
+            previous_acceptance_bytes, projection, previous_native_revision)
+        outcome = self._accept(projection, provenance=dict(producer_kind='NATIVE_U2_ZERO_CALL_ONLY',
             trigger=authority.plain(trigger)))
         return self._remember(outcome)
 
@@ -961,6 +997,19 @@ def validate_persisted_dynamic_result(value, sources, now=None):
         and value['content'] == render_result(stored), 'dynamic_saved_root_content')
     receipt = _historical_work(value, spec, candidate, sources)
     pipeline = value['semantic_pipeline']
+    critic = pipeline['critic']
+    if critic is not None:
+        from .dynamic_roles import CRITIC_ASSESSMENT_VERSION, ROLE_VERSIONS, validate_critic_assessment
+        if critic.get('version') == CRITIC_ASSESSMENT_VERSION:
+            # Saved Work omits only business; this exact reconstruction matches
+            # the live Critic subject and preserves the original Root material.
+            validate_critic_assessment(critic, spec, candidate, dict(projection, business=stored),
+                sources, pipeline['provenance']['critic'])
+            semantic = critic['observation']['value']
+            require(semantic['verdict'] == 'ACCEPT' and all(row['passed'] for row in semantic['checks']),
+                'dynamic_saved_critic_refused')
+        else:
+            require(critic.get('version') == ROLE_VERSIONS['critic'], 'dynamic_saved_critic_domain')
     material = dict(task=spec.plain(), proposal_sha256=digest(candidate), work=projection,
         business_sha256=digest(stored), actual_work_sha256=digest(receipt), critic=pipeline['critic'],
         memory_origin=pipeline['memory_origin'], native_revision=pipeline['native_revision'], intake=pipeline['intake'])

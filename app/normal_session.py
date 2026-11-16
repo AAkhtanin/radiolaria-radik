@@ -1312,7 +1312,8 @@ class _HistoricalHeadMaterial:
             continuation.STAGE08_BOUND_PROPOSAL_VERSION, continuation.STAGE08_BOUND_RECEIPT_VERSION,
             continuation.STAGE08_BOUND_REVIEWER, continuation.STAGE08_SOURCE_BASIS_VERSION,
             continuation.STAGE08_CURRENT_BOUND_PROFILE, continuation.STAGE08_SUCCESSOR_BOUND_PROFILE,
-            continuation.STAGE08_OWNER_SOURCE13_BOUND_PROFILE, continuation.STAGE08_CURRENT_BOUND_REVIEWER)
+            continuation.STAGE08_OWNER_SOURCE13_BOUND_PROFILE, continuation.STAGE08_OWNER22_BOUND_PROFILE,
+            continuation.STAGE08_CURRENT_BOUND_REVIEWER)
         primitives = (json.loads, json.dumps, hashlib.sha256, os.open, os.fstat, os.fdopen,
             continuation.io.open, type(continuation._STAGE08_SHA256_PATTERN).fullmatch,
             os.getpid, threading.get_ident,

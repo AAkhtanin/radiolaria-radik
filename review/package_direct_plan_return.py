@@ -7,6 +7,7 @@ Private directories are pruned before descent; no P/Git/network/native execution
 """
 from datetime import datetime, timezone
 import hashlib
+import fcntl
 import io
 import json
 import os
@@ -363,6 +364,37 @@ RETURN_REFUSAL_CODES = frozenset({
     'return_stage04_writer_changed',
     'return_stage04_writer_review_required',
     'return_symlink_path',
+    'return_completion_code_changed',
+    'return_completion_code_pins',
+    'return_completion_delivery_conflict',
+    'return_completion_delivery_directory',
+    'return_completion_delivery_intent',
+    'return_completion_delivery_local_pair',
+    'return_completion_delivery_payload',
+    'return_completion_delivery_source',
+    'return_completion_exact_policy_owner',
+    'return_completion_existing_or_ambiguous_output',
+    'return_completion_failed_invocation_join',
+    'return_completion_failure_evidence_scope',
+    'return_completion_fresh_review',
+    'return_completion_intent_readback',
+    'return_completion_marker_binding',
+    'return_completion_marker_changed',
+    'return_completion_marker_parent_changed',
+    'return_completion_original_closed',
+    'return_completion_original_failure_identity',
+    'return_completion_pair_paths',
+    'return_completion_payload_bytes',
+    'return_completion_payload_changed',
+    'return_completion_payload_count',
+    'return_completion_payload_path',
+    'return_completion_policy_evidence',
+    'return_completion_prearchive_failure',
+    'return_completion_protected_scope',
+    'return_completion_proven_prearchive_boundary',
+    'return_completion_publisher_binding',
+    'return_completion_reference',
+    'return_completion_reference_changed',
     'return_unknown_guard',
 })
 
@@ -821,6 +853,17 @@ def _wait_delivery(archive, expected, checksum):
     return {'status': 'DELIVERY_PENDING', 'local_archive': str(archive), 'local_checksum': str(archive) + '.sha256'}
 
 
+def _return_manifest(*, kind, payload, record, review_raw, basis, prior, stamp):
+    manifest = {'schema': 'radik.direct_plan_return_manifest.v01', 'kind': kind,
+        'created_at_utc': stamp, 'packaging_review_sha256': sha(review_raw), 'reference': basis,
+        'code_source_pins': record['code_source_pins'], 'payload_hashes_scope': 'PACKAGING_ONLY_NOT_RUNTIME_CODE_OR_BEHAVIOR_AUTHORITY',
+        'mutable_public_owner_observations': list(MUTABLE_OWNER_OBSERVATIONS) if kind == 'live' else [],
+        'prior_archives': prior, 'behavior_acceptance': 'NOT_AWARDED_BY_PACKAGING',
+        'runtime_ready': 'NOT_CLAIMED', 'files': [{'archive_path': name, 'size_bytes': len(raw), 'sha256': sha(raw)}
+            for name, raw in sorted(payload.items())]}
+    return manifest
+
+
 def _build(*, kind, key, payload, record, review_raw, basis, prior):
     global _RETURN_STAGE
     _RETURN_STAGE='RETURN_LOCAL_PAIR'
@@ -831,18 +874,25 @@ def _build(*, kind, key, payload, record, review_raw, basis, prior):
     reservation.parent.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
     archive = returns / ('RADIK_RETURN_' + stamp + '.tar.gz')
-    manifest = {'schema': 'radik.direct_plan_return_manifest.v01', 'kind': kind,
-        'created_at_utc': stamp, 'packaging_review_sha256': sha(review_raw), 'reference': basis,
-        'code_source_pins': record['code_source_pins'], 'payload_hashes_scope': 'PACKAGING_ONLY_NOT_RUNTIME_CODE_OR_BEHAVIOR_AUTHORITY',
-        'mutable_public_owner_observations': list(MUTABLE_OWNER_OBSERVATIONS) if kind == 'live' else [],
-        'prior_archives': prior, 'behavior_acceptance': 'NOT_AWARDED_BY_PACKAGING',
-        'runtime_ready': 'NOT_CLAIMED', 'files': [{'archive_path': name, 'size_bytes': len(raw), 'sha256': sha(raw)}
-            for name, raw in sorted(payload.items())]}
-    # This permanent artifact reservation is separate from model/SAVE ledgers.
-    # A partial/UNKNOWN build or pending delivery never opens a repack attempt.
+    manifest = _return_manifest(kind=kind, payload=payload, record=record, review_raw=review_raw,
+        basis=basis, prior=prior, stamp=stamp)
+    # A pre-existing marker always refuses here, including empty markers.
+    # Completion has a separate explicitly reviewed entry and never calls _build.
     write_exclusive(reservation, canonical({'schema': 'radik.single_return_build.v01', 'kind': kind,
         'key': key, 'stage': 'RESERVED_BEFORE_ARCHIVE', 'archive_path': str(archive.relative_to(PROJECT)),
         'packaging_review_sha256': sha(review_raw), 'retry_or_reset_allowed': False}) + b'\n')
+    return _publish_pair(kind=kind, key=key, payload=payload, record=record, review_raw=review_raw,
+        basis=basis, prior=prior, stamp=stamp, archive=archive, reservation=reservation,
+        verification_dir=PROJECT / 'review/return_verifications' / ('before_owner_fix_' + kind + '_' + stamp),
+        manifest=manifest)
+
+
+def _publish_pair(*, kind, key, payload, record, review_raw, basis, prior,
+        stamp, archive, reservation, verification_dir, manifest, delivery_directory=None):
+    """One shared serializer/readback for normal builds and admitted completion."""
+    global _RETURN_STAGE
+    _RETURN_STAGE = 'RETURN_LOCAL_PAIR'
+    returns = archive.parent
     with archive.open('xb') as stream:
         with tarfile.open(fileobj=stream, mode='w:gz') as bundle:
             for name, raw in sorted({**payload, 'manifest.json': canonical(manifest) + b'\n'}.items()):
@@ -859,16 +909,17 @@ def _build(*, kind, key, payload, record, review_raw, basis, prior):
     require(not final.exists() and not final.is_symlink(), 'return_checksum_created_before_publish')
     os.rename(pending, final)
     sync_directory(returns)
-    verification_dir = PROJECT / 'review/return_verifications' / ('before_owner_fix_' + kind + '_' + stamp)
     safe_parents(verification_dir, PROJECT)
     verification_dir.mkdir(mode=0o700, exist_ok=False)
+    sync_directory(verification_dir.parent)
     verified.update(kind=kind, archive_path=str(archive), checksum_path=str(final),
         checksum_publication='ATOMIC_AFTER_CLOSED_FSYNCED_ARCHIVE_AND_FULL_READBACK',
         reservation_path=str(reservation.relative_to(PROJECT)), behavior_acceptance='NOT_AWARDED_BY_PACKAGING')
     verified['report_status'] = 'LOCAL_PAIR_VERIFIED'
     write_exclusive(verification_dir / 'local_readback.json', canonical(verified) + b'\n')
     try:
-        verified['delivery'] = _wait_delivery(archive, verified['archive_sha256'], checksum)
+        verified['delivery'] = (_wait_delivery(archive, verified['archive_sha256'], checksum)
+            if delivery_directory is None else _deliver_pair_v01(archive, verified, delivery_directory))
         verified['report_status'] = ('DELIVERY_VERIFIED'
             if verified['delivery'].get('status') == 'DELIVERY_VERIFIED' else 'DELIVERY_UNCONFIRMED')
     except Exception as error:
@@ -884,6 +935,337 @@ def _build(*, kind, key, payload, record, review_raw, basis, prior):
 
     _RETURN_STAGE='RETURN_PREBUILD'
     return verified
+
+
+
+# This extension is deliberately finite: it does not change ordinary retry rules.
+ACTUAL25_COMPLETION_POLICY = 'ACTUAL25_EMPTY_RESERVATION_COMPLETION_V01'
+ACTUAL25_COMPLETION_OWNER = 'e6eb5722-d473-4cbe-bac4-5e068fc67273'
+ACTUAL25_COMPLETION_KEY = 'stage08_owner_e6eb5722d4734cbebac45e068fc67273'
+ACTUAL25_COMPLETION_MARKER = ('review/return_verifications/'
+    'before_owner_fix_stage08_owner_stage08_owner_e6eb5722d4734cbebac45e068fc67273_build.json')
+ACTUAL25_OLD_PUBLISHER = 'c94aafcd966692f389c13694059256639f9cf5d2cc2e496407fc38463008066e'
+
+
+def _completion_exact_ref(row):
+    require(type(row) is dict and set(row) == {'path', 'sha256', 'size_bytes'}
+        and type(row['path']) is str and not Path(row['path']).is_absolute()
+        and all(p not in ('', '.', '..') for p in row['path'].split('/'))
+        and not {'private', '.git', '.aws', '.codex', 'Arena', 'arena'}.intersection(Path(row['path']).parts)
+        and type(row['sha256']) is str and re.fullmatch('[0-9a-f]{64}', row['sha256'])
+        and type(row['size_bytes']) is int and 0 <= row['size_bytes'] <= 64 * 1024 * 1024,
+        'return_completion_reference')
+    path = PROJECT / row['path']
+    before = regular(path, PROJECT)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, 'rb') as stream:
+        opened = os.fstat(stream.fileno())
+        raw = stream.read(row['size_bytes'] + 1)
+        after = os.fstat(stream.fileno())
+    named = path.lstat()
+    identity = lambda v: (v.st_dev, v.st_ino, v.st_size, v.st_mode, v.st_nlink,
+        v.st_mtime_ns, v.st_ctime_ns)
+    require(identity(before) == identity(opened) == identity(after) == identity(named)
+        and len(raw) == row['size_bytes'] and sha(raw) == row['sha256'],
+        'return_completion_reference_changed')
+    return raw
+
+
+def _completion_payload_rows(payload):
+    require(type(payload) is dict and 0 < len(payload) <= 4096, 'return_completion_payload_count')
+    rows = []
+    for name, raw in sorted(payload.items()):
+        require(type(name) is str and not Path(name).is_absolute() and '\\' not in name
+            and all(p not in ('', '.', '..') for p in name.split('/'))
+            and name != 'manifest.json' and not excluded(Path(name).parts)
+            and type(raw) is bytes, 'return_completion_payload_path')
+        rows.append(dict(archive_path=name, size_bytes=len(raw), sha256=sha(raw)))
+    require(sum(row['size_bytes'] for row in rows) <= 512 * 1024 * 1024,
+        'return_completion_payload_bytes')
+    return rows
+
+
+def _completion_validate(completion, payload, record, review_raw, *, delivery_only=False):
+    fields = {'schema', 'policy', 'owner_operation_id', 'kind', 'key', 'marker',
+        'companion_path', 'archive_path', 'verification_directory', 'delivery_directory',
+        'policy_ref', 'historical_publisher_ref', 'failed_invocation_ref', 'failed_review_ref',
+        'failed_result_ref', 'failure_observation_ref', 'failure_evidence_refs', 'owner_receipt_ref', 'closed_reservation_ref', 'protected_refs',
+        'publisher_ref', 'fence_ref', 'payload_rows', 'payload_sha256'}
+    require(type(completion) is dict and set(completion) == fields
+        and completion['schema'] == 'radik.actual25.empty_reservation_completion.v01'
+        and completion['policy'] == ACTUAL25_COMPLETION_POLICY
+        and completion['owner_operation_id'] == ACTUAL25_COMPLETION_OWNER
+        and completion['kind'] == 'stage08_owner' and completion['key'] == ACTUAL25_COMPLETION_KEY,
+        'return_completion_exact_policy_owner')
+    marker = completion['marker']
+    require(type(marker) is dict and set(marker) == {'path', 'device', 'inode', 'mode', 'nlink', 'size_bytes', 'sha256'}
+        and marker['path'] == ACTUAL25_COMPLETION_MARKER and marker['mode'] == stat.S_IFREG | 0o600
+        and marker['nlink'] == 1 and marker['size_bytes'] == 0 and marker['sha256'] == sha(b'')
+        and all(type(marker[k]) is int for k in ('device', 'inode', 'mode', 'nlink', 'size_bytes'))
+        and completion['companion_path'] == ACTUAL25_COMPLETION_MARKER + '.completion_v01.intent.json',
+        'return_completion_marker_binding')
+    match = re.fullmatch(r'review/returns/RADIK_RETURN_([0-9]{8}T[0-9]{6}\.[0-9]{6}Z)\.tar\.gz', completion['archive_path'])
+    require(match is not None and completion['verification_directory'] ==
+        'review/return_verifications/before_owner_fix_stage08_owner_' + match[1],
+        'return_completion_pair_paths')
+    delivery = Path(completion['delivery_directory'])
+    require(delivery.is_absolute() and (delivery == Path('/Users/admin/Downloads/Radik')
+        or delivery == PROJECT / 'delivery') and delivery.resolve(strict=True) == delivery
+        and delivery.is_dir(), 'return_completion_delivery_directory')
+    review = json.loads(review_raw)
+    require(type(delivery_only) is bool and type(review) is dict
+        and review.get('schema') == ('radik.actual25.delivery_execution_review.v01' if delivery_only
+            else 'radik.actual25.completion_execution_review.v01')
+        and review.get('status') == ('ACCEPTED_SAME_BYTES_DELIVERY_ONLY' if delivery_only
+            else 'ACCEPTED_ONE_REPORTING_ONLY_COMPLETION')
+        and {review.get('reviewer'), review.get('author')} == {'/root', '/root/source52_contract_reviewer'}
+        and review.get('maximum_invocations') == 1 and review.get('production_actions') is False
+        and review.get('completion_binding_sha256') == sha(canonical(completion)),
+        'return_completion_fresh_review')
+    require(completion['publisher_ref']['path'] == SOURCE
+        and sha(_completion_exact_ref(completion['publisher_ref'])) == sha(Path(__file__).read_bytes())
+        and sha(_completion_exact_ref(completion['historical_publisher_ref'])) == ACTUAL25_OLD_PUBLISHER,
+        'return_completion_publisher_binding')
+    for key in ('policy_ref', 'fence_ref', 'failed_invocation_ref', 'failed_review_ref'):
+        _completion_exact_ref(completion[key])
+    require(completion['policy_ref']['sha256'] == 'a3b7cf8e89aabfac3a79a9c8213f6fcc04ba4cafa4f8aa486354934f5df96f9b'
+        and ACTUAL25_COMPLETION_POLICY.encode() in _completion_exact_ref(completion['policy_ref']),
+        'return_completion_policy_evidence')
+    require(completion['failed_result_ref']['sha256'] == '48018a2c87566213f2359b2fca7f4940163cd67a1001b1d769518eab2333563a'
+        and completion['failed_invocation_ref']['sha256'] == '4aaaa1fd43232d3c334e5725155a4a6b4a5a0c36d7f9a652e89f84a61f60864a'
+        and completion['failed_review_ref']['sha256'] == 'b1ad13f9918897691f6f9527c660769c2d7c30a6606258b6e20bb6f498bcfb4b',
+        'return_completion_original_failure_identity')
+    invocation = json.loads(_completion_exact_ref(completion['failed_invocation_ref']))
+    require(invocation.get('grant_sha256') == completion['failed_review_ref']['sha256']
+        and invocation.get('original_owner_operation_id') == ACTUAL25_COMPLETION_OWNER
+        and invocation.get('publisher_marker_absent_at_invocation') is True,
+        'return_completion_failed_invocation_join')
+    observation = json.loads(_completion_exact_ref(completion['failure_observation_ref']))
+    require(completion['failure_observation_ref']['sha256'] == '1a0ce08eb0524fad55aac653018673eb74efdd222e5e68b119b3b79ad42ae816'
+        and observation.get('archive_created_by_this_invocation') is False
+        and observation.get('failure_ref') == completion['failed_result_ref']
+        and observation.get('phase') == 'WRITE_EXCLUSIVE_MARKER_FDOPEN_BEFORE_CONTENT_WRITE_AND_ARCHIVE_OPEN',
+        'return_completion_proven_prearchive_boundary')
+    require(type(completion['failure_evidence_refs']) is list and 5 <= len(completion['failure_evidence_refs']) <= 32,
+        'return_completion_failure_evidence_scope')
+    for row in completion['failure_evidence_refs']:
+        _completion_exact_ref(row)
+    failure = json.loads(_completion_exact_ref(completion['failed_result_ref']))
+    primary = failure.get('primary') or {}
+    require(failure.get('status') == 'FAILED_REPORTING_RECOVERY_NO_AUTOMATIC_RETRY'
+        and primary.get('phase') == 'UNCHANGED_SINGLE_BUILD_PUBLISHER'
+        and primary.get('code') == 'recovery_publisher_exclusive_write'
+        and any(frame.get('function') == 'write_exclusive' for frame in primary.get('frames', []))
+        and any(frame.get('function') == '_build' for frame in primary.get('frames', [])),
+        'return_completion_prearchive_failure')
+    receipt = json.loads(_completion_exact_ref(completion['owner_receipt_ref']))
+    reservation = json.loads(_completion_exact_ref(completion['closed_reservation_ref']))
+    require(receipt.get('status') == 'FAILED_CLOSED_NO_RETRY' and receipt.get('children_reaped') is True
+        and receipt.get('process_group_closed') is True and receipt.get('lock_released') is True
+        and reservation.get('state') == 'CLOSED' and reservation.get('retry_allowed') is False
+        and reservation.get('receipt_ref') == completion['owner_receipt_ref']
+        and completion['owner_receipt_ref']['sha256'] == 'b6603a82c9a4ac44e3a75e11f269b65968e08a3c6d896e5d34c7c1fdb6a3ee6a'
+        and completion['closed_reservation_ref']['sha256'] == 'f446e9749e6a2571b847b6b30da716a9c2c2fbb5e0bb8210e760b05d518464f2',
+        'return_completion_original_closed')
+    require(type(record.get('code_source_pins')) is dict
+        and record['code_source_pins'].get(SOURCE) == completion['publisher_ref']['sha256']
+        and record['code_source_pins'].get(completion['fence_ref']['path']) == completion['fence_ref']['sha256'],
+        'return_completion_code_pins')
+    for path, expected in record['code_source_pins'].items():
+        require(sha(read(path)) == expected, 'return_completion_code_changed')
+    require(type(completion['protected_refs']) is list and len(completion['protected_refs']) == 7
+        and sha(canonical(sorted(completion['protected_refs'], key=lambda row: row['path'])))
+            == '89cf2fd8270be475a48e304d68e61e4ad3ce44a76a893485f72730c349f7c9cf',
+        'return_completion_protected_scope')
+    for row in completion['protected_refs']:
+        _completion_exact_ref(row)
+    rows = completion['payload_rows'] if delivery_only else _completion_payload_rows(payload)
+    require(type(rows) is list and 0 < len(rows) <= 4096
+        and rows == sorted(rows, key=lambda row: row['archive_path'])
+        and len(rows) == len({row['archive_path'] for row in rows})
+        and all(type(row) is dict and set(row) == {'archive_path', 'sha256', 'size_bytes'}
+            and type(row['archive_path']) is str and not Path(row['archive_path']).is_absolute()
+            and all(part not in ('', '.', '..') for part in row['archive_path'].split('/'))
+            and '\\' not in row['archive_path'] and not excluded(Path(row['archive_path']).parts)
+            and row['archive_path'] != 'manifest.json'
+            and type(row['size_bytes']) is int and row['size_bytes'] >= 0
+            and type(row['sha256']) is str and re.fullmatch('[0-9a-f]{64}', row['sha256']) for row in rows)
+        and sum(row['size_bytes'] for row in rows) <= 512 * 1024 * 1024
+        and rows == completion['payload_rows'] and sha(canonical(rows)) == completion['payload_sha256'],
+        'return_completion_payload_changed')
+    return match[1], delivery
+
+
+def _completion_open_marker(marker):
+    """Retain anchored parents and the exact locked original empty inode."""
+    directory_fd = os.open(PROJECT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        for part in Path(marker['path']).parts[:-1]:
+            following_fd = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=directory_fd)
+            os.close(directory_fd)
+            directory_fd = following_fd
+        marker_fd = os.open(Path(marker['path']).name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+            dir_fd=directory_fd)
+    except BaseException:
+        os.close(directory_fd)
+        raise
+    try:
+        fcntl.flock(marker_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        _completion_check_marker(marker, directory_fd, marker_fd)
+    except BaseException:
+        os.close(marker_fd); os.close(directory_fd)
+        raise
+    return directory_fd, marker_fd
+
+
+def _completion_check_marker(marker, directory_fd, marker_fd):
+    opened = os.fstat(marker_fd)
+    named = os.stat(Path(marker['path']).name, dir_fd=directory_fd, follow_symlinks=False)
+    view = lambda v: (v.st_dev, v.st_ino, v.st_mode, v.st_nlink, v.st_size)
+    require(view(opened) == view(named) == (marker['device'], marker['inode'], marker['mode'], 1, 0)
+        and os.pread(marker_fd, 1, 0) == b'', 'return_completion_marker_changed')
+    # Verify the retained parent still names the project's original directory.
+    current = (PROJECT / marker['path']).lstat()
+    require(view(current) == view(opened), 'return_completion_marker_parent_changed')
+    safe_parents(PROJECT / marker['path'], PROJECT)
+
+
+def _deliver_pair_v01(archive, verified, destination):
+    """Deliver the already verified pair without creating a second build."""
+    expected = verified['archive_sha256']
+    final = Path(str(archive) + '.sha256')
+    regular(final, PROJECT, 1024)
+    source_checksum = final.read_bytes()
+    require(source_checksum == (expected + '  ' + archive.name + '\n').encode()
+        and verify_archive(archive)['archive_sha256'] == expected, 'return_completion_delivery_source')
+    safe_parents(destination, destination)
+    for source in (archive, final):
+        target = destination / source.name
+        if target.exists() or target.is_symlink():
+            regular(target, destination, 512 * 1024 * 1024)
+            require(target.read_bytes() == source.read_bytes(), 'return_completion_delivery_conflict')
+        else:
+            raw = source.read_bytes()
+            fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            with os.fdopen(fd, 'wb') as stream:
+                stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+    fd = os.open(destination, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    copied = destination / archive.name
+    regular(copied, destination, 512 * 1024 * 1024)
+    require(sha(copied.read_bytes()) == expected
+        and (destination / final.name).read_bytes() == source_checksum, 'return_actual_delivered_pair_readback')
+    return dict(status='DELIVERY_VERIFIED', archive=str(copied), checksum=str(destination / final.name),
+        archive_sha256=expected, rebuild=False)
+
+
+def complete_actual25_empty_reservation_v01(*, payload, record, review_raw, basis, prior, completion):
+    """The exact architect-authorized empty reservation completion, once only."""
+    stamp, delivery = _completion_validate(completion, payload, record, review_raw)
+    manifest = _return_manifest(kind=completion['kind'], payload=payload, record=record,
+        review_raw=review_raw, basis=basis, prior=prior, stamp=stamp)
+    marker = completion['marker']
+    directory_fd, marker_fd = _completion_open_marker(marker)
+    intent = PROJECT / completion['companion_path']
+    archive = PROJECT / completion['archive_path']
+    verification_dir = PROJECT / completion['verification_directory']
+    claimed = False
+    try:
+        # Ordinary _build still cannot pass its permanent O_EXCL marker. This
+        # held inode lock additionally serializes independent completion callers.
+        for path in (intent, archive, Path(str(archive) + '.sha256'), Path(str(archive) + '.sha256.pending'),
+                verification_dir, delivery / archive.name, delivery / (archive.name + '.sha256')):
+            safe_parents(path, PROJECT if path.is_relative_to(PROJECT) else delivery)
+            require(not path.exists() and not path.is_symlink(), 'return_completion_existing_or_ambiguous_output')
+        _completion_check_marker(marker, directory_fd, marker_fd)
+        intent_value = dict(schema='radik.actual25.completion_intent.v01', policy=ACTUAL25_COMPLETION_POLICY,
+            owner_operation_id=ACTUAL25_COMPLETION_OWNER, kind=completion['kind'], key=completion['key'],
+            marker=marker, execution_review_sha256=sha(review_raw),
+            completion_binding_sha256=sha(canonical(completion)), payload_sha256=completion['payload_sha256'],
+            archive_path=completion['archive_path'], checksum_path=completion['archive_path'] + '.sha256',
+            verification_directory=completion['verification_directory'], delivery_directory=str(delivery),
+            failed_result_ref=completion['failed_result_ref'],
+            failed_invocation_ref=completion['failed_invocation_ref'], failed_review_ref=completion['failed_review_ref'],
+            policy_ref=completion['policy_ref'], publisher_ref=completion['publisher_ref'], fence_ref=completion['fence_ref'],
+            automatic_rebuild=False)
+        write_exclusive(intent, canonical(intent_value) + b'\n')
+        claimed = True
+        require(json.loads(intent.read_bytes()) == intent_value, 'return_completion_intent_readback')
+        _completion_check_marker(marker, directory_fd, marker_fd)
+        result = _publish_pair(kind=completion['kind'], key=completion['key'], payload=payload,
+            record=record, review_raw=review_raw, basis=basis, prior=prior, stamp=stamp,
+            archive=archive, reservation=intent, verification_dir=verification_dir, manifest=manifest,
+            delivery_directory=delivery)
+        _completion_check_marker(marker, directory_fd, marker_fd)
+        for row in completion['protected_refs']:
+            _completion_exact_ref(row)
+        return dict(result, completion_policy=ACTUAL25_COMPLETION_POLICY,
+            original_marker_unchanged=True, companion_path=completion['companion_path'])
+    except BaseException as error:
+        if claimed:
+            try:
+                # This is an immutable failure observation, never a retry grant.
+                failure_path = Path(str(intent) + '.failure.json')
+                write_exclusive(failure_path, canonical(dict(schema='radik.actual25.completion_failure.v01',
+                    completion_binding_sha256=sha(canonical(completion)), automatic_rebuild=False,
+                    error=return_error_projection(error))) + b'\n')
+            except BaseException:
+                pass
+        raise
+    finally:
+        os.close(marker_fd); os.close(directory_fd)
+
+
+def verify_deliver_actual25_completed_pair_v01(*, completion, review_raw):
+    """Explicit recovery of delivery only; never enters the serializer."""
+    review = json.loads(review_raw)
+    _completion_validate(completion, None, dict(code_source_pins=review.get('code_source_pins')),
+        review_raw, delivery_only=True)
+    directory_fd, marker_fd = _completion_open_marker(completion['marker'])
+    try:
+        intent = json.loads(_completion_exact_ref(review['intent_ref']))
+        require(intent['completion_binding_sha256'] == sha(canonical(completion))
+            and review['intent_ref']['path'] == ACTUAL25_COMPLETION_MARKER + '.completion_v01.intent.json'
+            and intent.get('schema') == 'radik.actual25.completion_intent.v01'
+            and intent.get('owner_operation_id') == ACTUAL25_COMPLETION_OWNER
+            and intent.get('kind') == completion['kind'] and intent.get('key') == completion['key']
+            and intent.get('marker') == completion['marker']
+            and intent.get('archive_path') == completion['archive_path']
+            and intent.get('checksum_path') == completion['archive_path'] + '.sha256'
+            and intent.get('verification_directory') == completion['verification_directory']
+            and intent.get('delivery_directory') == completion['delivery_directory']
+            and intent.get('payload_sha256') == completion['payload_sha256']
+            and intent.get('publisher_ref') == completion['publisher_ref']
+            and intent.get('fence_ref') == completion['fence_ref']
+            and intent.get('failed_result_ref') == completion['failed_result_ref']
+            and review['local_readback_ref']['path'] == completion['verification_directory'] + '/local_readback.json',
+            'return_completion_delivery_intent')
+        local = json.loads(_completion_exact_ref(review['local_readback_ref']))
+        archive = PROJECT / intent['archive_path']
+        verified = verify_archive(archive)
+        require(local['report_status'] == 'LOCAL_PAIR_VERIFIED'
+            and local.get('status') == 'PASS_COMPLETE_TAR_MANIFEST_READBACK'
+            and local.get('kind') == completion['kind']
+            and local.get('checksum_path') == str(archive) + '.sha256'
+            and local['archive_sha256'] == verified['archive_sha256']
+            and local['archive_path'] == str(archive) and local['reservation_path'] == completion['companion_path']
+            and verified['payload_files'] == len(completion['payload_rows']), 'return_completion_delivery_local_pair')
+        with tarfile.open(archive, 'r:gz') as bundle:
+            manifest = json.loads(bundle.extractfile('manifest.json').read())
+        require(manifest['files'] == completion['payload_rows']
+            and manifest['packaging_review_sha256'] == intent['execution_review_sha256'],
+            'return_completion_delivery_payload')
+        delivered = _deliver_pair_v01(archive, verified, Path(intent['delivery_directory']))
+        _completion_check_marker(completion['marker'], directory_fd, marker_fd)
+        for row in completion['protected_refs']:
+            _completion_exact_ref(row)
+        return dict(verified, delivery=delivered, report_status='DELIVERY_VERIFIED', rebuild=False)
+    finally:
+        os.close(marker_fd); os.close(directory_fd)
+
 
 
 def publish_source():

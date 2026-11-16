@@ -72,7 +72,7 @@ def child_main(*, folder, read_fd, write_fd, event_sink=None):
     bootstrap = json.loads(raw)
     c.shape(bootstrap, ('session', 'contexts', 'own_policy', 'requester_policy', 'peer_keys'))
     expected = peer.policies(public, issuance_profile=peer.pure.STAGE08_ISSUANCE)
-    c.require(bootstrap['session'] == 1 and bootstrap['contexts'] == peer.contexts()
+    c.require(bootstrap['session'] == 1 and bootstrap['contexts'] == peer.contexts(issuance_profile=peer.pure.STAGE08_ISSUANCE)
         and bootstrap['own_policy'] == expected['producer']
         and bootstrap['requester_policy'] == expected['recipient']
         and c.keyset(bootstrap['peer_keys']).root_ids == (peer.ROOT_B,), 'stage08_peer_bootstrap_binding')
@@ -182,6 +182,8 @@ class Stage08PeerSession:
         self.operation, self.task, self.input_binding = owner_operation_id, owner_task_id, owner_input_binding
         self.deadline_ns, self.spawn, self.sink = deadline_ns, spawn_producer, evidence_sink
         self.child = self.recipient = self.material = self.terminal = None
+        self.current_record = self.current_review = None
+        self.refresh_attempted = False
         self.messages, self.streams, self.buffers = [], {}, {}
         self.fds, self.signals, self.closed = [], [], False
         self.cleanup_deadline_ns = None
@@ -270,7 +272,7 @@ class Stage08PeerSession:
         public_b = c.crypto.trusted_root_key_set_to_plain_dict_v01(keys_b)
         c.require(public_a != public_b, 'stage08_peer_distinct_keys')
         policies = peer.policies(public_a, issuance_profile=peer.pure.STAGE08_ISSUANCE)
-        bootstrap = dict(session=1, contexts=peer.contexts(), own_policy=policies['producer'],
+        bootstrap = dict(session=1, contexts=peer.contexts(issuance_profile=peer.pure.STAGE08_ISSUANCE), own_policy=policies['producer'],
             requester_policy=policies['recipient'], peer_keys=public_b)
         self.child.stdin.write(c.canonical(bootstrap) + b'\n'); self.child.stdin.flush()
         self.child.stdin.close()
@@ -314,11 +316,146 @@ class Stage08PeerSession:
             invocation['invocation_id'], accepted['work']['artifact']['artifact_id'], accepted_ref,
             record, accepted, self.input_binding)
         self.material_sha256 = c.sha(accepted)
+        self.material_policy_sha256 = c.sha(recipient.policy)
         self._event('owner_consumption_ready', dict(owner_input_binding=self.input_binding,
             peer_result_id=result['result_id'], peer_result_sha256=c.sha(result),
             peer_invocation_id=invocation['invocation_id'], work_artifact_id=self.material.work_artifact_id,
             output_text=text, accepted_ref=accepted_ref, source_revision=2, current_check=self.current()))
         return self.material
+
+    def informational_current(self):
+        """Validate retained computation as history, not an expired live lease.
+
+        The original request is checked at its recorded genuine consumption;
+        current body, pointer, monotone revision/highwater, policy, local input
+        and Work issuer horizon are checked now. No signed timestamp changes.
+        Only consume() enrolls the exact live-produced Work bytes in this owner.
+        """
+        c.require(self.material is not None and not self.closed, 'stage08_peer_no_live_result')
+        self._pump()
+        if self.terminal is not None:
+            self.current()
+        material, recipient = self.material, self.recipient
+        record, accepted = material.import_record, material.accepted
+        path = recipient.folder / 'revision_2' / 'accepted.json'
+        c.require(Path(material.accepted_ref['path']) == path and path.resolve(strict=True) == path,
+            'stage08_peer_retained_path_changed')
+        named_before = path.lstat()
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, 'rb') as stream:
+            before = os.fstat(stream.fileno())
+            c.require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
+                and before.st_size == material.accepted_ref['size_bytes'] and before.st_size <= 64 * 1024 * 1024,
+                'stage08_peer_retained_file_bound')
+            raw = stream.read(before.st_size + 1)
+            after = os.fstat(stream.fileno())
+        named_after = path.lstat()
+        identity = lambda row: (row.st_dev, row.st_ino, row.st_mode, row.st_nlink, row.st_size, row.st_mtime_ns, row.st_ctime_ns)
+        c.require(c.sha(accepted) == self.material_sha256
+            and material.accepted_ref['sha256'] == self.material_sha256
+            and material.accepted_ref['size_bytes'] == len(c.canonical(accepted))
+            and identity(named_before) == identity(before) == identity(after) == identity(named_after)
+            and raw == c.canonical(accepted)
+            and c.sha(recipient.policy) == self.material_policy_sha256
+            and accepted['import_record'] == record
+            and material.owner_operation_id == self.operation and material.owner_task_id == self.task
+            and material.owner_input_binding == self.input_binding
+            and material.result_id == accepted['work']['native_evidence']['result']['result_id']
+            and material.result_sha256 == c.sha(accepted['work']['native_evidence']['result'])
+            and material.invocation_id == accepted['work']['native_evidence']['invocation']['invocation_id']
+            and material.work_artifact_id == accepted['work']['artifact']['artifact_id']
+            and material.output_text == accepted['work']['native_evidence']['result']['output'][0]['value']
+            and c.sha(peer._read(recipient.folder / 'scenario.json')) == c.sha(recipient.scenario),
+            'stage08_peer_retained_material_changed')
+        pointer = recipient.current_pointer(record['descriptor'])
+        state = peer._read(recipient.store.path)
+        historical = c.check_bundle(record['bundle'], record['descriptor'], record['request'], record['status'],
+            recipient.policy, accepted['use_time'], state['highwater'], recipient.store.conflicts(), profile=peer.profile())
+        now = int(time.time())
+        body_end = c.temporal(historical['body']['time_envelope'], now, recipient.policy)
+        pointer_end = c.temporal(pointer['time_envelope'], now, recipient.policy)
+        work = accepted['work']
+        work_end = int(datetime.fromisoformat(work['proposal']['time_envelope']['valid_to']).timestamp())
+        c.require(work.get('issuance_profile') == peer.pure.STAGE08_ISSUANCE
+            and work.get('validity_utc') == work_end and now < work_end,
+            'stage08_peer_work_issuance_binding')
+        return dict(body_sha256=c.sha(historical['body']), source_revision=pointer['source_revision'],
+            status_entry_hash=historical['status_entry']['entry_hash'], local_input_sha256=c.sha(recipient.scenario),
+            policy_sha256=c.sha(recipient.policy), informational_valid_to=min(body_end, pointer_end, work_end))
+
+    def refresh_for_save(self):
+        """One second genuine disclosure, no Work replay and no budget reset.
+
+        A distinct local Root binds the old exact computation to the new
+        request/status/release. It grants no transitive effect permission.
+        """
+        c.require(not self.refresh_attempted and self.current_record is None, 'stage08_peer_refresh_already_attempted')
+        historical = self.informational_current()
+        material, recipient = self.material, self.recipient
+        original = material.import_record
+        self.refresh_attempted = True
+        peer._save(recipient.folder / 'save_refresh_attempted.json', dict(owner_operation_id=self.operation,
+            historical_accepted_ref=material.accepted_ref, automatic_retry=False))
+        started = time.monotonic_ns()
+        request, status = recipient.status(original['descriptor'], peer.TASKS['revision2'])
+        response = recipient.io(request)
+        c.require(response['kind'] == 'BUNDLE', 'stage06_expected_bundle')
+        bundle = response['value']
+        checked = c.check_bundle(bundle, original['descriptor'], request, status, recipient.policy,
+            int(time.time()), peer._read(recipient.store.path)['highwater'], recipient.store.conflicts(), profile=peer.profile())
+        peer.exchange.Budget(recipient.folder / 'budgets' / (peer.TASKS['revision2'] + '.json'),
+            peer.TASKS['revision2']).received_body(len(c.canonical(bundle['body'])))
+        c.require(bundle['body'] == original['bundle']['body'] and bundle['manifest'] == original['bundle']['manifest']
+            and recipient.store.import_body(checked, original['descriptor']['value']) == 'DUPLICATE',
+            'stage08_peer_refresh_exact_duplicate_required')
+        candidate = c.with_id('import', dict(version='g51.import.v01', local_request_ref=request['request_id'],
+            pointer_ref=original['descriptor']['value']['pointer_id'], foreign_publisher=peer.ROOT_A,
+            foreign_source_ref=peer.SOURCE_REF, foreign_revision=2, received_manifest_hash=c.sha(bundle['manifest']),
+            body_hash=c.sha(bundle['body']), receive_event_ref='receive:' + c.sha(bundle),
+            validation_results={k: True for k in ('shape', 'signature', 'integrity', 'arithmetic', 'provenance',
+                'temporal', 'scope', 'status', 'conflict', 'local_policy')},
+            status_entry_hash=checked['status_entry']['entry_hash'], dependency_fingerprint=c.sha(recipient.scenario),
+            policy_hash=c.sha(recipient.policy), creates_permission=False))
+        c.validate('import', candidate)
+        record = dict(descriptor=original['descriptor'], request=request, status=status, bundle=bundle, candidate=candidate)
+        current = recipient.check(record)
+        expected = {k: v for k, v in historical.items() if k != 'informational_valid_to'}
+        review = peer._review(peer.ROOT_B, 'stage08_same_material_current_use',
+            dict(import_candidate=candidate, historical_material_sha256=self.material_sha256, retained_work_result_id=material.result_id,
+                retained_work_result_sha256=material.result_sha256, current_binding=current),
+            dict(exact_same_material=current == expected,
+                historical_work_unchanged=self.informational_current() == historical,
+                verified_current_disclosure=True, no_effect_permission=True),
+            window=(int(time.time()), min(request['deadline'], status['value']['valid_until'],
+                bundle['release']['value']['deadline'], historical['informational_valid_to'])))
+        c.require(review[2].decision == 'ACCEPT', 'stage08_peer_current_use_root_refused')
+        record['review'] = peer.native.root_plain(review)
+        reference = peer._save(recipient.folder / 'save_current_import.json', record)
+        self.current_record, self.current_review = record, review
+        self.current_record_sha256, self.current_review_sha256 = c.sha(record), c.sha(peer.native.root_plain(review))
+        self.current()
+        proof = dict(schema='radik.stage08.peer_current_use.v01', import_sha256=reference['sha256'],
+            historical_accepted_sha256=self.material_sha256,
+            work_result_id=material.result_id, work_result_sha256=material.result_sha256,
+            current_root_sha256=self.current_review_sha256, current_root_decision_id=review[2].decision_id,
+            current_valid_to=self.current_valid_until())
+        self._current_proof_bytes = c.canonical(proof)
+        self._event('save_current_use', c.decode(c.canonical(dict(proof=proof, import_ref=reference,
+            historical_accepted_ref=material.accepted_ref, refresh_wall_ns=time.monotonic_ns() - started,
+            duplicate_import=True, new_work_attempts=0))))
+        return self.current_use()
+
+    def current_use(self):
+        """Fresh checks plus regenerated exact joins, never an aliased PASS."""
+        c.require(self.current_record is not None and hasattr(self, '_current_proof_bytes'),
+            'stage08_peer_current_use_required')
+        end = self.current_valid_until()
+        proof = dict(schema='radik.stage08.peer_current_use.v01', import_sha256=c.sha(self.current_record),
+            historical_accepted_sha256=self.material_sha256, work_result_id=self.material.result_id,
+            work_result_sha256=self.material.result_sha256, current_root_sha256=c.sha(peer.native.root_plain(self.current_review)),
+            current_root_decision_id=self.current_review[2].decision_id, current_valid_to=end)
+        c.require(c.canonical(proof) == self._current_proof_bytes, 'stage08_peer_current_use_binding_changed')
+        return proof
 
     def current(self):
         c.require(self.material is not None and not self.closed, 'stage08_peer_no_live_result')
@@ -329,7 +466,11 @@ class Stage08PeerSession:
             c.check_status(terminal, self.material.import_record['descriptor']['value'], request,
                 self.recipient.policy, int(time.time()), peer._read(self.recipient.store.path)['highwater'])
             raise ValueError('stage08_peer_terminal_status_not_refused')
-        current = self.recipient.check(self.material.import_record)
+        current = self.recipient.check(self.current_record or self.material.import_record)
+        if self.current_record is not None:
+            c.require(c.sha(self.current_record) == self.current_record_sha256
+                and c.sha(peer.native.root_plain(self.current_review)) == self.current_review_sha256,
+                'stage08_peer_current_proof_changed')
         c.require(c.sha(self.material.accepted) == self.material_sha256
             and self.material.owner_operation_id == self.operation and self.material.owner_task_id == self.task
             and self.material.output_text == self.material.accepted['work']['native_evidence']['result']['output'][0]['value'],
@@ -339,7 +480,7 @@ class Stage08PeerSession:
     def current_valid_until(self):
         """Earliest verified issuer boundary; no fresh request or status is sent."""
         self.current()
-        record, accepted = self.material.import_record, self.material.accepted
+        record, accepted = self.current_record or self.material.import_record, self.material.accepted
         now = int(time.time())
         policy = self.recipient.policy
         body_end = c.temporal(record['bundle']['body']['time_envelope'], now, policy)
@@ -360,8 +501,8 @@ class Stage08PeerSession:
         c.require(self.material is not None and not self.closed, 'stage08_peer_revoke_order')
         historical_sha256 = c.sha(self.material.accepted)
         before = len(list(self.recipient.folder.glob('revision_*/native_work.json')))
-        # The accepted producer declares this exact revocation on the next STATUS.
-        self.terminal = self.recipient.status(self.material.import_record['descriptor'], peer.TASKS['revision2'])
+        # Only this predeclared, signed metadata context requests revocation.
+        self.terminal = self.recipient.status(self.material.import_record['descriptor'], peer.TASKS['restart'])
         c.require(self.terminal[1]['value']['entry']['state'] == 'REVOKED', 'stage08_peer_revocation_expected')
         peer._save(self.recipient.folder / 'terminal_observation.json',
             dict(request=self.terminal[0], status=self.terminal[1], retained_state=peer._read(self.recipient.store.path)))

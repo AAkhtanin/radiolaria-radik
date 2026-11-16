@@ -20,13 +20,14 @@ from .native_document import CurrentDocumentSource, descriptors, normalize_sourc
 from .save_quota import CONTEXT_KEYS, VERSION, SingleSaveQuota
 
 require, canonical, digest = authority.require, authority.canonical, authority.digest
-OPERATION_ID = 'ca402276577f4ec9abff7ebe0af3f4ca'
+OPERATION_ID = 'e6eb5722d4734cbebac45e068fc67273'
 WORKSPACE = 'workspace/stage08_' + OPERATION_ID
-TARGET = 'accepted_live_ca402276577f.txt'
-SCOPE_PATH = 'review/stage08_full_minimal_stand_passage/v01/save_scope_successor_21.json'
+TARGET = 'accepted_live_e6eb5722d473.txt'
+SCOPE_PATH = 'review/stage08_full_minimal_stand_passage/v01/save_scope_successor_25.json'
 SCOPE_SCHEMA = 'radik.stage08.single_save_scope.v02'
 LEGACY_SCOPE_SCHEMA = 'radik.stage08.single_save_scope.v01'
 MATERIAL_SCHEMA = 'radik.stage08.final_material.v01'
+CURRENT_MATERIAL_SCHEMA = 'radik.stage08.final_material.v02'
 HASH = re.compile('[0-9a-f]{64}')
 SCOPE_KEYS = {'schema', 'mode', 'operation_id', 'root_id', 'output_directory',
     'target', 'quota_directory', 'material_type', 'max_bytes', 'adapter_id',
@@ -82,7 +83,7 @@ def _read(project, relative, cap=65536):
     return raw
 
 
-def validate_final(value, *, operation_id, root_id, now, max_bytes):
+def validate_final(value, *, operation_id, root_id, now, max_bytes, informational=False):
     """Validate the current native Root/material binding, never restore it."""
     require(type(value) is AcceptedFinal and value.operation_id == operation_id and value.root_id == root_id,
         'stage08_save_live_result_required')
@@ -92,10 +93,20 @@ def validate_final(value, *, operation_id, root_id, now, max_bytes):
     require(type(value.accepted_at) is int and type(value.valid_to) is int
         and value.accepted_at <= now < value.valid_to, 'stage08_save_result_expired')
     material = value.material
-    require(type(material) is dict and material.get('schema') == MATERIAL_SCHEMA
+    require(type(material) is dict and material.get('schema') in (MATERIAL_SCHEMA, CURRENT_MATERIAL_SCHEMA)
         and material.get('operation_id') == operation_id
         and material.get('content') == value.content and material.get('task_id') == value.task_id
         and material.get('revision') == value.revision, 'stage08_save_material_binding')
+    if material['schema'] == CURRENT_MATERIAL_SCHEMA:
+        require(material.get('purpose') == ('INFORMATIONAL_COMPOSITION' if informational else 'SAVE_AUTHORIZED'),
+            'stage08_save_material_purpose')
+        if not informational:
+            require(type(material.get('predecessor_result_id')) is str and material['predecessor_result_id']
+                and type(material.get('predecessor_material_sha256')) is str
+                and HASH.fullmatch(material['predecessor_material_sha256'])
+                and type(material.get('peer_current_use')) is dict
+                and material['peer_current_use'].get('schema') == 'radik.stage08.peer_current_use.v01',
+                'stage08_save_fresh_peer_binding')
     bindings = material.get('input_bindings')
     require(type(bindings) is dict and set(bindings) == {'document', 'peer', 'pure', 'retained_child'}
         and all(type(v) is dict and type(v.get('result_id')) is str and v['result_id']
@@ -117,6 +128,51 @@ def validate_final(value, *, operation_id, root_id, now, max_bytes):
         root_decision_id=root['result']['decision_id']))
     require(value.result_id == result_id, 'stage08_save_result_identity')
     return root
+
+
+@dataclass(frozen=True)
+class _OwnerSaveConsent:
+    """Exact session binding, never a retained eligibility decision.
+
+    The private SAVE prefix can use one freshly returned owner admission for
+    its owner and consent predicates. Independent calls perform the complete
+    current check. Only immutable expected bytes survive between calls.
+    """
+    project: Path
+    expected_scope: bytes
+
+    def _checked(self, current):
+        require(canonical(current) == self.expected_scope,
+            'stage08_save_current_session_admission')
+        return current['save_consent']
+
+    def __call__(self):
+        from config import stage08_profile
+        return self._checked(stage08_profile.require_eligible(self.project))
+
+
+_OWNER_CONSENT_SLOTS = tuple((name, method, method.__code__, method.__defaults__, method.__kwdefaults__)
+    for name, method in (('__call__', _OwnerSaveConsent.__call__), ('_checked', _OwnerSaveConsent._checked)))
+_OWNER_CONSENT_DICT = vars(_OwnerSaveConsent)['__dict__']
+
+
+def _owned_consent_shape(consent, project):
+    """Qualify only the exact private callback skipped by the fused prefix."""
+    if type(consent) is not _OwnerSaveConsent or _OwnerSaveConsent.__getattribute__ is not object.__getattribute__:
+        return False
+    layout = vars(_OwnerSaveConsent)
+    if (_OwnerSaveConsent.__mro__ != (_OwnerSaveConsent, object)
+            or layout.get('__dict__') is not _OWNER_CONSENT_DICT
+            or 'project' in layout or 'expected_scope' in layout):
+        return False
+    fields = _OWNER_CONSENT_DICT.__get__(consent, _OwnerSaveConsent)
+    if (type(fields) is not dict or len(fields) != 2 or any(type(key) is not str for key in fields)
+            or set(fields) != {'project', 'expected_scope'}
+            or type(fields['project']) is not type(project) or type(fields['expected_scope']) is not bytes):
+        return False
+    return fields['project'] == project and all(layout.get(name) is method
+        and method.__code__ is code and method.__defaults__ is defaults and method.__kwdefaults__ is kwdefaults
+        for name, method, code, defaults, kwdefaults in _OWNER_CONSENT_SLOTS)
 
 
 class Stage08Effect:
@@ -197,26 +253,59 @@ class Stage08Effect:
         require(self.output.is_dir() and self.output.resolve(strict=True) == self.output,
             'stage08_save_output_directory')
         self.isolated, self.pending, self.quota = isolated, None, None
-        self._result = self._current_result()
-        self._material_sha256 = digest(self._result.material)
-        self._content_sha256 = digest(self._result.content.encode('utf-8'))
-        self.source = CurrentDocumentSource(self._result.task_id, source_reader, self._policy, lambda: int(time.time()))
+        prepared = self.reader()
+        self._prepared_informational = (type(prepared) is AcceptedFinal
+            and prepared.material.get('schema') == CURRENT_MATERIAL_SCHEMA
+            and prepared.material.get('purpose') == 'INFORMATIONAL_COMPOSITION')
+        if self._prepared_informational:
+            require(self.validator(prepared) is prepared, 'stage08_save_prepared_consumer_validation')
+            validate_final(prepared, operation_id=scope['operation_id'], root_id=scope['root_id'],
+                now=int(time.time()), max_bytes=scope['max_bytes'], informational=True)
+            self._prepared_result_id = prepared.result_id
+            self._prepared_material_sha256 = digest(prepared.material)
+            self._prepared_inputs = canonical({k: prepared.material[k]
+                for k in ('task_id', 'revision', 'sources', 'content', 'input_bindings', 'work_result_id')})
+        else:
+            self._result = self._current_result()
+            self._material_sha256 = digest(self._result.material)
+        self._content_sha256 = digest(prepared.content.encode('utf-8'))
+        self.source = CurrentDocumentSource(prepared.task_id, source_reader, self._policy, lambda: int(time.time()))
+        self._admitted_save = authority.admit_save('host:stage08:effect:' + scope['operation_id'])
 
     def _current_result(self):
         now = int(time.time())
+        current_scope = None
+        consent = self.consent_reader
+        qualified_consent = (self.elapsed_authorization and self.scope['mode'] == 'OWNER_STAGE08'
+            and _owned_consent_shape(consent, self.project))
         if not self.elapsed_authorization:
             require(self.started <= now < self.deadline, 'stage08_save_operation_expired')
         if not self.isolated and (self.elapsed_authorization or self.scope['mode'] == 'OWNER_STAGE08_REGULAR'):
             from config import stage08_profile
-            if self.elapsed_authorization:
-                require(stage08_profile.elapsed_only(self.project), 'stage08_save_current_elapsed_owner_required')
-            current_scope = stage08_profile.require_eligible(self.project)
+            # A prepared-read observer is a separate callback boundary. Retain
+            # the original independent checks for that path and custom readers.
+            context = stage08_profile.current(self.project)
+            qualified_consent = (qualified_consent and stage08_profile._PREPARED_READ_OBSERVER.get() is None
+                and context is not None and context.owner_admission.get('ack_mode') == stage08_profile.ACKNOWLEDGED_BASELINE_MODE
+                and context.owner_admission.get('session_mode') != 'INTERACTIVE')
+            if self.elapsed_authorization and qualified_consent:
+                current_scope = stage08_profile._require_elapsed_eligible(self.project)
+            else:
+                if self.elapsed_authorization:
+                    require(stage08_profile.elapsed_only(self.project), 'stage08_save_current_elapsed_owner_required')
+                current_scope = stage08_profile.require_eligible(self.project)
             require(current_scope.get('save_scope_ref') == self.scope_ref
                 and current_scope.get('save_consent') == self.scope_ref['sha256']
                 and current_scope['owner_operation_id'].replace('-', '') == self.scope['operation_id'],
                 'stage08_save_current_owner_authority')
         require(_read(self.project, self.scope_ref['path']) == self.scope_raw, 'stage08_save_scope_changed')
-        require(self.consent_reader() == self.scope_ref['sha256'], 'stage08_save_consent_withdrawn')
+        if qualified_consent and current_scope is not None:
+            require(stage08_profile._PREPARED_READ_OBSERVER.get() is None
+                and self.consent_reader is consent and _owned_consent_shape(consent, self.project),
+                'stage08_save_current_observer_changed')
+        current_consent = (consent._checked(current_scope)
+            if qualified_consent and current_scope is not None else self.consent_reader())
+        require(current_consent == self.scope_ref['sha256'], 'stage08_save_consent_withdrawn')
         result = self.reader()
         require(self.validator(result) is result, 'stage08_save_current_consumer_validation')
         now = int(time.time())
@@ -224,24 +313,65 @@ class Stage08Effect:
             require(self.started <= now < self.deadline, 'stage08_save_operation_expired')
         validate_final(result, operation_id=self.scope['operation_id'], root_id=self.scope['root_id'],
             now=now, max_bytes=self.scope['max_bytes'])
+        if self._prepared_informational:
+            require(result.material.get('schema') == CURRENT_MATERIAL_SCHEMA
+                and result.material.get('purpose') == 'SAVE_AUTHORIZED'
+                and result.material['predecessor_result_id'] == self._prepared_result_id
+                and result.material['predecessor_material_sha256'] == self._prepared_material_sha256
+                and canonical({k: result.material[k] for k in
+                    ('task_id', 'revision', 'sources', 'content', 'input_bindings', 'work_result_id')}) == self._prepared_inputs,
+                'stage08_save_prepared_material_changed')
+        elif self.elapsed_authorization and self.scope['mode'] == 'OWNER_STAGE08':
+            require(result.material.get('schema') == CURRENT_MATERIAL_SCHEMA
+                and result.material.get('purpose') == 'SAVE_AUTHORIZED', 'stage08_save_owner_current_material_required')
         current_sources = descriptors(normalize_sources(self.source_reader()))
         require(result.material['sources'] == current_sources, 'stage08_save_current_sources')
         if hasattr(self, '_result'):
             require(result is self._result and digest(result.material) == self._material_sha256
                 and digest(result.content.encode('utf-8')) == self._content_sha256,
                 'stage08_save_result_changed')
+        if not self.isolated and (self.elapsed_authorization or self.scope['mode'] == 'OWNER_STAGE08_REGULAR'):
+            # Result/source validation may pump the peer and invoke evidence
+            # callbacks. Re-observe owner authority after those callbacks;
+            # no result/peer callback runs after this final owner decision.
+            owned_consent = (self.consent_reader is consent and _owned_consent_shape(consent, self.project)
+                and stage08_profile._PREPARED_READ_OBSERVER.get() is None)
+            if owned_consent:
+                fresh_scope = (stage08_profile._require_elapsed_eligible(self.project)
+                    if self.elapsed_authorization else stage08_profile.require_eligible(self.project))
+                fresh_consent = consent._checked(fresh_scope)
+            else:
+                fresh_consent = self.consent_reader()
+                # A custom reader is another callback, so the full current
+                # owner decision follows it rather than preceding it.
+                fresh_scope = (stage08_profile._require_elapsed_eligible(self.project)
+                    if self.elapsed_authorization else stage08_profile.require_eligible(self.project))
+            require(fresh_scope.get('save_scope_ref') == self.scope_ref
+                and fresh_scope.get('save_consent') == self.scope_ref['sha256']
+                and fresh_scope['owner_operation_id'].replace('-', '') == self.scope['operation_id']
+                and fresh_consent == self.scope_ref['sha256']
+                and _read(self.project, self.scope_ref['path']) == self.scope_raw,
+                'stage08_save_current_owner_authority')
         return result
 
     def _policy(self):
-        current = self._current_result()
+        return self._policy_for(self._current_result())
+
+    def _policy_for(self, current):
+        """Formatting only, within its caller's callback-free checked frame."""
         return dict(save_allowed=True, consent_ref='permission:stage08:' + self.scope_ref['sha256'],
             valid_to=current.valid_to if self.elapsed_authorization else min(self.deadline, current.valid_to),
             revision=current.revision, workspace_ref='radik:owned:output')
 
     def _grant(self):
+        from .stage08_save_preparation import effect_boundary
+        effect_boundary(self)
         result = self._current_result()
+        if self._prepared_informational and not hasattr(self, '_result'):
+            self._result = result
+            self._material_sha256 = digest(result.material)
         root = authority.root_plain(result.root_review)
-        policy = self._policy()
+        policy = self._policy_for(result)
         sources = result.material['sources']
         return dict(version=VERSION, kind='STAGE08_CURRENT_COMPOSITE',
             handoff_path=str(_owned(self.project, self.scope_ref['path'])), handoff_sha256=self.scope_ref['sha256'],
@@ -252,9 +382,11 @@ class Stage08Effect:
             valid_to=policy['valid_to'], target=self.scope['target'], output_directory=str(self.output))
 
     def _dispatch(self):
+        from .stage08_save_preparation import effect_boundary
+        effect_boundary(self)
         result = self._current_result()
-        policy = self._policy()
-        admitted = authority.admit_save('host:stage08:effect:' + self.scope['operation_id'])
+        policy = self._policy_for(result)
+        admitted = self._admitted_save
         clock = self.source.sample()
         host = hosts.build_root_work_execution_host_v01(owning_root_id=result.root_id,
             registry=action.build_empty_action_commit_packet_registry_v02(), catalogue=(admitted,), packet_bindings=(),
@@ -280,6 +412,8 @@ class Stage08Effect:
                 evaluation_context_id=clock.evaluation_context_id)
             job.update(packet_id=packet_id, expires=expires)
             self.pending = dict(effect_host=host, job=job, prepared=prepared, review=review, dependency=dependency)
+            from .stage08_save_preparation import pending_boundary
+            pending_boundary(self)
             self.sink('stage08_save_pending', dict(prepared=authority.plain(prepared), root=authority.root_plain(review),
                 final_result_id=result.result_id, final_material_sha256=self._material_sha256,
                 scope_ref=self.scope_ref, quota_state='RESERVED'))
@@ -320,12 +454,16 @@ class Stage08Effect:
 
     def save(self):
         """Reserve durably, execute once, retain CLOSED or UNKNOWN forever."""
+        if self.quota is not None:
+            require(self.quota.state() == 'GRANTED', 'quota_consumed_or_unknown')
         grant = self._grant()
         directory = _owned(self.project, self.scope['quota_directory'])
         # The supervisor prepares the fixed parent before the operation starts.
         require(directory.parent.is_dir() and not directory.parent.is_symlink(), 'stage08_save_quota_parent')
         directory.mkdir(mode=0o700, exist_ok=True)
         self.quota = SingleSaveQuota(directory, grant)
+        from .stage08_save_preparation import quota_boundary
+        quota_boundary(self)
         context = {k: grant[k] for k in CONTEXT_KEYS}
         receipt = self.quota._run(context, self.scope['target'], self._dispatch, self._verify_receipt)
         require(self.quota.state() == 'CLOSED', 'stage08_save_quota_not_closed')

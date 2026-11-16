@@ -10,6 +10,8 @@ import sys
 PROJECT = Path(__file__).resolve().parents[1]
 REAL_PROJECT = Path('/Users/admin/Projects/RadiolariaRadik')
 INTERPRETER_PREFIX = REAL_PROJECT / '.venv-plan'
+# Trusted current-reviewer code binding; historical reviewers remain separate.
+STAGE08_INDEPENDENT_REVIEWER = '/root/source52_contract_reviewer'
 APP_FILES = ('app/__init__.py', 'app/contracts.py', 'app/intake.py', 'app/budget.py',
              'app/memory.py', 'app/native_authority.py', 'app/native_document.py',
              'app/evidence.py', 'app/codex_transport.py', 'app/controller.py', 'app/runtime.py',
@@ -229,7 +231,7 @@ def stage08_main(args, *, stop_after_owner_prepare=False):
     regular_path = type(args.stage08_admission) is str and re.fullmatch(
         r'state/stage08_regular_admissions/[0-9a-f]{32}\.json', args.stage08_admission)
     if PROJECT != candidate or (not regular_path if args.stage08_regular
-            else args.stage08_admission != passage + '/owner_admission_successor_21.json'):
+            else args.stage08_admission != passage + '/owner_admission_successor_25.json'):
         raise ValueError('stage08_bootstrap_candidate_identity')
     raw = read(args.stage08_admission)
     if hashlib.sha256(raw).hexdigest() != args.stage08_admission_sha256:
@@ -238,7 +240,7 @@ def stage08_main(args, *, stop_after_owner_prepare=False):
     admission = json.loads(raw)
     manifest = ref(admission['profile_ref'])
     review = ref(manifest['source_review_ref'])
-    if review.get('reviewer') != '/root/step2a_recovery_reviewer' or review.get('author') == review.get('reviewer') \
+    if review.get('reviewer') != STAGE08_INDEPENDENT_REVIEWER or review.get('author') == review.get('reviewer') \
             or review.get('status') != 'STAGE08_SOURCE_READY_FOR_BOUNDED_OWNER_OPERATION' \
             or review.get('pins') != manifest.get('pins'):
         raise ValueError('stage08_bootstrap_independent_source_required')
