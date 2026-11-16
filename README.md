@@ -4,12 +4,12 @@ Stage08 is accepted in the finite FULL_MINIMAL_STAND profile on explicitly
 ratified composite evidence. The original Actual25 failed dispositions remain
 unchanged; no production examination was repeated for closure or publication.
 
-- [Accepted source at commit `93d402bf6949d892fcc5d125c13f512db940a021`](https://gitlab.com/radiolaria/radik/-/tree/93d402bf6949d892fcc5d125c13f512db940a021)
-- [Acceptance dossier](https://gitlab.com/radiolaria/radik/-/blob/93d402bf6949d892fcc5d125c13f512db940a021/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/README.md)
-- [Machine acceptance](https://gitlab.com/radiolaria/radik/-/blob/93d402bf6949d892fcc5d125c13f512db940a021/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/stage08_acceptance.json)
-- [Current closure disposition](https://gitlab.com/radiolaria/radik/-/blob/93d402bf6949d892fcc5d125c13f512db940a021/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/current_closure_disposition_02.json)
-- [Exact accepted source export](https://gitlab.com/radiolaria/radik/-/blob/93d402bf6949d892fcc5d125c13f512db940a021/PUBLICATION_ACCEPTED_STAGE08.json)
-- [Source-only scope and limits](https://gitlab.com/radiolaria/radik/-/blob/93d402bf6949d892fcc5d125c13f512db940a021/PUBLICATION_STATUS_STAGE08.md)
+- [Accepted source at commit `5ab152aff5417f159b93a2bd6edb70b63fc072d9`](https://gitlab.com/radiolaria/radik/-/tree/5ab152aff5417f159b93a2bd6edb70b63fc072d9)
+- [Acceptance dossier](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/README.md)
+- [Machine acceptance](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/stage08_acceptance.json)
+- [Current closure disposition](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/current_closure_disposition_02.json)
+- [Exact accepted source export](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/PUBLICATION_ACCEPTED_STAGE08.json)
+- [Source-only scope and limits](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/PUBLICATION_STATUS_STAGE08.md)
 
 The descendant completion branch is `stage08/accepted-actual25-20261116`.
 Its nine accepted criteria include the achieved nine role calls, selective E,
