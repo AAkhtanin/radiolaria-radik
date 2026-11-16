@@ -22,7 +22,11 @@ the private runtime archive is not published here.
 candidate modules live at the public root. Different admitted predecessor-root
 bodies use a separate `publication_sources/predecessor_root` namespace. Identical
 bodies may share a public destination; no conflicting body silently replaces
-another realm. Four pinned preserved-runtime-state bodies remain withheld.
+another realm. Four pinned non-executable origins are omitted from the current executable
+export. Three preserved runtime-state bodies are absent. The fourth is an
+already-public Stage05 typed reference descriptor, preserved byte-for-byte as
+historical metadata; it contains references and source pins, not the referenced
+runtime stores or live authority.
 
 The original private engineering checkout and its index/history remain local.
 The known unavailable original Git objects and uncreated historical tag remain

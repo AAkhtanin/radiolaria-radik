@@ -3253,9 +3253,11 @@
     "sha256": "6ea7b52050e532ef1ec90beb6f6feada63047274087a3b486929d6952987d321",
     "size_bytes": 31870438
   },
+  "inherited_public_typed_reference_descriptors": 1,
   "main_parent": "235d0c24e49bbef43a992b8eb9460900d82a95f5",
   "no_live_authority": true,
   "no_local_runtime_recreation_claim": true,
+  "omitted_current_executable_origins": 4,
   "ordinary_application_actual_review_sha256": "37b2ac10d21793ddce2356f2b84a75122192fdb5f0964683180b29cab47068d0",
   "original_actual_source_identity_sha256": "9da3782dcf75ded74168477a01b86ebce63b9feb4902fa01b28e42139ad7a440",
   "original_engineering_head": "84a58338b588aee7e3286a2539f8c71b436ee204",
@@ -3279,9 +3281,18 @@
       }
     }
   ],
+  "unpublished_preserved_runtime_state_bodies": 3,
   "withheld": [
     {
-      "reason": "PRESERVED_RUNTIME_STATE_NOT_PUBLIC_SOURCE",
+      "existing_public_custody": {
+        "commit": "7e24c197cc48901ae95e981eecd35a4df4c7f1a1",
+        "path": "review/stage05_qualified_experience_passage/v09/integration/predecessor_install_state.json",
+        "sha256": "ed94e5afd3632382b99a61e212005170cfc60a496d920577fa3ed199966871d3",
+        "size_bytes": 43142
+      },
+      "publication_treatment": "PRESERVE_EXISTING_PUBLIC_METADATA_BYTES",
+      "reason": "OMITTED_FROM_NEW_EXECUTABLE_EXPORT_ALREADY_PUBLIC_TYPED_REFERENCE_METADATA",
+      "runtime_ledger_task_or_AUTH_bodies_contained": false,
       "sha256": "ed94e5afd3632382b99a61e212005170cfc60a496d920577fa3ed199966871d3",
       "size_bytes": 43142,
       "source_path": "review/stage05_qualified_experience_passage/v09/integration/predecessor_install_state.json"
@@ -3304,5 +3315,6 @@
       "size_bytes": 34293,
       "source_path": "review/stage08_full_minimal_stand_passage/candidate_checkout/review/stage08_full_minimal_stand_passage/v01/preserved_state/model_turns.json"
     }
-  ]
+  ],
+  "withheld_list_interpretation": "Four omissions from the270 executable-origin export, not a claim that allfour paths are absent from inherited public history/tree."
 }
