@@ -4,6 +4,27 @@ Stage08's nine finite functional criteria are accepted on ratified composite
 evidence. Original Actual25 failed dispositions and historical UNKNOWN records
 remain unchanged. The finite FULL03 optimization is separately accepted.
 
+## Radik: an interactive application on Radiolaria
+
+Type a task, choose the source texts and follow the work behind the answer. Radik combines model-role proposals with native execution, local acceptance, source bindings and task memory. The current local terminal supports comparison, explanation and verification tasks, successive task entry within an admitted session, result inspection and normal exit.
+
+The subject of a task comes from the user. The current capabilities set the boundaries of what Radik can do with it. One recorded free-input run compares two museums; that is an example of the interactive path, not the application's domain.
+
+**Working local preview, 17 November 2026.** The published source supports inspection and developer preparation. A portable installer and a convenient launcher for fresh sessions are the next product steps.
+
+- [Wiki home](https://gitlab.com/radiolaria/radik/-/wikis/home)
+- [Use Radik](https://gitlab.com/radiolaria/radik/-/wikis/use-radik)
+- [How it works](https://gitlab.com/radiolaria/radik/-/wikis/how-it-works)
+- [Authority, data and permission](https://gitlab.com/radiolaria/radik/-/wikis/authority-and-data)
+- [Memory and time](https://gitlab.com/radiolaria/radik/-/wikis/memory-and-time)
+- [Roadmap](https://gitlab.com/radiolaria/radik/-/wikis/roadmap)
+- [Engineer and LLM reading map](https://gitlab.com/radiolaria/radik/-/wikis/engineer-start)
+- [Evidence and full application history](https://gitlab.com/radiolaria/radik/-/wikis/evidence-and-status)
+- [Current implementation](https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd)
+
+Radik is the application. [Radiolaria](https://radiolaria.dev/) supplies its reference kernel and runtime architecture.
+
+
 - [Accepted Stage08 source and dossier](https://gitlab.com/radiolaria/radik/-/tree/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01)
 - [FULL03 measurement and scope](https://gitlab.com/radiolaria/radik/-/blob/5acff8196504ed0b5a6aaa8f4692cd8779696456/review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md)
 - [Current local-preview source](https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd)
