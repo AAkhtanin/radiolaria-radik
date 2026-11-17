@@ -19,8 +19,10 @@ import types
 REAL_PROJECT = Path('/Users/admin/Projects/RadiolariaRadik')
 CANDIDATE = 'review/stage08_full_minimal_stand_passage/candidate_checkout'
 PASSAGE = CANDIDATE + '/review/stage08_full_minimal_stand_passage/v01'
-MANIFEST = PASSAGE + '/profile_manifest_regular_01.json'
+MANIFEST = PASSAGE + '/profile_manifest_regular_02.json'
 HISTORICAL_MANIFESTS = {
+    PASSAGE + '/profile_manifest_regular_01.json':
+        '6bbcfb34976bedc2de66adb79130c3bbf397fc9c75c184dc44827a12017e7e82',
     PASSAGE + '/profile_manifest_successor_25.json':
         '4a0e9d6ca781f834bc71a5ca9e15850cd1dbbedac9a257829aaeb81506d3d48b',
     PASSAGE + '/profile_manifest_successor_24.json':
@@ -52,6 +54,7 @@ ADMISSION = PASSAGE + '/owner_admission_successor_25.json'
 REVIEWER = '/root/source52_contract_reviewer'
 HISTORICAL_REVIEWER = '/root/stage07_recovery_reviewer'
 HISTORICAL_REVIEWERS = {
+    PASSAGE + '/profile_manifest_regular_01.json': '/root/source52_contract_reviewer',
     PASSAGE + '/profile_manifest_successor_25.json': '/root/source52_contract_reviewer',
     PASSAGE + '/profile_manifest_successor_24.json': '/root/source52_contract_reviewer',
     PASSAGE + '/profile_manifest_successor_23.json': '/root/source52_contract_reviewer',

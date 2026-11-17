@@ -1322,6 +1322,7 @@ def _make_historical_root_dispatch_v21():
     state = None
     expected_entry = None
     busy = False
+    carrier_digest_v23 = None
     owner_pid = _root_getpid_v21()
     # The Scope's material method remains outside the skipped pure predicate;
     # the accepted measurement delegate around it is therefore not whitelisted.
@@ -1375,10 +1376,11 @@ def _make_historical_root_dispatch_v21():
     basis_key = initial_basis
 
     def clear(scope):
-        nonlocal state, expected_entry
+        nonlocal state, expected_entry, carrier_digest_v23
         if state is None or type(state) is not tuple or len(state) != 4 or state[0] is scope:
             state = None
             expected_entry = None
+            carrier_digest_v23 = None
 
     def get(scope):
         # Only identity is returned to dispatch; no Scope field supplies proof.
@@ -1387,8 +1389,9 @@ def _make_historical_root_dispatch_v21():
             return None
         return expected_entry
 
-    def dispatch(scope, carrier, baseline, material, kwargs):
-        nonlocal state, expected_entry, busy
+    def dispatch(scope, carrier, baseline, material, kwargs, _checked_carrier_result_v23=None):
+        nonlocal state, expected_entry, busy, carrier_digest_v23
+        projection_v23 = _checked_carrier_result_v23 is not None
         def genuine():
             stats['root_genuine_reconstructions'] += 1
             return _root_review(material, **kwargs)
@@ -1396,16 +1399,18 @@ def _make_historical_root_dispatch_v21():
         # these fixed closure identities before any reusable row is consumed.
         if not own_ok():
             clear(scope)
-            return _root_review(material, **kwargs)
+            return None if projection_v23 else _root_review(material, **kwargs)
         data = _root_scope_data_v21(scope, scope_class, scope_class_slots)
         if data is None:
             clear(scope)
-            return _root_review(material, **kwargs)
+            return None if projection_v23 else _root_review(material, **kwargs)
         stats = data['stats']
         if not data['enabled'] or data['thread'] != _get_ident() \
                 or data['pid'] != _root_getpid_v21() or owner_pid != _root_getpid_v21() \
                 or scope_variable.get() is not scope or busy:
             clear(scope)
+            if projection_v23:
+                return None
             stats['root_fallbacks'] += 1
             return genuine()
         busy = True
@@ -1417,6 +1422,8 @@ def _make_historical_root_dispatch_v21():
                     {name: value for name, value in kwargs.items() if name != 'kernel'}))
             except (_RootReuseUnsupportedV21, RecursionError):
                 clear(scope)
+                if projection_v23:
+                    return None
                 stats['root_fallbacks'] += 1
                 return genuine()
             finally:
@@ -1436,10 +1443,46 @@ def _make_historical_root_dispatch_v21():
                 finally:
                     _root_charge_v21(stats, 'root_guard', started)
                 if reusable:
+                    if projection_v23:
+                        # V23 is an explicit private derived-material operation.
+                        # Its Root pair comes from the genuine preceding dispatch;
+                        # it never receives a digest or permission from a caller.
+                        if type(_checked_carrier_result_v23) is not tuple \
+                                or len(_checked_carrier_result_v23) != 2 \
+                                or _checked_carrier_result_v23[0] is not entry[6][0] \
+                                or _checked_carrier_result_v23[1] is not entry[6][1]:
+                            clear(scope)
+                            return None
+                        if carrier_digest_v23 is not None:
+                            return carrier_digest_v23[1]
+                        # Keep this full original expression after both caller
+                        # equalities. No speculative/cold serializer runs earlier.
+                        computed = _digest(dict(material=material,
+                            root_input=entry[6][0], root_result=entry[6][1]))
+                        try:
+                            after_key = _historical_root_key_v21((material,
+                                {name: value for name, value in kwargs.items() if name != 'kernel'}))
+                            intact = (type(computed) is str and len(computed) == 64
+                                and after_key == key and _root_predicates_unchanged_v21(entry[4])
+                                and _root_edges_unchanged_v21(entry[5]) and own_ok()
+                                and scope_variable.get() is scope and get(scope) is entry
+                                and _root_scope_data_v21(scope, scope_class, scope_class_slots) is data
+                                and data['stats'] is stats)
+                        except (_RootReuseUnsupportedV21, AttributeError, TypeError, RecursionError):
+                            intact = False
+                        if intact:
+                            carrier_digest_v23 = (entry, computed)
+                        else:
+                            clear(scope)
+                        # A failed cache commit must not invoke the original
+                        # serializer a second time or erase its actual result.
+                        return computed
                     stats['root_hits'] += 1
                     return entry[6]
                 stats['root_invalidations'] += 1
                 clear(scope)
+            if projection_v23:
+                return None
             started = _root_clocks_v21()
             try:
                 if absent_basis or _ROOT_EXPECTED_ORIGINAL_CONTRACT_V21 is not initial_basis \
@@ -1473,6 +1516,7 @@ def _make_historical_root_dispatch_v21():
                     # Constructors above have exact primitive/class gates and no
                     # callback boundary. No immediate duplicate full guard pass.
                     entry = (carrier, baseline, kernel, key, snapshot, graph, result)
+                    carrier_digest_v23 = None
                     expected_entry = entry
                     state = (scope, data['pid'], data['thread'], entry)
             except (_RootReuseUnsupportedV21, RecursionError):
@@ -1493,7 +1537,7 @@ def _make_historical_root_dispatch_v21():
     fixed_cells = []
     for fn in functions:
         for name, cell in zip(fn.__code__.co_freevars, fn.__closure__ or ()):
-            if name not in ('state', 'expected_entry', 'busy', 'own_ok'):
+            if name not in ('state', 'expected_entry', 'busy', 'carrier_digest_v23', 'own_ok'):
                 fixed_cells.append((cell, cell.cell_contents))
     function_rows = tuple((fn, fn.__code__, fn.__defaults__, fn.__kwdefaults__, fn.__closure__)
         for fn in functions)
@@ -1529,6 +1573,10 @@ def _make_historical_root_dispatch_v21():
             return False
         if state is not None and (type(state) is not tuple or len(state) != 4
                 or state[3] is not expected_entry or type(expected_entry) is not tuple):
+            return False
+        if carrier_digest_v23 is not None and (type(carrier_digest_v23) is not tuple
+                or len(carrier_digest_v23) != 2 or carrier_digest_v23[0] is not expected_entry
+                or type(carrier_digest_v23[1]) is not str or len(carrier_digest_v23[1]) != 64):
             return False
         return True
     function_rows = (*function_rows, (own_ok, own_ok.__code__, own_ok.__defaults__,
@@ -1797,8 +1845,18 @@ def _validate_informational_source_with_baseline_v20(value, *, baseline_bundle, 
         else:
             root_input, root_result = _root_review(material, **root_arguments)
         _require(value.root_input == root_input and value.root_result == root_result
-            and value.carrier_id == 'informational_source:' + _digest(dict(material=material,
-                root_input=root_input, root_result=root_result)), 'informational_source_root_binding')
+            and value.carrier_id == 'informational_source:' + (
+                projected_v23 if (projected_v23 := (
+                    checked_private_v23[0](_historical_root_scope, value, baseline_bundle,
+                        material, root_arguments, (root_input, root_result))
+                    if _historical_root_scope is not None
+                        and (checked_private_v23 := _HISTORICAL_ROOT_DISPATCH_V21)
+                            is _HISTORICAL_ROOT_DISPATCH_ANCHOR_V21
+                        and all(fn.__code__ is code for fn, code in _HISTORICAL_ROOT_DISPATCH_CODES_V21)
+                        and checked_private_v23[2]()
+                    else None)) is not None
+                else _digest(dict(material=material, root_input=root_input, root_result=root_result))),
+            'informational_source_root_binding')
         return True
 
 def build_informational_source_v02(*, baseline_bundle, dependency_candidate, source_artifacts,

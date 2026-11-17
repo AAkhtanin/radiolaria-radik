@@ -18,6 +18,10 @@ The formal RETURN is delivered in the owner's private custody. This source-only
 clone restores no runtime authority or credential and makes no startup-speed claim.
 The accepted Stage04–07 profiles remain unchanged; their historical wording follows.
 
+The [FULL03 source-only update](review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md) records one isolated
+21.88% whole-process / 26.30% native-E reduction and exact output/order/budget
+equivalence. It is not a startup or real-provider measurement, or a Mac release.
+
 <!-- RADIK_STAGE08_SOURCE_END -->
 
 <!-- RADIK_STAGE07_ACTUAL_ACCEPTANCE_START -->
