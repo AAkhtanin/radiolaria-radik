@@ -1,60 +1,64 @@
-# Radik — accepted Stage08 source
+# Radik — accepted Stage08 and owner-local preview
 
-Stage08 is accepted in the finite FULL_MINIMAL_STAND profile on explicitly
-ratified composite evidence. The original Actual25 failed dispositions remain
-unchanged; no production examination was repeated for closure or publication.
+Stage08's nine finite functional criteria are accepted on ratified composite
+evidence. Original Actual25 failed dispositions and historical UNKNOWN records
+remain unchanged. The finite FULL03 optimization is separately accepted.
 
-- [Accepted source at commit `5ab152aff5417f159b93a2bd6edb70b63fc072d9`](https://gitlab.com/radiolaria/radik/-/tree/5ab152aff5417f159b93a2bd6edb70b63fc072d9)
-- [Acceptance dossier](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/README.md)
-- [Machine acceptance](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/stage08_acceptance.json)
-- [Current closure disposition](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/current_closure_disposition_02.json)
-- [Exact accepted source export](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/PUBLICATION_ACCEPTED_STAGE08.json)
-- [Source-only scope and limits](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/PUBLICATION_STATUS_STAGE08.md)
+- [Accepted Stage08 source and dossier](https://gitlab.com/radiolaria/radik/-/tree/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01)
+- [FULL03 measurement and scope](https://gitlab.com/radiolaria/radik/-/blob/5acff8196504ed0b5a6aaa8f4692cd8779696456/review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md)
+- [Current local-preview source](https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd)
+- [Preview guide and limits](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md)
+- [Exact current source export map](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/PUBLICATION_UPDATE_LOCAL_PREVIEW_01.json)
+- [Agent entry](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/review/stage08_full_minimal_stand_passage/v01/READ_RADIK_STAGE08.xml)
 
-## FULL03 accepted source update
+## One real owner-local task accepted
 
-The [bounded optimization update at `5acff8196504ed0b5a6aaa8f4692cd8779696456`](https://gitlab.com/radiolaria/radik/-/tree/5acff8196504ed0b5a6aaa8f4692cd8779696456)
-installs exact guarded informational-carrier reuse. [Measurement and limits](https://gitlab.com/radiolaria/radik/-/blob/5acff8196504ed0b5a6aaa8f4692cd8779696456/review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md)
-record one isolated matched pair: whole process 1057.050 to 825.720 seconds
-(21.88% reduction), native E 824.448 to 607.654 seconds (26.30%). Four complete
-artifacts and ordered events/budgets are byte-identical. This is not a startup,
-real-provider or universal-speed measurement. The accepted Stage08 baseline above
-and its original failed/unknown dispositions remain unchanged.
+The owner freely entered a compare task using two selected fictional museum
+texts. Three real model roles, native Work, local Root acceptance, exact durable
+result/readback, memory writeback and normal EXITED were observed. No E or SAVE
+ran. TaskStore persistence is not effect SAVE; this task did not exercise warm
+memory reuse. Compare/explain/verify have their separately qualified controlled
+and data coverage; only compare used the real provider in this session.
 
-The full local installed source passed a genuine isolated ordinary entry/exit
-and installed pre-constructor source/AUTH gates. Production application AUTH credentials
-were not inspected or used. [The publication map](https://gitlab.com/radiolaria/radik/-/blob/5acff8196504ed0b5a6aaa8f4692cd8779696456/PUBLICATION_UPDATE_FULL03.json)
-separates that full installed identity from the public source-only subset: five
-newer local visibility bodies remain unpublished, with their old public bodies
-inherited unchanged. The public subset is not the complete entry-tested runtime.
-A portable Mac preview, free-text interface and installer are subsequent work;
-no release or tag is created by this update.
+The answer distinguishes B's explicit Thursday evening entry, membership 18
+versus 20, separate guest tickets and unknown conditions. Missing evening detail
+for A is not treated as a prohibition. This is evidence from supplied texts,
+not an external fact check. Raw receipts remain unchanged; acceptance is separate.
 
-The descendant completion branch is `stage08/accepted-actual25-20261116`.
-Its nine accepted criteria include the achieved nine role calls, selective E,
-peer/PURE/composition and physical SAVE/CLOSED, corrected original-seal replay
-and genuine isolated ordinary exit. The formal private RETURN was completed
-and independently read back. Its exact identity is recorded in the dossier;
-private runtime bodies are not uploaded here.
+The new v03 response contract separates semantic model fields from host-supplied
+identity/request bindings. Exact stored model responses and public final text
+remain visible; neither model output nor memory grants action permission. Current
+Root/Host, consent, source and execution checks remain in force.
 
-Current ordinary source passed a genuine isolated entry/exit and installed
-pre-constructor AUTH source-gate check. The owner's current credentials and
-ordinary production use were not exercised. Historical acceptance restores no
-Root, Host, grant, consent or operation. No startup-speed claim is made.
+This update publishes the full reviewed implementation delta: original UI,
+transport/consumers, host binding and visibility, with 271 installed origins
+mapped to 242 distinct bodies. Four other installed pins are outside that current
+export: three private preserved-state bodies and one already-public historical
+reference descriptor. Earlier export maps remain historical.
 
-This main commit is a landing page; the Stage08 baseline and bounded FULL03
-source-only update are separately pinned above. The earlier
-[WIP source](https://gitlab.com/radiolaria/radik/-/tree/7e24c197cc48901ae95e981eecd35a4df4c7f1a1)
-and its public history remain preserved. Accepted Stage04–07 publication
-materials, licenses and the frozen reference gitlink remain unchanged.
+The preview is limited to 1–4 approved UTF-8 files, finite nine-role accounting,
+E=0/SAVE=0, one-use session admission and manual owner-specific setup. It is
+source-inspectable, not a portable install-and-run release. The observed admission
+is consumed and cannot be shared. The next checkpoint is launcher-managed fresh
+sessions/restart within owner policy and cumulative accounting, each colleague's
+own installation/state/browser AUTH, then clean-Mac verification.
 
-This repository retains the authorized source-only publication lineage. It is
-not a complete mirror of the original private Git repository and does not
-recreate the Mac runtime. The original source HEAD is
-`84a58338b588aee7e3286a2539f8c71b436ee204`; unavailable historical objects and
-the uncreated historical tag have not been invented. See
-[recorded origin and missing history](PUBLICATION_ORIGIN_STAGE08.json).
-Credentials, runtime state, permissions, private payloads and diagnostic archives
-remain outside this publication. No release or tag is created.
+The single observed session reached READY in 26.300 s, displayed its answer
+314.921 s after confirmation and closed 4.997 s after exit. Total 517.181 s
+includes 167.777 s human waiting. These scopes are not a universal latency claim.
+FULL03's isolated whole-process 21.88% / native-E 26.30% reduction is a separate
+measurement, not a startup or provider-speed claim.
+
+The descendant source branch is `stage08/accepted-actual25-20261116`. The earlier
+[WIP snapshot](https://gitlab.com/radiolaria/radik/-/tree/7e24c197cc48901ae95e981eecd35a4df4c7f1a1)
+and published history remain preserved. Stage04–07 materials, licenses and frozen
+reference `800f38c3407b3f4ec93dc943c977ffeecb614881` remain unchanged.
+This main commit is a landing page; source and finite evidence are pinned above.
+
+This authorized source-only lineage is not a full mirror of the original private
+repository or the Mac runtime. [Origin and missing history](PUBLICATION_ORIGIN_STAGE08.json)
+are preserved; unavailable objects/tags are not invented. Credentials, runtime
+state, runnable owner admissions, private payloads and diagnostic archives are
+not uploaded. No release, tag or portable-installability claim is made.
 
 See [LICENSE](LICENSE). Existing attribution and evidence authorship are retained.
