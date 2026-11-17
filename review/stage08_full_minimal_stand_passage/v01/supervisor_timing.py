@@ -11,7 +11,11 @@ import re
 import time
 
 
-SCHEMA = 'radik.p28.owner_event.v01'
+LEGACY_SCHEMA = 'radik.p28.owner_event.v01'
+SCHEMA = 'radik.p28.owner_event.v02'
+PREVIEW_SCHEMA = 'radik.p28.owner_event.v03'
+PREVIEW_PROFILE = 'LOCAL_INTERACTIVE_PREVIEW_V01'
+SCHEMAS = frozenset((LEGACY_SCHEMA, SCHEMA, PREVIEW_SCHEMA))
 EMERGENCY_IO_EXIT = 86
 LIMITS = dict(clock_mode='BOUNDED', operation_seconds=5400, native_seconds=1500,
     early_checkpoint_seconds=600, semantic_idle_seconds=900, cleanup_seconds=30,
@@ -21,9 +25,24 @@ LIMITS = dict(clock_mode='BOUNDED', operation_seconds=5400, native_seconds=1500,
     input_bytes=67108864, input_count=1024)
 PHASES = frozenset(('BOOTSTRAP', 'SETUP', 'INTAKE', 'PROVIDER', 'NATIVE', 'E',
     'PERSISTENCE', 'FINALIZATION'))
-KINDS = frozenset(('PHASE_ENTER', 'PHASE_EXIT', 'E_ENTER', 'E_EXIT',
+LEGACY_KINDS = frozenset(('PHASE_ENTER', 'PHASE_EXIT', 'E_ENTER', 'E_EXIT',
     'REPORT_READBACK_ACK', 'STATUS', 'HEARTBEAT', 'PRIMARY_FAILURE',
     'REQUIRED_WITNESS_UNAVAILABLE', 'FINAL'))
+CURRENT_KINDS = LEGACY_KINDS | {'INTERACTIVE_STATE'}
+KINDS = CURRENT_KINDS | {'PREVIEW_MESSAGE'}
+INTERACTIVE_ACTIONS = frozenset(('create-primary', 'run-primary', 'qualify-experience',
+    'use-experience', 'switch-topic', 'run-secondary', 'return-primary', 'change-source',
+    'continue-primary', 'archive-label', 'peer-current', 'compose-final', 'save-once',
+    'peer-revoke', 'cancel-pending', 'replay', 'exit'))
+PREVIEW_ACTIONS = frozenset(('input', 'submit', 'help', 'history', 'result', 'details', 'memory', 'exit'))
+PREVIEW_MESSAGES = frozenset(('PROMPT', 'INFO', 'SOURCE', 'ROLE', 'MEMORY', 'RESULT', 'DETAILS', 'REFUSAL', 'HELP'))
+INTERACTIVE_STATES = frozenset(('READY', 'INPUT_RECEIVED', 'COMMAND_STARTED',
+    'COMMAND_FINISHED', 'CLOSING'))
+EVENT_FIELDS = frozenset(('schema', 'child_pid', 'run_binding', 'operation_started_ns',
+    'sequence', 'kind', 'phase', 'at_monotonic_ns', 'elapsed_wall_ns',
+    'elapsed_process_cpu_ns', 'elapsed_main_thread_cpu_ns'))
+INTERACTIVE_FIELDS = frozenset(('state', 'input_ordinal', 'owner_operation_id',
+    'run_id', 'action', 'input_kind'))
 NS = 1000000000
 ELAPSED_ONLY_FIELDS = ('operation_seconds', 'native_seconds',
     'early_checkpoint_seconds', 'semantic_idle_seconds')
@@ -91,20 +110,172 @@ def validate_operation_clock(*, started_ns, deadline_ns, started_utc):
         observed_utc=now_utc)
 
 
-def event_shape(row, *, child_pid, run_binding, operation_started_ns):
-    require(type(row) is dict and row.get('schema') == SCHEMA
+def interactive_shape(row):
+    require(row.get('schema') in (SCHEMA, PREVIEW_SCHEMA)
+        and set(row) == EVENT_FIELDS | INTERACTIVE_FIELDS |
+            ({'interaction_profile'} if row.get('schema') == PREVIEW_SCHEMA else set())
+        and (row.get('schema') != PREVIEW_SCHEMA or row.get('interaction_profile') == PREVIEW_PROFILE)
+        and type(row['state']) is str and row['state'] in INTERACTIVE_STATES
+        and type(row['input_ordinal']) is int
+        and row['input_ordinal'] >= 0
+        and type(row['owner_operation_id']) is str
+        and re.fullmatch('[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', row['owner_operation_id'])
+        and type(row['run_id']) is str and re.fullmatch('[0-9a-f]{12}', row['run_id']),
+        'terminal_interactive_shape')
+    state = row['state']
+    require(row['phase'] == ('FINALIZATION' if state == 'CLOSING' else 'SETUP'),
+        'terminal_interactive_phase')
+    require(type(row['action']) is str and row['action'] in (PREVIEW_ACTIONS if row['schema'] == PREVIEW_SCHEMA else INTERACTIVE_ACTIONS)
+        if state in ('COMMAND_STARTED', 'COMMAND_FINISHED')
+        else row['action'] is None, 'terminal_interactive_action')
+    require(row['input_kind'] in ('LINE', 'EOF') if state == 'INPUT_RECEIVED'
+        else row['input_kind'] is None, 'terminal_interactive_input_kind')
+
+
+def preview_shape(row):
+    require(row.get('schema') == PREVIEW_SCHEMA
+        and set(row) == EVENT_FIELDS | {'interaction_profile', 'message_type', 'text', 'task_id', 'role'} |
+            ({'readback_ref'} if 'readback_ref' in row else set())
+        and row.get('interaction_profile') == PREVIEW_PROFILE
+        and row.get('message_type') in PREVIEW_MESSAGES
+        and type(row.get('text')) is str and len(row['text'].encode('utf-8')) <= 4096
+        and (row.get('task_id') is None or type(row['task_id']) is str
+            and re.fullmatch('radik-task:[0-9a-f]{32}', row['task_id']))
+        and row.get('role') in (None, 'orchestrator', 'architect', 'critic')
+        and ('readback_ref' not in row or row['text'] == ''
+            and type(row['readback_ref']) is dict and set(row['readback_ref']) == {'path', 'sha256', 'size_bytes'}
+            and type(row['readback_ref']['path']) is str and not row['readback_ref']['path'].startswith('/')
+            and '..' not in row['readback_ref']['path'].split('/')
+            and type(row['readback_ref']['sha256']) is str and re.fullmatch('[0-9a-f]{64}',row['readback_ref']['sha256'])
+            and type(row['readback_ref']['size_bytes']) is int and 0 < row['readback_ref']['size_bytes'] <= 8388608),
+        'preview_terminal_message_shape')
+
+
+def display_text(value):
+    """Preserve visible Unicode while escaping terminal/bidi control characters."""
+    import unicodedata
+    require(type(value) is str, 'preview_display_text')
+    return ''.join(('\\u%04x' % ord(c)) if unicodedata.category(c) in ('Cc', 'Cf')
+        and c not in ('\n', '\t') else c for c in value)
+
+
+def event_shape(row, *, child_pid, run_binding, operation_started_ns,
+        owner_operation_id=None, run_id=None):
+    require(type(row) is dict and row.get('schema') in SCHEMAS
         and row.get('child_pid') == child_pid and row.get('run_binding') == run_binding
         and row.get('operation_started_ns') == operation_started_ns,
         'terminal_event_binding')
     require(type(row.get('sequence')) is int and row['sequence'] > 0
-        and row.get('kind') in KINDS and row.get('phase') in PHASES,
+        and row.get('kind') in (LEGACY_KINDS if row['schema'] == LEGACY_SCHEMA else
+            CURRENT_KINDS if row['schema'] == SCHEMA else KINDS)
+        and row.get('phase') in PHASES,
         'terminal_event_shape')
     require(all(type(row.get(key)) is int and row[key] >= 0 for key in
         ('at_monotonic_ns', 'elapsed_wall_ns', 'elapsed_process_cpu_ns',
             'elapsed_main_thread_cpu_ns')), 'terminal_event_clocks')
     require(row['elapsed_wall_ns'] == row['at_monotonic_ns'] - operation_started_ns,
         'terminal_event_operation_clock_reset')
+    if row['kind'] == 'PREVIEW_MESSAGE':
+        preview_shape(row)
+    if row['kind'] == 'INTERACTIVE_STATE':
+        interactive_shape(row)
+        require(owner_operation_id is not None and run_id is not None
+            and row['owner_operation_id'] == owner_operation_id and row['run_id'] == run_id,
+            'terminal_interactive_operation_binding')
     return row
+
+
+class InteractiveObservation:
+    """UI-only state and cost boundaries; never consulted by Deadline or authority.
+
+    CPU values are exact child event samples. Wall intervals use the shared host
+    monotonic clock. Command spans include dispatch/readback; dispatch is a
+    labelled subset and must not be added again. Human wait is never Work.
+    """
+    def __init__(self, started_ns):
+        self.started_ns = started_ns
+        self.state, self.ordinal, self.action = 'PREPARING', 0, None
+        self.first_ready = self.ready = self.received = self.command = None
+        self.closing = self.final = None
+        self.last_ui = None
+        self.commands = []
+
+    def validate(self, row):
+        if row['kind'] not in ('INTERACTIVE_STATE', 'FINAL'):
+            return
+        if self.last_ui is not None:
+            require(all(row[key] >= self.last_ui[key] for key in ('at_monotonic_ns',
+                'elapsed_process_cpu_ns', 'elapsed_main_thread_cpu_ns')),
+                'terminal_interactive_clock_order')
+        if row['kind'] == 'FINAL':
+            return
+        state, ordinal = row['state'], row['input_ordinal']
+        if state == 'READY':
+            valid = (self.state == 'PREPARING' and ordinal == 0 or
+                self.state == 'COMMAND_FINISHED' and self.action != 'exit' and ordinal == self.ordinal + 1)
+        else:
+            previous = dict(INPUT_RECEIVED='READY', COMMAND_STARTED='INPUT_RECEIVED',
+                COMMAND_FINISHED='COMMAND_STARTED', CLOSING='COMMAND_FINISHED')
+            valid = self.state == previous[state] and ordinal == self.ordinal
+        require(valid and self.final is None, 'terminal_interactive_state_order')
+        if state == 'COMMAND_FINISHED':
+            require(row['action'] == self.action, 'terminal_interactive_command_binding')
+        if state == 'CLOSING':
+            require(self.action == 'exit', 'terminal_interactive_close_binding')
+        if state == 'COMMAND_STARTED' and self.received['input_kind'] == 'EOF':
+            require(row['action'] == 'exit', 'terminal_interactive_EOF_binding')
+
+    @staticmethod
+    def interval(before, after):
+        return dict(wall_ns=after['at_monotonic_ns']-before['at_monotonic_ns'],
+            child_process_cpu_ns=after['elapsed_process_cpu_ns']-before['elapsed_process_cpu_ns'],
+            child_main_thread_cpu_ns=after['elapsed_main_thread_cpu_ns']-before['elapsed_main_thread_cpu_ns'])
+
+    def event(self, row):
+        if row['kind'] == 'FINAL':
+            self.final = dict(row)
+            return
+        if row['kind'] == 'PRIMARY_FAILURE':
+            self.state = 'FAILED'
+            return
+        if row['kind'] != 'INTERACTIVE_STATE':
+            return
+        self.validate(row)
+        self.last_ui = dict(row)
+        self.state, self.ordinal = row['state'], row['input_ordinal']
+        if self.state == 'READY':
+            self.first_ready = self.first_ready or dict(row)
+            self.ready = dict(row)
+        elif self.state == 'INPUT_RECEIVED':
+            self.received = dict(row)
+        elif self.state == 'COMMAND_STARTED':
+            self.action, self.command = row['action'], dict(row)
+        elif self.state == 'COMMAND_FINISHED':
+            self.commands.append(dict(input_ordinal=self.ordinal, action=self.action,
+                input_kind=self.received['input_kind'], ready_at_ns=self.ready['at_monotonic_ns'],
+                received_at_ns=self.received['at_monotonic_ns'], started_at_ns=self.command['at_monotonic_ns'],
+                finished_at_ns=row['at_monotonic_ns'], waiting=self.interval(self.ready, self.received),
+                command=self.interval(self.received, row), dispatch_subset=self.interval(self.command, row)))
+        elif self.state == 'CLOSING':
+            self.closing = dict(row)
+
+    def measurement(self, now_ns):
+        ready = self.first_ready
+        return dict(schema='radik.stage08.interactive_cost.v01', state=self.state,
+            first_ready_at_ns=None if ready is None else ready['at_monotonic_ns'],
+            preparation=None if ready is None else dict(wall_ns=ready['at_monotonic_ns']-self.started_ns,
+                child_process_cpu_ns=ready['elapsed_process_cpu_ns'],
+                child_main_thread_cpu_ns=ready['elapsed_main_thread_cpu_ns']),
+            commands=list(self.commands), closing_at_ns=None if self.closing is None else self.closing['at_monotonic_ns'],
+            child_final_at_ns=None if self.final is None else self.final['at_monotonic_ns'],
+            child_closing=None if self.closing is None or self.final is None
+                else self.interval(self.closing, self.final),
+            observed_through_ns=now_ns, current_wait_wall_ns=(now_ns-self.ready['at_monotonic_ns']
+                if self.state == 'READY' else None),
+            scope='OBSERVATION_ONLY_NOT_AUTHORITY_OR_SEMANTIC_PROGRESS',
+            child_CPU_scope='PROCESS_LIFETIME_EVENT_SAMPLES_NOT_PARENT_CPU',
+            preparation_scope='PARENT_OPERATION_START_TO_CHILD_READY_AFTER_SESSION_PREPARATION',
+            overlapping_dispatch_subset_must_not_be_summed=True)
 
 
 class Deadline:
@@ -313,6 +484,12 @@ class EventWriter:
             elapsed_main_thread_cpu_ns=time.thread_time_ns()-self.thread_started_ns)
         require(not set(details).intersection(row), 'terminal_writer_reserved_field')
         row.update(details)
+        if kind == 'PREVIEW_MESSAGE' or kind == 'INTERACTIVE_STATE' and details.get('interaction_profile') == PREVIEW_PROFILE:
+            row['schema'] = PREVIEW_SCHEMA
+        if kind == 'PREVIEW_MESSAGE':
+            preview_shape(row)
+        if kind == 'INTERACTIVE_STATE':
+            interactive_shape(row)
         raw = canonical(row) + b'\n'
         require(len(raw) <= LIMITS['event_row_bytes'], 'terminal_writer_event_bound')
         try:

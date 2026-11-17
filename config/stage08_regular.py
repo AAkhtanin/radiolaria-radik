@@ -54,6 +54,43 @@ def validate_elapsed_limits(limits):
 
 
 APPLICABILITY_PROFILE = 'ACTUAL25_CURRENT_SOURCE_APPLICABILITY_V01'
+PREVIEW_PROFILE = 'LOCAL_INTERACTIVE_PREVIEW_V01'
+PREVIEW_SCHEMA = 'radik.stage08.regular_admission.v03'
+
+
+def is_preview(admission):
+    selected = admission.get('schema') == PREVIEW_SCHEMA
+    require(admission.get('interaction_profile') == PREVIEW_PROFILE if selected
+        else 'interaction_profile' not in admission, 'preview_input_profile')
+    return selected
+
+
+def validate_input_scope(admission, selected, read_ref):
+    reference = _dependency_ref(admission.get('input_scope_ref'))
+    scope = read_ref(reference)
+    require(set(scope) == {'schema', 'profile', 'operation_id', 'source_root',
+        'profiles', 'max_sources', 'max_source_bytes', 'max_goal_bytes',
+        'max_criterion_bytes', 'max_candidate_bytes', 'maximum_model_attempts',
+        'maximum_task_model_attempts', 'E_allowed', 'SAVE_allowed', 'automatic_retry',
+        'source_identity', 'submission_required'}
+        and scope['schema'] == 'radik.local_preview.input_scope.v01'
+        and scope['profile'] == PREVIEW_PROFILE
+        and scope['operation_id'] == selected['compact_id']
+        and reference['path'] == 'state/stage08_preview_scopes/' + selected['compact_id'] + '.json'
+        and admission.get('input_consent') == reference['sha256']
+        and scope['source_root'] == 'workspace/local_preview_materials'
+        and scope['profiles'] == ['compare', 'explain', 'verify']
+        and all(type(scope[name]) is int and scope[name] == value for name, value in
+            (('max_sources', 4), ('max_source_bytes', 16384), ('max_goal_bytes', 2048),
+             ('max_criterion_bytes', 2048), ('max_candidate_bytes', 4096),
+             ('maximum_model_attempts', 9), ('maximum_task_model_attempts', 3)))
+        and scope['E_allowed'] is False and scope['SAVE_allowed'] is False
+        and scope['automatic_retry'] is False and scope['submission_required'] is True
+        and scope['source_identity'] == 'PATH_AND_EXACT_UTF8_HASH_V01'
+        and not any(key in admission for key in ('save_consent', 'save_scope_ref', 'save_root_id', 'input_catalog_ref')),
+        'preview_exact_input_scope')
+    return scope
+
 _AUTH_KEY = object()
 _AUTH_PREFLIGHT = ContextVar('radik_current_regular_AUTH_preflight', default=None)
 
@@ -177,7 +214,7 @@ def qualified_applicability(admission):
             'stage08_regular_unqualified_applicability')
         return False
     require(value == APPLICABILITY_PROFILE
-        and admission.get('schema') == 'radik.stage08.regular_admission.v02',
+        and admission.get('schema') in ('radik.stage08.regular_admission.v02', PREVIEW_SCHEMA),
         'stage08_regular_applicability_profile')
     return True
 
@@ -203,8 +240,11 @@ def current_dependency_refs(admission, manifest):
     """
     require(qualified_applicability(admission) and type(manifest) is dict,
         'stage08_regular_qualified_dependencies')
+    preview = is_preview(admission)
     rows = {}
-    for owner, fields in ((admission, ('profile_ref', 'actual_acceptance_ref',
+    admission_fields = ('profile_ref', 'actual_acceptance_ref', 'current_source_applicability_ref',
+        'baseline_console_ledger_ref', 'baseline_task_state_ref', 'input_scope_ref') if preview else None
+    for owner, fields in ((admission, admission_fields or ('profile_ref', 'actual_acceptance_ref',
             'current_source_applicability_ref', 'baseline_console_ledger_ref',
             'baseline_task_state_ref', 'save_scope_ref', 'input_catalog_ref')),
             (manifest, ('source_review_ref', 'auth_source_review_ref', 'source_admission_ref',
@@ -254,14 +294,17 @@ def _current_applicability(admission, accepted, read_ref):
 
 def validate(admission, admission_ref, *, read_ref, read_bytes, now, expected_profile_ref=None):
     require(type(admission) is dict and admission.get('schema') in (
-            'radik.stage08.regular_admission.v01', 'radik.stage08.regular_admission.v02')
+            'radik.stage08.regular_admission.v01', 'radik.stage08.regular_admission.v02', PREVIEW_SCHEMA)
         and admission.get('status') == 'READY_FOR_ONE_FINITE_REGULAR_OPERATION'
         and admission.get('session_mode') == 'INTERACTIVE'
         and admission.get('source_preparation_executes_owner') is False
         and admission.get('automatic_retry') is False
-        and admission.get('max_model_attempts') == 9 and admission.get('max_E') == 1
-        and admission.get('max_successful_SAVE') == 1,
+        and admission.get('max_model_attempts') == 9 and admission.get('max_E') == (0 if admission.get('schema') == PREVIEW_SCHEMA else 1)
+        and admission.get('max_successful_SAVE') == (0 if admission.get('schema') == PREVIEW_SCHEMA else 1),
         'stage08_regular_admission_required')
+    preview = is_preview(admission)
+    require(not preview or type(admission['max_E']) is int and type(admission['max_successful_SAVE']) is int,
+        'preview_effect_budget_types')
     selected = identity(admission)
     compact = selected['compact_id']
     require(admission_ref.get('path') == 'state/stage08_regular_admissions/' + compact + '.json',
@@ -272,7 +315,7 @@ def validate(admission, admission_ref, *, read_ref, read_bytes, now, expected_pr
         and admission['expires_at'] - admission['issued_at'] <= 86400,
         'stage08_regular_admission_expired')
     limits = admission['limits']
-    elapsed = admission['schema'] == 'radik.stage08.regular_admission.v02'
+    elapsed = admission['schema'] in ('radik.stage08.regular_admission.v02', PREVIEW_SCHEMA)
     if elapsed:
         validate_elapsed_limits(limits)
     else:
@@ -309,71 +352,74 @@ def validate(admission, admission_ref, *, read_ref, read_bytes, now, expected_pr
         and admission.get('evidence_directory') == 'review/stage08_full_minimal_stand_passage/v01/regular_actual/' + compact
         and admission.get('terminal_directory') == 'review/stage08_full_minimal_stand_passage/v01/regular_terminal_runs/' + compact,
         'stage08_regular_resource_scope')
-    scope_ref = admission['save_scope_ref']
-    scope = read_ref(scope_ref)
-    require(scope_ref.get('path') == 'state/stage08_regular_scopes/' + compact + '.json'
-        and admission.get('save_consent') == scope_ref.get('sha256')
-        and scope.get('schema') == ('radik.stage08.single_save_scope.v02' if elapsed
-            else 'radik.stage08.single_save_scope.v01')
-        and scope.get('mode') == 'OWNER_STAGE08_REGULAR' and scope.get('operation_id') == compact
-        and scope.get('root_id') == admission.get('save_root_id') ==
-            ('root:radik:stage08:' if elapsed else 'root:stage08:regular:') + compact
-        and scope.get('output_directory') == selected['workspace'] + '/output'
-        and scope.get('target') == 'accepted_live_' + selected['run_id'] + '.txt'
-        and scope.get('quota_directory') == 'state/stage08_save_operations/' + compact
-        and scope.get('overwrite') is False and scope.get('automatic_retry') is False
-        and scope.get('maximum_dispatch_attempts') == 1
-        and type(scope.get('maximum_dispatch_attempts')) is int
-        and scope.get('material_type') == 'text/plain; charset=utf-8'
-        and scope.get('adapter_id') == 'mock_adapter:radik_owned_output'
-        and type(scope.get('max_bytes')) is int and 0 < scope['max_bytes'] <= 262144,
-        'stage08_regular_fresh_SAVE_scope')
-    fields = {'schema', 'mode', 'operation_id', 'root_id', 'output_directory',
-            'target', 'quota_directory', 'material_type', 'max_bytes', 'adapter_id',
-            'maximum_dispatch_attempts', 'overwrite', 'automatic_retry'}
-    require((set(scope) == fields | {'validity_basis'} and scope['max_bytes'] == 262144
-            and scope.get('validity_basis') == 'CURRENT_ACCEPTED_RESULT_AND_ISSUERS') if elapsed else
-        set(scope) == fields | {'validity_seconds'} and scope.get('validity_seconds') == limits['operation_seconds'],
-        'stage08_regular_fresh_SAVE_scope')
-    catalog = read_ref(admission['input_catalog_ref'])
-    require(admission['input_catalog_ref'].get('path') == 'state/stage08_regular_catalogs/' + compact + '.json'
-        and catalog.get('schema') == 'radik.stage08.logical_input_catalog.v01'
-        and catalog.get('operation_id') == compact
-        and set(catalog) == {'schema', 'operation_id', 'comparison', 'archive-desk', 'rowan-support', 'archive-shelf'},
-        'stage08_regular_input_catalog')
-    shapes = {'comparison': {'left', 'right', 'updated_left', 'goal', 'criterion'},
-        'archive-desk': {'document', 'goal', 'criterion'},
-        'archive-shelf': {'document'}, 'rowan-support': {'producer_input', 'recipient_input'}}
-    for name, keys in shapes.items():
-        require(type(catalog[name]) is dict and set(catalog[name]) == keys,
-            'stage08_regular_catalog_fields')
-    for name, fields in (('comparison', ('left', 'right', 'updated_left')),
-            ('archive-desk', ('document',)), ('archive-shelf', ('document',))):
-        for field in fields:
-            ref = catalog[name][field]
-            require(type(ref) is dict and set(ref) == {'path', 'sha256', 'size_bytes'}
-                and ref['path'] == 'review/stage08_full_minimal_stand_passage/v01/regular_inputs/'
-                    + compact + '/' + name + '_' + field + '.txt'
-                and type(ref['size_bytes']) is int and 0 < ref['size_bytes'] <= 16384,
-                'stage08_regular_logical_source_reference')
-            raw = read_bytes(ref['path'])
-            require(type(raw) is bytes and len(raw) == ref['size_bytes']
-                and hashlib.sha256(raw).hexdigest() == ref['sha256'] and b'\0' not in raw,
-                'stage08_regular_logical_source_changed')
-            raw.decode('utf-8')
-    for name in ('comparison', 'archive-desk'):
-        require(all(type(catalog[name][key]) is str and 0 < len(catalog[name][key]) <= 4096
-            for key in ('goal', 'criterion')), 'stage08_regular_task_text')
-    peer = catalog['rowan-support']
-    require(type(peer['producer_input']) is dict and set(peer['producer_input']) == {'revisions'}
-        and type(peer['producer_input']['revisions']) is list and len(peer['producer_input']['revisions']) == 2
-        and all(type(row) is dict and set(row) == {'revision', 'document'}
-            and type(row['revision']) is int and row['revision'] == index
-            and type(row['document']) is str and 0 < len(row['document'].encode()) <= 16384
-            for index, row in enumerate(peer['producer_input']['revisions'], 1))
-        and type(peer['recipient_input']) is dict and set(peer['recipient_input']) == {'base_price', 'support_calls'}
-        and all(type(v) is int and 0 <= v <= 1000 for v in peer['recipient_input'].values()),
-        'stage08_regular_peer_inputs')
+    if preview:
+        validate_input_scope(admission, selected, read_ref)
+    else:
+        scope_ref = admission['save_scope_ref']
+        scope = read_ref(scope_ref)
+        require(scope_ref.get('path') == 'state/stage08_regular_scopes/' + compact + '.json'
+            and admission.get('save_consent') == scope_ref.get('sha256')
+            and scope.get('schema') == ('radik.stage08.single_save_scope.v02' if elapsed
+                else 'radik.stage08.single_save_scope.v01')
+            and scope.get('mode') == 'OWNER_STAGE08_REGULAR' and scope.get('operation_id') == compact
+            and scope.get('root_id') == admission.get('save_root_id') ==
+                ('root:radik:stage08:' if elapsed else 'root:stage08:regular:') + compact
+            and scope.get('output_directory') == selected['workspace'] + '/output'
+            and scope.get('target') == 'accepted_live_' + selected['run_id'] + '.txt'
+            and scope.get('quota_directory') == 'state/stage08_save_operations/' + compact
+            and scope.get('overwrite') is False and scope.get('automatic_retry') is False
+            and scope.get('maximum_dispatch_attempts') == 1
+            and type(scope.get('maximum_dispatch_attempts')) is int
+            and scope.get('material_type') == 'text/plain; charset=utf-8'
+            and scope.get('adapter_id') == 'mock_adapter:radik_owned_output'
+            and type(scope.get('max_bytes')) is int and 0 < scope['max_bytes'] <= 262144,
+            'stage08_regular_fresh_SAVE_scope')
+        fields = {'schema', 'mode', 'operation_id', 'root_id', 'output_directory',
+                'target', 'quota_directory', 'material_type', 'max_bytes', 'adapter_id',
+                'maximum_dispatch_attempts', 'overwrite', 'automatic_retry'}
+        require((set(scope) == fields | {'validity_basis'} and scope['max_bytes'] == 262144
+                and scope.get('validity_basis') == 'CURRENT_ACCEPTED_RESULT_AND_ISSUERS') if elapsed else
+            set(scope) == fields | {'validity_seconds'} and scope.get('validity_seconds') == limits['operation_seconds'],
+            'stage08_regular_fresh_SAVE_scope')
+        catalog = read_ref(admission['input_catalog_ref'])
+        require(admission['input_catalog_ref'].get('path') == 'state/stage08_regular_catalogs/' + compact + '.json'
+            and catalog.get('schema') == 'radik.stage08.logical_input_catalog.v01'
+            and catalog.get('operation_id') == compact
+            and set(catalog) == {'schema', 'operation_id', 'comparison', 'archive-desk', 'rowan-support', 'archive-shelf'},
+            'stage08_regular_input_catalog')
+        shapes = {'comparison': {'left', 'right', 'updated_left', 'goal', 'criterion'},
+            'archive-desk': {'document', 'goal', 'criterion'},
+            'archive-shelf': {'document'}, 'rowan-support': {'producer_input', 'recipient_input'}}
+        for name, keys in shapes.items():
+            require(type(catalog[name]) is dict and set(catalog[name]) == keys,
+                'stage08_regular_catalog_fields')
+        for name, fields in (('comparison', ('left', 'right', 'updated_left')),
+                ('archive-desk', ('document',)), ('archive-shelf', ('document',))):
+            for field in fields:
+                ref = catalog[name][field]
+                require(type(ref) is dict and set(ref) == {'path', 'sha256', 'size_bytes'}
+                    and ref['path'] == 'review/stage08_full_minimal_stand_passage/v01/regular_inputs/'
+                        + compact + '/' + name + '_' + field + '.txt'
+                    and type(ref['size_bytes']) is int and 0 < ref['size_bytes'] <= 16384,
+                    'stage08_regular_logical_source_reference')
+                raw = read_bytes(ref['path'])
+                require(type(raw) is bytes and len(raw) == ref['size_bytes']
+                    and hashlib.sha256(raw).hexdigest() == ref['sha256'] and b'\0' not in raw,
+                    'stage08_regular_logical_source_changed')
+                raw.decode('utf-8')
+        for name in ('comparison', 'archive-desk'):
+            require(all(type(catalog[name][key]) is str and 0 < len(catalog[name][key]) <= 4096
+                for key in ('goal', 'criterion')), 'stage08_regular_task_text')
+        peer = catalog['rowan-support']
+        require(type(peer['producer_input']) is dict and set(peer['producer_input']) == {'revisions'}
+            and type(peer['producer_input']['revisions']) is list and len(peer['producer_input']['revisions']) == 2
+            and all(type(row) is dict and set(row) == {'revision', 'document'}
+                and type(row['revision']) is int and row['revision'] == index
+                and type(row['document']) is str and 0 < len(row['document'].encode()) <= 16384
+                for index, row in enumerate(peer['producer_input']['revisions'], 1))
+            and type(peer['recipient_input']) is dict and set(peer['recipient_input']) == {'base_price', 'support_calls'}
+            and all(type(v) is int and 0 <= v <= 1000 for v in peer['recipient_input'].values()),
+            'stage08_regular_peer_inputs')
     review = read_ref(admission['command_review_ref'])
     require(review.get('schema') == ('radik.stage08.regular_command_review.v02' if elapsed
             else 'radik.stage08.regular_command_review.v01')

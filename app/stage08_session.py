@@ -150,6 +150,8 @@ class Stage08Session:
         try:
             parsed = parse(command, save_consent=self.context.save_consent)
             self.current_command = parsed['action']
+            if native:
+                self._interactive_event('COMMAND_STARTED', action=parsed['action'])
             return self._dispatch(parsed)
         except BaseException as error:
             primary = error
@@ -188,6 +190,14 @@ class Stage08Session:
         self.put('command_' + str(self.ordinal), row)
         self.ordinal += 1
 
+    def _interactive_event(self, state, *, action=None, input_kind=None, ordinal=None):
+        # This cheap observation is not a readback, Root decision or permission.
+        return self.emit(dict(kind='INTERACTIVE_STATE',
+            phase='FINALIZATION' if state == 'CLOSING' else 'SETUP', state=state,
+            input_ordinal=self.ordinal if ordinal is None else ordinal,
+            owner_operation_id=self.operation['owner_operation_id'], run_id=self.scope['run_id'],
+            action=action, input_kind=input_kind))
+
     def run(self):
         primary = None
         try:
@@ -196,12 +206,18 @@ class Stage08Session:
                     self.dispatch(command)
                 verify_exam(self.dispatcher)
             else:
-                print(json.dumps(dict(stage08_commands=PARAMETERS, save_scope_sha256=self.context.save_consent,
-                    input='One JSON object with action and parameters per line; EOF closes the operation.')), flush=True)
                 while not self.closed:
+                    # The constructor/runtime have completed. Readiness is emitted
+                    # by this exact child immediately before its real input wait.
+                    self._interactive_event('READY')
                     line = sys.stdin.buffer.readline(4097)
+                    self._interactive_event('INPUT_RECEIVED', input_kind='LINE' if line else 'EOF')
                     require(len(line) <= 4096, 'stage08_command_size')
+                    ordinal = self.ordinal
                     self.dispatch(line.decode('utf-8') if line else {'action': 'exit', 'parameters': {}})
+                    self._interactive_event('COMMAND_FINISHED', action=self.current_command, ordinal=ordinal)
+                    if self.closed:
+                        self._interactive_event('CLOSING', ordinal=ordinal)
             complete = set(PARAMETERS) <= self.dispatcher.completed
             self.report.update(status=('COMPLETED_AWAITING_INDEPENDENT_ACTUAL_ACCEPTANCE'
                 if self.input_mode == 'EXAM_INPUT' and complete else 'ORDINARY_SESSION_CLOSED'),

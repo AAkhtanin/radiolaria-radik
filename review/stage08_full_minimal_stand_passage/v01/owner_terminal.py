@@ -31,7 +31,7 @@ ADMISSION = PASSAGE + '/owner_admission_successor_25.json'
 OPERATION = 'e6eb5722-d473-4cbe-bac4-5e068fc67273'
 RESERVATION = 'state/stage08_operations/' + OPERATION.replace('-', '') + '.json'
 TIMING = PASSAGE + '/supervisor_timing.py'
-TIMING_SHA = '2c44abcc2050d12952b81ed299e37115ea2f85b54fec24c9224567ef4b97edde'
+TIMING_SHA = 'ea0755f5d91a22fed0cb6731f889b0a609e74fa25d7c37cecc9538eb8dfe4730'
 REVIEWER = '/root/source52_contract_reviewer'
 MAX_REPORT = 64 * 1024 * 1024
 RETURN_TAIL = PASSAGE + '/return_after_owner.py'
@@ -563,7 +563,8 @@ class ConsoleProgress:
     Display ticks do not call Deadline.event and cannot grant semantic progress.
     Child CPU is the last reported sample, with its age shown explicitly.
     """
-    def __init__(self, *, clock, output_paths, interval_seconds=None, write=None):
+    def __init__(self, *, clock, output_paths, interval_seconds=None, write=None,
+            interactive=None, owner_operation_id=None, run_id=None, preview=False, escape_text=None, preview_reader=None, preview_evidence=None):
         self.clock = clock
         self.started_cpu_ns = time.process_time_ns()
         self.output_paths = {name: str(value) for name, value in output_paths.items()}
@@ -572,11 +573,54 @@ class ConsoleProgress:
         require(self.interval_ns > 0, 'stage08_terminal_display_interval')
         self.next_ns = clock.started_ns + self.interval_ns
         self.last_child_observed_ns = self.last_child_sample_ns = self.last_child_cpu_ns = None
-        self.write = write if write is not None else self._write
+        require(type(preview) is bool and (not preview or callable(escape_text) and callable(preview_reader)
+            and type(preview_evidence) is str), 'preview_parent_renderer')
+        self.preview, self.escape_text, self.ready_displayed = preview, escape_text, False
+        self.preview_reader, self.preview_evidence = preview_reader, preview_evidence
+        self.write = write if write is not None else self._write_preview if preview else self._write
+        self.interactive = interactive
+        self.owner_operation_id, self.run_id = owner_operation_id, run_id
 
     @staticmethod
     def _write(value):
-        print('STAGE08 ' + json.dumps(value, sort_keys=True), flush=True)
+        print('STAGE08 ' + json.dumps(value, sort_keys=True, ensure_ascii=False), flush=True)
+        if value.get('kind') == 'INTERACTIVE_STATE':
+            print(value['message'], flush=True)
+            if value['state'] == 'READY':
+                print('Пример: ' + json.dumps(value['example'], ensure_ascii=False), flush=True)
+                print('Выход: ' + json.dumps(value['exit'], ensure_ascii=False), flush=True)
+
+    def _write_preview(self, value):
+        kind = value.get('kind')
+        if kind == 'PREVIEW_MESSAGE':
+            for line in self.escape_text(value['text']).split('\n'):
+                print('│ '+line, flush=True)
+        elif kind == 'START':
+            print('Радик: подготовка; готовность ребёнка ещё не подтверждена.', flush=True)
+        elif kind == 'INTERACTIVE_STATE':
+            if value['state'] == 'READY' and not self.ready_displayed:
+                self.ready_displayed = True
+                print('Радик готов. Можно вводить новую задачу.', flush=True)
+            elif value['state'] == 'COMMAND_STARTED' and value['action'] == 'submit':
+                print('Задание подтверждено. Проверяю выбранные материалы и память.', flush=True)
+            elif value['state'] == 'CLOSING':
+                print('Закрываю сеанс и сохраняю его состояние.', flush=True)
+        elif kind == 'STATUS':
+            if value.get('state') == 'WAITING_FOR_INPUT':
+                print('Ожидаю ваш ввод; задача не вычисляется.', flush=True)
+            else:
+                print('Работа продолжается; прошедшее время: '+str(round(value.get('wall_seconds', 0),1))+' с.', flush=True)
+        elif kind == 'PHASE' and value.get('phase') == 'PROVIDER':
+            print('Ожидаю данные от провайдера (HTTP/SSE).' if value['transition'] == 'PHASE_ENTER'
+                else 'Ожидание провайдера завершено; проверяю итог.', flush=True)
+        elif kind == 'PRIMARY_FAILURE':
+            print('Первичный отказ: '+self.escape_text(str(value['code']))+' / '+self.escape_text(str(value['error_class']))+
+                '; durable='+str(value['durable_first_failure_recorded'])+'. Автоматического повтора нет.', flush=True)
+        elif kind == 'SECONDARY_FAILURE':
+            print('Дополнительная диагностика: '+self.escape_text(str(value['code']))+
+                '; durable='+str(value['durable_diagnostic_recorded'])+'. Первая причина не заменена.', flush=True)
+        elif kind in ('CHILD_CLOSED', 'CLOSED'):
+            print('Закрытие: '+self.escape_text(str(value.get('display_state', value.get('status','UNKNOWN')))), flush=True)
 
     @staticmethod
     def _label(value, fallback):
@@ -585,16 +629,69 @@ class ConsoleProgress:
     def start(self):
         limits = self.clock.limits
         self.write(dict(kind='START', output_paths=self.output_paths,
+            display_state='PREPARING' if self.interactive is not None else None,
+            readiness='NOT_YET_OBSERVED_FROM_CHILD',
             clock_mode=self.clock.clock_mode,
             limits_seconds={name: limits[name] for name in ('operation_seconds', 'native_seconds',
                 'cleanup_seconds', 'early_checkpoint_seconds', 'semantic_idle_seconds')},
             model_attempt_limit_seconds=limits.get('model_seconds'),
             status_interval_seconds=self.interval_ns/10**9, raw_child_output_displayed=False))
 
+    def validate_event(self, event):
+        if event.get('schema') == 'radik.p28.owner_event.v03':
+            require(self.preview, 'preview_parent_profile_required')
+        if event['kind'] == 'PREVIEW_MESSAGE':
+            require(self.preview, 'preview_parent_profile_required')
+        if event['kind'] == 'INTERACTIVE_STATE':
+            require(self.interactive is not None, 'stage08_terminal_interactive_route_required')
+        if self.interactive is not None:
+            self.interactive.validate(event)
+
+    def observation(self, now_ns):
+        return None if self.interactive is None else self.interactive.measurement(now_ns)
+
     def event(self, event, *, observed_ns, readback_verified, semantic_progress_credited):
         self.last_child_observed_ns = observed_ns
         self.last_child_sample_ns = event['at_monotonic_ns']
         self.last_child_cpu_ns = event['elapsed_process_cpu_ns']
+        if self.interactive is not None:
+            self.interactive.event(event)
+        if event['kind'] == 'PREVIEW_MESSAGE':
+            text = event['text']
+            if 'readback_ref' in event:
+                require(readback_verified and event['readback_ref']['path'].startswith(
+                    self.preview_evidence + '/preview_display_'), 'preview_parent_display_reference_scope')
+                wrapper = self.preview_reader(event['readback_ref'])
+                require(type(wrapper) is dict and set(wrapper) == {'classification', 'type', 'body'}
+                    and wrapper['classification'] == 'PORTABLE_EVIDENCE_NOT_LIVE_AUTHORITY'
+                    and wrapper['type'] == 'builtins.dict' and type(wrapper['body']) is dict,
+                    'preview_parent_display_envelope')
+                value = wrapper['body']
+                require(value.get('schema') == 'radik.local_preview.display.v01'
+                    and set(value) == {'schema', 'message_type', 'text', 'task_id', 'role'}
+                    and value['message_type'] == event['message_type']
+                    and value['task_id'] == event['task_id'] and value['role'] == event['role']
+                    and type(value['text']) is str and len(value['text'].encode('utf-8')) <= 8388608,
+                    'preview_parent_exact_display_body')
+                text = value['text']
+            self.write(dict(kind='PREVIEW_MESSAGE', text=text, message_type=event['message_type']))
+        if event['kind'] == 'INTERACTIVE_STATE':
+            messages = dict(READY='Радик готов. Ожидаю задачу/команду.',
+                INPUT_RECEIVED='Ввод получен. Проверяю команду.',
+                COMMAND_STARTED='Выполняю команду: ' + str(event['action']),
+                COMMAND_FINISHED='Команда завершена: ' + str(event['action']),
+                CLOSING='Завершаю сеанс. Сохраняю результаты и закрываю процессы.')
+            value = dict(kind='INTERACTIVE_STATE', state=event['state'],
+                input_ordinal=event['input_ordinal'], action=event['action'], input_kind=event['input_kind'],
+                owner_operation_id=event['owner_operation_id'], run_id=event['run_id'],
+                child_pid=event['child_pid'], run_binding=event['run_binding'],
+                event_sequence=event['sequence'], child_at_monotonic_ns=event['at_monotonic_ns'],
+                parent_observed_ns=observed_ns, semantic_progress_credited=False,
+                message=messages[event['state']], input_format='LOCAL_PREVIEW_MULTILINE_UTF8_V01' if self.preview else 'ACTION_PARAMETERS_JSON_V01')
+            if event['state'] == 'READY' and not self.preview:
+                value.update(example=dict(action='create-primary', parameters=dict(sources='comparison')),
+                    exit=dict(action='exit', parameters={}))
+            self.write(value)
         if event['kind'] in ('PHASE_ENTER', 'PHASE_EXIT', 'E_ENTER', 'E_EXIT'):
             self.write(dict(kind='PHASE', transition=event['kind'], phase=event['phase'],
                 event_sequence=event['sequence'], wall_seconds=(observed_ns-self.clock.started_ns)/10**9))
@@ -608,8 +705,17 @@ class ConsoleProgress:
         if now_ns < self.next_ns:
             return
         self.next_ns = now_ns + self.interval_ns
+        if self.interactive is not None and self.interactive.state == 'READY':
+            self.write(dict(kind='STATUS', phase='WAITING_FOR_INPUT', state='WAITING_FOR_INPUT',
+                wall_seconds=(now_ns-self.clock.started_ns)/10**9,
+                waiting_wall_seconds=(now_ns-self.interactive.ready['at_monotonic_ns'])/10**9,
+                wall_scope='SESSION_ELAPSED_INCLUDING_HUMAN_WAIT',
+                child_CPU_sample_hidden_while_waiting=True, semantic_progress_credited=False,
+                message='Ожидаю ввод владельца. Команда не выполняется.'))
+            return
         native = self.clock.native_used_ns(now_ns)
         self.write(dict(kind='STATUS', phase=self.clock.phase,
+            display_state=None if self.interactive is None else self.interactive.state,
             wall_seconds=(now_ns-self.clock.started_ns)/10**9,
             parent_cpu_seconds=(time.process_time_ns()-self.started_cpu_ns)/10**9,
             child_cpu_seconds_last_observed=None if self.last_child_cpu_ns is None else self.last_child_cpu_ns/10**9,
@@ -626,6 +732,8 @@ class ConsoleProgress:
             semantic_progress_credited=False))
 
     def failure(self, value, *, persisted):
+        if self.interactive is not None:
+            self.interactive.state = 'FAILED'
         self.write(dict(kind='PRIMARY_FAILURE', phase=self._label(value['phase'], 'OWNER_TERMINAL'),
             code=self._label(value['code'], 'stage08_terminal_failure'),
             error_class=self._label(value['error_class'], 'RuntimeError'),
@@ -638,14 +746,22 @@ class ConsoleProgress:
             first_failure_unchanged=True, cleanup_deadline_unchanged=True))
 
     def closed(self, receipt, *, final_receipt_persisted=None, final_reservation_persisted=None):
-        self.write(dict(kind='CHILD_CLOSED', status=receipt['status'],
+        value = dict(kind='CHILD_CLOSED', status=receipt['status'],
             child_exit_code=receipt.get('child_exit_code'), children_reaped=receipt['children_reaped'],
             process_group_closed=receipt['process_group_closed'],
             lock_released=receipt.get('lock_released'),
-            final_receipt_persisted=final_receipt_persisted,
-            final_reservation_persisted=final_reservation_persisted,
             wall_seconds=receipt['elapsed_wall_ns']/10**9,
-            return_packaging_started=False))
+            return_packaging_started=False)
+        if final_receipt_persisted is not None:
+            value['final_receipt_persisted'] = final_receipt_persisted
+        if final_reservation_persisted is not None:
+            value['final_reservation_persisted'] = final_reservation_persisted
+        if self.interactive is not None:
+            persisted = final_receipt_persisted is True and final_reservation_persisted is True
+            closed = receipt['children_reaped'] and receipt['process_group_closed'] and receipt.get('lock_released')
+            value.update(display_state='CLOSED' if persisted and closed else 'CLOSURE_NOT_CONFIRMED',
+                observation=self.observation(time.monotonic_ns()))
+        self.write(value)
 
 
 def supervise_child(*, child, timing, clock, cleanup, run_binding, receipt,
@@ -694,10 +810,12 @@ def supervise_child(*, child, timing, clock, cleanup, run_binding, receipt,
                     require(len(line) <= timing.LIMITS['event_row_bytes'], 'stage08_terminal_line_bound')
                     if not line.startswith(b'{'): continue
                     event = json.loads(line)
-                    if event.get('schema') != timing.SCHEMA: continue
+                    if event.get('schema') not in timing.SCHEMAS: continue
                     timing.event_shape(event, child_pid=child.pid, run_binding=run_binding,
-                        operation_started_ns=started)
+                        operation_started_ns=started, owner_operation_id=receipt.get('owner_operation_id'),
+                        run_id=receipt.get('run_id'))
                     require(event['sequence'] == last_sequence+1, 'stage08_terminal_event_sequence')
+                    console.validate_event(event)
                     last_sequence += 1
                     checked = False
                     if 'readback_ref' in event: readback(event['readback_ref']); checked = True
@@ -779,6 +897,8 @@ def supervise_child(*, child, timing, clock, cleanup, run_binding, receipt,
         receipt.update(measurement=clock.measurement(time.monotonic_ns()), cleanup=cleanup.measurement(),
             elapsed_wall_ns=time.monotonic_ns()-started,
             elapsed_parent_cpu_ns=time.process_time_ns()-console.started_cpu_ns)
+        if console.interactive is not None:
+            receipt['interactive_measurement'] = console.observation(time.monotonic_ns())
         if receipt['first_failure'] is not None:
             receipt['status'] = ('FAILED_CLOSED_NO_RETRY' if receipt['children_reaped']
                 and receipt['process_group_closed'] else 'FAILED_CLOSURE_UNCONFIRMED_NO_RETRY')

@@ -13,7 +13,7 @@ import types
 from config import stage08_profile as profile
 
 TIMING_PATH = profile.PASSAGE + '/supervisor_timing.py'
-TIMING_SHA256 = '2c44abcc2050d12952b81ed299e37115ea2f85b54fec24c9224567ef4b97edde'
+TIMING_SHA256 = 'ea0755f5d91a22fed0cb6731f889b0a609e74fa25d7c37cecc9538eb8dfe4730'
 
 
 def timing_module(project, limits):
@@ -86,6 +86,7 @@ def _run(context):
             return writer.emit(kind, phase if phase in timing.PHASES else 'PERSISTENCE', **data)
         stage = value.get('stage')
         if stage == 'DYNAMIC_NATIVE_E_START':
+            profile.require(context.owner_admission.get('max_E') != 0, 'preview_E_not_admitted')
             profile.require(e_state['count'] == 0 and e_state['active'] is None, 'stage08_single_E_budget')
             e_state.update(active=value['e_call_id'], count=1)
             return writer.emit('E_ENTER', 'E', e_call_id=e_state['active'],
@@ -125,7 +126,17 @@ def _run(context):
         from app.stage08_session import run as session_run
         from app import stage08_peer
         from app.ordinary_entry import _sources
-        _sources(project, selected, export)
+        def observe_sources(stage):
+            wall, cpu, thread = time.monotonic_ns(), time.process_time_ns(), time.thread_time_ns()
+            _sources(project, selected, export, observation_stage=stage)
+            writer.emit('STATUS', 'PERSISTENCE', stage='ORDINARY_SOURCE_OBSERVATION_COST',
+                observation_stage=stage, wall_ns=time.monotonic_ns()-wall,
+                child_process_cpu_ns=time.process_time_ns()-cpu,
+                child_main_thread_cpu_ns=time.thread_time_ns()-thread,
+                report_size_bytes=refs[-1]['size_bytes'], report_ref=dict(refs[-1]),
+                scope='INCLUSIVE_CHILD_CHECK_BUILD_WRITE_FSYNC_READBACK_NOT_PARENT_COST',
+                semantic_progress=False)
+        observe_sources('ENTRY')
         from app.native_report_observer import preflight_report_writer
         report_probe = folder / 'native_report_writer_preflight'
         report_probe.mkdir(mode=0o700)
@@ -176,13 +187,21 @@ def _run(context):
         client.budget.set_normal_operation(operation_ref)
         operation = normal_session.validate_operation(project, operation_ref)
         close_span()
-        writer.emit('PHASE_ENTER', 'NATIVE', span_id='stage08_session', native=not regular)
-        open_span = ('NATIVE', 'stage08_session', not regular)
+        session_phase = 'SETUP' if regular else 'NATIVE'
+        writer.emit('PHASE_ENTER', session_phase, span_id='stage08_session', native=not regular)
+        open_span = (session_phase, 'stage08_session', not regular)
         result = session_run(project=project, client=client, operation=operation,
             scope=context.owner_admission, emit=emit)
+        # No nonzero task/session return may become a successful normal close.
+        if type(result) is int and result != 0:
+            failure = getattr(client, '_runtime_primary_error', None)
+            if isinstance(failure, BaseException):
+                raise failure
+            raise ValueError('stage08_session_returned_nonzero')
+        profile.require(type(result) is int and result == 0, 'stage08_session_result_contract')
         profile.require(e_state['active'] is None and (regular or e_state['count'] == 1),
             'stage08_required_E_missing')
-        _sources(project, selected, export, observation_stage='AFTER_STAGE08_SESSION')
+        observe_sources('AFTER_STAGE08_SESSION')
         close_span()
         closed = normal_session.close_operation(project, owner_lock_fd=context.lock_fd,
             operation_ref=operation_ref, failed=False)

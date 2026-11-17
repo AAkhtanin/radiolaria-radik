@@ -50,3 +50,18 @@ from this exact published body subset. Five inherited public visibility files
 remain unchanged; their newer installed bodies are pin-only here. This mixed
 source-only snapshot is not the complete installed or entry-tested runtime.
 The historical export map above remains evidence of its original commit.
+
+
+## Owner-local preview update
+
+The [local preview checkpoint](docs/local_interactive_preview.md) accepts one
+real compare task and normal close. `PUBLICATION_UPDATE_LOCAL_PREVIEW_01.json`
+supersedes the earlier FULL03 mixed-body limitation for the current published
+implementation subset: all 271 exported origins now match installed identity
+ceece7dbfd08ab7a923d7bedde19786085dd7d0ce8c99452db47ed55c7c9d62d.
+The original maps and receipts are preserved. Three private preserved-state bodies and
+private runnable bindings remain excluded; the Stage05 reference descriptor
+remains already-public historical metadata; this is not a runtime clone/release.
+No new Stage08 examination or additional provider/effect execution was needed
+for this publication. Fresh-session lifecycle and clean-Mac installation remain
+the next product checkpoint.

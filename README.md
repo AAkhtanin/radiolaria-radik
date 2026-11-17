@@ -22,6 +22,11 @@ The [FULL03 source-only update](review/stage08_full_minimal_stand_passage/v01/pe
 21.88% whole-process / 26.30% native-E reduction and exact output/order/budget
 equivalence. It is not a startup or real-provider measurement, or a Mac release.
 
+The [owner-local informational preview](docs/local_interactive_preview.md) now has
+one accepted real compare task: three roles, native Work/Root, memory writeback
+and normal exit. Its complete reviewed source delta is exported here. This
+remains a source-inspectable owner setup, not a portable Mac release.
+
 <!-- RADIK_STAGE08_SOURCE_END -->
 
 <!-- RADIK_STAGE07_ACTUAL_ACCEPTANCE_START -->

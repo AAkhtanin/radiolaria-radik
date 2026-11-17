@@ -18,7 +18,7 @@ import time
 
 PROJECT = Path('/Users/admin/Projects/RadiolariaRadik')
 SOURCE = PROJECT / 'review/stage08_full_minimal_stand_passage/candidate_checkout'
-REVIEW = SOURCE / 'review/stage08_full_minimal_stand_passage/v01/auth_only_source_review_regular_02.json'
+REVIEW = SOURCE / 'review/stage08_full_minimal_stand_passage/v01/auth_only_source_review_host_binding_01.json'
 REVIEWER = '/root/source52_contract_reviewer'
 REQUIRED = frozenset(('config/plan_auth_only.py', 'app/__init__.py',
     'app/plan_auth.py', 'config/application_profile_gate.py',

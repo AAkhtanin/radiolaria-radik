@@ -68,7 +68,7 @@ def load(admission_ref, consent):
     """Read exact authority and source before importing any candidate module."""
     admission = reference(admission_ref)
     require(admission.get('schema') in ('radik.stage08.regular_admission.v01',
-            'radik.stage08.regular_admission.v02'),
+            'radik.stage08.regular_admission.v02', 'radik.stage08.regular_admission.v03'),
         'stage08_regular_admission_required')
     manifest = reference(admission['profile_ref'])
     review = reference(manifest['source_review_ref'])
@@ -81,8 +81,12 @@ def load(admission_ref, consent):
         and review.get('pins') == manifest.get('pins'), 'stage08_regular_source_review')
     for name, expected in manifest['pins'].items():
         require(hashlib.sha256(read(name)).hexdigest() == expected, 'stage08_regular_source_changed')
-    require(admission.get('save_consent') == consent == admission['save_scope_ref']['sha256'],
-        'stage08_regular_explicit_SAVE_consent')
+    if admission.get('schema') == 'radik.stage08.regular_admission.v03':
+        require(admission.get('input_consent') == consent == admission['input_scope_ref']['sha256'],
+            'preview_explicit_input_consent')
+    else:
+        require(admission.get('save_consent') == consent == admission['save_scope_ref']['sha256'],
+            'stage08_regular_explicit_SAVE_consent')
     gate = source_module(CANDIDATE+'/config/stage08_regular.py', manifest['pins'], 'stage08_regular_gate')
     binding = gate.validate(admission, admission_ref, read_ref=reference, read_bytes=read, now=int(time.time()))
     require(reference(admission['command_review_ref']).get('source_review_ref') == manifest['source_review_ref'],
@@ -130,7 +134,10 @@ def check_current_auth(admission, *, admission_ref, lock_fd):
     observed = auth.check_existing(PROJECT, PROJECT / CANDIDATE,
         review_sha256=review_ref['sha256'], regular_admission_ref=admission_ref,
         owner_lock_fd=lock_fd)
-    print('STAGE08 ' + json.dumps(dict(kind='REGULAR_AUTH_PRECHECK', **observed), sort_keys=True), flush=True)
+    if admission.get('interaction_profile') == 'LOCAL_INTERACTIVE_PREVIEW_V01':
+        print('Проверка текущего grant: '+str(observed.get('status'))+'; eligible='+str(observed.get('eligible')), flush=True)
+    else:
+        print('STAGE08 ' + json.dumps(dict(kind='REGULAR_AUTH_PRECHECK', **observed), sort_keys=True), flush=True)
     require(observed.get('status') == 'OWN_PLAN_GRANT_VERIFIED'
         and observed.get('eligible') is True and observed.get('current_grant_usable') is True
         and observed.get('grant_present') is True and observed.get('required_scopes_present') is True
@@ -176,6 +183,7 @@ def child_command(common, admission_ref, consent, **clock):
 
 
 def supervise(admission_ref, consent):
+    entry_at_ns, entry_cpu_ns = time.monotonic_ns(), time.process_time_ns()
     admission, binding, common, timing = load(admission_ref, consent)
     lock_fd = os.open(common.path('review/direct_plan_passage/owner_start.lock'), os.O_RDWR | os.O_NOFOLLOW)
     locked = False
@@ -202,12 +210,21 @@ def supervise(admission_ref, consent):
             operation_started_utc=started_utc, owner_pid=os.getpid()))
         outputs = {name: common.path(folder+'/'+name+'.raw') for name in ('stdout', 'stderr')}
         console = common.ConsoleProgress(clock=clock, output_paths=dict(outputs,
-            receipt=common.path(folder+'/receipt.json'), first_failure=common.path(folder+'/first_failure.json')))
+            receipt=common.path(folder+'/receipt.json'), first_failure=common.path(folder+'/first_failure.json')),
+            interactive=timing.InteractiveObservation(started),
+            owner_operation_id=admission['owner_operation_id'], run_id=admission['run_id'],
+            preview=admission.get('interaction_profile') == 'LOCAL_INTERACTIVE_PREVIEW_V01',
+            escape_text=timing.display_text, preview_reader=common.ref,
+            preview_evidence=admission['evidence_directory'])
         receipt = dict(schema='radik.stage08.regular_terminal_receipt.v01', status='STARTED',
             admission_ref=admission_ref, run_binding=run_binding, started_utc=started_utc,
             operation_started_ns=started, source_accepted=True, input_mode='INTERACTIVE',
             actual_acceptance='NOT_ASSERTED', automatic_retry=False, first_failure=None,
             AUTH_precheck=auth_diagnostic, owner_operation_id=admission['owner_operation_id'],
+            run_id=admission['run_id'], entry_at_monotonic_ns=entry_at_ns,
+            pre_reservation_preparation=dict(wall_ns=started-entry_at_ns,
+                parent_process_cpu_ns=time.process_time_ns()-entry_cpu_ns,
+                scope='SUPERVISE_ENTRY_BEFORE_LOAD_AUTH_AND_RESERVATION_TO_OPERATION_START'),
             session_mode='INTERACTIVE', failure_context='CURRENT_REGULAR_OPERATION_NOT_HISTORICAL_EXAM',
             children_reaped=False, process_group_closed=False, lock_released=False, events=[], signal_history=[])
         reservation = dict(schema='radik.stage08.owner_reservation.v01', state='RESERVED',
@@ -220,15 +237,17 @@ def supervise(admission_ref, consent):
             console=console)
         try:
             console.start()
-            commands = source_module(CANDIDATE+'/config/stage08_commands.py',
+            preview = admission.get('interaction_profile') == 'LOCAL_INTERACTIVE_PREVIEW_V01'
+            commands = None if preview else source_module(CANDIDATE+'/config/stage08_commands.py',
                 reference(admission['profile_ref'])['pins'], 'stage08_regular_commands')
-            print(json.dumps(dict(kind='STAGE08_COMMAND_HELP', input='One JSON action/parameters object per line; EOF exits.',
-                commands=[commands.request(action, save_consent=consent) for action in commands.PARAMETERS],
-                authority='Only this fresh admitted operation; no automatic retries.')), flush=True)
+            require(timing.PREVIEW_PROFILE == 'LOCAL_INTERACTIVE_PREVIEW_V01' if preview else
+                set(commands.PARAMETERS) == timing.INTERACTIVE_ACTIONS,
+                'stage08_regular_interactive_action_protocol')
             common.put(binding['reservation'], reservation)
             common.put(folder+'/receipt.json', receipt)
             command = child_command(common, admission_ref, consent, lock_fd=lock_fd, started_ns=started,
                 started_utc=started_utc, deadline_ns=clock.deadline_ns, run_binding=run_binding)
+            receipt['child_launch_at_monotonic_ns'] = time.monotonic_ns()
             child = subprocess.Popen(command, cwd=PROJECT, stdin=None,
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True,
                 pass_fds=(lock_fd,), env={'PATH':'/usr/bin:/bin', 'HOME':str(Path.home()), 'PYTHONDONTWRITEBYTECODE':'1'})
@@ -236,7 +255,7 @@ def supervise(admission_ref, consent):
             monitored = True
             def public_readback(ref):
                 value = common.ref(ref)
-                if value.get('status') == 'COMPLETED' and value.get('command') in commands.PARAMETERS:
+                if commands is not None and value.get('status') == 'COMPLETED' and value.get('command') in commands.PARAMETERS:
                     parsed = commands.parse(dict(action=value['command'], parameters=value.get('parameters')),
                         save_consent=consent)
                     print(json.dumps(dict(kind='STAGE08_COMMAND_COMPLETED', action=parsed['action'],
@@ -266,28 +285,38 @@ def supervise(admission_ref, consent):
             os.close(lock_fd)
     receipt['lock_released'] = True
     receipt['status'] = 'ORDINARY_CLOSED' if receipt['first_failure'] is None else 'FAILED_CLOSED_NO_RETRY'
+    receipt['interactive_measurement'] = console.observation(time.monotonic_ns())
     receipt_ref = common.put(folder+'/receipt.json', receipt, replace=common.path(folder+'/receipt.json').exists())
+    reservation_ref = None
     if common.path(binding['reservation']).exists() and common.ref(dict(path=binding['reservation'],
             sha256=common.sha(common.read(binding['reservation'])),
             size_bytes=len(common.read(binding['reservation'])))).get('run_binding') == run_binding:
         reservation.update(state='CLOSED', receipt_ref=receipt_ref, outcome=receipt['status'], retry_allowed=False)
-        common.put(binding['reservation'], reservation, replace=True)
-    console.closed(receipt)
+        reservation_ref = common.put(binding['reservation'], reservation, replace=True)
+    console.closed(receipt, final_receipt_persisted=True,
+        final_reservation_persisted=reservation_ref is not None)
     print(json.dumps(dict(status=receipt['status'], receipt_ref=receipt_ref,
         owner_exam_executed=False, automatic_RETURN=False, new_acceptance_asserted=False)), flush=True)
     return 0 if receipt['first_failure'] is None else 2
 
 
 def main():
+    print('Радик: подготовка входа. Готовность ребёнка ещё не подтверждена.', flush=True)
     parser = argparse.ArgumentParser(description='One separately admitted interactive Stage08 operation.')
     parser.add_argument('--admission', required=True)
     parser.add_argument('--sha256', required=True)
-    parser.add_argument('--save-consent', required=True)
+    consents = parser.add_mutually_exclusive_group(required=True)
+    consents.add_argument('--save-consent')
+    consents.add_argument('--input-consent')
     args = parser.parse_args()
     require(sys.dont_write_bytecode and sys.flags.isolated and sys.flags.no_site,
         'stage08_regular_isolated_interpreter')
     raw = read(args.admission)
-    return supervise(dict(path=args.admission, sha256=args.sha256, size_bytes=len(raw)), args.save_consent)
+    admission=json.loads(raw)
+    require((admission.get('interaction_profile') == 'LOCAL_INTERACTIVE_PREVIEW_V01') == (args.input_consent is not None),
+        'preview_user_consent_option')
+    return supervise(dict(path=args.admission, sha256=args.sha256, size_bytes=len(raw)),
+        args.input_consent if args.input_consent is not None else args.save_consent)
 
 
 if __name__ == '__main__':

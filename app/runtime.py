@@ -135,6 +135,15 @@ def _record_connected_failure(report, error, *, phase, step, budget, controllers
     print_primary(error)
 
 
+def _present_task_result(stage08_context, task_id, show_result):
+    """Preview owns artifact-backed display; keep its protocol pipe text-free."""
+    if stage08_context is not None:
+        from config.stage08_regular import is_preview
+        if is_preview(stage08_context['scope']):
+            return
+    show_result(task_id)
+
+
 def main(*, client, save_target=None, interactive=True, stage04_acceptance=False,
          console_continuation=None, native_scenario=False, owner_scenario=False,
          command_observer=None, stage08_context=None):
@@ -219,6 +228,9 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
         command_observer(value)
 
     def progress(event):
+        preview = getattr(client, '_local_preview', None)
+        if preview is not None:
+            preview.progress(event)
         if client.owner_event_sink is not None:client.owner_event_sink(event)
         messages={
             'DYNAMIC_INTAKE_ROOT_ACCEPTED':'Приём задачи подтверждён; проверяю текущую память.',
@@ -279,10 +291,14 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
         if native_scenario:active_step=report.get('current_step','INTERACTIVE_TASK')
         from .dynamic_native import DynamicDocumentController, DynamicAcceptedResult
         spec=store.spec(task_id)
-        reader=store.source_reader(spec)
+        preview = getattr(client, '_local_preview', None)
+        reader=store.source_reader(spec) if preview is None else store.source_reader(spec,
+            expected_sources=preview.source_bindings(task_id),
+            expected_submission=(json.loads(preview.submission_refs[task_id]), preview.submissions[task_id]))
         require(type(source_update) is bool and (not source_update or informational_delta and condition is None
             and not require_memory and task_id in controllers), 'console_source_successor_live_controller_required')
         sources=store.prepare_round_sources(spec) if condition is None and client.budget._normal_operation is not None else reader()
+        if preview is not None:preview.check_sources(task_id, sources)
         transition=None
         if source_update:
             graph=controllers[task_id].plan_source_successor(sources)
@@ -333,7 +349,7 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
             store.complete(task_id,accepted)
             if prepare_continuation and informational_delta and not source_update and condition is None and controller.memory_origin is None:
                 controller.prepare_source_continuation()
-            show_result(task_id)
+            _present_task_result(stage08_context, task_id, show_result)
             last_round_observation['outcome_status']='COMPLETED'
             return outcome
         except BaseException as error:
@@ -362,6 +378,17 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
                 record_secondary(primary_error,closing_error,phase='TASK_ROUND_CLOSE',step=active_step)
 
     if stage08_context is not None:
+        from config.stage08_regular import is_preview
+        if is_preview(stage08_context['scope']):
+            require(informational_delta and elapsed_only and not owner_scenario
+                and not native_scenario and not stage04_acceptance and console_continuation is None,
+                'preview_canonical_runtime_scope')
+            from .local_interactive_preview import PreviewSession
+            preview = PreviewSession(project=PROJECT, client=client, operation=operation,
+                scope=stage08_context['scope'], emit=stage08_context['emit'], store=store,
+                run_task=run_task, controllers=controllers)
+            client._local_preview = preview
+            return preview.run()
         from .stage08_session import Stage08Session
         require(not owner_scenario and not stage04_acceptance and not native_scenario
             and console_continuation is None and informational_delta, 'stage08_runtime_scope')
@@ -693,7 +720,9 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
             if not isinstance(error,(ValueError,OSError,UnicodeError,EOFError)):raise
             # Failed/unknown inference cannot restart from the menu.
             ledger=client.budget.snapshot()
-            if ledger['active_attempt_id'] is not None or len(ledger['attempts'])!=prior_count:return 2
+            if ledger['active_attempt_id'] is not None or len(ledger['attempts'])!=prior_count:
+                client._runtime_primary_error=error
+                return 2
         finally:
             if command_error is None and last_round_observation is not None:
                 command_status=last_round_observation['outcome_status'] or command_status

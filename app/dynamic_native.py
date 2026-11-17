@@ -517,7 +517,7 @@ class DynamicDocumentController:
         projection.validate(self.spec, self.candidate, self.family)
         work_plain = projection.plain()
         now = self.now()
-        from .dynamic_roles import CRITIC_ASSESSMENT_VERSION, ROLE_VERSIONS
+        from .dynamic_roles import CRITIC_ASSESSMENT_VERSION, HOST_CRITIC_ASSESSMENT_VERSION, ROLE_VERSIONS
         if self.role_run is not None:
             if critic is None:
                 ticket = self._native_revision_acceptance
@@ -533,9 +533,9 @@ class DynamicDocumentController:
                 # accepted live predecessor, issues this process-local ticket.
                 self._native_revision_acceptance = None
             else:
-                require(type(critic) is dict and critic.get('version') == CRITIC_ASSESSMENT_VERSION,
+                require(type(critic) is dict and critic.get('version') in (CRITIC_ASSESSMENT_VERSION, HOST_CRITIC_ASSESSMENT_VERSION),
                     'dynamic_critic_assessment_required')
-        if critic is not None and critic.get('version') == CRITIC_ASSESSMENT_VERSION:
+        if critic is not None and critic.get('version') in (CRITIC_ASSESSMENT_VERSION, HOST_CRITIC_ASSESSMENT_VERSION):
             require(self.role_run is not None, 'dynamic_critic_assessment_run_missing')
             critic = self.role_run.accept_critic_assessment(critic, projection)
         elif critic is not None:
@@ -998,9 +998,36 @@ def validate_persisted_dynamic_result(value, sources, now=None):
     receipt = _historical_work(value, spec, candidate, sources)
     pipeline = value['semantic_pipeline']
     critic = pipeline['critic']
+    from .dynamic_roles import validate_host_binding, host_provenance, source_scope
+    bound, contexts = {}, {}
+    for role in ('orchestrator', 'architect', 'critic'):
+        provenance = pipeline['provenance'].get(role)
+        if type(provenance) is dict and provenance.get('producer_kind') == 'HOST_BOUND_' + role.upper() + '_EMITTED':
+            product = validate_host_binding(provenance['binding'])
+            require(host_provenance(provenance['binding']) == provenance
+                and provenance['task_id'] == spec.task_id, 'dynamic_saved_host_provenance')
+            bound[role] = product
+            context = json.loads(provenance['binding']['request']['context'])
+            contexts[role] = context
+            require(TaskSpec.from_plain(context['task']) == spec
+                and source_scope(context['sources']) == source_scope(sources), 'dynamic_saved_host_context')
+            if role != 'orchestrator':
+                require(context['predecessor']['orchestrator'] == bound.get('orchestrator'),
+                    'dynamic_saved_host_predecessor')
+    if bound:
+        require(set(bound) == {'orchestrator', 'architect', 'critic'} and bound['architect'] == candidate,
+            'dynamic_saved_host_complete_chain')
+        basis_fields = ('task', 'sources', 'policy', 'intake', 'source_successor')
+        require(all(contexts[role][key] == contexts['orchestrator'][key]
+                for role in ('architect', 'critic') for key in basis_fields)
+            and contexts['architect']['predecessor'] == contexts['critic']['predecessor']
+            and contexts['architect']['predecessor']['family_ref'] == pipeline['family_ref'] == projection['family_ref']
+            and contexts['critic']['candidate'] == candidate
+            and contexts['critic']['work'] == dict(projection, business=stored),
+            'dynamic_saved_host_shared_basis')
     if critic is not None:
-        from .dynamic_roles import CRITIC_ASSESSMENT_VERSION, ROLE_VERSIONS, validate_critic_assessment
-        if critic.get('version') == CRITIC_ASSESSMENT_VERSION:
+        from .dynamic_roles import CRITIC_ASSESSMENT_VERSION, HOST_CRITIC_ASSESSMENT_VERSION, ROLE_VERSIONS, validate_critic_assessment
+        if critic.get('version') in (CRITIC_ASSESSMENT_VERSION, HOST_CRITIC_ASSESSMENT_VERSION):
             # Saved Work omits only business; this exact reconstruction matches
             # the live Critic subject and preserves the original Root material.
             validate_critic_assessment(critic, spec, candidate, dict(projection, business=stored),

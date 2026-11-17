@@ -1,5 +1,6 @@
 """Single-writer task queue, approved source registry and immutable result history."""
 import json
+import re
 import os
 from pathlib import Path
 import stat
@@ -143,9 +144,24 @@ class TaskStore:
             self._save()
             return source_id
 
-    def source_reader(self, spec):
+    def source_reader(self, spec, *, expected_sources=None, expected_submission=None):
         require(type(spec) is TaskSpec and set(spec.resource_scope) <= set(self.state['sources']),
             'task_registered_resources')
+        require(expected_sources is None or type(expected_sources) is tuple
+            and len(expected_sources) == len(spec.source_ids)
+            and all(type(row) is dict and set(row) == {'source_ref', 'sha256'}
+                and row['source_ref'] in spec.source_ids and type(row['sha256']) is str
+                and re.fullmatch('[0-9a-f]{64}', row['sha256']) for row in expected_sources)
+            and len({row['source_ref'] for row in expected_sources}) == len(spec.source_ids),
+            'task_source_snapshot_binding')
+        frozen_sources = None if expected_sources is None else canonical(expected_sources)
+        require(expected_submission is None or expected_sources is not None
+            and type(expected_submission) is tuple and len(expected_submission) == 2
+            and type(expected_submission[0]) is dict and set(expected_submission[0]) == {'path', 'sha256', 'size_bytes'}
+            and type(expected_submission[1]) is bytes, 'task_submission_reference_shape')
+        submission_reference = None if expected_submission is None else canonical(expected_submission[0])
+        submission_body = None if expected_submission is None else expected_submission[1]
+
         registry = {source_id: self.state['sources'][source_id]['filename'] for source_id in spec.source_ids}
         intake = ApprovedSourceStore(self.project, registry, dynamic=True)
         def read():
@@ -159,7 +175,22 @@ class TaskStore:
                 and row['spec'] == spec.plain()
                 and all(current['sources'][key]['filename'] == filename for key, filename in registry.items()),
                 'task_current_dispatch_scope')
-            return intake.read()
+            if submission_reference is not None:
+                from config import stage08_profile
+                wrapper = stage08_profile.reference(self.project.parent.parent, json.loads(submission_reference))
+                require(wrapper.get('classification') == 'PORTABLE_EVIDENCE_NOT_LIVE_AUTHORITY'
+                    and canonical(wrapper.get('body')) == submission_body,
+                    'task_submitted_witness_changed')
+                body = json.loads(submission_body)
+                require(body['task_id'] == spec.task_id and body['spec_sha256'] == digest(spec.plain()),
+                    'task_submitted_witness_task')
+            sources = intake.read()
+            if frozen_sources is not None:
+                expected = {row['source_ref']: row['sha256'] for row in json.loads(frozen_sources)}
+                require(len(sources) == len(expected) and all(row['source_ref'] in expected
+                    and row['sha256'] == expected[row['source_ref']] == digest(row['text'].encode('utf-8'))
+                    for row in sources), 'task_submitted_snapshot_changed')
+            return sources
         return read
 
     def prepare_round_sources(self, spec):

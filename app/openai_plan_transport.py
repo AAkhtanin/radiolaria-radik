@@ -1658,7 +1658,7 @@ class OpenAIPlanTransport:
         _check(type(seconds) is int and (
             schema == 'radik.stage08.owner_admission.v01' and seconds == 600
             or schema == 'radik.stage08.regular_admission.v01' and 0 < seconds <= 600
-            or schema in ('radik.stage08.owner_admission.v02', 'radik.stage08.owner_admission.v03', 'radik.stage08.owner_admission.v04', 'radik.stage08.regular_admission.v02')
+            or schema in ('radik.stage08.owner_admission.v02', 'radik.stage08.owner_admission.v03', 'radik.stage08.owner_admission.v04', 'radik.stage08.regular_admission.v02', 'radik.stage08.regular_admission.v03')
                 and seconds == 6000), 'plan_stage08_network_wait_profile')
         return seconds
 
@@ -2240,6 +2240,20 @@ class OpenAIPlanTransport:
             evidence['stream_event'] = bind_stream_event(evidence['stream_event'], reservation_id=attempt_id,
                 source_identity_sha256=source_sha, context_sha256=context_sha, body_sha256=wire['body_sha256'],
                 response_id=complete.response_id) or unobserved_stream_event()
+            public_raw = complete.text.encode('utf-8')
+            _check(0 < len(public_raw) <= max_output_bytes, 'plan_public_output_bound')
+            public_name = 'public_output_' + attempt_id.split(':')[-1] + '.json'
+            public_value = dict(schema='radik.plan.public_model_text.v01',
+                classification='UNACCEPTED_MODEL_OUTPUT_NOT_AUTHORITY', text=complete.text,
+                text_sha256=digest(public_raw), text_size_bytes=len(public_raw),
+                role=role, reservation_id=attempt_id, response_id=complete.response_id,
+                context_sha256=context_sha, schema_sha256=digest(fixed_schema),
+                wire_body_sha256=wire['body_sha256'], source_identity_sha256=source_sha)
+            self._persist(public_name, public_value)
+            evidence['public_output_ref'] = dict(self._evidence_refs[-1])
+            evidence['completed_output']['expected_binding'] = dict(context_sha256=context_sha,
+                schema_sha256=digest(fixed_schema), wire_body_sha256=wire['body_sha256'],
+                reservation_id=attempt_id, response_id=complete.response_id)
             _transport_substage(diagnostic, 'PROVIDER_WAIT_EXIT')
             self._provider_wait(False)
             _transport_substage(diagnostic, 'JSON_PARSE')

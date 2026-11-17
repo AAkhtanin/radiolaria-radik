@@ -23,7 +23,12 @@ CRITIC_TERMINAL_VERSION = 'radik.dynamic.critic_terminal_evidence.v02'
 CRITIC_TERMINAL_FIELDS = ('value', 'outcome', 'context_sha256', 'response_id', 'reservation_id',
     'requested_model', 'requested_effort', 'requested_service_tier',
     'wire_body_sha256', 'transport_version', 'catalog_receipt_sha256')
-DYNAMIC_CONTEXT_VERSIONS = (CONTEXT_VERSION, 'radik.dynamic.role_context.v02') + CRITIC_CONTEXT_VERSIONS
+HOST_CONTEXT_VERSION = 'radik.dynamic.role_context.v03'
+HOST_CRITIC_CONTEXT_VERSION = 'radik.dynamic.critic_context.v03'
+HOST_BINDING_VERSION = 'radik.dynamic.host_binding.v01'
+HOST_CRITIC_ASSESSMENT_VERSION = 'radik.dynamic.critic_assessment.v03'
+HOST_CONTEXT_VERSIONS = (HOST_CONTEXT_VERSION, HOST_CRITIC_CONTEXT_VERSION)
+DYNAMIC_CONTEXT_VERSIONS = (CONTEXT_VERSION, 'radik.dynamic.role_context.v02') + CRITIC_CONTEXT_VERSIONS + HOST_CONTEXT_VERSIONS
 CRITIC_CHECKS = ('source_binding', 'candidate_binding', 'profile_contract',
     'native_work_binding', 'uncertainty')
 CLAIM_KINDS = ('support', 'contradiction', 'condition', 'exception', 'unknown')
@@ -92,8 +97,8 @@ def _context(value, role):
     if type(value) is str:
         value = json.loads(value)
     version = value.get('version') if type(value) is dict else None
-    critic_v2 = version in CRITIC_CONTEXT_VERSIONS
-    typed = version in ('radik.dynamic.role_context.v02', CRITIC_CONTEXT_VERSIONS[1])
+    critic_v2 = version in CRITIC_CONTEXT_VERSIONS or version == HOST_CRITIC_CONTEXT_VERSION
+    typed = version in ('radik.dynamic.role_context.v02', CRITIC_CONTEXT_VERSIONS[1]) + HOST_CONTEXT_VERSIONS
     extra = ({'source_successor'} if typed else set()) | ({'subject'} if critic_v2 else set())
     require(type(value) is dict and set(value) == extra | {'version', 'role', 'task_id', 'topic', 'task',
         'sources', 'policy', 'source_scope_sha256', 'available_exact_spans', 'span_unit', 'product_limits', 'intake',
@@ -194,6 +199,10 @@ def closed_role_schema(role, context):
     if transition is not None:
         if role=='orchestrator':common['route']={'const':transition['route']}
         elif role=='architect':common['program']['properties']['route']={'const':transition['route']}
+    if material['version'] in HOST_CONTEXT_VERSIONS:
+        for key in ('version', 'task_id', 'profile', 'criterion', 'source_scope_sha256',
+                'candidate_sha256', 'work_sha256'):
+            common.pop(key, None)
     return _object(common)
 
 
@@ -201,6 +210,8 @@ def validate_product(role, value, context):
     """Validate source spans and predecessor reads beyond JSON schema shape."""
     from jsonschema import Draft202012Validator
     material, spec = _context(context, role)
+    if material['version'] in HOST_CONTEXT_VERSIONS:
+        return _semantic_product(role, value, material, spec)
     schema = closed_role_schema(role, material)
     require(type(value) is dict and len(canonical(value)) <= MAX_PRODUCT_BYTES,
         'dynamic_role_product_total_byte_budget')
@@ -247,6 +258,113 @@ def validate_product(role, value, context):
     return _copy(value)
 
 
+def _legacy_material(role, material):
+    """Exact old native semantic input, never an edited model observation."""
+    result = _copy(material)
+    result['version'] = CRITIC_CONTEXT_VERSIONS[1] if role == 'critic' else 'radik.dynamic.role_context.v02'
+    return result
+
+
+def _semantic_product(role, value, material, spec):
+    from jsonschema import Draft202012Validator
+    require(type(value) is dict and len(canonical(value)) <= MAX_PRODUCT_BYTES
+        and not list(Draft202012Validator(closed_role_schema(role, material)).iter_errors(value)),
+        'dynamic_role_semantic_body_schema')
+    # Host-owned fields never appear on the new wire. Native semantic input keeps
+    # its established contract; provenance explicitly names host materialization.
+    product = dict(version=CRITIC_PROPOSAL_VERSION if role == 'critic' else ROLE_VERSIONS[role],
+        task_id=spec.task_id, profile=spec.profile, criterion=spec.criterion)
+    if role != 'critic':
+        product['source_scope_sha256'] = material['source_scope_sha256']
+    product.update(_copy(value))
+    return validate_product(role, product, _legacy_material(role, material))
+
+
+def _host_binding(request, observation, wire_profile):
+    """Called only after live request/receipt origin checks; data is replay-only."""
+    material, spec = _context(request.context, request.role)
+    require(material['version'] in HOST_CONTEXT_VERSIONS, 'dynamic_host_context_version')
+    product = validate_product(request.role, observation.value, material)
+    binding = dict(version=HOST_BINDING_VERSION, role=request.role,
+        stage=('orchestrator', 'architect', 'critic').index(request.role),
+        task_spec_sha256=digest(spec.plain()), source_scope_sha256=material['source_scope_sha256'],
+        predecessor_sha256=digest(material['predecessor']),
+        request=dict(context=request.context, wire_profile=_copy(wire_profile),
+            schema_sha256=digest(request.schema_bytes), body_sha256=digest(request.body)),
+        observation=critic_terminal_evidence(observation), product_sha256=digest(product))
+    validate_host_binding(binding, product=product)
+    return binding
+
+
+def validate_host_binding(binding, *, product=None):
+    """Verify a historical data join. This never restores live request authority."""
+    from .openai_plan_transport import build_request_body, TRANSPORT_VERSION
+    require(type(binding) is dict and set(binding) == {'version', 'role', 'stage',
+        'task_spec_sha256', 'source_scope_sha256', 'predecessor_sha256', 'request',
+        'observation', 'product_sha256'} and binding['version'] == HOST_BINDING_VERSION
+        and binding['role'] in ROLE_VERSIONS
+        and binding['stage'] == ('orchestrator', 'architect', 'critic').index(binding['role']),
+        'dynamic_host_binding_shape')
+    role, request = binding['role'], binding['request']
+    require(type(request) is dict and set(request) == {'context', 'wire_profile',
+        'schema_sha256', 'body_sha256'}, 'dynamic_host_request_shape')
+    context, spec = _context(request['context'], role)
+    require(context['version'] in HOST_CONTEXT_VERSIONS
+        and (context['version'] == HOST_CRITIC_CONTEXT_VERSION) == (role == 'critic')
+        and binding['task_spec_sha256'] == digest(spec.plain())
+        and binding['source_scope_sha256'] == context['source_scope_sha256']
+        and binding['predecessor_sha256'] == digest(context['predecessor']),
+        'dynamic_host_binding_context')
+    schema = closed_role_schema(role, context)
+    body = build_request_body(role=role, context=request['context'], output_schema=schema,
+        profile=request['wire_profile'])
+    require(request['schema_sha256'] == digest(schema) and request['body_sha256'] == digest(body),
+        'dynamic_host_binding_request')
+    observation = binding['observation']
+    require(type(observation) is dict and set(observation) == set(CRITIC_TERMINAL_FIELDS)
+            | {'version', 'full_observation_sha256'}
+        and observation['version'] == CRITIC_TERMINAL_VERSION
+        and observation['outcome'] == 'COMPLETED' and observation['transport_version'] == TRANSPORT_VERSION
+        and observation['context_sha256'] == digest(request['context'].encode('utf-8'))
+        and observation['wire_body_sha256'] == digest(body)
+        and observation['requested_model'] == request['wire_profile']['model']
+        and observation['requested_effort'] == request['wire_profile']['effort']
+        and observation['requested_service_tier'] == request['wire_profile']['service_tier']
+        and all(type(observation[k]) is str and re.fullmatch('[0-9a-f]{64}', observation[k])
+            for k in ('full_observation_sha256', 'catalog_receipt_sha256'))
+        and all(type(observation[k]) is str and bool(observation[k]) for k in ('reservation_id', 'response_id')),
+        'dynamic_host_binding_receipt')
+    actual = validate_product(role, observation['value'], context)
+    require(binding['product_sha256'] == digest(actual)
+        and (product is None or canonical(actual) == canonical(product)), 'dynamic_host_binding_product')
+    return actual
+
+
+def host_provenance(binding):
+    product = validate_host_binding(binding)
+    observation = binding['observation']
+    spec = TaskSpec.from_plain(json.loads(binding['request']['context'])['task'])
+    return dict(producer_kind='HOST_BOUND_' + binding['role'].upper() + '_EMITTED',
+        role=binding['role'], task_id=spec.task_id, context_sha256=observation['context_sha256'],
+        response_id=observation['response_id'], reservation_id=observation['reservation_id'],
+        wire_body_sha256=observation['wire_body_sha256'],
+        observation_sha256=observation['full_observation_sha256'], product_sha256=digest(product),
+        binding=_copy(binding))
+
+
+def _compact_host_provenance(provenance):
+    # The reconstructable binding is stored once in pipeline provenance. The
+    # Root assessment names its exact identity instead of expanding that tree.
+    return dict({k:v for k,v in provenance.items() if k != 'binding'},
+        binding_sha256=digest(provenance['binding']))
+
+
+def _host_critic_request(request, wire_profile):
+    return dict(role='critic', context_sha256=digest(request.context.encode('utf-8')),
+        wire_profile=_copy(wire_profile), schema_sha256=digest(request.schema_bytes),
+        body_sha256=digest(request.body))
+
+
 @dataclass(frozen=True)
 class DynamicRoleRequest:
     _run: object
@@ -283,6 +401,7 @@ class DynamicRoleRun:
         self._family_identity, self._work, self._work_plain = None, None, None
         self._products, self._receipts, self._requests, self._provenance = {}, {}, {}, {}
         self._issue_key = object()
+        self._bindings = {}
         self._critic_subject = self._critic_assessment = None
         self._critic_assessment_used = False
 
@@ -315,11 +434,21 @@ class DynamicRoleRun:
                 == {row['source_ref']: row['text'] for row in self.sources}, 'dynamic_role_current_sources')
         require(self.controller.current_policy() == self.policy, 'dynamic_role_current_policy')
         for role, (observation, frozen) in self._receipts.items():
+            request = self._requests[role]
+            require(type(request) is DynamicRoleRequest and request._run is self
+                and request._issue_key is self._issue_key and request.role == role,
+                'dynamic_role_consumed_request_origin')
             require(canonical(asdict(observation)) == frozen
                 and self.sender._emitted_for(self._requests[role], observation, self._requests[role].body),
                 'dynamic_role_receipt_origin')
             if role in self._products:
-                require(canonical(observation.value) == self._products[role], 'dynamic_role_product_mutated')
+                if role in self._bindings:
+                    binding = _host_binding(self._requests[role], observation, json.loads(self._wire_profile))
+                    require(canonical(binding) == self._bindings[role]
+                        and canonical(validate_host_binding(binding)) == self._products[role]
+                        and host_provenance(binding) == self._provenance[role], 'dynamic_role_product_mutated')
+                else:
+                    require(canonical(observation.value) == self._products[role], 'dynamic_role_product_mutated')
         if self.stage > 0:
             from .dynamic_semantics import validate_current_family
             require(self.family is self._family_identity and self.family is not None,
@@ -352,8 +481,10 @@ class DynamicRoleRun:
             work=json.loads(self._work_plain) if role == 'critic' else None)
         if self.controller.informational_delta:
             context.update(version='radik.dynamic.role_context.v02',source_successor=self.controller.source_successor_context())
+        if self.controller.informational_delta:
+            context.update(version=HOST_CONTEXT_VERSION, source_successor=self.controller.source_successor_context())
         if role == 'critic':
-            context['version'] = CRITIC_CONTEXT_VERSIONS[1 if self.controller.informational_delta else 0]
+            context['version'] = HOST_CRITIC_CONTEXT_VERSION if self.controller.informational_delta else CRITIC_CONTEXT_VERSIONS[0]
             context['subject'] = critic_subject(self.spec, self.candidate, json.loads(self._work_plain), self.sources)
         require(len(canonical(context)) <= 131072, 'dynamic_role_context_budget')
         return canonical(context).decode('utf-8'), closed_role_schema(role, context)
@@ -373,7 +504,8 @@ class DynamicRoleRun:
             minimum = dict(subject=json.loads(context)['subject'], request=dict(role='critic',
                 context=context, wire_profile=json.loads(self._wire_profile),
                 schema_sha256=digest(request.schema_bytes), body_sha256=digest(request.body)))
-            require(len(canonical(minimum)) + len(self._work_plain) + len(self._products['architect']) <= 131072,
+            require(len(canonical(minimum)) + len(self._work_plain) + len(self._products['architect'])
+                + len(canonical(self._provenance)) <= 131072,
                 'dynamic_critic_persistence_minimum_budget')
             self._critic_subject = canonical(json.loads(context)['subject'])
         self.pending = request
@@ -416,18 +548,33 @@ class DynamicRoleRun:
         self._receipts[request.role] = (observation, canonical(asdict(observation)))
         self._requests[request.role] = request
 
+    def _consumption_origin(self, request):
+        require(type(request) is DynamicRoleRequest and request is self.pending
+            and request.role in self._receipts, 'dynamic_role_receipt_missing')
+        require(request._run is self and request._issue_key is self._issue_key
+            and self._requests.get(request.role) is request and type(self.stage) is int
+            and 0 <= self.stage < 3 and request.role == ('orchestrator', 'architect', 'critic')[self.stage],
+            'dynamic_role_consumption_request_origin')
+
     def consume(self, request, observation):
-        require(request is self.pending and request.role in self._receipts, 'dynamic_role_receipt_missing')
+        self._consumption_origin(request)
         actual, frozen = self._receipts[request.role]
         require(observation is actual and canonical(asdict(observation)) == frozen,
             'dynamic_role_observation_replaced')
         self.current()
+        # Recheck after current source/policy readers: callbacks cannot replace
+        # the sealed pending object or alter its stage between check and use.
+        self._consumption_origin(request)
         product = validate_product(request.role, observation.value, request.context)
         provenance = dict(producer_kind='DIRECT_PLAN_' + request.role.upper() + '_EMITTED',
             role=request.role, task_id=self.spec.task_id, context_sha256=observation.context_sha256,
             response_id=observation.response_id, reservation_id=observation.reservation_id,
             wire_body_sha256=observation.wire_body_sha256, observation_sha256=digest(frozen),
             product_sha256=digest(product))
+        if json.loads(request.context)['version'] in HOST_CONTEXT_VERSIONS:
+            binding = _host_binding(request, observation, json.loads(self._wire_profile))
+            self._bindings[request.role] = canonical(binding)
+            provenance = host_provenance(binding)
         if request.role == 'orchestrator':
             from .dynamic_semantics import build_source_family
             self.family = build_source_family(self.spec, product, provenance, self.sources,
@@ -440,11 +587,14 @@ class DynamicRoleRun:
             # Host correlation comes only from the sealed issued subject/receipt.
             require(self._critic_subject is not None and self._critic_assessment is None,
                 'dynamic_critic_assessment_origin')
-            assessment = dict(version=CRITIC_ASSESSMENT_VERSION,
+            host = request.role in self._bindings
+            assessment = dict(version=HOST_CRITIC_ASSESSMENT_VERSION if host else CRITIC_ASSESSMENT_VERSION,
                 producer_kind='HOST_VALIDATED_CRITIC_SUBJECT', subject=json.loads(self._critic_subject),
-                request=dict(role='critic', context=request.context, wire_profile=json.loads(self._wire_profile),
+                request=_host_critic_request(request, json.loads(self._wire_profile)) if host else dict(role='critic',
+                    context=request.context, wire_profile=json.loads(self._wire_profile),
                     schema_sha256=digest(request.schema_bytes), body_sha256=digest(request.body)),
-                observation=critic_terminal_evidence(observation), provenance=provenance)
+                observation=critic_terminal_evidence(observation),
+                provenance=_compact_host_provenance(provenance) if host else provenance)
             assessment['assessment_sha256'] = digest(assessment)
             validate_critic_assessment(assessment, self.spec, self.candidate,
                 json.loads(self._work_plain), self.sources, provenance)
@@ -453,6 +603,13 @@ class DynamicRoleRun:
         self.controller.events.append({'stage': 'DYNAMIC_SEMANTIC_ROLE', 'role': request.role,
             'task_id': self.spec.task_id, 'product_sha256': digest(product), 'observation': asdict(observation)})
         self.pending, self.stage = None, self.stage + 1
+        self.controller.emit('DYNAMIC_ROLE_CONSUMED', role=request.role,
+            reservation_id=observation.reservation_id, product_sha256=digest(product))
+        if request.role == 'orchestrator' and self.controller.on_event is not None:
+            # The original historical row above stays unique. Notify only after
+            # successful consumption; all values are detached scalar facts.
+            self.controller.on_event(dict(stage='PRE_ARCHITECT_BSEP', task_id=self.spec.task_id,
+                family_ref=self.family.family_ref, native_sha256=self.family.native_sha))
         return product
 
 
@@ -469,7 +626,8 @@ class DynamicRoleRun:
         require(request._run is self and request._issue_key is self._issue_key
             and self.sender._emitted_for(request, observation, request.body)
             and canonical(asdict(observation)) == frozen
-            and assessment['request']['context'] == request.context
+            and (assessment['request'] == _host_critic_request(request, json.loads(self._wire_profile))
+                if assessment['version'] == HOST_CRITIC_ASSESSMENT_VERSION else assessment['request']['context'] == request.context)
             and assessment['request']['body_sha256'] == digest(request.body)
             and canonical(assessment['observation']) == canonical(critic_terminal_evidence(observation))
             and canonical(assessment['subject']) == self._critic_subject,
@@ -504,6 +662,8 @@ def critic_terminal_evidence(observation):
 def validate_critic_assessment(value, spec, candidate, work, sources, provenance):
     """Validate projected v02 historical data; no full receipt or live authority is restored."""
     from .openai_plan_transport import build_request_body, TRANSPORT_VERSION
+    if type(value) is dict and value.get('version') == HOST_CRITIC_ASSESSMENT_VERSION:
+        return _validate_host_critic(value, spec, candidate, work, sources, provenance)
     require(type(value) is dict and set(value) == {'version', 'producer_kind', 'subject',
         'request', 'observation', 'provenance', 'assessment_sha256'}
         and value['version'] == CRITIC_ASSESSMENT_VERSION
@@ -550,4 +710,26 @@ def validate_critic_assessment(value, spec, candidate, work, sources, provenance
     require(value['provenance'] == provenance == expected, 'dynamic_critic_assessment_provenance')
     require(value['assessment_sha256'] == digest({key: item for key, item in value.items()
         if key != 'assessment_sha256'}), 'dynamic_critic_assessment_identity')
+    return _copy(value)
+
+
+def _validate_host_critic(value, spec, candidate, work, sources, provenance):
+    require(set(value) == {'version', 'producer_kind', 'subject', 'request', 'observation',
+        'provenance', 'assessment_sha256'}
+        and value['producer_kind'] == 'HOST_VALIDATED_CRITIC_SUBJECT', 'dynamic_critic_assessment_shape')
+    require(type(provenance) is dict and provenance.get('producer_kind') == 'HOST_BOUND_CRITIC_EMITTED'
+        and _compact_host_provenance(provenance) == value['provenance'], 'dynamic_critic_assessment_provenance')
+    binding = provenance['binding']
+    validate_host_binding(binding)
+    require(provenance == host_provenance(binding), 'dynamic_critic_assessment_provenance')
+    context, actual_spec = _context(binding['request']['context'], 'critic')
+    require(actual_spec == spec and context['candidate'] == candidate and context['work'] == work
+        and source_scope(context['sources']) == source_scope(sources)
+        and context['subject'] == value['subject'] == critic_subject(spec, candidate, work, sources),
+        'dynamic_critic_assessment_context')
+    expected_request = dict(role='critic', context_sha256=digest(binding['request']['context'].encode('utf-8')),
+        **{k:v for k,v in binding['request'].items() if k != 'context'})
+    require(value['request'] == expected_request and value['observation'] == binding['observation'], 'dynamic_critic_assessment_request_receipt')
+    require(value['assessment_sha256'] == digest({k:v for k,v in value.items() if k != 'assessment_sha256'}),
+        'dynamic_critic_assessment_identity')
     return _copy(value)

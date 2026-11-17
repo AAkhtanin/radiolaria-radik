@@ -128,8 +128,12 @@ def build_source_family(spec, orchestrator_product, provenance, sources, *, poli
         'dynamic_family_uncertainty')
     require(type(provenance) is dict and provenance.get('task_id') == spec.task_id
         and provenance.get('role') == 'orchestrator' and provenance.get('product_sha256') == digest(product)
-        and provenance.get('producer_kind') in ('DIRECT_PLAN_ORCHESTRATOR_EMITTED', 'DETERMINISTIC_MEMORY_ROUTE'),
+        and provenance.get('producer_kind') in ('DIRECT_PLAN_ORCHESTRATOR_EMITTED', 'DETERMINISTIC_MEMORY_ROUTE', 'HOST_BOUND_ORCHESTRATOR_EMITTED'),
         'dynamic_family_producer')
+    if provenance['producer_kind'] == 'HOST_BOUND_ORCHESTRATOR_EMITTED':
+        from .dynamic_roles import validate_host_binding, host_provenance
+        validate_host_binding(provenance['binding'], product=product)
+        require(provenance == host_provenance(provenance['binding']), 'dynamic_family_host_binding')
     require(type(policy) is dict and policy.get('save_allowed') is False and now < policy.get('valid_to', 0),
         'dynamic_family_no_effect_policy')
     transaction_id = 'radik:dynamic_transaction:' + digest(spec.plain())

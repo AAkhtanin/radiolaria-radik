@@ -19,8 +19,12 @@ import types
 REAL_PROJECT = Path('/Users/admin/Projects/RadiolariaRadik')
 CANDIDATE = 'review/stage08_full_minimal_stand_passage/candidate_checkout'
 PASSAGE = CANDIDATE + '/review/stage08_full_minimal_stand_passage/v01'
-MANIFEST = PASSAGE + '/profile_manifest_regular_02.json'
+MANIFEST = PASSAGE + '/profile_manifest_host_binding_01.json'
 HISTORICAL_MANIFESTS = {
+    PASSAGE + '/profile_manifest_local_preview_01.json':
+        '3f844efb4c47421c94d9789cfd0621e64dc2893905c2ddeea41918c55861e206',
+    PASSAGE + '/profile_manifest_regular_02.json':
+        '83f0ea104cb72b50720b7bbe2eccbd0fbccb71f0c495ba72c065cd88f0dc94d8',
     PASSAGE + '/profile_manifest_regular_01.json':
         '6bbcfb34976bedc2de66adb79130c3bbf397fc9c75c184dc44827a12017e7e82',
     PASSAGE + '/profile_manifest_successor_25.json':
@@ -54,6 +58,8 @@ ADMISSION = PASSAGE + '/owner_admission_successor_25.json'
 REVIEWER = '/root/source52_contract_reviewer'
 HISTORICAL_REVIEWER = '/root/stage07_recovery_reviewer'
 HISTORICAL_REVIEWERS = {
+    PASSAGE + '/profile_manifest_local_preview_01.json': '/root/source52_contract_reviewer',
+    PASSAGE + '/profile_manifest_regular_02.json': '/root/source52_contract_reviewer',
     PASSAGE + '/profile_manifest_regular_01.json': '/root/source52_contract_reviewer',
     PASSAGE + '/profile_manifest_successor_25.json': '/root/source52_contract_reviewer',
     PASSAGE + '/profile_manifest_successor_24.json': '/root/source52_contract_reviewer',
@@ -447,7 +453,7 @@ class Context:
 
     @property
     def save_consent(self):
-        return self.owner_admission['save_consent']
+        return self.owner_admission.get('save_consent')
 
     @property
     def refresh_consent(self):
@@ -501,7 +507,7 @@ def _elapsed_context(project):
     if context is None or context.mode != 'OWNER' or context.owner_admission['limits'].get('clock_mode') != 'ELAPSED_ONLY':
         return False
     if context.owner_admission.get('session_mode') == 'INTERACTIVE':
-        require(context.owner_admission.get('schema') == 'radik.stage08.regular_admission.v02',
+        require(context.owner_admission.get('schema') in ('radik.stage08.regular_admission.v02', 'radik.stage08.regular_admission.v03'),
             'stage08_regular_elapsed_admission')
         from config.stage08_regular import validate_elapsed_limits as regular_limits
         regular_limits(context.owner_admission['limits'])
@@ -833,9 +839,15 @@ def prepare(admission_ref, *, consent, lock_fd, started_ns, deadline_ns, started
         regular_binding = validate(admission, admission_ref,
             read_ref=lambda ref: reference(REAL_PROJECT, ref), read_bytes=lambda name: read(REAL_PROJECT, name),
             now=int(time.time()))
-    require(admission.get('save_consent') == consent
-        and admission['save_scope_ref']['sha256'] == consent, 'stage08_current_SAVE_consent')
-    reference(REAL_PROJECT, admission['save_scope_ref'])
+    if regular and admission.get('schema') == 'radik.stage08.regular_admission.v03':
+        # The legacy child option carries qualified consent, never SAVE power.
+        require(admission.get('input_consent') == consent == admission['input_scope_ref']['sha256'],
+            'preview_current_input_consent')
+        reference(REAL_PROJECT, admission['input_scope_ref'])
+    else:
+        require(admission.get('save_consent') == consent
+            and admission['save_scope_ref']['sha256'] == consent, 'stage08_current_SAVE_consent')
+        reference(REAL_PROJECT, admission['save_scope_ref'])
     if regular:
         selected = load_profile(REAL_PROJECT, admission['profile_ref'], verify_sources=True)
         review = reference(REAL_PROJECT, admission['command_review_ref'])
@@ -854,7 +866,7 @@ def prepare(admission_ref, *, consent, lock_fd, started_ns, deadline_ns, started
         admission, selected = validate_owner_admission(REAL_PROJECT, admission_ref, consent=consent,
             refresh_consent=refresh_consent, ledger_phase='AFTER_ACK', ack_receipt_ref=ack_receipt_ref)
     limits = admission['limits']
-    regular_elapsed = regular and admission.get('schema') == 'radik.stage08.regular_admission.v02'
+    regular_elapsed = regular and admission.get('schema') in ('radik.stage08.regular_admission.v02', 'radik.stage08.regular_admission.v03')
     if regular_elapsed:
         from config.stage08_regular import validate_elapsed_limits as regular_limits
         regular_limits(limits)
