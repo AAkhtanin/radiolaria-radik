@@ -1,17 +1,24 @@
 # Radik: interactive application engineering handoff
 
-**Documentation V03, prepared for publication · 17 November 2026.** This handoff starts from the working interactive application. It is a reading map and a record of scope, not a new execution result.
+**Documentation V03 + Mac Pilot update · 18 November 2026.** This handoff starts from the published Mac Pilot and preserves the 17 November source-reading map and earlier acceptance evidence. New observations are identified by their own date and source.
 
 ## Product and implementation
 
 Radik runs user-entered informational tasks on the Radiolaria reference kernel. The user chooses the topic, wording and source texts. Current supported task forms are `compare`, `explain` and `verify`. The local installation already supports task submission, live runtime events, inspection commands and another task within the admitted session and remaining budget.
 
-A portable package for a clean colleague machine and a convenient launcher for fresh sessions remain separate product work. This distinction does not make the current application a domain-specific demonstration.
+## Install the published Mac Pilot
+
+**[Download Radik Mac Pilot](https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118).** Under Assets, download **`Radik_Mac_Pilot_772c61f7.tar.gz`**, extract it and open **`START_HERE_RU.txt`**. The named asset includes **12 dependency wheels** omitted from the Git source tree and automatic source archives. Python itself is a separate prerequisite.
+
+The checked environment is **Apple Silicon, macOS 26.5.2 and the exact Homebrew CPython 3.14.5 build** checked by preflight. Begin with the preflight command in `START_HERE_RU.txt`, then follow installation, your own model authorization and the first task. Its later `RUN --recover-auth` command uses the same installation and retains history and cumulative accounting. The offered pilot policy is 18 role attempts over 14 days, at most nine per session, with E0 / effect SAVE0.
+
+The [owner-run observation](MAC_PILOT_OWNER_RUN_20261118.md) is a new installation and one task on the author's Mac. **The next independent check is another Mac, its user's own account and their first task.** A matching Python version number alone does not establish a matching binary build.
 
 | Object | Version |
 | --- | --- |
-| Published implementation | [e8537504264f5ea8fa5d38d5895e6cad533c64cd](https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd) |
-| Public landing tree | [f09cc384f54632160e31d0a1f78e2a40c875c850](https://gitlab.com/radiolaria/radik/-/tree/f09cc384f54632160e31d0a1f78e2a40c875c850) |
+| Mac Pilot source, 18 November | [`772c61f7`](https://gitlab.com/radiolaria/radik/-/tree/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac) |
+| 17 November interactive implementation | [e8537504264f5ea8fa5d38d5895e6cad533c64cd](https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd) |
+| Historical landing-page baseline | [f09cc384f54632160e31d0a1f78e2a40c875c850](https://gitlab.com/radiolaria/radik/-/tree/f09cc384f54632160e31d0a1f78e2a40c875c850) |
 | Reference kernel | [800f38c3407b3f4ec93dc943c977ffeecb614881](https://gitlab.com/radiolaria/radiolaria-os/-/tree/800f38c3407b3f4ec93dc943c977ffeecb614881) |
 | Accepted Stage08 evidence | [5ab152aff5417f159b93a2bd6edb70b63fc072d9](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/README.md) |
 | FULL03 acceptance | [5acff8196504ed0b5a6aaa8f4692cd8779696456](https://gitlab.com/radiolaria/radik/-/blob/5acff8196504ed0b5a6aaa8f4692cd8779696456/review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md) |
@@ -19,6 +26,8 @@ A portable package for a clean colleague machine and a convenient launcher for f
 For a specific review concern, begin with the [question-to-mechanism index](https://gitlab.com/radiolaria/radik/-/wikis/engineer-start#find-the-mechanism-behind-your-question).
 
 ## Read the actual path
+
+For the installed pilot, begin with [`pilot/mac/README.md`](https://gitlab.com/radiolaria/radik/-/blob/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac/README.md), [`SOURCE_EXPORT.json`](https://gitlab.com/radiolaria/radik/-/blob/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac/SOURCE_EXPORT.json), `INSTALL` and `RUN` in that same pinned tree. The package's application files are under `pilot/mac/app/`. This tree has a different layout from the earlier preview. The following source route deliberately retains the **17 November preview pin** for its recorded observations; do not mechanically substitute the pilot hash into old `app/...` URLs.
 
 1. [Current preview](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md), then [task intake and terminal](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/local_interactive_preview.py).
 2. [Task specification](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/task_spec.py), including profile and meaning scope.
@@ -62,6 +71,7 @@ The stages below are application milestones, distinct from reference Gates and U
 | **Stage08: connect the finite minimal stand** | Bring role reasoning, selective change, peer evidence, PURE capability, composition and a permission-bound SAVE into the integrated profile. [Composite acceptance](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/README.md) |
 | **FULL03: measure one optimization separately** | Reuse a guarded historical digest projection within its valid live scope while preserving fresh checks. [Accepted measurement](https://gitlab.com/radiolaria/radik/-/blob/5acff8196504ed0b5a6aaa8f4692cd8779696456/review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md) |
 | **Local interactive preview: enter a task of your own** | A terminal entry path over the existing application, with chosen documents, live events, result inspection, history and normal exit. [Current preview](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md) |
+| **Mac Pilot published, 18 November 2026** | A versioned installable asset, 12 dependency wheels, installation-owned authorization and repeated-session entry. [Release](https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118) · [owner-Mac task record](MAC_PILOT_OWNER_RUN_20261118.md). The next check is another Mac with its user's own account and first task. |
 
 ## Evidence baseline
 
@@ -73,10 +83,12 @@ FULL03 compares one complete isolated E pair: 1057.05 to 825.72 seconds, a 21.88
 
 Earlier accepted profiles separately establish selective reuse, normal-restart consumption, qualified experience, bounded peer exchange and finite PURE capability acquisition. Read each at its own pin and scope.
 
+The Mac Pilot's [controlled package acceptance](https://gitlab.com/radiolaria/radik/-/blob/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac/PILOT_ACCEPTANCE.json) records two sessions with synthetic provider responses and genuine native execution. The separately supplied 18 November [owner Terminal record](MAC_PILOT_OWNER_RUN_20261118.md) records installation, authorization, an informational task, result/memory inspection and normal `CLOSED`. Neither observation is an independent different-Mac installation or a new latency benchmark.
+
 ## Public export and next installation
 
 The [export map](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/PUBLICATION_UPDATE_LOCAL_PREVIEW_01.json) maps 271 origins to 242 distinct bodies. Three private preserved-state bodies are absent; another pin refers to an already public historical descriptor. The source-only tree is not a portable reproduction of the owner's state or permission.
 
-Prepare an independent state layout, current policy/admission and the user's own model access for another installation. Preserve unknown outcomes, consumed permissions and accumulated accounting when designing fresh sessions. A library record or old request binding cannot recreate live ownership.
+For installation, use the Mac Pilot asset and its START_HERE instructions. It creates separate local state and policy and requests the user's own authorization. Preserve unknown outcomes, consumed permissions and accumulated accounting across sessions. A library record or old request binding cannot recreate live ownership.
 
-The [roadmap pointer](ROADMAP.md) covers fresh sessions, clean-Mac installation, a clearer terminal, varied tasks and work composition, multiple independent Radiks and external DRS. The [XML reading map](READ_RADIK.xml) identifies the reading order. This handoff contains no private paths, used admissions or credentials.
+The [roadmap pointer](ROADMAP.md) records the published pilot and covers independent Mac verification, a clearer terminal, varied tasks and work composition, multiple independent Radiks and external DRS. The [XML reading map](READ_RADIK.xml) identifies the reading order. This handoff contains no private paths, used admissions or credentials.

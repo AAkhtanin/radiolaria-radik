@@ -1,4 +1,8 @@
-# Radik — accepted Stage08 and owner-local preview
+# Radik — interactive application and Mac Pilot
+
+**[Download Radik Mac Pilot](https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118) — published 18 November 2026.**
+In **Assets**, choose **`Radik_Mac_Pilot_772c61f7.tar.gz`**. Extract it and open **`START_HERE_RU.txt`**.
+The package includes 12 dependency wheels that are absent from a Git clone and GitLab's generated source archives. Python is a separate prerequisite. The checked environment is **Apple Silicon, macOS 26.5.2 and the exact Homebrew CPython 3.14.5 build** checked by the package preflight.
 
 Stage08's nine finite functional criteria are accepted on ratified composite
 evidence. Original Actual25 failed dispositions and historical UNKNOWN records
@@ -10,7 +14,7 @@ Type a task, choose the source texts and follow the work behind the answer. Radi
 
 The subject of a task comes from the user. The current capabilities set the boundaries of what Radik can do with it. One recorded free-input run compares two museums; that is an example of the interactive path, not the application's domain.
 
-**Working local preview, 17 November 2026.** The published source supports inspection and developer preparation. A portable installer and a convenient launcher for fresh sessions are the next product steps.
+**Mac Pilot, 18 November 2026.** The versioned package now provides installation, separate owner login and repeated-session entry. A [recorded installation and task on the author's Mac](docs/public/MAC_PILOT_OWNER_RUN_20261118.md) reached a result, checked memory writeback and normal closure. The next independent check is another Mac, its user's own account and their first task.
 
 - [Wiki home](https://gitlab.com/radiolaria/radik/-/wikis/home)
 - [Use Radik](https://gitlab.com/radiolaria/radik/-/wikis/use-radik)
@@ -20,19 +24,20 @@ The subject of a task comes from the user. The current capabilities set the boun
 - [Roadmap](https://gitlab.com/radiolaria/radik/-/wikis/roadmap)
 - [Engineer and LLM reading map](https://gitlab.com/radiolaria/radik/-/wikis/engineer-start)
 - [Evidence and full application history](https://gitlab.com/radiolaria/radik/-/wikis/evidence-and-status)
-- [Current implementation](https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd)
+- [Mac Pilot source, 18 November](https://gitlab.com/radiolaria/radik/-/tree/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac)
+- [Interactive source baseline, 17 November](https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd)
 
 Radik is the application. [Radiolaria](https://radiolaria.dev/) supplies its reference kernel and runtime architecture.
 
 
 - [Accepted Stage08 source and dossier](https://gitlab.com/radiolaria/radik/-/tree/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01)
 - [FULL03 measurement and scope](https://gitlab.com/radiolaria/radik/-/blob/5acff8196504ed0b5a6aaa8f4692cd8779696456/review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md)
-- [Current local-preview source](https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd)
+- [17 November local-preview source](https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd)
 - [Preview guide and limits](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md)
-- [Exact current source export map](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/PUBLICATION_UPDATE_LOCAL_PREVIEW_01.json)
+- [17 November source export map](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/PUBLICATION_UPDATE_LOCAL_PREVIEW_01.json)
 - [Agent entry](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/review/stage08_full_minimal_stand_passage/v01/READ_RADIK_STAGE08.xml)
 
-## One real owner-local task accepted
+## Recorded local-preview task — 17 November 2026
 
 The owner freely entered a compare task using two selected fictional museum
 texts. Three real model roles, native Work, local Root acceptance, exact durable
@@ -51,20 +56,19 @@ identity/request bindings. Exact stored model responses and public final text
 remain visible; neither model output nor memory grants action permission. Current
 Root/Host, consent, source and execution checks remain in force.
 
-This update publishes the full reviewed implementation delta: original UI,
+That preview update published the full reviewed implementation delta: original UI,
 transport/consumers, host binding and visibility, with 271 installed origins
 mapped to 242 distinct bodies. Four other installed pins are outside that current
 export: three private preserved-state bodies and one already-public historical
 reference descriptor. Earlier export maps remain historical.
 
-The preview is limited to 1–4 approved UTF-8 files, finite nine-role accounting,
-E=0/SAVE=0, one-use session admission and manual owner-specific setup. It is
-source-inspectable, not a portable install-and-run release. The observed admission
-is consumed and cannot be shared. The next checkpoint is launcher-managed fresh
-sessions/restart within owner policy and cumulative accounting, each colleague's
-own installation/state/browser AUTH, then clean-Mac verification.
+The 17 November preview used 1–4 approved UTF-8 files, finite nine-role accounting,
+E=0/SAVE=0, one-use session admission and manual owner-specific setup. Its consumed
+admission is historical evidence, not transferable installation material. The
+18 November Mac Pilot adds a package and installation-owned session launcher;
+its next checkpoint is an independent Mac, its user's own account and first task.
 
-The single observed session reached READY in 26.300 s, displayed its answer
+That 17 November session reached READY in 26.300 s, displayed its answer
 314.921 s after confirmation and closed 4.997 s after exit. Total 517.181 s
 includes 167.777 s human waiting. These scopes are not a universal latency claim.
 FULL03's isolated whole-process 21.88% / native-E 26.30% reduction is a separate
@@ -80,6 +84,15 @@ This authorized source-only lineage is not a full mirror of the original private
 repository or the Mac runtime. [Origin and missing history](PUBLICATION_ORIGIN_STAGE08.json)
 are preserved; unavailable objects/tags are not invented. Credentials, runtime
 state, runnable owner admissions, private payloads and diagnostic archives are
-not uploaded. No release, tag or portable-installability claim is made.
+not uploaded. The historical source-only export remains distinct from the
+[18 November Mac Pilot release](https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118); the named release asset supplies the installation package.
+
+## Mac Pilot installation and owner-run record — 18 November 2026
+
+The [Mac Pilot source](https://gitlab.com/radiolaria/radik/-/tree/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac) records the reviewed package revision. The complete installable archive is the named release asset above, not the Git tree. Its SHA-256 is `8ab7944b454c0969fc6ef9d1ec98bd744995172475f7a7a076093707215a9ce4`.
+
+The package's [controlled acceptance record](https://gitlab.com/radiolaria/radik/-/blob/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac/PILOT_ACCEPTANCE.json) covers two sessions using synthetic provider responses and genuine native Work and persistence. The separately supplied [owner Terminal record](docs/public/MAC_PILOT_OWNER_RUN_20261118.md) shows a new installation, separate authorization, three model-role attempts, an accepted informational task, result and memory inspection, and `CLOSED`. These are separate observations; neither establishes an installation on a different physical Mac.
+
+Follow `START_HERE_RU.txt` for the environment check, installation, your own login and the supplied museum example. For later sessions, use its installed `RUN --recover-auth` instructions with the same data root; history and remaining budget persist. The pilot remains informational: E0 / effect SAVE0.
 
 See [LICENSE](LICENSE). Existing attribution and evidence authorship are retained.

@@ -1,12 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<radik_handoff version="3" status="prepared_for_publication" as_of="2026-11-17" language="en">
+<radik_handoff version="3.1" status="mac_pilot_documentation" as_of="2026-11-18" language="en">
   <purpose>Read Radik as a working interactive application on the Radiolaria reference kernel. Begin with user task entry and follow actual work, local decisions, memory and time. A museum comparison is one recorded input, not the product definition.</purpose>
   <versions>
-    <source commit="e8537504264f5ea8fa5d38d5895e6cad533c64cd" url="https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd" />
-    <landing commit="f09cc384f54632160e31d0a1f78e2a40c875c850" url="https://gitlab.com/radiolaria/radik/-/tree/f09cc384f54632160e31d0a1f78e2a40c875c850" />
+    <mac_pilot commit="772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793" url="https://gitlab.com/radiolaria/radik/-/tree/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac" release="https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118" />
+    <source scope="historical_interactive_preview_20261117" commit="e8537504264f5ea8fa5d38d5895e6cad533c64cd" url="https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd" />
+    <landing scope="historical_landing_baseline" commit="f09cc384f54632160e31d0a1f78e2a40c875c850" url="https://gitlab.com/radiolaria/radik/-/tree/f09cc384f54632160e31d0a1f78e2a40c875c850" />
     <reference commit="800f38c3407b3f4ec93dc943c977ffeecb614881" url="https://gitlab.com/radiolaria/radiolaria-os/-/tree/800f38c3407b3f4ec93dc943c977ffeecb614881" />
   </versions>
   <read_order>
+    <document url="https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118" purpose="Download Radik_Mac_Pilot_772c61f7.tar.gz from Assets, extract it and read START_HERE_RU.txt" />
+    <document path="MAC_PILOT_OWNER_RUN_20261118.md" purpose="Separate author-Mac installation, informational task and normal closure observed on 18 November" />
     <document url="https://gitlab.com/radiolaria/radik/-/wikis/home" status="publication_destination" purpose="Working application and reader routes" />
     <document url="https://gitlab.com/radiolaria/radik/-/wikis/use-radik" status="publication_destination" purpose="Own task, material selection, actual prompts, inspection and another task in the same session" />
     <document url="https://gitlab.com/radiolaria/radik/-/wikis/how-it-works" status="publication_destination" purpose="Cold/warm boundary, roles, AVF, route Root, BSEP, native Work and acceptance" />
@@ -19,9 +22,11 @@
     <document url="https://gitlab.com/radiolaria/radik/-/wikis/faq" status="publication_destination" purpose="Agent/role distinctions, review stopping, unknown outcomes, replay and common architectural safeguards" />
     <document url="https://gitlab.com/radiolaria/radik/-/wikis/engineer-start" status="publication_destination" purpose="Question-to-mechanism index, exact source route and independent installation requirements" />
     <document url="https://gitlab.com/radiolaria/radik/-/wikis/evidence-and-status" status="publication_destination" purpose="Stage01 through Stage08, FULL03 and local preview: separate versions, scopes and original outcomes" />
-    <document url="https://gitlab.com/radiolaria/radik/-/wikis/roadmap" status="publication_destination" purpose="Portable installation, fresh sessions, variable work and independently operated participants" />
+    <document url="https://gitlab.com/radiolaria/radik/-/wikis/roadmap" status="publication_destination" purpose="Published Mac Pilot, independent other-Mac verification, variable work and independently operated participants" />
   </read_order>
-  <existing_public_entry url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md" />
+  <existing_public_entry scope="historical_interactive_preview_20261117" url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md" />
+  <current_installation_entry url="https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118" asset="Radik_Mac_Pilot_772c61f7.tar.gz" sha256="8ab7944b454c0969fc6ef9d1ec98bd744995172475f7a7a076093707215a9ce4" start_here="START_HERE_RU.txt" dependency_wheels="12" wheels_in_git_clone="false" python_bundled="false" />
+  <pilot_environment hardware="Apple_Silicon" os="macOS_26.5.2" interpreter="Homebrew_CPython_3.14.5" exact_binary_build_required="true" preflight="START_HERE_RU.txt" />
   <terms>
     <term name="BSEP" expansion="Bounded Semantic Evidence Packet">Runtime-built, scoped evidence with relational provenance; not action permission or executable topology.</term>
     <term name="AVF" expansion="Attractor Viability Field">Constrain and rank candidate directions; local Root retains the decision.</term>
@@ -29,14 +34,17 @@
     <term name="RuntimeExecutionTopology">Runtime-owned execution structure.</term>
   </terms>
   <implemented>
+    <pilot_lifecycle source_commit="772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793" cumulative_role_attempts="18" policy_duration_days="14" per_session_role_attempts="9" repeated_session_entry="RUN --recover-auth" retained_history_and_accounting="true" E="0" effect_SAVE="0" />
     <interactive profiles="compare explain verify" successive_task_command="true" live_runtime_events="true" />
     <inspection commands="help history result details memory exit" details_requires_available_controller="true" />
     <memory eligibility="current_source_policy_owner_time_and_exact_meaning_scope" warm_path="implemented" />
   </implemented>
   <observed>
     <stage08 criteria="9/9" basis="composite_evidence" original_failed_and_unknown_statuses_preserved="true" />
-    <free_input profile="compare" role_calls="3" memory="fresh_checked_writeback" closure="normal" E="0" effect_SAVE="0" />
+    <free_input observed_date="2026-11-17" profile="compare" role_calls="3" memory="fresh_checked_writeback" closure="normal" E="0" effect_SAVE="0" />
     <full03 installed="true" published="true" whole_process_reduction_percent="21.88" scope="one_complete_isolated_E_pair" />
+    <pilot_controlled_acceptance source="https://gitlab.com/radiolaria/radik/-/blob/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac/PILOT_ACCEPTANCE.json" provider_responses="synthetic" sessions="2" native_work="genuine" />
+    <pilot_owner_run observed_date="2026-11-18" evidence="MAC_PILOT_OWNER_RUN_20261118.md" evidence_basis="owner_supplied_terminal" installation="author_Mac" role_attempts="3" profile="compare" memory="fresh_checked_writeback" closure="CLOSED" independent_other_Mac="false" E="0" effect_SAVE="0" />
   </observed>
   <boundaries>
     <boundary>Selected texts are sent to the configured model provider after explicit consent. Request bindings are not a universal confidentiality proof.</boundary>
@@ -44,12 +52,12 @@
     <boundary>Architect receives a checked source-family projection and BSEP binding. The full BSEP remains in the native source family.</boundary>
     <boundary>Informational native execution uses PURE capabilities and no action-packet registry entries. Effect SAVE has separate accepted evidence.</boundary>
     <boundary>Implementation, recorded observation and planned product expansion remain distinct.</boundary>
-    <boundary>A working local installation is distinct from a verified portable clean-machine release.</boundary>
+    <boundary>The Mac Pilot is published and has an owner-run observation. Another physical Mac with its user's own account and first task remains the next independent check.</boundary>
     <boundary>Historical replay verifies a retained record; it creates neither a new live request nor a renewed permission.</boundary>
     <boundary>Unknown outcomes remain distinct from confirmed failure and completion. A separately admitted engineering recovery path can preserve unresolved remote outcome while closing local occupancy. It is not a command in the current interactive menu.</boundary>
     <boundary>Nine model-role attempts in the current session and nine native work units in historical Stage05 allocation are different budgets.</boundary>
   </boundaries>
-  <next_product_steps>Fresh-session launcher; clean-Mac installation; clearer existing events; variable bounded composition and memory use; independent Radiks; external DRS.</next_product_steps>
+  <next_product_steps>Independent installation on another Mac, own account and first task; closure and restart with retained accounting; clearer existing events; variable bounded composition and memory use; independent Radiks; external DRS.</next_product_steps>
   <game_theory_scopes>
     <current_preview mechanism="finite_AVF_route_adapter" bargaining_solver_called="false" />
     <stage05 mechanism="reference_pressure_and_budget_allocator" selected_checks="7" native_work_units="9" basis="retained_accepted_allocation_evidence" />
@@ -66,5 +74,6 @@
     <milestone name="Stage08: connect the finite minimal stand" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/README.md">Bring role reasoning, selective change, peer evidence, PURE capability, composition and a permission-bound SAVE into the integrated profile.</milestone>
     <milestone name="FULL03: measure one optimization separately" source="https://gitlab.com/radiolaria/radik/-/blob/5acff8196504ed0b5a6aaa8f4692cd8779696456/review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md">Reuse a guarded historical digest projection within its valid live scope while preserving fresh checks.</milestone>
     <milestone name="Local interactive preview: enter a task of your own" source="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md">A terminal entry path over the existing application, with chosen documents, live events, result inspection, history and normal exit.</milestone>
+    <milestone name="Mac Pilot published, 18 November 2026" source="https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118">Versioned installation asset with dependencies, separate authorization and repeated-session entry; next verification is another Mac, its user's own account and first task.</milestone>
   </application_history>
 </radik_handoff>
