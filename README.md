@@ -62,3 +62,13 @@ state, runnable owner admissions, private payloads and diagnostic archives are
 not uploaded. No release, tag or portable-installability claim is made.
 
 See [LICENSE](LICENSE). Existing attribution and evidence authorship are retained.
+
+## Mac informational pilot
+
+The reviewed finite lifecycle/build source export is in [pilot/mac](pilot/mac/README.md).
+It preserves separate installation state, bounded cumulative accounting, fresh
+sessions and explicit per-user browser authorization. The source-only Git tree
+omits twelve binary wheel bodies and is not the complete offline installer.
+The isolated same-Mac scope is ready for an owner real-installation trial; real
+account eligibility and a different physical Mac remain unverified. Existing
+Stage08 acceptance and its original failure dispositions remain unchanged.
