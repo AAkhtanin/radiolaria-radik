@@ -34,6 +34,16 @@ MAX_RESULT_BYTES = 32768
 E_INFORMATION_BLOCKER = 'dynamic_g2e_information_packet_unavailable'
 _PROJECTION_SEAL = object()
 _NATIVE_REVISION_ACCEPT_SEAL = object()
+_MEMORY_ROUTE_SEAL = object()
+
+
+@dataclass(frozen=True)
+class _PreparedMemoryRoute:
+    """One controller's routing observation, never cached reuse permission."""
+    controller: object
+    signature: bytes
+    memory_only: bool
+    seal: object
 
 
 def _copy(value):
@@ -604,13 +614,42 @@ class DynamicDocumentController:
         self.emit('DYNAMIC_MEMORY_WRITEBACK', record_id=record, checked_readback=True)
         return outcome
 
-    def run(self, *, require_memory=False):
-        require(type(require_memory) is bool, 'dynamic_memory_requirement_type')
-        require(self.host is None, 'dynamic_task_already_started')
+    def _select_current_memory(self):
         self.current()
         self.admit_intake()
         selection = self.memory.select(sources=self.initial_sources, task_id=self.spec.task_id,
             topic_id=self.spec.topic, intent=self.spec.goal, criterion=self.spec.criterion, now=self.now())
+        # Root/observer callbacks may have changed current sources or policy.
+        self.current()
+        return selection
+
+    @staticmethod
+    def _memory_route_signature(selection):
+        if selection is None:
+            return canonical(None)
+        from .memory import MemorySelection
+        require(type(selection) is MemorySelection, 'dynamic_memory_selection_type')
+        return canonical(dict(record_id=selection.record_id, payload_sha256=selection.payload_sha256,
+            material_sha256=digest(selection.material), record_readback_sha256=selection.record_readback_sha256,
+            record_plain_sha256=digest(selection.record_plain), historical_root=selection.historical_root_decision_id))
+
+    def prepare_memory_route(self, *, require_memory=False):
+        """Select before a finite round grant; run() obtains fresh descent again."""
+        require(type(require_memory) is bool and self.host is None, 'dynamic_memory_route_preparation')
+        selection = self._select_current_memory()
+        require(selection is not None or not require_memory, 'dynamic_qualified_memory_required')
+        return _PreparedMemoryRoute(self, self._memory_route_signature(selection), selection is not None, _MEMORY_ROUTE_SEAL)
+
+    def run(self, *, require_memory=False, prepared_route=None):
+        require(type(require_memory) is bool, 'dynamic_memory_requirement_type')
+        require(self.host is None, 'dynamic_task_already_started')
+        if prepared_route is not None:
+            require(type(prepared_route) is _PreparedMemoryRoute and prepared_route.seal is _MEMORY_ROUTE_SEAL
+                and prepared_route.controller is self, 'dynamic_memory_route_origin')
+        selection = self._select_current_memory()
+        if prepared_route is not None:
+            require(self._memory_route_signature(selection) == prepared_route.signature,
+                'dynamic_memory_route_changed_before_use')
         if selection is not None:
             return self.warm(selection)
         require(not require_memory, 'dynamic_qualified_memory_required')

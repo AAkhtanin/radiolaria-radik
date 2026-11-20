@@ -14,11 +14,11 @@ while (( $# )); do
 done
 PACKAGE_ROOT=${0:A:h}
 KIT="$PACKAGE_ROOT/DISTRIBUTABLE/Radik_Mac_Pilot.tar.gz"
-EXPECTED_KIT=3b6bf7d20e0a46a8ed8428ffe85d588286100fce3578d6beddcf6a8f819a14a4
-EXPECTED_BUILD=9c1be9e69e89e5bc5c6f2048ec9494160dfaaede9fbe9a6b536868aa55e40e1e
+EXPECTED_KIT=af026a86732c455233f5cf87656ff6e303c4b7599b73afc882c2c0304d1a1fb6
+EXPECTED_BUILD=b5c9f2b7b44850d0041d850342796d3536d404ae8d83db40740fd953d307b594
 PYTHON=/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14
-CODE="$HOME/Applications/RadikMacPilot-English-9c1be9e6"
-DATA="$HOME/Library/Application Support/RadikMacPilot-English-9c1be9e6"
+CODE="$HOME/Applications/RadikMacPilot-English-b5c9f2b7"
+DATA="$HOME/Library/Application Support/RadikMacPilot-English-b5c9f2b7"
 if [[ -n "$INSTALL_ROOT" ]]; then CODE="$INSTALL_ROOT/code"; DATA="$INSTALL_ROOT/data"; fi
 check_directory_chain() {
   local candidate=$1 current=/ segment
@@ -64,7 +64,7 @@ try:
     assert root_identity.st_uid == os.getuid()
     with tarfile.open(fileobj=io.BytesIO(body), mode='r:gz') as stream:
         members = stream.getmembers()
-        assert len(members) == len({m.name for m in members}) == 226
+        assert len(members) == len({m.name for m in members}) == 227
         for member in members:
             assert member.isfile() and not member.name.startswith('/') and all(p not in ('', '.', '..') for p in member.name.split('/'))
             held = os.dup(root)
@@ -111,7 +111,7 @@ assert (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before
 assert hashlib.sha256(body).hexdigest() == expected
 with tarfile.open(fileobj=io.BytesIO(body), mode='r:gz') as stream:
     members = stream.getmembers()
-    assert len(members) == len({m.name for m in members}) == 226
+    assert len(members) == len({m.name for m in members}) == 227
     assert all(m.isfile() and not m.name.startswith('/') and all(p not in ('', '.', '..') for p in m.name.split('/')) for m in members)
     destination.mkdir(mode=0o700)
     root = os.open(destination, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)

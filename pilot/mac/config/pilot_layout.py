@@ -68,6 +68,9 @@ def current(project=None):
             else type(value.administrative_lock_fd) is int), 'pilot_layout_mode')
     _approved_build(value.data_root, value.build, material,
         administrative_lock_fd=value.administrative_lock_fd)
+    if value.mode == 'RUNTIME':
+        from .pilot_reconciliation import require_normal_entry
+        require_normal_entry(value.data_root)
     return value
 
 

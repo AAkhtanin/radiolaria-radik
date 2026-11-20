@@ -306,13 +306,22 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
         store.check_dispatch_sources(task_id,sources,source_transition=transition)
         dependencies={'meaning_key':meaning_key(spec,sources),
             'sources':[{key:row[key] for key in ('source_ref','revision','sha256')} for row in sources]}
+        prepared_route = None
+        if getattr(client.budget, '_pilot_genesis', None) is not None and condition is None and not source_update:
+            controller=DynamicDocumentController(workspace,client,task_spec=spec,source_reader=reader,
+                policy_reader=_information_policy_reader(workspace,informational_valid_to(int(time.time())),informational_delta=informational_delta),
+                on_event=progress,informational_delta=informational_delta,operation_deadline=operation_deadline)
+            controllers[task_id]=controller
+            prepared_route=controller.prepare_memory_route(require_memory=require_memory)
+            if preview is not None:preview.check_route_budget(0 if prepared_route.memory_only else 3)
+        memory_only = require_memory or prepared_route is not None and prepared_route.memory_only
         if condition is not None:
             require(task_id in controllers,'console_continuation_requires_current_native_result')
         operation_round=client.budget.begin_task_round(task_id=task_id,profile=spec.profile,
             task_spec_sha256=digest(spec.plain()),dependencies_sha256=digest(dependencies),
-            max_attempts=0 if require_memory or condition is not None else 3,
+            max_attempts=0 if memory_only or condition is not None else 3,
             operation_action=operation_action,
-            mode=('INFORMATIONAL_DELTA' if source_update else 'NATIVE_CONTINUE' if condition is not None else 'MEMORY_ONLY' if require_memory else 'COLD')
+            mode=('INFORMATIONAL_DELTA' if source_update else 'NATIVE_CONTINUE' if condition is not None else 'MEMORY_ONLY' if memory_only else 'COLD')
                 if client.budget._normal_operation is not None else None,
             source_successor_ref=transition.staged_ref if transition is not None else None)
         last_round_observation=dict(task_id=task_id,binding=operation_round,
@@ -330,11 +339,12 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
                 controller=controllers[task_id]
                 outcome=controller.update_sources(sources,store=store,source_transition=transition)
             elif condition is None:
-                controller=DynamicDocumentController(workspace,client,task_spec=spec,source_reader=reader,
-                    policy_reader=_information_policy_reader(workspace,informational_valid_to(int(time.time())),informational_delta=informational_delta),
-                    on_event=progress,informational_delta=informational_delta,operation_deadline=operation_deadline)
-                controllers[task_id]=controller
-                outcome=controller.run(require_memory=require_memory)
+                if prepared_route is None:
+                    controller=DynamicDocumentController(workspace,client,task_spec=spec,source_reader=reader,
+                        policy_reader=_information_policy_reader(workspace,informational_valid_to(int(time.time())),informational_delta=informational_delta),
+                        on_event=progress,informational_delta=informational_delta,operation_deadline=operation_deadline)
+                    controllers[task_id]=controller
+                outcome=controller.run(require_memory=memory_only,prepared_route=prepared_route)
             else:
                 outcome=controllers[task_id].revise(condition)
             if getattr(outcome,'status',None)=='EXHAUSTED':

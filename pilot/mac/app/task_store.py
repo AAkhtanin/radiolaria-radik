@@ -61,6 +61,23 @@ def _validate_task_selection(s):
     require(sum(row['status'] == 'RUNNING' for row in s['tasks'].values())
         == int(s['active_task_id'] is not None), 'task_store_single_active')
 
+
+def retained_failure_postimage(state, task_id, accepted, at):
+    """Pure existing late-failure representation; grants no mutation authority."""
+    _validate_task_rows(state);_validate_task_selection(state)
+    require(state['active_task_id']==task_id and state['tasks'][task_id]['status']=='RUNNING'
+        and not state['tasks'][task_id]['results']and accepted.get('task_id')==task_id
+        and accepted.get('version')=='radik.dynamic.result.v01'and type(at)is int
+        and at>=state['tasks'][task_id]['history'][-1]['at'],'task_retained_failure_preimage')
+    raw=canonical(accepted);require(len(raw)<=MAX_RESULT_BYTES,'task_result_size')
+    result=_copy(state);row=result['tasks'][task_id]
+    row['results'].append(dict(filename=task_id.split(':')[-1]+'-'+digest(raw)+'.json',sha256=digest(raw),
+        result_id=accepted['result_id'],accepted_at=accepted['accepted_at'],valid_to=accepted['valid_to']))
+    row['status']='FAILED_AFTER_ACCEPTANCE';result['active_task_id']=None;result['sequence']+=1
+    require(len(row['history'])<256,'task_store_history_limit')
+    row['history'].append(dict(sequence=result['sequence'],at=at,kind='ACCEPTED_RESULT_RETAINED_WITH_LATE_FAILURE'))
+    _validate_task_rows(result);_validate_task_selection(result);return result
+
 class TaskStore:
     def __init__(self, project, *, clock=None, require_existing=False):
         self.project = Path(project).resolve(strict=True)
@@ -487,6 +504,19 @@ class TaskStore:
         require(normal is None or normal['mode']!='MEMORY_ONLY'
             or type(accepted.get('semantic_pipeline',{}).get('memory_origin'))is dict,
             'normal_memory_result_required')
+        from config import pilot_layout
+        pilot = pilot_layout.current(self.project.parent.parent)
+        if pilot is not None and normal is not None and normal['mode']=='MEMORY_ONLY':
+            from .pilot_state import validate_memory_result
+            validate_memory_result(self.project.parent.parent, self.state, task_id, accepted)
+        if pilot is not None and normal is not None and normal['mode']=='COLD' and not late_failure:
+            from .pilot_state import _json
+            ledger = _json(self.project.parent.parent, 'state/console_model_turns.json')[1]
+            binding = started['operation_round']
+            requests = [row for row in ledger['attempts'] if row['round_binding']['round_id'] == binding['round_id']]
+            require(len(requests) == binding['max_attempts'] == 3
+                and all(row['outcome']=='COMPLETED' for row in requests),
+                'pilot_history_accepted_without_completed_requests')
         proof=started.get('operation_round',{}).get('operation_allowance')
         require(proof is None or proof['mode']!='MEMORY_ONLY'
             or type(accepted.get('semantic_pipeline',{}).get('memory_origin'))is dict,
@@ -501,17 +531,33 @@ class TaskStore:
         require(len(raw) <= MAX_RESULT_BYTES, 'task_result_size')
         filename = task_id.split(':')[-1] + '-' + digest(raw) + '.json'
         path = self._path('output', filename)
-        if path.exists():
-            require(path.read_bytes() == raw, 'task_result_identity')
-        else:
-            with path.open('xb') as stream:
-                stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+        before = _copy(self.state)
         row = self.state['tasks'][task_id]
         row['results'].append(dict(filename=filename, sha256=digest(raw),
             result_id=accepted['result_id'], accepted_at=accepted['accepted_at'], valid_to=accepted['valid_to']))
         row['status'], self.state['active_task_id'] = ('FAILED_AFTER_ACCEPTANCE' if late_failure else 'COMPLETED'), None
         self._event(task_id, 'ACCEPTED_RESULT_RETAINED_WITH_LATE_FAILURE' if late_failure else 'ROUND_ACCEPTED')
-        self._save()
+        try:
+            # Full historical validation below reads the actual output body.
+            # Check structural/current-request preconditions before publishing it.
+            _validate_task_rows(self.state)
+            _validate_task_selection(self.state)
+            if path.exists():
+                require(path.read_bytes() == raw, 'task_result_identity')
+            else:
+                with path.open('xb') as stream:
+                    stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+            self._save()
+        except BaseException as primary:
+            # Only restore the in-memory preimage when it is still durable.
+            # A completed/uncertain disk commit must never be pretended undone.
+            try:
+                if self.state_path.read_bytes() == canonical(before):
+                    self.state = before
+            except Exception as secondary:
+                from .stage04_diagnostics import record_secondary
+                record_secondary(primary,secondary,phase='TASK_HISTORY_WRITE',step='COMPLETION_PREIMAGE_CHECK')
+            raise
         token = self._source_successors.get(task_id)
         if token is not None:
             from . import source_successor

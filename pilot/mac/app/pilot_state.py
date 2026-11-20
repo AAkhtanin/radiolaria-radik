@@ -253,6 +253,92 @@ def terminal_round(task_state, binding):
         for event in history)
 
 
+def validate_memory_result(project, task_state, task_id, accepted):
+    """Fresh exact reads retain the original complete predicate/refusal order."""
+    task=task_state['tasks'][task_id]
+    require(type(accepted)is dict and accepted.get('task_id')==task_id
+        and accepted.get('task')==task['spec'],'pilot_memory_result_task')
+    origin=accepted.get('semantic_pipeline',{}).get('memory_origin')
+    require(type(origin)is dict and type(origin.get('selection_origin'))is dict,'pilot_memory_result_origin_required')
+    from config.native_profile_loader import ensure_pilot_data_native
+    ensure_pilot_data_native(project)
+    from . import memory, dynamic_native
+    sources={}
+    for descriptor in accepted['sources']:
+        body=layout.read(project,'workspace/owner_documents/input/'+task_state['sources'][descriptor['source_ref']]['filename'])
+        require(digest(body)==descriptor['sha256'],'pilot_memory_result_source_bytes')
+        accepted['actual_work']['material_context']['source_observed_at'][descriptor['source_ref']]
+        body.decode('utf-8')
+        sources[descriptor['source_ref']]=body
+    parts=_memory_result_prefix(task_state,task_id,accepted,sources)
+    raw=layout.read(project,'workspace/owner_documents/output/'+parts[-1]['filename'])
+    return _memory_result_lineage(task_state,task_id,accepted,parts,raw)
+
+
+def validate_memory_result_material(task_state, task_id, accepted, source_bodies, prior_raw):
+    """Pure full DATA proof over checked held bytes, never current permission."""
+    return _memory_result_lineage(task_state,task_id,accepted,
+        _memory_result_prefix(task_state,task_id,accepted,source_bodies),prior_raw)
+
+
+def _memory_result_prefix(task_state, task_id, accepted, source_bodies):
+    """Pure complete historical DATA proof; raw witnesses confer no permission."""
+    from .task_spec import TaskSpec, meaning_key
+    task = task_state['tasks'][task_id]
+    require(type(accepted) is dict and accepted.get('task_id') == task_id
+        and accepted.get('task') == task['spec'], 'pilot_memory_result_task')
+    origin = accepted.get('semantic_pipeline', {}).get('memory_origin')
+    require(type(origin) is dict and type(origin.get('selection_origin')) is dict,
+        'pilot_memory_result_origin_required')
+    # Keep the complete existing Work/Root/material/time validator. Lineage
+    # alone is not acceptance, and historical replay creates no permission.
+    from .memory import validate_memory_origin
+    from .dynamic_native import validate_persisted_dynamic_result
+    sources = []
+    for descriptor in accepted['sources']:
+        registry = task_state['sources'][descriptor['source_ref']]
+        body = source_bodies[descriptor['source_ref']]
+        require(digest(body) == descriptor['sha256'], 'pilot_memory_result_source_bytes')
+        observed = accepted['actual_work']['material_context']['source_observed_at'][descriptor['source_ref']]
+        sources.append(dict(descriptor, text=body.decode('utf-8'), observed_at=observed))
+    require(validate_persisted_dynamic_result(accepted, sources) == accepted,
+        'pilot_memory_complete_result_validation')
+    checked = validate_memory_origin(origin['selection_origin'])
+    prior_id = origin.get('prior_task_id')
+    require(prior_id != task_id and prior_id in task_state['tasks'], 'pilot_memory_prior_task')
+    prior_task = task_state['tasks'][prior_id]
+    refs = [ref for ref in prior_task['results'] if ref['result_id'] == origin.get('result_id')]
+    require(len(refs) == 1, 'pilot_memory_prior_result')
+    ref = refs[0]
+    return task, origin, checked, prior_id, prior_task, ref
+
+
+def _memory_result_lineage(task_state, task_id, accepted, parts, prior_raw):
+    from .task_spec import TaskSpec, meaning_key
+    task, origin, checked, prior_id, prior_task, ref = parts
+    raw, prior = prior_raw, json.loads(prior_raw)
+    require(raw == canonical(prior), 'pilot_state_canonical_bytes')
+    require(digest(raw) == ref['sha256'] and prior.get('task_id') == prior_id
+        and prior.get('task') == prior_task['spec'] and prior.get('result_id') == ref['result_id'],
+        'pilot_memory_prior_result_bytes')
+    require(all(origin.get(k) == checked[v] for k, v in (
+        ('record_id', 'record_id'), ('payload_sha256', 'payload_sha256'), ('descent_id', 'descent_id'),
+        ('root_decision_id', 'descent_root_decision_id'), ('result_id', 'result_id'),
+        ('accepted_at', 'historical_accepted_at'), ('historical_valid_to', 'historical_valid_to')))
+        and checked['result_sha256'] == prior['result_sha256']
+        and checked['candidate_sha256'] == digest(prior['proposal'])
+        and checked['source_scope_sha256'] == digest(prior['sources'])
+        and origin['meaning_key'] == meaning_key(TaskSpec.from_plain(task['spec']), accepted['sources'])
+        == meaning_key(TaskSpec.from_plain(prior_task['spec']), prior['sources'])
+        and accepted['business'] == prior['business']
+        and accepted['accepted_at'] == origin['accepted_at'] == prior['accepted_at'] == ref['accepted_at']
+        and accepted['valid_to'] <= origin['valid_to'] <= checked['record_clocks']['valid_to']
+        and origin['valid_to'] <= prior['valid_to'] == ref['valid_to']
+        and accepted['root']['result']['decision_id'] != prior['root']['result']['decision_id'],
+        'pilot_memory_result_lineage_changed')
+    return checked
+
+
 def validate_history(project, ledger, task_state, selected):
     """No legacy prefix, ACK, synthetic attempt or borrowed exam prerequisite."""
     # Share genuine TaskStore predicates without invoking its constructor,
@@ -260,6 +346,8 @@ def validate_history(project, ledger, task_state, selected):
     from .task_store import _validate_task_rows, _validate_task_selection
     _validate_task_rows(task_state)
     _validate_task_selection(task_state)
+    from config import pilot_reconciliation
+    administrative = pilot_reconciliation.history_material(project,ledger,task_state,selected)
     for approved in selected['selections'].values():
         if approved['decision_ref'] is not None:
             require(approved['ledger_head'] == _prefix(ledger, approved['counted']),
@@ -334,6 +422,16 @@ def validate_history(project, ledger, task_state, selected):
             require(len(requests) == binding['max_attempts']
                     and all(request['outcome'] == 'COMPLETED' for request in requests),
                     'pilot_history_accepted_without_completed_requests')
+            if binding['normal_round_scope']['mode'] == 'MEMORY_ONLY':
+                terminal_sequence = next(event['sequence'] for event in row['history']
+                    if event['kind'] == 'ROUND_ACCEPTED' and event['sequence'] > beginning['sequence']
+                    and (end is None or event['sequence'] < end))
+                result_index = sum(event['kind'] in ('ROUND_ACCEPTED', 'ACCEPTED_RESULT_RETAINED_WITH_LATE_FAILURE')
+                    and event['sequence'] < terminal_sequence for event in row['history'])
+                ref = row['results'][result_index]
+                raw, result = _json(project, 'workspace/owner_documents/output/' + ref['filename'])
+                require(digest(raw) == ref['sha256'], 'pilot_memory_registered_result_bytes')
+                validate_memory_result(project, task_state, binding['task_id'], result)
     path = selected['layout'].data_root / INDEX
     if not path.exists():
         require(not started and not ledger['attempts'], 'pilot_history_grant_index_missing')
@@ -382,10 +480,14 @@ def validate_history(project, ledger, task_state, selected):
         close_name = ref['path'] + '.closed'
         if close_name.rsplit('/', 1)[-1] in actual:
             _close_raw, closed = _json(project, close_name)
+            administrative_close = closed.get('schema') == pilot_reconciliation.ROUND_CLOSE
+            if administrative_close:
+                require(administrative is not None and closed == administrative['round_close'],
+                    'pilot_history_administrative_round_close')
             aborted = closed.get('schema') == 'radik.normal_round_abort.v02'
             fields = {'schema', 'grant_ref', 'final_head', 'counted', 'active_attempt_id', 'automatic_retry'}
-            require(set(closed) == fields | ({'disposition'} if aborted else set())
-                and closed['schema'] in ('radik.normal_round_abort.v02', 'radik.normal_round_close.v02')
+            require(set(closed) == fields | ({'disposition'} if aborted else {'administrative_decision_ref'} if administrative_close else set())
+                and closed['schema'] in ('radik.normal_round_abort.v02', 'radik.normal_round_close.v02',pilot_reconciliation.ROUND_CLOSE)
                 and closed['grant_ref'] == ref and closed['automatic_retry'] is False
                 and value['counted'] <= closed['counted']
                 and closed['final_head'] == _close_head(ledger, closed['counted'], closed['active_attempt_id']),
@@ -410,6 +512,7 @@ def validate_history(project, ledger, task_state, selected):
 
 def validate_operations(project, ledger, selected, registry, active):
     """Exact directory/index closure; historical records issue no live rights."""
+    from config import pilot_reconciliation
     names = directory(project, 'state/normal_operations')
     input_names = directory(project, 'state/stage08_preview_scopes')
     path = selected['layout'].data_root / OPERATIONS
@@ -462,9 +565,15 @@ def validate_operations(project, ledger, selected, registry, active):
                 for grant in registry['grants']), 'pilot_history_work_without_child_claim')
         if close_name.rsplit('/', 1)[-1] in names:
             _raw, closed = _json(project, close_name)
-            require(type(closed) is dict and set(closed) == {'schema', 'operation_ref', 'disposition',
+            administrative_close = closed.get('schema') == pilot_reconciliation.OP_CLOSE
+            if administrative_close:
+                _task_raw, current_tasks = _json(project,TASKS)
+                administrative = pilot_reconciliation.history_material(project,ledger,current_tasks,selected)
+                require(administrative is not None and closed == administrative['operation_close']
+                    and closed['disposition']=='FAILED_OR_UNKNOWN', 'pilot_history_administrative_operation_close')
+            require(type(closed) is dict and set(closed) == ({'administrative_decision_ref'} if administrative_close else set()) | {'schema', 'operation_ref', 'disposition',
                 'final_head', 'counted', 'active_attempt_id', 'automatic_retry'}
-                and closed['schema'] == 'radik.normal_operation_close.v02'
+                and closed['schema'] in ('radik.normal_operation_close.v02',pilot_reconciliation.OP_CLOSE)
                 and closed['operation_ref'] == ref and closed['automatic_retry'] is False
                 and closed['disposition'] in ('EXITED', 'FAILED_OR_UNKNOWN')
                 and closed['counted'] == operation['counted'] + len(used)

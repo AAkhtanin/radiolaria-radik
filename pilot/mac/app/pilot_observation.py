@@ -13,6 +13,17 @@ import types
 from config import pilot_genesis as g, pilot_layout
 
 PROFILE = 'RADIK_MAC_PILOT_INFORMATIONAL_V01'
+ADMIN_PROFILE = 'RADIK_MAC_PILOT_ADMIN_HISTORY_V01'
+ADMIN_REQUIRED = {
+    'app.pilot_state': ('validate_memory_result','validate_memory_result_material'),
+    'app.dynamic_native': ('validate_persisted_dynamic_result',),
+    'app.memory': ('validate_memory_origin',),
+    'app.native_authority': ('root_review','validate_historical_source_family'),
+    'hedgehog.kernel.root_decision_v01': ('build_root_decision_kernel_v01','build_root_decision_input_v01',
+        'decide_root_v01','validate_root_decision_result_v01'),
+    'config.pilot_reconciliation': ('inspect_material','history_material','apply'),
+    'hedgehog.work_execution_host_v01': ('observe_local_capability_code_v01',),
+}
 PHASES = ('ENTRY','PRE_PROVIDER','EXIT','FAILURE')
 REQUIRED = {
     'app.dynamic_work': ('validate_inputs','validate_outputs','execute_extract','execute_gate',
@@ -47,14 +58,14 @@ def frozen(value,depth=0):
 
 class SourceObservation:
     def __init__(self,project,selected,export,*,profile=PROFILE):
-        g.require(profile==PROFILE,'pilot_observation_unknown_profile')
+        g.require(profile in (PROFILE,ADMIN_PROFILE),'pilot_observation_unknown_profile')
         self.project,self.selected,self.export=Path(project),selected,export
         self.profile,self.bindings=profile,{}
         self.last=None
 
     def _origin(self,module):
         layout=pilot_layout.current(self.project)
-        g.require(layout is not None and layout.mode=='RUNTIME','pilot_observation_runtime_layout')
+        g.require(layout is not None and layout.mode==('MATERIAL_ADMIN' if self.profile==ADMIN_PROFILE else 'RUNTIME'),'pilot_observation_runtime_layout')
         source=Path(module.__file__)
         g.require(source.is_absolute() and source.resolve(strict=True)==source
             and source.is_relative_to(layout.code_root),'pilot_observation_foreign_module')
@@ -70,7 +81,7 @@ class SourceObservation:
         from app.native_authority import plain
         missing=[];observed=[];callbacks=[];origins=[]
         self.last=dict(profile=self.profile,phase=phase,observed_names=observed,missing_names=missing,checking=None)
-        groups=dict(REQUIRED)
+        groups=dict(ADMIN_REQUIRED if self.profile==ADMIN_PROFILE else REQUIRED)
         groups.update({name:names for name,names in OPTIONAL.items() if name in sys.modules})
         for module_name,names in groups.items():
             module=sys.modules.get(module_name)

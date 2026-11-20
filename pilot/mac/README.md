@@ -1,27 +1,38 @@
-# English Mac Pilot
+# Repaired English Mac Pilot
 
-Use the `mac-pilot-en-20261120` GitLab release installer asset for the offline
-wheels and portable wrapper. GitLab source archives alone omit those wheels.
-The exact reviewed English runtime BUILD is
-`9c1be9e69e89e5bc5c6f2048ec9494160dfaaede9fbe9a6b536868aa55e40e1e`.
+Use the `mac-pilot-en-20261120-r2` GitLab installer release for the offline
+wheels and portable wrapper. GitLab source archives omit those wheels.
+Exact owner-tested BUILD:
+`b5c9f2b7b44850d0041d850342796d3536d404ae8d83db40740fd953d307b594`.
 
-Read [START_HERE](distribution/START_HERE.txt) for the pinned Apple Silicon
-CPython prerequisite, first consent, own-account browser authorization,
-example, restart, wide trace and post-close diagnostics. English code/state
-use separate installation paths. Repeated entry preserves policy and usage.
+Read [START_HERE](distribution/START_HERE.txt) for exact prerequisites, consent,
+own-account login, the example, returning entry and private diagnostic handling.
+The exercised platform is Apple Silicon/macOS26.5.2/exact HomebrewCPython3.14.5;
+this is an engineering pilot, not a generally portable or notarized application.
 
-This release adds a portable wrapper and guide around the accepted unchanged
-English kit. It does not alter the core, native ABI, permissions, source guards,
-quotas, no-retry behavior or the prior Nov 18 release. Source correspondence
-and wheel identities are in `ENGLISH_SOURCE_CORRESPONDENCE.json` and `BUILD.json`.
+This revision preserves the accepted English interface and improves finite
+memory-round routing, historical DATA validation and a narrowly scoped legacy
+administrative reconciliation path. Private plans, accounts, runtime state and
+owner materials are not published. Source/wheel identities are recorded in
+`ENGLISH_SOURCE_CORRESPONDENCE.json` and `BUILD.json`; source REVIEW is a source
+admission, not transferable permission to execute a model request or effect.
 
-One owner's live compare reached three completed roles, native Work, Root
-acceptance, observed memory writeback/readback, Architect consumption and normal
-exit. Wider PTY/plain, mutation, refusal and UNKNOWN evidence is synthetic.
-Another person's Mac, historical memory reuse and broad task quality are not
-established by that single live comparison. E, SAVE and source updates are not
-available in this informational preview.
+Five private owner experiments support three informational profiles and result
+persistence. A zero-new-call historical reuse failed late on the old binding;
+it remains a retained late failure, not a retroactive success. Explicit recovery,
+separate BUILD approval and ordinary restart were evidenced. A later changed-input
+cold3 run wrote result/memory and exited. The old result was also expired, so
+these two reasons to recompute are not isolated by that experiment. Controlled
+cold/warm/low-budget tests and fresh packaged zero-model lifecycle checks have
+their own scope; real account access and another physical Mac are not inferred.
 
-Upcoming UX: visually separate prompts and make the active input field more
-obvious. Variable branching, external DRS and a broader UI are later work.
-Private task/account/capture evidence is deliberately absent from this source.
+The public wrapper installs this version in separate code/data directories and
+preserves them on repeated entry. It refuses an old foreign BUILD; it does not
+silently upgrade, reset or recover another installation. The separately staged
+code/per-installation plan/explicit-consent transition was demonstrated for the
+bounded interrupted case, not as a generic migration tool. Read the guide first.
+E/effect SAVE/source-revision UI remain unavailable. Native/reference contracts,
+current permissions, finite accounting, expiry and no-retry rules remain intact.
+
+The previous `mac-pilot-en-20261120` release/tag/assets and public `main` remain
+unchanged. Variable native branching within one root is a later assignment.

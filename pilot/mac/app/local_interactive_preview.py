@@ -242,9 +242,6 @@ class PreviewSession:
         answer = self.read('Send these selected texts to the model and run this task? yes / no', action='submit', defer=True)
         if answer.strip().lower() not in ('yes','да'):
             self.message('INFO','Submission cancelled before creating a task or model attempt.');self.finish();return
-        before = self.client.budget.snapshot()
-        used = len(before['attempts']) - self.initial_count
-        input_require(used + 3 <= self.scope['max_model_attempts'], 'preview_insufficient_three_role_budget')
         input_require(len(self.store.state['tasks']) < 64, 'preview_task_store_capacity')
         for row in source_rows:
             current_path, current = document_bytes(self.project,self.input_scope['source_root'],row['path'])
@@ -295,6 +292,15 @@ class PreviewSession:
         after = self.client.budget.snapshot()
         self.message('INFO','Role attempts in this session: '+str(len(after['attempts'])-self.initial_count)+' of 9. E and SAVE are unavailable.')
         self.finish()
+
+    def check_route_budget(self, required_attempts):
+        """A genuine eligible memory hit needs zero; a miss still needs all three."""
+        require(type(required_attempts) is int and required_attempts in (0, 3), 'preview_route_budget_shape')
+        before = self.client.budget.snapshot()
+        used = len(before['attempts']) - self.initial_count
+        status = self.client.budget.scope_status()
+        input_require(used + required_attempts <= self.scope['max_model_attempts']
+            and required_attempts <= status['remaining_attempts'], 'preview_insufficient_route_budget')
 
     def selection(self, argument):
         if not argument:return self.store.state['selected_task_id']

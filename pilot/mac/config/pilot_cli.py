@@ -145,6 +145,8 @@ def setup(args,build):
     from config import pilot_dependencies as dependency
     if (ROOT/dependency.ENVIRONMENT).exists():dependency.verify_environment(build)
     else:dependency.install_environment(build,output='install_logs/'+str(uuid.uuid4())+'.raw')
+    # Existing warm history needs the same admitted wheel environment as RUN.
+    enter_environment(build)
     project=Path(args.data_root).expanduser().absolute()
     if not project.exists():project.mkdir(mode=0o700)
     if (project/g.GENESIS).exists():
@@ -187,8 +189,11 @@ def main():
     action.add_argument('--install',action='store_true');action.add_argument('--run',action='store_true')
     action.add_argument('--status',action='store_true');action.add_argument('--collect',action='store_true')
     action.add_argument('--change-policy',action='store_true');action.add_argument('--child-launch')
+    action.add_argument('--reconcile-preflight',action='store_true');action.add_argument('--reconcile-memory',action='store_true')
     parser.add_argument('--data-root',required=True)
     parser.add_argument('--recover-auth',action='store_true')
+    parser.add_argument('--reconciliation-plan');parser.add_argument('--plan-sha256')
+    parser.add_argument('--reconciliation-review');parser.add_argument('--plan-review-sha256')
     parser.add_argument('--max-attempts',type=int,default=18)
     parser.add_argument('--expires-at')
     selection=parser.add_mutually_exclusive_group()
@@ -200,6 +205,26 @@ def main():
     from config import pilot_genesis as g,pilot_layout,pilot_installation as installation
     project=Path(args.data_root).expanduser().absolute()
     enter_environment(build)
+    if args.reconcile_preflight or args.reconcile_memory:
+        from config import pilot_reconciliation as reconciliation
+        raw,plan,admission=reconciliation.load_plan(args.reconciliation_plan,args.plan_sha256,
+            args.reconciliation_review,args.plan_review_sha256,build)
+        require(args.operation_id in (None,plan['operation_id']),'reconciliation_operation_parameter')
+        with reconciliation.existing_lock(project)as descriptor:
+            with pilot_layout.entered(build,project,administrative_lock_fd=descriptor):
+                checked=reconciliation.inspect_material(project,plan,raw,build,descriptor,admission)
+                if args.reconcile_preflight:
+                    value=dict(status='RECONCILIATION_PREFLIGHT_VERIFIED',state=checked['state'],
+                        confirmation=reconciliation.confirmation(plan,raw),owner_writes=0,
+                        native_observations=checked['native_observations'])
+                else:
+                    print(json.dumps(dict(status='EXPLICIT_ADMINISTRATIVE_DECISION_REQUIRED',installation_id=plan['installation_id'],operation_id=plan['operation_id'],
+                        task_id=plan['task_id'],ledger_preserved=True,old_failure_preserved=True,new_model_calls=0)),flush=True)
+                    print('Retain the already written result with late failure; preserve the failed grant/receipt and ledger. No model or SAVE will run.',flush=True)
+                    print('Type '+reconciliation.confirmation(plan,raw)+':',flush=True)
+                    approval=input()
+                    value=reconciliation.apply(project,plan,raw,build,descriptor,approval,admission)
+        print(json.dumps(value,sort_keys=True),flush=True);return 0
     if args.change_policy:
         require(args.expires_at is not None,'pilot_policy_change_expiry_required')
         until=expiry(args.expires_at)
@@ -254,5 +279,9 @@ def main():
 if __name__=='__main__':
     try:raise SystemExit(main())
     except Exception as error:
-        print(json.dumps(failure_record(error),sort_keys=True),flush=True)
+        if '--reconcile-preflight' in sys.argv:
+            # Read-only operator preflight has no diagnostic-file side effect.
+            code=error.args[0]if type(error)is ValueError and error.args else 'reconciliation_preflight_refused'
+            print(json.dumps(dict(status='RECONCILIATION_PREFLIGHT_REFUSED',error_class=type(error).__name__,code=code)),flush=True)
+        else:print(json.dumps(failure_record(error),sort_keys=True),flush=True)
         raise SystemExit(2)

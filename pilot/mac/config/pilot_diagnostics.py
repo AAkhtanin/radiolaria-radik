@@ -17,7 +17,7 @@ from config import pilot_genesis as g, pilot_layout
 
 MAX_BYTES=256*1024*1024
 PUBLIC=('state/','review/pilot_sessions/','review/pilot_installation/','review/pilot_start_failures/',
-    'review/pilot_child_failures/',
+    'review/pilot_child_failures/','review/pilot_reconciliation/',
     'review/direct_plan_passage/transport_observations/','workspace/owner_documents/')
 
 
@@ -85,6 +85,12 @@ def collect(project,*,operation_id=None,start_failure_id=None):
         add_ref(operation_ref);add_ref(operation['input_scope_ref'])
         add(operation_ref['path']+'.started',optional=True);add(operation_ref['path']+'.closed',optional=True)
         folder(session)
+        from config import pilot_reconciliation
+        if (Path(project)/pilot_reconciliation.MARKER).exists():
+            _raw, admin = pilot_state._json(project,pilot_reconciliation.MARKER)
+            if admin['operation_ref'] == operation_ref:
+                add(pilot_reconciliation.MARKER)
+                folder(pilot_reconciliation.BASE+operation['owner_operation_id'].replace('-',''))
     else:
         failure_root=Path(project)/'review/pilot_start_failures'
         if start_failure_id is not None:

@@ -185,7 +185,9 @@ def reserve_operation(project, *, lock_fd, auth):
     genesis.require(ledger['active_attempt_id'] is None, 'pilot_active_or_unknown_no_retry')
     genesis.require(tasks['active_task_id'] is None, 'pilot_interrupted_task_requires_reconciliation')
     genesis.require(not (Path(project) / pilot_state.ACTIVE).exists(), 'pilot_prior_session_not_closed')
-    genesis.require(len(ledger['attempts']) < selected['policy']['max_cumulative_attempts'],
+    # Zero-request informational use remains possible at the cumulative ceiling.
+    # Round selection and the actual Budget reservation retain the model limits.
+    genesis.require(len(ledger['attempts']) <= selected['policy']['max_cumulative_attempts'],
                     'pilot_cumulative_budget_exhausted')
     operation_id = str(uuid.uuid4())
     scope_name = 'state/stage08_preview_scopes/' + operation_id.replace('-', '') + '.json'
