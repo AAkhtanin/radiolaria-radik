@@ -17,6 +17,8 @@ from .task_spec import TaskSpec, TASK_VERSION, classify_intent
 from .pilot_terminal_view import (result_text, original_carrier_ref, checked_original_bytes, SCHEMA as TRACE_SCHEMA)
 
 PROFILE = 'LOCAL_INTERACTIVE_PREVIEW_V01'
+PRIVATE_NAMES = frozenset({'.git', '.aws', '.ssh', '.codex', 'private', '.private', 'state_private',
+    'local_operator_private', 'arena', 'credentials.json', 'tokens.json', 'auth.json', '.env'})
 DEFAULT_CRITERION = 'Answer from the selected documents only; distinguish supported facts, differences, and unknown information.'
 
 
@@ -57,9 +59,7 @@ def document_bytes(project, source_root, name):
     path = path if path.is_absolute() else Path(project) / source_root / path
     input_require('..' not in path.parts and path.is_relative_to(Path(project) / source_root),
         'preview_source_outside_approved_root')
-    denied = {'.git', '.aws', '.ssh', '.codex', 'private', '.private', 'state_private',
-        'local_operator_private', 'arena', 'credentials.json', 'tokens.json', 'auth.json', '.env'}
-    input_require(not any(x.lower() in denied for x in path.parts), 'preview_private_source_refused')
+    input_require(not any(x.lower() in PRIVATE_NAMES for x in path.parts), 'preview_private_source_refused')
     root = Path(project)
     fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
@@ -87,8 +87,39 @@ def document_bytes(project, source_root, name):
     return str(path), raw
 
 
+def material_choices(project, source_root):
+    """Offer names only. Selected bytes still pass document_bytes at review and submit."""
+    require(source_root == 'workspace/local_preview_materials', 'preview_admitted_source_root')
+    fd = os.open(project, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        for part in Path(source_root).parts:
+            child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        names = []
+        with os.scandir(fd) as entries:
+            for entry in entries:
+                name = entry.name
+                if (name.startswith('.') or name.lower() in PRIVATE_NAMES or
+                        not name.isprintable() or '\\' in name):
+                    continue
+                try:
+                    info = entry.stat(follow_symlinks=False)
+                    if stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and 0 < info.st_size <= 16384:
+                        names.append(name)
+                except FileNotFoundError:
+                    continue
+                if len(names) == 64:
+                    break
+        return sorted(names, key=str.casefold)
+    except OSError:
+        return []
+    finally:
+        os.close(fd)
+
+
 class PreviewSession:
-    def __init__(self, *, project, client, operation, scope, emit, store, run_task, controllers):
+    def __init__(self, *, project, client, operation, scope, emit, store, run_task, controllers, cockpit=False):
         context = stage08_profile.current(project)
         require(context is not None and context.owner_admission == scope
             and stage08_regular.is_preview(scope)
@@ -98,9 +129,11 @@ class PreviewSession:
         self.run_task, self.controllers = run_task, controllers
         self.input_scope = stage08_regular.validate_input_scope(scope, stage08_regular.identity(scope),
             lambda ref: stage08_profile.reference(self.project, ref))
+        self.cockpit = cockpit
         self.ordinal, self.closed, self.open_action = 0, False, None
         self.initial_count = len(client.budget.snapshot()['attempts'])
         self.submissions, self.submission_refs, self.result_refs = {}, {}, []
+        self.role_cards = {}
         self.workspace = self.project / scope['workspace']
         require(not self.workspace.exists() and not self.workspace.is_symlink(), 'preview_fresh_workspace')
         self.workspace.mkdir(mode=0o700)
@@ -115,6 +148,9 @@ class PreviewSession:
                 schema='radik.local_preview.display.v01', message_type=kind,
                 text=text, task_id=task_id, role=role))
         self.emit(value)
+
+    def cockpit_message(self, kind, **fields):
+        self.message('COCKPIT', canonical(dict(kind=kind, **fields)).decode('utf-8'))
 
     def ui(self, state, *, action=None, input_kind=None):
         self.emit(dict(kind='INTERACTIVE_STATE', phase='FINALIZATION' if state == 'CLOSING' else 'SETUP',
@@ -185,8 +221,38 @@ class PreviewSession:
             'DYNAMIC_MEMORY_WRITEBACK':'Local memory writeback confirmed by exact readback.',
             'DYNAMIC_WARM_COMPLETE':'Eligible memory was actually consumed; no new model calls.'}
         if stage == 'DYNAMIC_ROLE_CONSUMED':
-            self.message('ROLE', str(role)+': validated product consumed by the current application handler.', task_id=task, role=role)
-        elif stage in messages:self.message('MEMORY' if 'MEMORY' in stage or 'WARM' in stage else 'INFO', messages[stage], task_id=task)
+            if self.cockpit:
+                controller = self.controllers.get(task)
+                try:
+                    row = next(row for row in reversed(controller.events)
+                        if row.get('stage') == 'DYNAMIC_SEMANTIC_ROLE' and
+                        row['observation']['reservation_id'] == event['reservation_id'])
+                    consumer = {k:event[k] for k in
+                        ('stage','role','task_id','reservation_id','product_sha256')}
+                    card = self.role_descriptor(task, row, consumer)
+                except (AttributeError, StopIteration, ValueError, KeyError, TypeError):
+                    # The durable task is independent of the optional presentation.
+                    pass
+                else:
+                    self.role_cards.setdefault(task,{})[role] = card
+                    self.cockpit_message('role_trace', descriptor=card)
+            else:
+                self.message('ROLE', str(role)+': validated product consumed by the current application handler.', task_id=task, role=role)
+        elif not self.cockpit and stage in messages:
+            self.message('MEMORY' if 'MEMORY' in stage or 'WARM' in stage else 'INFO', messages[stage], task_id=task)
+
+    def role_descriptor(self, task, event, consumer):
+        observation = event['observation']
+        attempt = observation['reservation_id']
+        require(re.fullmatch(r'radik-call:[0-9a-f]{32}',attempt), 'preview_transport_attempt_reference')
+        folder = self.client.observation_directory
+        suffix = attempt.split(':')[1]+'.json'
+        return dict(schema=TRACE_SCHEMA,task_id=task,role=event['role'],reservation_id=attempt,
+            context_sha256=observation['context_sha256'],product_sha256=event['product_sha256'],
+            observation_sha256=digest(observation),
+            transport_ref=original_carrier_ref(self.client._evidence_refs,folder+'/result_'+suffix),
+            public_output_ref=original_carrier_ref(self.client._evidence_refs,folder+'/public_output_'+suffix),
+            consumer=consumer)
 
     def source_bindings(self, task_id):
         held = self.submissions.get(task_id)
@@ -242,6 +308,138 @@ class PreviewSession:
         answer = self.read('Send these selected texts to the model and run this task? yes / no', action='submit', defer=True)
         if answer.strip().lower() not in ('yes','да'):
             self.message('INFO','Submission cancelled before creating a task or model attempt.');self.finish();return
+        self.submit(goal, profile, source_rows, criterion, candidate)
+
+    def cockpit_task(self, draft):
+        input_require(type(draft) is dict and set(draft) == {
+            'goal', 'profile', 'criterion', 'paths', 'candidate'}, 'cockpit_draft_fields')
+        goal, profile, criterion, paths, candidate = (
+            draft[key] for key in ('goal', 'profile', 'criterion', 'paths', 'candidate'))
+        for value, limit in ((goal, 2048), (criterion, 2048)):
+            input_require(type(value) is str and bool(value.strip())
+                and '\0' not in value and '\r' not in value and len(value.encode('utf-8')) <= limit,
+                'cockpit_task_or_criterion_utf8_limit')
+        classified = classify_intent(goal)
+        input_require(profile in ('compare', 'explain', 'verify'), 'cockpit_profile_matches_task_intent')
+        if classified is not None and classified != profile:
+            self.cockpit_message('profile_conflict', selected=profile, detected=classified)
+            return
+        if profile == 'verify':
+            input_require(type(candidate) is str and bool(candidate.strip())
+                and '\0' not in candidate and '\r' not in candidate
+                and len(candidate.encode('utf-8')) <= 4096, 'cockpit_verify_statement_required')
+        else:
+            input_require(candidate is None, 'cockpit_unexpected_verify_statement')
+        input_require(type(paths) is list and 1 <= len(paths) <= 4, 'cockpit_select_one_to_four_sources')
+        rows = []
+        for name in paths:
+            path, raw = document_bytes(self.project, self.input_scope['source_root'], name)
+            input_require(all(row['path'] != path for row in rows), 'preview_duplicate_source')
+            rows.append(dict(path=path, raw=raw, sha256=digest(raw)))
+        review = dict(goal=goal, profile=profile, criterion=criterion, candidate=candidate,
+            sources=[dict(path=row['path'], sha256=row['sha256'], text=row['raw'].decode('utf-8'))
+                for row in rows], ordinal=self.ordinal, operation=self.operation['owner_operation_id'])
+        review_id = digest(review)
+        self.cockpit_message('review', review_id=review_id, **review)
+        answer = self.cockpit_read('confirmation', review_id=review_id)
+        if answer != 'send':
+            self.message('INFO', 'Review cancelled before creating a task or model attempt.')
+            self.finish()
+            return
+        self.submit(goal, profile, rows, criterion, candidate)
+
+    def cockpit_read(self, field, *, review_id=None):
+        require(self.open_action is None and not self.closed, 'preview_input_step_order')
+        self.cockpit_message('prompt', field=field, ordinal=self.ordinal, review_id=review_id,
+            source_root=str(self.project/self.input_scope['source_root']),
+            choices=material_choices(self.project,self.input_scope['source_root']) if field=='command' else [])
+        self.ui('READY')
+        raw = sys.stdin.buffer.readline(65537)
+        self.ui('INPUT_RECEIVED', input_kind='LINE' if raw else 'EOF')
+        envelope = None
+        if raw and len(raw) <= 65536 and raw.endswith(b'\n'):
+            try:
+                envelope = json.loads(raw.decode('utf-8', errors='strict'))
+            except (UnicodeError, ValueError):
+                pass
+        valid = type(envelope) is dict and set(envelope) == {'field','ordinal','review_id','value'} \
+            and envelope['field'] == field and type(envelope['ordinal']) is int \
+            and envelope['ordinal'] == self.ordinal and envelope['review_id'] == review_id
+        value = envelope['value'] if valid else None
+        allowed = ('history','result','details','memory','help','exit')
+        command = value.partition(' ')[0] if type(value) is str else ''
+        if not raw:
+            action = 'exit'
+        elif field == 'confirmation':
+            action = 'submit' if value == 'send' else 'input'
+        else:
+            action = command if command in allowed else 'input'
+        self.open_action = action
+        self.ui('COMMAND_STARTED', action=action)
+        if not raw or (field == 'command' and value == 'exit'):
+            self.finish()
+            raise EndInput()
+        if len(raw) > 65536:
+            while raw and not raw.endswith(b'\n'):
+                raw = sys.stdin.buffer.readline(65537)
+        input_require(valid, 'cockpit_input_frame_or_prompt_changed')
+        if field == 'confirmation':
+            input_require(value in ('send','back'), 'cockpit_explicit_confirmation_required')
+            return value
+        if type(value) is dict:
+            self.finish()
+            return value
+        input_require(type(value) is str and command in allowed and len(value) <= 128
+            and '\n' not in value and '\r' not in value, 'cockpit_command_not_supported')
+        return value
+
+    def show_cockpit_result(self, accepted, *, historical=False):
+        task = self.store.state['tasks'][accepted['task_id']]
+        late_failure = None
+        if task['status'] == 'FAILED_AFTER_ACCEPTANCE':
+            late_failure = 'Original failure reason not observed.'
+            for event in reversed(task['history']):
+                binding = event.get('operation_round')
+                if binding is not None:
+                    proof = binding.get('normal_round_scope', {})
+                    op = proof.get('owner_operation_id', '')
+                    if re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}',op):
+                        name = 'review/pilot_sessions/'+op.replace('-','')+'/receipt.json'
+                        try:
+                            receipt = json.loads(stage08_profile.read(self.project,name))
+                            failure = receipt.get('first_failure') or {}
+                            code = failure.get('code','')
+                            if (receipt.get('operation_ref')==proof['operation_ref']
+                                and receipt.get('owner_operation_id')==op
+                                and re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,159}',code)):
+                                late_failure = code+' · '+name
+                        except (OSError, ValueError, KeyError, TypeError):
+                            pass
+                    break
+        business = accepted.get('business')
+        view = dict(task_id=accepted['task_id'], goal=accepted['goal'], criterion=accepted['criterion'],
+            statement=business['statement'] if isinstance(business, dict) else accepted['content'],
+            uncertainty=business.get('uncertainty') if isinstance(business, dict) else None,
+            evidence=result_text(accepted), historical=historical, task_status=task['status'],
+            late_failure=late_failure,
+            decision=accepted.get('root', {}).get('result', {}).get('decision'),
+            reason=accepted.get('root', {}).get('result', {}).get('reason_code'))
+        controller = self.controllers.get(accepted['task_id'])
+        if controller is not None:
+            memory = controller.memory.events
+            rows = [dict(operation=row.get('operation'), record_id=row.get('record_id'),
+                candidates=len(row.get('candidate_ids') or [])) for row in memory
+                if row.get('operation') in ('SEARCH','CONSUME','WRITEBACK')]
+        else:
+            rows = []
+        view.update(business=business,
+            selected_sources=self.submissions.get(accepted['task_id'], b'null').decode('utf-8'),
+            memory=rows, memory_origin=accepted.get('semantic_pipeline',{}).get('memory_origin'),
+            temporal=accepted.get('temporal_binding'), work=accepted.get('work'),
+            root=accepted.get('root',{}).get('result'))
+        self.cockpit_message('answer', **view)
+
+    def submit(self, goal, profile, source_rows, criterion, candidate):
         input_require(len(self.store.state['tasks']) < 64, 'preview_task_store_capacity')
         for row in source_rows:
             current_path, current = document_bytes(self.project,self.input_scope['source_root'],row['path'])
@@ -271,6 +469,8 @@ class PreviewSession:
             prepare_continuation=False,E_allowed=False,SAVE_allowed=False)
         self.submissions[task] = canonical(receipt)
         self.submission_refs[task] = canonical(self.emit('preview_submission', receipt))
+        if self.cockpit:
+            self.cockpit_message('task_started', task_id=task, goal=goal)
         span, primary = 'preview_task_'+task.split(':')[1], None
         self.emit(dict(kind='PHASE_ENTER', phase='NATIVE', span_id=span, native=True))
         try:
@@ -288,9 +488,16 @@ class PreviewSession:
         accepted = self.store.result(task)
         require(accepted is not None and accepted['task_id'] == task, 'preview_durable_result_required')
         self.result_refs.append(self.emit('preview_task_result',dict(task_id=task,submission=receipt,accepted_result=accepted)))
-        self.message('RESULT','Accepted result saved:\n'+result_text(accepted),task_id=task)
+        if self.cockpit:
+            self.show_cockpit_result(accepted)
+        else:
+            self.message('RESULT','Accepted result saved:\n'+result_text(accepted),task_id=task)
         after = self.client.budget.snapshot()
-        self.message('INFO','Role attempts in this session: '+str(len(after['attempts'])-self.initial_count)+' of 9. E and SAVE are unavailable.')
+        if self.cockpit:
+            self.cockpit_message('budget', used=len(after['attempts'])-self.initial_count,
+                maximum=self.scope['max_model_attempts'])
+        else:
+            self.message('INFO','Role attempts in this session: '+str(len(after['attempts'])-self.initial_count)+' of 9. E and SAVE are unavailable.')
         self.finish()
 
     def check_route_budget(self, required_attempts):
@@ -308,6 +515,11 @@ class PreviewSession:
         return self.store.state['queue'][int(argument)-1]
 
     def details(self, task, role=None):
+        if self.cockpit and task in self.role_cards:
+            for name, descriptor in self.role_cards[task].items():
+                if role is None or role == name:
+                    self.cockpit_message('role_trace', descriptor=descriptor)
+            return
         controller = self.controllers.get(task)
         if controller is None:
             self.message('DETAILS','Historical result: a live role trace is not observed in this session. No controller or permission is restored. Use result to read the preserved result.');return
@@ -348,7 +560,13 @@ class PreviewSession:
         try:
             while not self.closed:
                 try:
-                    line = self.read('Command (task / history / result / details / memory / help / exit):',command=True)
+                    if self.cockpit:
+                        line = self.cockpit_read('command')
+                        if type(line) is dict:
+                            self.cockpit_task(line)
+                            continue
+                    else:
+                        line = self.read('Command (task / history / result / details / memory / help / exit):',command=True)
                     command,_,argument = line.strip().partition(' ')
                     if command in ('task','задача'):self.new_task()
                     elif command == 'help':
@@ -356,7 +574,11 @@ class PreviewSession:
                     elif command == 'history':
                         for i,task in enumerate(self.store.state['queue'],1):
                             row=self.store.state['tasks'][task]
-                            self.message('INFO',str(i)+'. '+row['status']+' — '+row['draft']['goal'])
+                            if self.cockpit:
+                                self.cockpit_message('history', number=i, task_id=task,
+                                    status=row['status'], goal=row['draft']['goal'])
+                            else:
+                                self.message('INFO',str(i)+'. '+row['status']+' — '+row['draft']['goal'])
                         self.finish()
                     elif command in ('result','details','memory'):
                         parts=argument.split()
@@ -365,7 +587,11 @@ class PreviewSession:
                         input_require(len(parts)<=1,'preview_history_number')
                         task=self.selection(parts[0]if parts else'');input_require(task in self.store.state['tasks'],'preview_no_selected_result')
                         if command=='result':
-                            result=self.store.result(task);self.message('RESULT','No accepted result is available.'if result is None else 'Stored historical result (not new permission):\n'+result_text(result),task_id=task)
+                            result=self.store.result(task)
+                            if self.cockpit and result is not None:
+                                self.show_cockpit_result(result, historical=True)
+                            else:
+                                self.message('RESULT','No accepted result is available.'if result is None else 'Stored historical result (not new permission):\n'+result_text(result),task_id=task)
                         elif command=='details':self.details(task,chosen_role)
                         else:
                             controller=self.controllers.get(task)

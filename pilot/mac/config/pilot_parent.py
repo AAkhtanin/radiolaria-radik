@@ -56,7 +56,7 @@ def _browser(url):
         stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=False).returncode==0
 
 
-def authorize(project,descriptor,*,recover_auth):
+def authorize(project,descriptor,*,recover_auth,progress=None):
     from app import pilot_sessions
     from app.plan_auth import PlanAuth
     with pilot_sessions.auth_preflight(project,lock_fd=descriptor):
@@ -68,7 +68,7 @@ def authorize(project,descriptor,*,recover_auth):
             g.require(recover_auth is True,'pilot_explicit_browser_recovery_required')
             pending=auth.pending_registration_status()
             auth.authorize_owner(recovery=pending.get('registration_present') is True,
-                browser_open=_browser,progress=lambda value:print(value,flush=True))
+                browser_open=_browser,progress=progress or (lambda value:print(value,flush=True)))
             receipt=auth.connection_receipt()
         g.require(receipt.get('status')=='OWN_PLAN_GRANT_VERIFIED'
             and receipt.get('issuer_verified') is True
@@ -101,7 +101,7 @@ def _failure(error,phase):
         filename2=filename(getattr(error,'filename2',None)),stack=frames)
 
 
-def run(build,project,*,recover_auth=False,started_ns=None):
+def run(build,project,*,recover_auth=False,started_ns=None,cockpit=False,browser=None):
     import uuid
     project=Path(project)
     started=time.monotonic_ns() if started_ns is None else started_ns
@@ -109,6 +109,8 @@ def run(build,project,*,recover_auth=False,started_ns=None):
     invocation='review/pilot_start_failures/'+str(uuid.uuid4())
     receipt=None;operation_ref=None;child=None;spawn_attempted=False;common=None;console=None
     primary=None;secondary=[];phase='OWNER_LOCK';folder=None;cleanup=None;fail=None
+    cockpit_view = None
+    cockpit_input = cockpit or browser is not None
     print('Radik: preparing the admitted informational session; child READY is not observed yet.',flush=True)
     try:
         with pilot_installation.administrative_lock(project) as descriptor:
@@ -125,7 +127,8 @@ def run(build,project,*,recover_auth=False,started_ns=None):
                     clock=timing.Deadline(started,limits=timing.LIMITS)
                     cleanup=timing.CleanupBoundary(started_ns=started,limits=clock.limits)
                     phase='AUTH'
-                    auth,grant=authorize(project,descriptor,recover_auth=recover_auth)
+                    auth,grant=authorize(project,descriptor,recover_auth=recover_auth,
+                        progress=None if browser is None else browser.auth_progress)
                     phase='SESSION_FACTORY'
                     with pilot_sessions.auth_preflight(project,lock_fd=descriptor):
                         operation_ref=pilot_sessions.reserve_operation(project,lock_fd=descriptor,auth=auth)
@@ -134,14 +137,25 @@ def run(build,project,*,recover_auth=False,started_ns=None):
                     launch=dict(schema='radik.mac_pilot.parent_launch.v01',operation_ref=operation_ref,
                         build_id=build.identity,genesis_ref=operation['genesis_ref'],owner_lock_fd=descriptor,
                         parent_pid=os.getpid(),started_ns=started,started_utc=started_utc,automatic_retry=False)
+                    if cockpit_input:
+                        launch.update(schema='radik.mac_pilot.parent_launch.v02',input_protocol='COCKPIT_V01')
                     raw=g.canonical(launch);launch_name=folder+'/launch.json'
                     g.exclusive(project,launch_name,raw)
                     launch_ref=g.reference(launch_name,raw);run_binding=g.digest(raw)
                     outputs={name:project/(folder+'/'+name+'.raw') for name in ('stdout','stderr')}
                     readback=lambda reference:json.loads(g.checked_bytes(project,reference))
+                    view = TerminalView(readback)
+                    if browser is not None:
+                        cockpit_view = browser
+                        cockpit_view.bind_reader(readback)
+                        view = cockpit_view
+                    elif cockpit:
+                        from app.pilot_cockpit_terminal import LiveTerminal
+                        cockpit_view = LiveTerminal(readback)
+                        view = cockpit_view
                     console=common.ConsoleProgress(clock=clock,output_paths=dict(outputs,
                         receipt=project/(folder+'/receipt.json'),first_failure=project/(folder+'/first_failure.json')),
-                        write=TerminalView(readback),interactive=timing.InteractiveObservation(started),owner_operation_id=operation['owner_operation_id'],
+                        write=view,interactive=timing.InteractiveObservation(started),owner_operation_id=operation['owner_operation_id'],
                         run_id=operation['run_id'],preview=True,escape_text=timing.display_text,
                         preview_reader=readback,preview_evidence=folder+'/child_evidence')
                     receipt=dict(schema='radik.mac_pilot.parent_receipt.v01',status='STARTED',
@@ -160,9 +174,11 @@ def run(build,project,*,recover_auth=False,started_ns=None):
                         '--data-root',str(project),'--child-launch',json.dumps(launch_ref,sort_keys=True,separators=(',',':'))]
                     pilot_sessions.mark_spawn_started(project,operation_ref,lock_fd=descriptor)
                     spawn_attempted=True
-                    child=subprocess.Popen(command,cwd=project,stdin=None,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                    child=subprocess.Popen(command,cwd=project,stdin=subprocess.PIPE if cockpit_input else None,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                         start_new_session=True,close_fds=True,pass_fds=(descriptor,))
                     receipt.update(child_pid=child.pid,child_command=command);persist(receipt)
+                    if cockpit_view is not None:
+                        cockpit_view.start(child.stdin)
                     phase='SUPERVISION'
                     common.supervise_child(child=child,timing=timing,clock=clock,cleanup=cleanup,
                         run_binding=run_binding,receipt=receipt,output_paths=outputs,
@@ -229,12 +245,17 @@ def run(build,project,*,recover_auth=False,started_ns=None):
         try:_first(project,invocation+'/first_failure.json',_failure(primary,phase))
         except FileExistsError:pass
         except BaseException as reporting:secondary.append(dict(phase='EARLY_REPORT',error_class=type(reporting).__name__))
+    if cockpit_view is not None:
+        cockpit_view.stop()
     if secondary:
         if primary is None:primary=ValueError('pilot_secondary_diagnostics_unresolved')
         if receipt is not None:receipt['status']='FAILED_CLOSURE_OR_REPORTING_UNCONFIRMED_NO_RETRY'
         try:_put(project,invocation+'/secondary_failures.json',secondary)
         except BaseException:pass
     if receipt is not None:
+        if cockpit_view is not None and cockpit_view.error:
+            receipt['cockpit_display_failure'] = dict(
+                phase='TERMINAL_PRESENTATION', error_class=cockpit_view.error)
         receipt['own_lock_descriptor_closed']=True
         receipt['lock_released']=receipt['children_reaped'] is True and receipt['process_group_closed'] is True
         if receipt['first_failure'] is not None or primary is not None:
@@ -259,14 +280,18 @@ def run(build,project,*,recover_auth=False,started_ns=None):
                 process_group_closed=receipt['process_group_closed'],lock_released=receipt['lock_released'],
                 normal_close_ref=receipt.get('normal_close_ref'),normal_disposition=receipt.get('normal_disposition'),
                 final_receipt_persisted=final_receipt_persisted,wall_seconds=receipt['elapsed_wall_ns']/10**9))
+        if cockpit_view is not None:
+            cockpit_view.print_final(receipt)
         print('Radik session receipt: '+str(project/folder/'receipt.json'),flush=True)
-        return 0 if proven and primary is None and receipt['first_failure'] is None and receipt['status']=='PILOT_SESSION_CLOSED' else 2
+        return 0 if proven and primary is None and receipt['first_failure'] is None and receipt['status']=='PILOT_SESSION_CLOSED' and not receipt.get('cockpit_display_failure') else 2
     failure=_failure(primary,phase) if primary is not None else dict(code='pilot_parent_incomplete')
     guidance={
         'pilot_explicit_browser_recovery_required':'Start RUN with --recover-auth to use your own browser authorization. No task has started.',
         'pilot_cumulative_budget_exhausted':'The approved cumulative bound is exhausted. Use CHANGE_POLICY only with a deliberate new approval; history is preserved.',
         'pilot_unacknowledged_unknown_occupancy':'The server outcome is UNKNOWN. Preserve the receipt; do not resend or reset the installation.',
     }.get(failure.get('code'),'Read the diagnostic directory for the first failure. No automatic retry or state reset is performed.')
+    if browser is not None:
+        browser.start_failure(failure.get('code','pilot_parent_incomplete'))
     print(guidance,flush=True)
     print(json.dumps(dict(status='FAILED_BEFORE_CHILD_NO_AUTOMATIC_RETRY',**failure,
         diagnostic_directory=str(project/invocation))),flush=True)

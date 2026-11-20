@@ -12,7 +12,7 @@ from pathlib import Path
 import stat
 import sys
 
-REAL_PROJECT=Path('/Users/admin/Projects/RadiolariaRadik')
+REAL_PROJECT = None  # Legacy owner admission is unavailable in this portable kit.
 PREFIX='review/stage05_qualified_experience_passage/v09/integration'
 PREDECESSOR_MANIFEST='review/stage05_qualified_experience_passage/v05/ordinary_profile_manifest.json'
 STAGE05_V02_MANIFEST='review/stage05_qualified_experience_passage/v02/ordinary_profile_manifest.json'
@@ -132,7 +132,7 @@ def rehearsal_context(project,seal_sha256=None):
     if not binding.exists():
         require(seal_sha256 is None,'rehearsal_context_missing')
         return None
-    require(root!=REAL_PROJECT and root.is_relative_to(REAL_PROJECT/PREFIX/'rehearsal_actual'),
+    require(REAL_PROJECT is not None and root != REAL_PROJECT and root.is_relative_to(REAL_PROJECT/PREFIX/'rehearsal_actual'),
         'rehearsal_production_or_foreign_root_refused')
     record=json.loads(_read(root,REHEARSAL_BINDING,4096))
     require(type(record)is dict and set(record)=={'schema','seal_sha256'}and record['schema']=='radik.p28.rehearsal_context.v01',
@@ -303,6 +303,7 @@ def require_external_owner(project,action):
     if pilot_layout.current(project) is not None:
         from app.pilot_sessions import require_action
         return require_action(project, action)
+    require(REAL_PROJECT is not None, 'profile_gate_legacy_owner_unavailable_in_pilot')
     require(action in ('AUTH','HTTP','MODEL','PRODUCTION_ACTIVATION'),'profile_gate_external_action')
     from config import stage08_regular
     if stage08_regular.auth_preflight_active():

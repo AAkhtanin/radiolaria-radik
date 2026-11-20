@@ -396,7 +396,7 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
             from .local_interactive_preview import PreviewSession
             preview = PreviewSession(project=PROJECT, client=client, operation=operation,
                 scope=stage08_context['scope'], emit=stage08_context['emit'], store=store,
-                run_task=run_task, controllers=controllers)
+                run_task=run_task, controllers=controllers, cockpit=stage08_context.get("cockpit",False))
             client._local_preview = preview
             return preview.run()
         from .stage08_session import Stage08Session

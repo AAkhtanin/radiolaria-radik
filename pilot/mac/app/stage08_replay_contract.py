@@ -414,7 +414,7 @@ INVENTORY_CLASSES = frozenset(('platform','dependency','dependency_metadata','hi
     'historical_nominal_type_inventory','candidate_nominal_type_inventory','selected_native','preserved_public_state'))
 # One retained producer vocabulary error, admitted only by a reviewed historical
 # context. These original raw rows remain evidence, never live permissions.
-SOURCE53_ENGINEERING_INVENTORY = {'profile': 'SOURCE53_EXACT_ENGINEERING_INVENTORY_V01', 'artifact_root': '/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/SOURCE53_OWNER_CONNECTED_TAIL_01/FINAL_BINDINGS/owned_simulated_project', 'seal_ref': {'bytes': 116499, 'classification': 'PORTABLE_EVIDENCE_NOT_LIVE_AUTHORITY', 'path': '/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/SOURCE53_OWNER_CONNECTED_TAIL_01/FINAL_BINDINGS/owned_simulated_project/review/peer_save_fixture_01/session_evidence/stage08_evidence_seal_3fd29b1b66ef6d009a0911d9a5f91e454ebaf9dcc0dca1d198f36391682cf206.json', 'sha256': '3fd29b1b66ef6d009a0911d9a5f91e454ebaf9dcc0dca1d198f36391682cf206'}, 'manifest_ref': {'path': '/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/isolated/SOURCE53_OWNER_CONNECTED_TAIL_01/FINAL_BINDINGS/owned_simulated_project/review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/actual21_pure_tail_repair_01/peer_to_save_repair_01/replay_reference_repair_01/source51_control01_repair_01/source52_bootstrap_repair_01/provisional_source_53/worker_manifest_53_03.json', 'sha256': 'bd52938ca7ca6c8fad95695d6cefe2d1f3124d32a9f2c37ca35ff6997ee1be1c', 'size_bytes': 767056}, 'rows': {'/files/981': {'classification': 'application', 'path': '/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/actual21_pure_tail_repair_01/peer_to_save_repair_01/replay_reference_repair_01/source51_control01_repair_01/source52_bootstrap_repair_01/check_bootstrap_identity_02.py', 'sha256': '2d9fb208250b4a1983c850b3feea2b25ad54e055e265791e8ec9506543854397', 'size_bytes': 9074}, '/files/982': {'classification': 'application', 'path': '/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/actual21_pure_tail_repair_01/peer_to_save_repair_01/replay_reference_repair_01/source51_control01_repair_01/source52_bootstrap_repair_01/fixture_base_reviewer53_03.py', 'sha256': '59e79684292748c76905689c85027dc820845a4d30d4fbc76d6ada15dea42210', 'size_bytes': 91705}, '/files/983': {'classification': 'application', 'path': '/Users/admin/Projects/RadiolariaRadik/review/stage08_full_minimal_stand_passage/v01/step_2c_dispatch_repair/actual21_pure_tail_repair_01/peer_to_save_repair_01/replay_reference_repair_01/source51_control01_repair_01/source52_bootstrap_repair_01/run_owner53_bootstrap_connected_03.py', 'sha256': '45a9e1c1685b1ef794da8ffce68376634824572ff3f537cbb7d4af19a77c81fe', 'size_bytes': 70076}}}
+SOURCE53_ENGINEERING_INVENTORY = {'profile': 'SOURCE53_EXACT_ENGINEERING_INVENTORY_V01', 'artifact_root_sha256': '5abb14e2a1592d249e97c8e7e66be20afa3baef7709cc7650b097433fde79fa0', 'seal_ref_sha256': '47f2626bd15bfc4f6cb6c257fabee3c3d54d4b6a3dbdc2f2b44f5b17c7064898', 'manifest_ref_sha256': '33628ad1bf6dce641d61abc112b14fac66630cc2f88c1fb1972bd39111895c79', 'row_sha256': {'/files/981': '56971ec287a4b2fc049af91704f471f6c40044df65c8511b018d5d292021fa1f', '/files/982': '12c2282892cdc5a5a05b515ca83124761d5e02c7cccc241471a7c19e9849e684', '/files/983': '99886677a0ea48fd8150abf5d4670ca1f804e7f6f30c0fa97202584ff5558a0a'}}
 
 
 def _reviewed_source53_inventory_context(capture_context):
@@ -423,8 +423,8 @@ def _reviewed_source53_inventory_context(capture_context):
     if requested is None:return None
     require(requested==SOURCE53_ENGINEERING_INVENTORY['profile']
         and value['adapter_id']=='STAGE08_SESSION_CAPTURE_V02' and value['source_generation']==53
-        and value['artifact_root']==SOURCE53_ENGINEERING_INVENTORY['artifact_root']
-        and value['seal_ref']==SOURCE53_ENGINEERING_INVENTORY['seal_ref'],
+        and hashlib.sha256(value['artifact_root'].encode('utf-8')).hexdigest()==SOURCE53_ENGINEERING_INVENTORY['artifact_root_sha256']
+        and digest(value['seal_ref'])==SOURCE53_ENGINEERING_INVENTORY['seal_ref_sha256'],
         'stage08_replay_historical_inventory_context')
     return capture_context
 
@@ -831,10 +831,10 @@ class CapturedGraph:
         require(self.historical_inventory_context is not None,
             'stage08_replay_historical_inventory_scope_required')
         require((role,pattern)==('WORKER_MANIFEST','/files/*')
-            and containing==SOURCE53_ENGINEERING_INVENTORY['manifest_ref'],
+            and digest(containing)==SOURCE53_ENGINEERING_INVENTORY['manifest_ref_sha256'],
             'stage08_replay_historical_inventory_manifest_edge')
-        require(pointer in SOURCE53_ENGINEERING_INVENTORY['rows']
-            and value==SOURCE53_ENGINEERING_INVENTORY['rows'][pointer],
+        require(pointer in SOURCE53_ENGINEERING_INVENTORY['row_sha256']
+            and digest(value)==SOURCE53_ENGINEERING_INVENTORY['row_sha256'][pointer],
             'stage08_replay_historical_inventory_tuple')
         # Validate the interpreted descriptive class through the unchanged strict
         # public validator. The original row and occurrence retain application.

@@ -140,16 +140,18 @@ def enter_environment(build):
     return value
 
 
-def setup(args,build):
+def setup(args,build, *, browser_approval=None):
     from config import pilot_genesis as g,pilot_layout,pilot_installation as installation
     from config import pilot_dependencies as dependency
     if (ROOT/dependency.ENVIRONMENT).exists():dependency.verify_environment(build)
     else:dependency.install_environment(build,output='install_logs/'+str(uuid.uuid4())+'.raw')
     # Existing warm history needs the same admitted wheel environment as RUN.
-    enter_environment(build)
+    if browser_approval is None:
+        enter_environment(build)
     project=Path(args.data_root).expanduser().absolute()
     if not project.exists():project.mkdir(mode=0o700)
     if (project/g.GENESIS).exists():
+        require(browser_approval is None,'pilot_browser_workspace_already_exists')
         _raw,material=pilot_layout._basis(project)
         state=installation.current(project,material)
         if state['build']['build_id']!=build.identity:
@@ -167,7 +169,8 @@ def setup(args,build):
     print('First setup for build '+build.identity,flush=True)
     print('Cumulative model attempts: '+str(args.max_attempts)+'; per session:9; profiles:compare/explain/verify; E0/SAVE0/no retries.',flush=True)
     print('Policy expires at UTC epoch '+str(until)+'. INSTALL does not start a model task or browser authorization.',flush=True)
-    approved=input('Type APPROVE '+str(args.max_attempts)+': ')
+    approved=(input('Type APPROVE '+str(args.max_attempts)+': ')
+              if browser_approval is None else browser_approval)
     installed=g.initialize(project,build,max_cumulative_attempts=args.max_attempts,expires_at=until,approval=approved)
     installation.initialize_archive(project,build)
     for name in ('museum_a.txt','museum_b.txt'):
@@ -190,7 +193,14 @@ def main():
     action.add_argument('--status',action='store_true');action.add_argument('--collect',action='store_true')
     action.add_argument('--change-policy',action='store_true');action.add_argument('--child-launch')
     action.add_argument('--reconcile-preflight',action='store_true');action.add_argument('--reconcile-memory',action='store_true')
-    parser.add_argument('--data-root',required=True)
+    action.add_argument('--recorded',type=Path,metavar='ARCHIVE')
+    action.add_argument('--browser',nargs='?',const=True,type=Path,metavar='OPTIONAL_RECORDING')
+    parser.add_argument('--browser-recording',action='append',type=Path,default=[])
+    action.add_argument('--prepare-browser',action='store_true')
+    parser.add_argument('--no-browser-open',action='store_true')
+    parser.add_argument('--data-root')
+    parser.add_argument('--cockpit',action='store_true')
+    parser.add_argument('--plain',action='store_true')
     parser.add_argument('--recover-auth',action='store_true')
     parser.add_argument('--reconciliation-plan');parser.add_argument('--plan-sha256')
     parser.add_argument('--reconciliation-review');parser.add_argument('--plan-review-sha256')
@@ -199,31 +209,75 @@ def main():
     selection=parser.add_mutually_exclusive_group()
     selection.add_argument('--operation-id');selection.add_argument('--start-failure-id')
     args=parser.parse_args()
+    if args.recorded is None and not args.prepare_browser and args.data_root is None:
+        parser.error('--data-root is required for installation and live operations')
+    if args.browser_recording and args.browser is None:
+        parser.error('--browser-recording requires --browser')
+    if args.no_browser_open and args.browser is None:
+        parser.error('--no-browser-open requires --browser')
+    if args.cockpit and not args.run:
+        parser.error('--cockpit requires --run')
+    if args.plain and args.recorded is None:
+        parser.error('--plain applies to --recorded')
+    if args.recorded is not None:
+        try:
+            admit_sources()
+            from app.pilot_cockpit_recording import open_recording
+            return open_recording(args.recorded, plain=args.plain)
+        except Exception as error:
+            print('Recording unavailable ('+type(error).__name__+
+                  '). Verify the recording and the local BUILD.',file=sys.stderr,flush=True)
+            return 2
     build=admit_sources()
+    if args.prepare_browser:
+        from config import pilot_dependencies as dependency
+        if (ROOT/dependency.ENVIRONMENT).exists():
+            dependency.verify_environment(build)
+        else:
+            dependency.install_environment(build,output='install_logs/'+str(uuid.uuid4())+'.raw')
+        return 0
     if args.install:
         print(json.dumps(setup(args,build),sort_keys=True),flush=True);return 0
     from config import pilot_genesis as g,pilot_layout,pilot_installation as installation
     project=Path(args.data_root).expanduser().absolute()
     enter_environment(build)
+    if args.browser is not None:
+        require(args.expires_at is not None,'pilot_browser_owner_policy_expiry_required')
+        from app.pilot_airfare_example import SOURCES
+        from app.pilot_browser import run_browser
+        from config.pilot_parent import run
+        names = ('index.html','cockpit.css','cockpit.js')
+        files = (*('support/browser/'+name for name in names),*SOURCES)
+        material = {name:raw(name) for name in files}
+        require(all(build_fingerprint(build,name)==g.digest(body) for name,body in material.items()),
+                'pilot_browser_asset_pin')
+        assets = {name:material['support/browser/'+name] for name in names}
+        recordings = ([args.browser] if args.browser is not True else []) + args.browser_recording
+        require(len(recordings)<=2,'pilot_browser_recording_limit')
+        return run_browser(project, recordings, assets,
+            {name:material[name] for name in SOURCES}, expiry(args.expires_at), args.max_attempts,
+            lambda approval:setup(args,build,browser_approval=approval),
+            lambda bridge:run(build,project,recover_auth=True,browser=bridge),
+            open_browser=not args.no_browser_open)
     if args.reconcile_preflight or args.reconcile_memory:
         from config import pilot_reconciliation as reconciliation
-        raw,plan,admission=reconciliation.load_plan(args.reconciliation_plan,args.plan_sha256,
+        plan_raw,plan,admission=reconciliation.load_plan(args.reconciliation_plan,args.plan_sha256,
             args.reconciliation_review,args.plan_review_sha256,build)
         require(args.operation_id in (None,plan['operation_id']),'reconciliation_operation_parameter')
         with reconciliation.existing_lock(project)as descriptor:
             with pilot_layout.entered(build,project,administrative_lock_fd=descriptor):
-                checked=reconciliation.inspect_material(project,plan,raw,build,descriptor,admission)
+                checked=reconciliation.inspect_material(project,plan,plan_raw,build,descriptor,admission)
                 if args.reconcile_preflight:
                     value=dict(status='RECONCILIATION_PREFLIGHT_VERIFIED',state=checked['state'],
-                        confirmation=reconciliation.confirmation(plan,raw),owner_writes=0,
+                        confirmation=reconciliation.confirmation(plan,plan_raw),owner_writes=0,
                         native_observations=checked['native_observations'])
                 else:
                     print(json.dumps(dict(status='EXPLICIT_ADMINISTRATIVE_DECISION_REQUIRED',installation_id=plan['installation_id'],operation_id=plan['operation_id'],
                         task_id=plan['task_id'],ledger_preserved=True,old_failure_preserved=True,new_model_calls=0)),flush=True)
                     print('Retain the already written result with late failure; preserve the failed grant/receipt and ledger. No model or SAVE will run.',flush=True)
-                    print('Type '+reconciliation.confirmation(plan,raw)+':',flush=True)
+                    print('Type '+reconciliation.confirmation(plan,plan_raw)+':',flush=True)
                     approval=input()
-                    value=reconciliation.apply(project,plan,raw,build,descriptor,approval,admission)
+                    value=reconciliation.apply(project,plan,plan_raw,build,descriptor,approval,admission)
         print(json.dumps(value,sort_keys=True),flush=True);return 0
     if args.change_policy:
         require(args.expires_at is not None,'pilot_policy_change_expiry_required')
@@ -256,7 +310,7 @@ def main():
                     with pilot_profile.entered(project,launch_ref=launch_ref) as context:
                         from app.pilot_entry import run
                         entry_owns_close=True
-                        return run(context)
+                        return run(context, cockpit=launch.get("input_protocol") == "COCKPIT_V01")
                 except BaseException as primary:
                     if not entry_owns_close:
                         # Profile entry/import failed under the live child claim.
@@ -273,7 +327,8 @@ def main():
                     raise
     require(args.run,'pilot_action_required')
     from config.pilot_parent import run
-    return run(build,project,recover_auth=args.recover_auth,started_ns=ENTRY_OBSERVED_NS)
+    return run(build,project,recover_auth=args.recover_auth,started_ns=ENTRY_OBSERVED_NS,
+        cockpit=args.cockpit and sys.stdin.isatty() and sys.stdout.isatty() and os.environ.get("TERM") != "dumb")
 
 
 if __name__=='__main__':

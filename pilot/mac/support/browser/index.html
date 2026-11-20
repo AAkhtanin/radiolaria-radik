@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radik · Cockpit</title>
+<link rel="stylesheet" href="/cockpit.css">
+<script src="/cockpit.js" defer></script>
+</head>
+<body>
+<main>
+<header class="mast">
+  <div class="wordmark"><span aria-hidden="true" class="sig">&gt;_</span> RADIK</div>
+  <div class="mast-actions">
+    <strong class="badge" id="mode">Workspace</strong>
+    <button type="button" class="back" id="new-task">New task</button>
+    <label class="micro" for="recorded">Recorded / Examples</label>
+    <select id="recorded"><option value="0">Choose a view</option></select>
+  </div>
+</header>
+<div class="top">
+  <div class="micro" id="route-label">Informational cockpit</div>
+  <h1 id="task-title">New task</h1>
+  <p class="context status-line" id="status" aria-live="polite">Connecting to the local cockpit…</p>
+  <p class="context" id="session-measurement"></p>
+  <p class="notice" id="notice" role="status" hidden></p>
+</div>
+<div class="workspace">
+  <nav aria-labelledby="nav-heading">
+    <h2 id="nav-heading" class="micro">Task inspector</h2>
+    <div class="menu-group" role="group" aria-labelledby="group-execution">
+      <h3 class="group-title" id="group-execution">Execution</h3>
+      <div class="steps">
+        <button type="button" class="step" data-view="outcome" aria-current="true">Outcome</button>
+        <button type="button" class="step" data-view="orchestrator">Orchestrator<span class="mark model" aria-hidden="true"></span></button>
+        <button type="button" class="step" data-view="architect">Architect<span class="mark model" aria-hidden="true"></span></button>
+        <button type="button" class="step" data-view="work">Native Work<span class="mark" aria-hidden="true"></span></button>
+        <button type="button" class="step" data-view="critic">Critic<span class="mark model" aria-hidden="true"></span></button>
+        <button type="button" class="step" data-view="root">Local Root<span class="mark" aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <div class="menu-group" role="group" aria-labelledby="group-evidence">
+      <h3 class="group-title" id="group-evidence">Evidence &amp; boundaries</h3>
+      <div class="steps">
+        <button type="button" class="step" data-view="evidence">Evidence</button>
+        <button type="button" class="step" data-view="memory">Memory<span class="mark" aria-hidden="true"></span></button>
+        <button type="button" class="step" data-view="time">Time in the Loop</button>
+        <button type="button" class="step" data-view="effects">Effect Firewall</button>
+      </div>
+    </div>
+  </nav>
+  <div class="inspector" id="inspector">
+    <form class="pane" id="compose">
+      <div>
+        <label for="goal">What would you like Radik to do?</label>
+        <textarea id="goal" placeholder="Compare these quotes and explain which fits my needs." required></textarea>
+      </div>
+      <div class="drop" id="drop">
+        <button type="button" class="jump" id="choose-files">Choose files</button>
+        <input type="file" id="files" multiple hidden>
+        <span class="drop-hint">or drop up to four UTF-8 text files here · 16 KiB each</span>
+      </div>
+      <ul class="files" id="file-list" aria-label="Selected files"></ul>
+      <div class="form-grid">
+        <div>
+          <label for="profile">Task profile</label>
+          <select id="profile">
+            <option value="compare">Compare</option>
+            <option value="explain">Explain</option>
+            <option value="verify">Verify</option>
+          </select>
+        </div>
+        <div>
+          <label for="criterion">Answer criterion</label>
+          <textarea id="criterion" rows="2">Answer from the selected documents only; distinguish supported facts, differences, and unknown information.</textarea>
+        </div>
+      </div>
+      <div id="verify-input" hidden>
+        <label for="candidate">Statement to verify</label><textarea id="candidate"></textarea>
+      </div>
+      <div class="notice" id="conflict" hidden>
+        <p id="conflict-text"></p>
+        <div class="actions">
+          <button type="button" class="jump" id="accept-profile">Use detected profile</button>
+          <button type="button" class="back" id="edit-question">Edit question</button>
+        </div>
+      </div>
+      <div class="card" id="setup" hidden>
+        <h3>Local workspace</h3>
+        <p id="policy"></p>
+        <label><input type="checkbox" id="approval"> Approve the displayed owner policy</label>
+        <button type="button" class="jump" id="create">Create workspace</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="jump" id="start">Start live session</button>
+        <button type="button" class="primary" id="review">Review task and files</button>
+      </div>
+    </form>
+    <section class="pane" id="review-pane" aria-labelledby="review-title" hidden>
+      <div><p class="micro">Before sending</p><h2 id="review-title">Review the exact input</h2></div>
+      <p id="review-goal"></p>
+      <p class="muted" id="review-copy"></p>
+      <div class="pane" id="review-files"></div>
+      <div class="actions">
+        <button type="button" class="primary" id="send">Send</button>
+        <button type="button" class="back" id="back">Edit task</button>
+      </div>
+    </section>
+    <section class="pane" id="inspection" aria-labelledby="inspection-title" hidden>
+      <div><p class="micro" id="panel-role"></p><h2 id="inspection-title"></h2></div>
+      <p class="muted" id="pending-card" hidden></p>
+      <div class="answer-copy" id="answer" hidden></div>
+      <div class="limits" id="limits" hidden><h3>Uncertainty</h3><p id="uncertainty"></p></div>
+      <div id="answer-sources" hidden><h3>Sources</h3><ul class="source-list" id="source-links"></ul></div>
+      <div class="jumpbar" id="outcome-links" hidden>
+        <button type="button" class="jump" data-jump="evidence">Inspect sources →</button>
+        <button type="button" class="jump" data-jump="root">Local Root →</button>
+      </div>
+      <div id="cards"></div>
+    </section>
+  </div>
+</div>
+<section class="task-panel" aria-labelledby="task-heading">
+  <h2 id="task-heading">Task</h2><p id="task-text"></p>
+</section>
+<footer>
+  <button type="button" class="back" id="follow" hidden>Follow latest</button>
+  <button type="button" class="jump" id="ready-result" hidden>Result ready — Open</button>
+  <button type="button" class="back btn-quiet" id="end" disabled>End live session</button>
+  <button type="button" class="back" id="quit" disabled>Quit cockpit</button>
+</footer>
+</main>
+</body>
+</html>

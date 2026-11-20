@@ -36,7 +36,7 @@ def safe_failure(error,phase):
     return dict(phase=phase,error_class=type(error).__name__,code=code)
 
 
-def _run(context,lifecycle):
+def _run(context,lifecycle,*,cockpit=False):
     g.require(context is pilot_profile.current(context.project),'pilot_entry_live_context')
     project=context.project;scope=context.owner_admission
     selected=pilot_profile.verify_sources(project)
@@ -121,7 +121,7 @@ def _run(context,lifecycle):
         client.preflight()
         writer.emit('PHASE_EXIT','BOOTSTRAP',span_id='pilot_bootstrap',native=False)
         phase='INTERACTIVE'
-        result=main(client=client,interactive=True,stage08_context=dict(scope=scope,emit=events))
+        result=main(client=client,interactive=True,stage08_context=dict(scope=scope,emit=events,cockpit=cockpit))
         if result != 0:
             original=getattr(client,'_runtime_primary_error',None)
             if isinstance(original,BaseException):raise original
@@ -166,10 +166,10 @@ def _run(context,lifecycle):
             except BaseException:pass
 
 
-def run(context):
+def run(context,*,cockpit=False):
     """Own every post-claim failure, including imports before event setup."""
     lifecycle=dict(close_boundary_entered=False)
-    try:return _run(context,lifecycle)
+    try:return _run(context,lifecycle,cockpit=cockpit)
     except BaseException as primary:
         name=context.evidence_directory.rsplit('/',1)[0]+'/bootstrap_first_failure.json'
         try:g.exclusive(context.project,name,g.canonical(safe_failure(primary,'CHILD_INITIALIZATION')))

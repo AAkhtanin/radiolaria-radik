@@ -7,7 +7,7 @@ import re
 import stat
 import time
 
-ROOT = Path('/Users/admin/Projects/RadiolariaRadik')
+ROOT = None  # Legacy refresh fixtures are unavailable in this portable kit.
 KEY = object()
 CLOSING_ALLOWANCE_NS = 2_000_000_000
 
@@ -585,7 +585,7 @@ class RefreshController:
     @classmethod
     def for_fixture(cls, project, policy, *, started_ns, deadline_ns, clock, grant, emit=None):
         project=Path(project)
-        require(project.is_relative_to(ROOT/'review/stage08_full_minimal_stand_passage/isolated')
+        require(ROOT is not None and project.is_relative_to(ROOT/'review/stage08_full_minimal_stand_passage/isolated')
             and grant.get('status')=='SOURCE_ACCEPTED_FOR_ISOLATED_STAGE08_REFRESH_CHECK'
             and grant.get('reviewer')=='/root/hop7_reviewer'
             and type(grant.get('author')) is str and grant['author']

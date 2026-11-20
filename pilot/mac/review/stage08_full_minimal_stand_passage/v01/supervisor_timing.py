@@ -35,7 +35,7 @@ INTERACTIVE_ACTIONS = frozenset(('create-primary', 'run-primary', 'qualify-exper
     'continue-primary', 'archive-label', 'peer-current', 'compose-final', 'save-once',
     'peer-revoke', 'cancel-pending', 'replay', 'exit'))
 PREVIEW_ACTIONS = frozenset(('input', 'submit', 'help', 'history', 'result', 'details', 'memory', 'exit'))
-PREVIEW_MESSAGES = frozenset(('PROMPT', 'INFO', 'SOURCE', 'ROLE', 'MEMORY', 'RESULT', 'DETAILS', 'REFUSAL', 'HELP'))
+PREVIEW_MESSAGES = frozenset(('PROMPT', 'INFO', 'SOURCE', 'ROLE', 'MEMORY', 'RESULT', 'DETAILS', 'REFUSAL', 'HELP', 'COCKPIT'))
 INTERACTIVE_STATES = frozenset(('READY', 'INPUT_RECEIVED', 'COMMAND_STARTED',
     'COMMAND_FINISHED', 'CLOSING'))
 EVENT_FIELDS = frozenset(('schema', 'child_pid', 'run_binding', 'operation_started_ns',

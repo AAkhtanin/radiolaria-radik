@@ -1,38 +1,44 @@
-# Repaired English Mac Pilot
+Radik Green Mac Pilot
 
-Use the `mac-pilot-en-20261120-r2` GitLab installer release for the offline
-wheels and portable wrapper. GitLab source archives omit those wheels.
-Exact owner-tested BUILD:
-`b5c9f2b7b44850d0041d850342796d3536d404ae8d83db40740fd953d307b594`.
+Verified platform
+Apple Silicon (arm64), macOS 26.5.2, and the exact Homebrew CPython 3.14.5
+prerequisite below were exercised on one Mac. Python is supplied separately.
+The shipped source and Python runtime surface are verified before execution.
 
-Read [START_HERE](distribution/START_HERE.txt) for exact prerequisites, consent,
-own-account login, the example, returning entry and private diagnostic handling.
-The exercised platform is Apple Silicon/macOS26.5.2/exact HomebrewCPython3.14.5;
-this is an engineering pilot, not a generally portable or notarized application.
+/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14
 
-This revision preserves the accepted English interface and improves finite
-memory-round routing, historical DATA validation and a narrowly scoped legacy
-administrative reconciliation path. Private plans, accounts, runtime state and
-owner materials are not published. Source/wheel identities are recorded in
-`ENGLISH_SOURCE_CORRESPONDENCE.json` and `BUILD.json`; source REVIEW is a source
-admission, not transferable permission to execute a model request or effect.
+Open the pilot
+1. Download the installer from the GitLab Release assets and unpack it in a
+   writable folder. Spaces in the path are supported.
+2. Open Radik Mac Pilot/OPEN_RADIK.command. From Terminal in the extracted folder:
+      open 'Radik Mac Pilot/OPEN_RADIK.command'
+   First launch installs the pinned offline wheel set into this local copy.
+3. Use Recorded / Examples, then Airfare · baggage price changed. The fictional
+   fare sheets and calculated comparison are available immediately.
 
-Five private owner experiments support three informational profiles and result
-persistence. A zero-new-call historical reuse failed late on the old binding;
-it remains a retained late failure, not a retroactive success. Explicit recovery,
-separate BUILD approval and ordinary restart were evidenced. A later changed-input
-cold3 run wrote result/memory and exited. The old result was also expired, so
-these two reasons to recompute are not isolated by that experiment. Controlled
-cold/warm/low-budget tests and fresh packaged zero-model lifecycle checks have
-their own scope; real account access and another physical Mac are not inferred.
+Create a workspace and send a task
+1. Select New task. On first use, review the local policy and select Create
+   workspace. Keep the generated Radik Green Workspace beside the application
+   folder. Reopening the same copy keeps the task history and accounting.
+2. Select Start live session. When needed, use the official owner authorization
+   opened by Radik to sign in to your own account. Enter your credentials only
+   on the provider's authorization page.
+3. Enter a question and choose or drop one to four UTF-8 text files, each up to
+   16 KiB. Review task and files shows the exact text before you choose Send.
+   Use material appropriate to share with your own model provider.
+4. Use the Task Inspector to read completed roles and the accepted outcome.
+   End live session closes the working session when it is ready for input.
+   Quit cockpit closes the local service. Closing a tab leaves it running.
 
-The public wrapper installs this version in separate code/data directories and
-preserves them on repeated entry. It refuses an old foreign BUILD; it does not
-silently upgrade, reset or recover another installation. The separately staged
-code/per-installation plan/explicit-consent transition was demonstrated for the
-bounded interrupted case, not as a generic migration tool. Read the guide first.
-E/effect SAVE/source-revision UI remain unavailable. Native/reference contracts,
-current permissions, finite accounting, expiry and no-retry rules remain intact.
+The initial policy allows 18 role attempts cumulatively and up to nine per
+session, with an expiry 14 days from first setup. Ordinary cold tasks can
+use three roles. The browser and terminal are informational with E0 and SAVE0.
+Reopening or reinstalling the same workspace preserves its policy and history.
+The RUN and RUN --cockpit terminal modes remain available with --data-root
+pointing to the same local workspace.
 
-The previous `mac-pilot-en-20261120` release/tag/assets and public `main` remain
-unchanged. Variable native branching within one root is a later assignment.
+Check scope
+The public Example is based on the bundled fictional source texts. The live
+packaged check used an isolated provider fixture on this Mac. This establishes
+the observed browser, persistence and restart behavior. Live sign-in on the
+owner's account and operation on a second Mac remain to be checked.

@@ -24,7 +24,7 @@ import types
 _LAUNCH_OBSERVED_NS = time.monotonic_ns()
 _LAUNCH_CPU_NS = time.process_time_ns()
 
-PROJECT = Path('/Users/admin/Projects/RadiolariaRadik')
+PROJECT = None  # This kit uses the shared process supervisor through pilot_parent.
 CANDIDATE = 'review/stage08_full_minimal_stand_passage/candidate_checkout'
 PASSAGE = CANDIDATE + '/review/stage08_full_minimal_stand_passage/v01'
 ADMISSION = PASSAGE + '/owner_admission_successor_25.json'
@@ -1338,6 +1338,7 @@ def supervise(admission_ref, consent, refresh_consent, *, ack_unknown=None, ack_
 
 
 def main():
+    require(PROJECT is not None, 'stage08_terminal_legacy_owner_unavailable_in_pilot')
     parser=argparse.ArgumentParser(description='One finite, reviewed Stage08 owner operation.')
     parser.add_argument('--admission',required=True)
     parser.add_argument('--sha256',required=True)

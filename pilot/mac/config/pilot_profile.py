@@ -141,9 +141,13 @@ def entered(project, *, launch_ref):
     genesis.require(genesis.reference(launch_ref['path'],launch_raw) == launch_ref,
                     'pilot_child_launch_bytes_changed')
     launch = json.loads(launch_raw)
-    genesis.require(type(launch) is dict and set(launch) == {'schema','operation_ref','build_id',
-        'genesis_ref','owner_lock_fd','parent_pid','started_ns','started_utc','automatic_retry'}
-        and launch['schema'] == 'radik.mac_pilot.parent_launch.v01'
+    launch_fields = {'schema','operation_ref','build_id','genesis_ref','owner_lock_fd',
+        'parent_pid','started_ns','started_utc','automatic_retry'}
+    genesis.require(type(launch) is dict and (
+        launch['schema'] == 'radik.mac_pilot.parent_launch.v01' and set(launch) == launch_fields
+        or launch['schema'] == 'radik.mac_pilot.parent_launch.v02'
+            and set(launch) == launch_fields | {'input_protocol'}
+            and launch['input_protocol'] == 'COCKPIT_V01')
         and launch['operation_ref'] == ref
         and launch['build_id'] == operation['build_id']
         and launch['genesis_ref'] == operation['genesis_ref']

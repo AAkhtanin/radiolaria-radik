@@ -1,107 +1,44 @@
-RADIK MAC PILOT — REPAIRED ENGLISH INFORMATIONAL PREVIEW
+Radik Green Mac Pilot
 
-This versioned installer carries the exact owner-tested BUILD b5c9f2b7, its
-reviewed memory routing and bounded legacy reconciliation operator. Private
-recovery plans, credentials, owner tasks/results and local grants are excluded.
-The original English9c release remains available under mac-pilot-en-20261120.
+Verified platform
+Apple Silicon (arm64), macOS 26.5.2, and the exact Homebrew CPython 3.14.5
+prerequisite below were exercised on one Mac. Python is supplied separately.
+The shipped source and Python runtime surface are verified before execution.
 
-VERIFIED PLATFORM
-Only Apple Silicon (arm64), macOS 26.5.2, and this exact Homebrew CPython 3.14.5
-prerequisite have been exercised. Python is not bundled:
 /opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14
-The wrapper checks its exact reviewed launcher bytes. Another physical Mac,
-other OS/Python builds and general portability are not established. Offline
-wheels are included; your own browser authorization/model account needs network.
 
-FIRST INSTALL
-1. Download Radik_Mac_Pilot_English_b5c9f2b7.tar.gz from the release assets,
-   not GitLab's generated source archive. Extract it and keep the folder.
-2. In Terminal, enter the extracted Radik_Mac_Pilot_English_b5c9f2b7 folder.
-   /bin/zsh ./OWNER_INSTALL_AND_RUN.zsh --preflight-only
-   This checks prerequisites/targets without creating an installation.
-3. /bin/zsh ./OWNER_INSTALL_AND_RUN.zsh
-   Read the policy and type APPROVE 18 only if you agree. The cumulative
-   installation bound is 18 role attempts, up to nine in one session; it is
-   not a promise of 18 tasks or retries. Cold task rounds allow three roles.
-   The first policy expires after 14 days; reinstalling does not renew it.
-   Policy changes and your own browser login are separate explicit decisions.
-   Never copy another installation's private files or credentials.
-4. Wait for "Radik is ready. Enter a task or command." Waiting for your input
-   is shown separately from preparation or useful work. Try the included
-   informational example, pressing Return after each .end:
+Open the pilot
+1. Download the installer from the GitLab Release assets and unpack it in a
+   writable folder. Spaces in the path are supported.
+2. Open Radik Mac Pilot/OPEN_RADIK.command. From Terminal in the extracted folder:
+      open 'Radik Mac Pilot/OPEN_RADIK.command'
+   First launch installs the pinned offline wheel set into this local copy.
+3. Use Recorded / Examples, then Airfare · baggage price changed. The fictional
+   fare sheets and calculated comparison are available immediately.
 
-   task
-   Compare the stated membership prices and evening-entry conditions of the two fictional museums.
-   .end
-   museum_a.txt
-   museum_b.txt
-   .end
+Create a workspace and send a task
+1. Select New task. On first use, review the local policy and select Create
+   workspace. Keep the generated Radik Green Workspace beside the application
+   folder. Reopening the same copy keeps the task history and accounting.
+2. Select Start live session. When needed, use the official owner authorization
+   opened by Radik to sign in to your own account. Enter your credentials only
+   on the provider's authorization page.
+3. Enter a question and choose or drop one to four UTF-8 text files, each up to
+   16 KiB. Review task and files shows the exact text before you choose Send.
+   Use material appropriate to share with your own model provider.
+4. Use the Task Inspector to read completed roles and the accepted outcome.
+   End live session closes the working session when it is ready for input.
+   Quit cockpit closes the local service. Closing a tab leaves it running.
 
-   At the optional criterion, press Return for the displayed default. At the
-   later send confirmation, type yes. These are different input fields.
-   The selected source bytes, goal and criterion are shown before sending.
-   Use only material you are willing to send to your model account.
-5. history / result / details architect / memory / help / exit
-   Enter one command per line. Wide terminals use the two-column trace;
-   narrow terminals/pipes use sequential text. Model text and memory are
-   evidence, not private reasoning or permission to act. Viewing history does
-   not establish a fresh memory hit. Source, time, policy and Root checks
-   remain current. This informational preview exposes compare/explain/verify;
-   E, effect SAVE and source-revision actions are unavailable here.
+The initial policy allows 18 role attempts cumulatively and up to nine per
+session, with an expiry 14 days from first setup. Ordinary cold tasks can
+use three roles. The browser and terminal are informational with E0 and SAVE0.
+Reopening or reinstalling the same workspace preserves its policy and history.
+The RUN and RUN --cockpit terminal modes remain available with --data-root
+pointing to the same local workspace.
 
-After exit the wrapper runs the read-only collector and prints its archive
-path. Inspect the archive before sharing: it can contain your source texts,
-tasks and outputs. To collect without repeating a task:
-   /bin/zsh ./OWNER_INSTALL_AND_RUN.zsh --collect
-
-RETURNING TO THIS BUILD
-Use the SAME wrapper and SAME target to retain data, policy and cumulative use:
-   /bin/zsh ./OWNER_INSTALL_AND_RUN.zsh
-   /bin/zsh ./OWNER_INSTALL_AND_RUN.zsh --status
-   /bin/zsh ./OWNER_INSTALL_AND_RUN.zsh --install-only
-STATUS is read-only installation/accounting status, not a live grant check.
-A normal restart creates a fresh ordinary operation and checks current access;
-no old Session, Root/Host authority or grant is restored from stored JSON.
-An UNKNOWN remains unknown and can retain occupancy. Do not delete state,
-refund it, or resend an ambiguous request. No automatic task retry is added.
-
-Default versioned paths (separate from both old pilots):
-  ~/Applications/RadikMacPilot-English-b5c9f2b7
-  ~/Library/Application Support/RadikMacPilot-English-b5c9f2b7
-Optional --install-root /absolute/owned/folder uses code/ and data/ inside that
-folder; pass the same option on later calls. Symlink components and a different
-existing code BUILD are refused. No reset or silent code overwrite is provided.
-
-EXISTING ENGLISH9c INSTALLATIONS / INTERRUPTED TASKS
-Do not point this new wrapper at an old code folder and expect an upgrade.
-The verified public-wrapper procedure is a fresh versioned installation or
-returning entry into this same exact BUILD. Existing data is inode-bound;
-copying/reanchoring it is not a supported upgrade or recovery technique.
-A separately staged reviewed code root, explicit per-installation recovery
-plan/consent where needed, and then a separate APPROVE BUILD decision were
-verified on one interrupted installation and the owner's matching installation.
-Those private plans and approvals are NOT transferable and are not bundled.
-For an interrupted old task, preserve the failed receipt, ledger, output and
-state; obtain a reviewed exact-data reconciliation plan. The bounded operator
-can retain an already-written result as FAILED_AFTER_ACCEPTANCE and close the
-old occupancy as administrative failure. It does not make the old run an
-ordinary success, spend missing calls, reset allowance or restore permission.
-A build approval requires the correctly closed idle state. Do not manually
-clear ACTIVE or bypass these checks. After a deliberate upgrade, ordinary RUN
-must use the newly approved code root with the same original data root; the
-old wrapper should refuse that new approved BUILD.
-
-EVIDENCE AND LIMITS
-Five private owner experiments cover compare/explain/verify and persistence.
-One repeated historical answer used zero new role calls but failed late under
-the old accounting binding. Its retained outcome remains FAILED_AFTER_ACCEPTANCE.
-The explicit repair and a clean restart exposed the same retained result.
-A later changed-input comparison used three roles, wrote result/memory and
-closed normally. The earlier answer was also outside its reuse window, so
-that run does not separate input-change and expiry as reasons to compute again.
-Future cold/warm/low-budget routing and refusal controls were isolated tests;
-no claim is made that a fresh owner warm task on this BUILD has been observed.
-Fresh packaged install/start/exit/restart controls use inert credentials and
-synthetic external catalogue responses only, with zero model requests. They
-establish no real account eligibility or second-Mac validation. This release
-adds no performance promise, authority extension or general branching feature.
+Check scope
+The public Example is based on the bundled fictional source texts. The live
+packaged check used an isolated provider fixture on this Mac. This establishes
+the observed browser, persistence and restart behavior. Live sign-in on the
+owner's account and operation on a second Mac remain to be checked.

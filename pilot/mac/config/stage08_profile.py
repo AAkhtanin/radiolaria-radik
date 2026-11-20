@@ -16,7 +16,7 @@ import stat
 import time
 import types
 
-REAL_PROJECT = Path('/Users/admin/Projects/RadiolariaRadik')
+REAL_PROJECT = None  # Stage08 owner admission is unavailable in this portable kit.
 CANDIDATE = 'review/stage08_full_minimal_stand_passage/candidate_checkout'
 PASSAGE = CANDIDATE + '/review/stage08_full_minimal_stand_passage/v01'
 MANIFEST = PASSAGE + '/profile_manifest_host_binding_01.json'
@@ -844,6 +844,7 @@ def prepare(admission_ref, *, consent, lock_fd, started_ns, deadline_ns, started
         and (regular or admission_ref.get('path') == ADMISSION)
         and type(consent) is str and re.fullmatch('[0-9a-f]{64}', consent),
         'stage08_explicit_owner_consent_required')
+    require(REAL_PROJECT is not None, 'stage08_legacy_owner_unavailable_in_pilot')
     admission = reference(REAL_PROJECT, admission_ref)
     regular_binding = None
     if regular:
@@ -1052,6 +1053,7 @@ def prepare_source(grant_ref):
     """Read-only live inputs and isolated outputs, never a forged owner context."""
     global _ACTIVE
     require(_ACTIVE is None, 'stage08_context_already_selected')
+    require(REAL_PROJECT is not None, 'stage08_legacy_owner_unavailable_in_pilot')
     grant = reference(REAL_PROJECT, grant_ref)
     require(grant.get('schema') == 'radik.stage08.isolated_route_grant.v01'
         and grant.get('reviewer') == REVIEWER and grant.get('author') != REVIEWER
@@ -1089,6 +1091,7 @@ def prepare_seam(grant_ref):
     """A separately reviewed native fixture; it can never become an owner scope."""
     global _ACTIVE
     require(_ACTIVE is None, 'stage08_context_already_selected')
+    require(REAL_PROJECT is not None, 'stage08_legacy_owner_unavailable_in_pilot')
     grant = reference(REAL_PROJECT, grant_ref)
     fixture = grant.get('fixture_id')
     require(grant.get('schema') == 'radik.stage08.isolated_seam_grant.v01'
