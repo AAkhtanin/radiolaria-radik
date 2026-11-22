@@ -1,10 +1,11 @@
 """Portable pinned CPython/wheel verification and user-local offline bootstrap.
 
 No setup, network, APP import or credential access occurs at import. The kit
-provides independently admitted source/support; Python3.14.5 arm64 is an explicit
-verified prerequisite. A venv is created under code_root, never in global Python.
+provides independently admitted source/support and a pinned arm64 CPython.
+The wheel environment is built offline at the installation location.
 """
 import hashlib
+from importlib.machinery import BuiltinImporter
 import json
 import os
 from pathlib import Path
@@ -18,6 +19,7 @@ from config import pilot_genesis as g
 
 PROFILE = 'support/runtime_profile.json'
 ENVIRONMENT = '.venv-pilot'
+RUNTIME = 'support/cpython'
 
 
 def profile(build):
@@ -26,8 +28,8 @@ def profile(build):
     g.require(manifest['pins'].get(PROFILE) == g.digest(raw), 'pilot_runtime_profile_changed')
     value = json.loads(raw)
     g.require(type(value) is dict and set(value) == {'schema','python_version','machine',
-        'tested_macos','base_launcher_ref','process_image_ref','runtime_files','wheels','ensurepip_ref'}
-        and value['schema'] == 'radik.mac_pilot.runtime_profile.v01'
+        'tested_macos','base_launcher_ref','runtime_files','wheels','ensurepip_ref'}
+        and value['schema'] == 'radik.mac_pilot.runtime_profile.v02'
         and value['python_version'] == [3,14,5] and value['machine'] == 'arm64'
         and type(value['runtime_files']) is dict and 1 <= len(value['runtime_files']) <= 4096
         and type(value['wheels']) is list and len(value['wheels']) == 11,
@@ -76,29 +78,38 @@ def platform_bytes(root,reference):
     finally:os.close(fd)
 
 
+def verify_environment_launcher(build, launcher):
+    raw = g.read(build.code_root, ENVIRONMENT+'/bin/python', cap=launcher['size_bytes'])
+    g.require(len(raw) == launcher['size_bytes'] and g.digest(raw) == launcher['sha256'],
+        'pilot_environment_launcher_changed')
+
+
 def verify_base(build):
     """On-disk prerequisite identity; never an in-memory binary attestation."""
     selected = profile(build)
     g.require(sys.platform == 'darwin' and platform.machine() == selected['machine']
         and list(sys.version_info[:3]) == selected['python_version'], 'pilot_runtime_unsupported')
     base = Path(sys.base_prefix).resolve(strict=True)
-    # The exact requested runtime may live at another prefix. Relative source
-    # names and bytes are checked; no owner-specific path is accepted as proof.
+    g.require(base == build.code_root/RUNTIME, 'pilot_runtime_bundle_prefix')
     for name, expected in selected['runtime_files'].items():
         g.require(type(expected) is dict and set(expected) == {'sha256','size_bytes'},
             'pilot_runtime_file_reference')
         platform_bytes(base,dict(expected,path=name))
-    for key in ('base_launcher_ref','process_image_ref'):
-        platform_bytes(base,selected[key])
+    launcher = selected['base_launcher_ref']
+    g.require(launcher == dict(selected['runtime_files'].get('bin/python3.14', {}), path='bin/python3.14'),
+        'pilot_runtime_launcher_pin')
     import ctypes
     import _ctypes
-    for module in (ctypes,_ctypes):
-        origin=Path(module.__file__).resolve(strict=True)
-        g.require(origin.is_relative_to(base),'pilot_runtime_observer_origin')
-        name=str(origin.relative_to(base))
-        expected=selected['runtime_files'].get(name)
-        g.require(expected is not None,'pilot_runtime_observer_not_pinned')
-        platform_bytes(base,dict(expected,path=name))
+    origin = Path(ctypes.__file__).resolve(strict=True)
+    g.require(origin == base/'lib/python3.14/ctypes/__init__.py',
+        'pilot_runtime_observer_origin')
+    expected = selected['runtime_files'].get('lib/python3.14/ctypes/__init__.py')
+    g.require(expected is not None, 'pilot_runtime_observer_not_pinned')
+    platform_bytes(base, dict(expected, path='lib/python3.14/ctypes/__init__.py'))
+    # This upstream standalone executable links the native ctypes module in.
+    native = _ctypes.__spec__
+    g.require(native is not None and native.name == '_ctypes' and native.origin == 'built-in'
+        and native.loader is BuiltinImporter, 'pilot_runtime_native_observer_origin')
     query=ctypes.CDLL(None)._NSGetExecutablePath
     query.argtypes=[ctypes.POINTER(ctypes.c_char),ctypes.POINTER(ctypes.c_uint32)]
     query.restype=ctypes.c_int
@@ -109,8 +120,12 @@ def verify_base(build):
     g.require(query(buffer,ctypes.byref(size)) == 0 and 0 < size.value <= capacity,
         'pilot_runtime_process_image_observation')
     observed=Path(os.fsdecode(buffer.value)).resolve(strict=True)
-    expected=(base/selected['process_image_ref']['path']).resolve(strict=True)
-    g.require(observed == expected,'pilot_runtime_process_image_mismatch')
+    bundled = base/launcher['path']
+    environment = build.code_root/ENVIRONMENT/'bin/python'
+    if observed == environment:
+        verify_environment_launcher(build, launcher)
+    g.require(observed in (bundled,environment) and observed == Path(sys.executable).absolute()
+        and not Path(sys.executable).is_symlink(), 'pilot_runtime_process_image_mismatch')
     return selected,dict(base_prefix=str(base),process_image=str(observed),
         python_version=selected['python_version'],machine=selected['machine'],
         macos_observed=platform.mac_ver()[0],live_memory_binary_attestation=False)
@@ -162,10 +177,11 @@ def wheel_rows(build,selected):
 def verify_environment(build):
     selected,base=verify_base(build)
     environment=build.code_root/ENVIRONMENT
-    g.require(sys.dont_write_bytecode and sys.flags.isolated and sys.flags.no_site,
+    g.require(Path(sys.prefix).absolute() in (environment, build.code_root/RUNTIME)
+        and sys.dont_write_bytecode and sys.flags.isolated and sys.flags.no_site,
         'pilot_dependency_isolated_interpreter')
-    g.require(g.digest(g.read(build.code_root,ENVIRONMENT+'/bin/python'))
-        == selected['base_launcher_ref']['sha256'],'pilot_environment_launcher_changed')
+    if base['process_image'] != str(environment/'bin/python'):
+        verify_environment_launcher(build, selected['base_launcher_ref'])
     from review.transport.dependency_surface import parse_venv_config, verify_wheel_surface
     cfg=parse_venv_config(g.read(build.code_root,ENVIRONMENT+'/pyvenv.cfg').decode())
     base_root=Path(base['base_prefix'])
@@ -211,7 +227,11 @@ def install_environment(build, *, output):
     g.exclusive(build.code_root,'pilot_environment_install.claim',g.canonical(claim))
     with g._parent(build.code_root,ENVIRONMENT) as (parent,leaf):
         os.mkdir(leaf,0o700,dir_fd=parent);os.fsync(parent)
+    # EnvBuilder initially copies the executable under several aliases. Only
+    # bin/python is used by the offline installer, launcher and child workers.
     venv.EnvBuilder(with_pip=False,symlinks=False).create(environment)
+    for name in ('python3', 'python3.14', '\N{MATHEMATICAL ITALIC SMALL PI}thon'):
+        (environment/'bin'/name).unlink(missing_ok=True)
     home=environment/'empty_installer_home';temporary=environment/'installer_tmp'
     for directory in (home,temporary):
         with g._parent(build.code_root,str(directory.relative_to(build.code_root))) as (parent,leaf):

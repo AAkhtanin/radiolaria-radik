@@ -47,6 +47,14 @@
         "reason": {"type": ["string", "null"]}, "host_revision": {"type": "integer", "minimum": 0}
       }
     },
+    "conditional_value": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile", "expected_type"],
+      "properties": {
+        "profile": {"enum": ["fractal_conditional_descendant_v01", "pipeline_station_balance_v01"]},
+        "expected_type": {"const": "INTEGER"}
+      }
+    },
     "historical_output": {
       "type": "object", "additionalProperties": false,
       "required": ["task_id", "revision_id", "predecessor_work_id", "invocation_id", "result_id", "admission_id", "result_artifact_ref", "output_field", "expected_type", "value"],
@@ -194,7 +202,7 @@
       "required": ["input_field", "source"],
       "properties": {
         "input_field": {"$ref": "#/$defs/text"},
-        "source": {"oneOf": [{"$ref": "#/$defs/literal"}, {"$ref": "#/$defs/output"}, {"$ref": "#/$defs/historical_output"}]}
+        "source": {"oneOf": [{"$ref": "#/$defs/literal"}, {"$ref": "#/$defs/output"}, {"$ref": "#/$defs/historical_output"}, {"$ref": "#/$defs/conditional_value"}]}
       }
     },
     "budget": {

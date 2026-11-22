@@ -21,7 +21,8 @@ def persist(directory, label, value):
     wrapper = dict(classification="PORTABLE_EVIDENCE_NOT_LIVE_AUTHORITY",
         type=type(value).__module__ + "." + type(value).__name__, body=plain(value))
     payload = canonical(wrapper)
-    require(len(payload) <= MAX_EVIDENCE_BYTES, "evidence_byte_budget")
+    if label not in ('preview_station_display', 'preview_shift_witness', 'preview_station_refusal'):
+        require(len(payload) <= MAX_EVIDENCE_BYTES, "evidence_byte_budget")
     target = resolved / (label + "_" + digest(payload) + ".json")
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
     try:

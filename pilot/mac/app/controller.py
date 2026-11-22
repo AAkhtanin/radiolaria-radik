@@ -21,7 +21,7 @@ from .native_document import (build_task, run_task, consume_memory, continue_tas
 
 ROOT_ID = 'root:radik:document_console:v01'
 TOPIC = 'service_conditions'
-GOAL = 'Сопоставь условия двух служб поддержки: часы приёма, срок ответа и канал для срочных заявок. Укажи точные основания и неопределённость.'
+GOAL = 'Compare two support services by opening hours, response time and the channel for urgent requests. Give exact evidence and identify what is uncertain.'
 CRITERION = 'Compare two permitted documents with exact source-bound excerpts and explicit uncertainty.'
 
 

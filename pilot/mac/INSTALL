@@ -1,8 +1,4 @@
 #!/bin/sh
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
-if [ "$#" -lt 1 ]; then echo 'Usage: ./INSTALL /absolute/path/to/python3.14 --data-root /absolute/owned/data --expires-at YYYY-MM-DDTHH:MM:SSZ [--max-attempts 18]' >&2; exit 2; fi
-PYTHON=$1
-shift
-case "$PYTHON" in /*) ;; *) echo 'An absolute CPython prerequisite path is required.' >&2; exit 2;; esac
-exec "$PYTHON" -I -S -B "$ROOT/config/pilot_cli.py" --install "$@"
+exec "$ROOT/support/cpython/bin/python3.14" -I -S -B "$ROOT/config/pilot_cli.py" --install "$@"

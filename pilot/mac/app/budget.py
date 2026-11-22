@@ -938,10 +938,18 @@ class TurnBudget:
             row.update(outcome=outcome, usage=usage if usage is not None else 'UNKNOWN',
                        finished_at=int(time.time()), telemetry=telemetry or {})
             if outcome != 'UNKNOWN':
-                require((telemetry or {}).get('terminal_observed') is True
-                        or ((telemetry or {}).get('own_process_finished') is True
-                            and (telemetry or {}).get('turn_not_started') is True),
-                        'budget_terminal_evidence')
+                if 'not_sent_ref' in row['telemetry']:
+                    from . import pilot_ledger
+                    from config import pilot_genesis
+                    require(ledger['version'] == pilot_ledger.VERSION, 'station_not_sent_evidence')
+                    receipt = pilot_ledger.checked_prewrite(row)
+                    require(pilot_genesis.checked_json(self.path.parent.parent, telemetry['not_sent_ref']) == receipt,
+                            'station_not_sent_evidence')
+                else:
+                    require((telemetry or {}).get('terminal_observed') is True
+                            or ((telemetry or {}).get('own_process_finished') is True
+                                and (telemetry or {}).get('turn_not_started') is True),
+                            'budget_terminal_evidence')
                 ledger['active_attempt_id'] = None
             return dict(row)
         return self._transaction(change)

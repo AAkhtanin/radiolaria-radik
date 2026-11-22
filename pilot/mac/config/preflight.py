@@ -61,11 +61,11 @@ def inspect():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Проверка подготовки Radik; живой runtime пока не допущен.")
-    parser.add_argument("--preflight", action="store_true", help="Проверить неизменность reference и показать точные blockers.")
+    parser = argparse.ArgumentParser(description="Check Radik preparation. Live runtime is pending admission.")
+    parser.add_argument("--preflight", action="store_true", help="Verify the frozen reference and report any blocking condition.")
     args = parser.parse_args()
     if not args.preflight:
-        parser.error("Доступна только --preflight; совместимость runtime ещё не подтверждена.")
+        parser.error("Only --preflight is available. Runtime compatibility is pending.")
     try:
         result = inspect()
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:

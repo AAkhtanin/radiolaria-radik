@@ -102,7 +102,7 @@ def trace_material(descriptor, reader):
             and type(item['path'])is str and item['path'].startswith(TRANSPORT)
             and '..'not in item['path'].split('/')and '\\'not in item['path']
             and re.fullmatch('[0-9a-f]{64}',item['sha256'])
-            and type(item['size_bytes'])is int and 0<item['size_bytes']<=8388608,'pilot_trace_public_reference')
+            and type(item['size_bytes'])is int and 0<item['size_bytes'],'pilot_trace_public_reference')
     suffix=descriptor['reservation_id'].split(':')[1];folder=ref['path'].rsplit('/',1)[0]
     require(re.fullmatch(TRANSPORT+'[0-9]+/result_'+suffix+r'\.json',ref['path'])
         and public_ref['path']==folder+'/public_output_'+suffix+'.json','pilot_trace_reference_join')
@@ -122,13 +122,16 @@ def trace_material(descriptor, reader):
         and public.get('source_identity_sha256')==evidence.get('source_identity_sha256')
         and public.get('schema_sha256')==evidence.get('schema_sha256')
         and type(public.get('text'))is str and digest(public['text'].encode('utf-8'))==public.get('text_sha256')
-        and len(public['text'].encode('utf-8'))==public.get('text_size_bytes')
-        and json.loads(public['text'])==observation.get('value'),'pilot_trace_public_output_binding')
+        and len(public['text'].encode('utf-8'))==public.get('text_size_bytes'),'pilot_trace_public_output_binding')
     body=evidence.get('request_body')
     require(type(body)is dict and digest(body)==public.get('wire_body_sha256')==observation.get('wire_body_sha256')
         and digest(body['input'][0]['content'][0]['text'].encode('utf-8'))==descriptor['context_sha256'],
         'pilot_trace_actual_request_binding')
-    context=json.loads(body['input'][0]['content'][0]['text'])
+    from .openai_plan_transport import station_evidence_context, station_response_value
+    encoded_context = body['input'][0]['content'][0]['text']
+    context = json.loads(encoded_context)
+    decode = station_response_value if station_evidence_context(encoded_context) else json.loads
+    require(digest(decode(public['text'])) == digest(observation['value']), 'pilot_trace_public_output_binding')
     require(context.get('task_id')==descriptor['task_id']and context.get('role')==descriptor['role'],
         'pilot_trace_task_context_binding')
     consumer=descriptor['consumer']

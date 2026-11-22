@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='utf-8'?>
+<curator-brief product="Radik Green" language="en" version="2">
+  <title>Radik Green and Liquid Transfer Station: product, experiments, visitor guide and installation</title>
+  <audience>A Mac user opening Radik for the first time.</audience>
+  <publication status="bundled-copy">
+    <existing-exhibition commit="389d6450995855e472f5913d927601adf2ab3465">https://gitlab.com/radiolaria/radik/-/tree/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station</existing-exhibition>
+    <target>Downloadable Apple Silicon Mac preview with a bundled Python runtime. The interactive station displays synthetic telemetry. Live role requests can use the visitor's own authorized account.</target>
+    <release-url>https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122</release-url>
+    <installer-url>https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122/downloads/Radik_Green_Station_Mac_Preview_20261122.tar.gz</installer-url>
+    <installer-sha256 companion="https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122/downloads/Radik_Green_Station_Mac_Preview_20261122.tar.gz.sha256" />
+    <launcher-path>Radik Green Station/OPEN_RADIK.command</launcher-path>
+    <architecture status="verified-mach-o-and-host">arm64 Apple Silicon</architecture>
+    <tested-macos status="packaging-and-readback">26.5.2 (25F84)</tested-macos>
+    <local-smoke-check status="see-standalone-release-companion">See the standalone curator XML on the release.</local-smoke-check>
+    <second-physical-mac status="pending">Launch on a second physical Mac is pending.</second-physical-mac>
+    <live-account-on-this-build status="pending">Pending. No live provider request in preview packaging.</live-account-on-this-build>
+    <compatibility>Launch on a second physical Mac is pending. Write “tested on” only for recorded OS and hardware combinations. State live sign-in and live incident coverage separately for this build.</compatibility>
+    <build-sha256>29b067333ae097e344e653ea0ad92b9859b7a4b237d2075d3e6d0f2b05a6ec60</build-sha256>
+  </publication>
+  <engineering-guide language="en">
+    <product>
+      <purpose>Green is the general entry point for work on user-supplied tasks and documents. Liquid Transfer Station is one Green application domain. It turns a window of synthetic instrument readings into a case whose observations, role decisions, calculations and outcome can be inspected.</purpose>
+      <method>Acquisition freezes a ten-second observation and records signal quality, units, timestamps and origin. The orchestrator and architect propose the work. Admitted local calculations return evidence for the critic and the saved outcome. Model replies, a local decision, receiver acknowledgment, subsequent reading and return to baseline are distinct events. A case can retain evidence even when no answer was accepted.</method>
+      <development>The work produced a file-driven Green example, a station simulator and cockpit, an unattended night-and-morning run, and a later instrument-return experiment. The exhibition editors selected cases, aligned observations and milestones in UTC, and packaged English HTML and numerical evidence for offline inspection. The combined Mac pilot packages the interactive application separately.</development>
+      <reading-order>Read the overnight inventory for coverage, open the historical replay for four traces, then open the controlled measurement-return exhibit. Use the Green file exercise to explain how the same general product handles a different kind of task.</reading-order>
+    </product>
+    <public-exhibition commit="389d6450995855e472f5913d927601adf2ab3465">
+      <archive>https://gitlab.com/radiolaria/radik/-/archive/389d6450995855e472f5913d927601adf2ab3465/radik-389d6450995855e472f5913d927601adf2ab3465.zip</archive>
+      <file name="index.html" href="https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/index.html" sha256="822a869ce74ff8ae11fdaabc99f17025a2d1bb84dd13e7584b901126124d8f3c">Visitor entry after extracting the ZIP.</file>
+      <file name="README.md" href="https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/README.md" sha256="916939664705db807e58b87be7c9f7a1847e80c5cb87f7adac0e0cfbcb866c55">Published exhibit overview and verification instructions.</file>
+      <file name="incident-replay.html" href="https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/incident-replay.html" sha256="a2d2120c8298c800c0b8ab5f9afd8efab749339b70cddb451ae7922116527a3a">Interactive recorded signals, case timeline, original saved text and training receipts.</file>
+      <file name="historical-cases.json" href="https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/historical-cases.json" sha256="78ae99cb4097fee58d06a14b7fc3fcfd7df4afb7fa4ad575bb7d4b0a8adefad9">Machine-readable case export with 182 sample windows, UTC timestamps, units, source identifiers and recorded quality.</file>
+      <file name="measurement-return.html" href="https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/measurement-return.html" sha256="0269af872ca7f4a0c53ccde9b0ac6c834547b823cf87a2207badbc7a87480bb3">Interactive choice of two returns for the same W3 request.</file>
+      <file name="measurement-return.xml" href="https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/measurement-return.xml" sha256="2e620ac954db35787a610c2e8dbabf44a8b2a5cc4c1cdfbd4cbf53033f50eb1d">Evidence for the separate controlled experiment, including its W7 historical citation.</file>
+      <file name="verify.py" href="https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/verify.py" sha256="3d867b47fe170845d43098ec9e9516973bdf0676a33311ccea3d9b213626eb6c">Published local verifier for the exhibit data.</file>
+    </public-exhibition>
+    <green-worked-example scope="Private controlled browser and local Work experiment" build="25c796e6a13a69efa45ca7629f6fee6013c27530589e940296dae8e3b9b1ad96">
+      <task>Compare the inventory records. How many usable pieces do they account for together?</task>
+      <success-criterion>Show the contributions in pieces and identify any unsupported conversion.</success-criterion>
+      <baseline>Attach west.txt, east.txt and carton.txt. West contains 6 usable pieces and East contains 22. The total is 6 + 22 = 28 pieces.</baseline>
+      <revision>Replace east.txt with amendment/east.txt, keeping west.txt and carton.txt. East now reports 6 boxes. The packing sheet says 5 pieces per box. Branch B requested B1 to establish that conversion, used its returned value, and the root obtained 6 + (6 x 5) = 36 pieces.</revision>
+      <checks>A clean independent calculation also returned 36. Withhold carton.txt from the revision and the conversion is unsupported. Reopening the saved result sent zero new role requests. The private run used 11 controlled role exchanges and real local Work. The source input files are included under examples/green-file-task/ in the curator kit.</checks>
+    </green-worked-example>
+    <overnight-inventory source="Reviewed historical owner-side inventory; safe row-level projection for the curator" source-member="review/OVERNIGHT_INVENTORY.json" source-member-sha256="df7dc3d08d60d97e6b7963a18c29b0f5377a08239a8d34c0f873b56a5c114838" snapshot-utc="2026-11-22T11:57:40.032870+00:00">
+      <counts observation-windows="3206" incidents="15" recoveries="10" task-records="14" saved-results="6" failed-tasks="8" unclaimed="1" role-attempts="36" role-completed="31" role-failed="1" role-unknown="4" native-returns="47" acquisition-gap-events="5" />
+      <scope>This inventory spans the retained night-and-morning observations W2 through W3207 across two recorded operations. The public replay contains 152 selected windows from three cases in this run and 30 windows from a previous shift. A scheduled eight-hour fixture and its 2,880 modeled windows belong to a separate controlled experiment. The 15 rows below are an index of historical outcomes. Detailed traces are publicly supplied for the marked cases.</scope>
+      <case window="W110" outcome="Saved answer" saved="true" public-replay="false" returned-cells="6">SCOPED_OBSERVATIONS_ONLY</case>
+      <case window="W240" outcome="Case closed" saved="false" public-replay="false" returned-cells="0">architect_deferred_or_outside_observed_need</case>
+      <case window="W440" outcome="Saved answer" saved="true" public-replay="true" returned-cells="4">SCOPED_OBSERVATIONS_ONLY</case>
+      <case window="W661" outcome="Saved answer" saved="true" public-replay="false" returned-cells="6">SCOPED_OBSERVATIONS_ONLY</case>
+      <case window="W764" outcome="Saved answer" saved="true" public-replay="true" returned-cells="6">SCOPED_OBSERVATIONS_ONLY</case>
+      <case window="W2383" outcome="Case closed" saved="false" public-replay="false" returned-cells="6">plan_completed_proposal_schema_invalid</case>
+      <case window="W2420" outcome="Case closed" saved="false" public-replay="false" returned-cells="0">station_architect_duplicate_fragment</case>
+      <case window="W2679" outcome="Saved answer" saved="true" public-replay="true" returned-cells="3">OPEN_FOR_DUTY_ENGINEER</case>
+      <case window="W2862" outcome="Saved answer" saved="true" public-replay="false" returned-cells="4">SCOPED_OBSERVATIONS_ONLY</case>
+      <case window="W2972" outcome="Delivery unknown" saved="false" public-replay="false" returned-cells="6">critic delivery was uncertain; the case closed without retry.</case>
+      <case window="W3040" outcome="Delivery unknown" saved="false" public-replay="false" returned-cells="3">critic delivery was uncertain; the case closed without retry.</case>
+      <case window="W3101" outcome="Delivery unknown" saved="false" public-replay="false" returned-cells="3">critic delivery was uncertain; the case closed without retry.</case>
+      <case window="W3133" outcome="Delivery unknown" saved="false" public-replay="false" returned-cells="0">architect delivery was uncertain; the case closed without retry.</case>
+      <case window="W3163" outcome="Task failed" saved="false" public-replay="false" returned-cells="0">No role attempt was recorded.</case>
+      <case window="W3197" outcome="Unclaimed" saved="false" public-replay="false" returned-cells="0">No task record at the inventory snapshot.</case>
+    </overnight-inventory>
+    <presenter-tour source="historical-cases.json" archived-samples="182" night-samples="152" prior-shift-samples="30">
+      <stop case="night-W764" title="Pump condition" samples="55" observed-utc="2026-11-22T01:21:36.000Z" seconds-to-saved-answer="441" seconds-to-recorded-recovery="243">
+        <show>Select Pump condition. Start at the observation, then jump to recovery, saved answer and the training disposition.</show>
+        <observation>Casing vibration B reached 3.13 mm/s, motor input power 3.45 kW and bearing temperature 42.1 degrees C. The signal recovered at W788. The request for an extra measurement was declined under that shift.</observation>
+        <interpretation>Three changing signals support a pump condition change. This evidence does not identify its mechanical cause.</interpretation>
+        <source record-id="night-W764" capture-sha256="58a81dfef38c11ebdb8ee279fb1c1cbbaa481f3de8da0dc1ff8b58a2f3fa9129">https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/historical-cases.json</source>
+      </stop>
+      <stop case="night-W2679" title="Stale outlet pressure" samples="65" observed-utc="2026-11-22T06:44:38.000Z" seconds-to-saved-answer="545" seconds-to-recorded-recovery="153">
+        <show>Select Stale outlet pressure. Compare the open-circle endpoint samples with the pressure scale and read the saved answer.</show>
+        <observation>The displayed endpoint pressure is 3.18 bar with stale quality. The answer requests fresh pressure and an independent reference at the same endpoint. The reference circuit P2 cannot supply that check.</observation>
+        <interpretation>A saved recommendation alone leaves dispatch and a returned independent pressure reading unverified.</interpretation>
+        <source record-id="night-W2679" capture-sha256="a7d2b4e12b60c3303734d457b35d1625621d8041e88b7f618da296beb3e685e4">https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/historical-cases.json</source>
+      </stop>
+      <stop case="prior-W59" title="Measurement request" samples="30" observed-utc="2026-11-21T20:24:36.000Z" seconds-to-saved-answer="185">
+        <show>Select Measurement request. Advance to Receiver readback and look at the action count.</show>
+        <observation>The local training receiver acknowledged the request at 20:27:42.172 UTC. Equipment state stayed RUNNING and the recorded equipment action count was zero.</observation>
+        <interpretation>The screenshot and receipts support delivery of a training request. A subsequent physical repair, a physical reading and time to recovery are outside this case record.</interpretation>
+        <source record-id="prior-W59" capture-sha256="24a7d46a87d6f6715fb19df8dfa6d90f805a481b2ba9ac32744df06eaeafd69f">https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/historical-cases.json</source>
+      </stop>
+      <stop case="night-W440" title="Flow balance" samples="32" observed-utc="2026-11-22T00:26:33.000Z" seconds-to-saved-answer="209" seconds-to-recorded-recovery="142">
+        <show>Select Flow balance. Show inlet and outlet mass flow, section inventory and spot-flow quality together.</show>
+        <observation>Both main flow readings were 3.2 kg/s. Inventory fell from 360.0 to 355.2 kg in one interval, and the spot meter was stale. The return to baseline was recorded at W454.</observation>
+        <interpretation>An interval mass-balance discrepancy warrants investigation. These data alone cannot establish a leak.</interpretation>
+        <source record-id="night-W440" capture-sha256="ca82aa7edadd486b2e843376de1f1236ba67334f81220a9212f254260ccc1a26">https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/historical-cases.json</source>
+      </stop>
+    </presenter-tour>
+    <measurement-follow-up source="https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/measurement-return.xml" kind="separate offline controlled experiment">
+      <question>Does the returned value change an evidence-based conclusion? The station calculates independent spot flow minus main outlet flow in kg/s. The original accepted answer remains available.</question>
+      <W3>At the same checkpoint and with the same W3 request, hold main flow at 3.200 kg/s. Select spot 3.200 and the difference is 0.000. Select 3.575 and the difference is +0.375. The exhibit compares two controlled returns, each starting from the same checkpoint.</W3>
+      <W7>In a subsequent case LocalDRS retrieves the earlier W3 match. The new W8 readings are 3.200 spot and 3.700 main, giving -0.500 kg/s. The citation preserves the earlier fact; the new comparison uses current evidence.</W7>
+      <W6>W6 asks for endpoint pressure in bar. A mass-flow return in kg/s leaves pressure open. W6 and W7 both received a return from W8 and retained distinct case bindings.</W6>
+      <checks>Three cases, nine synthetic role requests and nine native cells, with zero real provider requests or equipment actions in this experiment. The process closed normally. Redelivery and rereading the closed record produced zero additional actions.</checks>
+    </measurement-follow-up>
+    <engineering-history>
+      <W89>When the architect selects an admitted evidence fragment by ID, the application extracts the quotation from the saved bytes. In the controlled regression an invalid critic claim reference closed only its case and preserved earlier role attempts and cell receipts.</W89>
+      <W443>When account access expired before the critic in the controlled fixture, the role waited with zero critic reservations. After same-account sign-in in the eligible open session, the catalog was refreshed and one critic request was sent. Two earlier role answers and six native returns retained their identities.</W443>
+      <catalog>A separate controlled test crossed the catalog freshness boundary before the first request body was sent. A catalog refresh rechecked the model, consent, reservation and body. Uncertain delivery after a send remained recorded without an automatic retry. These are controlled regression results; they do not assign a cause to every historical UNKNOWN.</catalog>
+      <time>Each replay reports observation, recovery, answer and training receipt at their own recorded times. These intervals measure the recorded end-to-end sequence for a case. They do not establish a provider SLA or the response time of physical protection.</time>
+    </engineering-history>
+    <physical-bench-and-sources>
+      <source-of-values>Pressure, flow, inventory, current signal state and the displayed trends in the exhibition come from the station simulator. The station uses ten-second modeled windows. A retained UTC timestamp, sensor quality and instrument origin describe each available reading.</source-of-values>
+      <physical-comparison>The proposed motor bench brings an ADXL345 for acceleration, an INA219 for electrical measurements and a PT100 with MAX31865 for temperature. A physical comparison needs the sensor location, sampling and calibration records; acceleration and velocity vibration need an explicit conversion and bandwidth. The supplied bench description does not establish an independent endpoint pressure or outlet-flow measurement. This exhibition contains synthetic cases.</physical-comparison>
+      <reading href="https://www.api.org/products-and-services/standards/important-standards-announcements/pressrelease-rp1175-1130">Pipeline monitoring and leak-detection program context; the API overview describes RP 1130 and RP 1175.</reading>
+      <reading href="https://reference.opcfoundation.org/specs/OPC-10000-4/7.11.3">Source timestamp semantics for the acquisition time at the source.</reading>
+      <reading href="https://adnocgas.ae/en/energyai/cpad/">ADNOC Gas CPAD gives operator context for monitoring rotating equipment.</reading>
+      <scope>These sources explain the monitoring questions. The simulator values and demo thresholds have no claim of operator endorsement, physical calibration or standards certification.</scope>
+    </physical-bench-and-sources>
+    <wiki-outline>Suggested sequence: What Radik does; Green file exercise; Night run and guided replay; Measurement returns and local memory; Mac preview installation and sign-in; Evidence, scope and reproduction. Cite a case ID and a source with every numerical example.</wiki-outline>
+  </engineering-guide>
+  <walkthrough>
+    <step id="install">
+      <heading>Download and open the Mac pilot</heading>
+      <instruction>Download the installer asset linked in the release. Extract the entire package to a writable folder and open its launcher from Finder. Keep the extracted files together. The bundled runtime supplies Python for this preview.</instruction>
+      <conditional>When the workspace form appears, read the displayed finite policy and choose Create workspace to approve it. Creating the workspace does not start a live session.</conditional>
+    </step>
+    <step id="workspace">
+      <heading>Start in Green Cockpit</heading>
+      <instruction>Choose New task. On first use, review the local policy and choose Create workspace if prompted. Reopen the same workspace to see its saved tasks.</instruction>
+    </step>
+    <step id="authorization">
+      <heading>Connect your own ChatGPT account for live work</heading>
+      <instruction>Choose Start live session. If Radik requests account access, use the owner sign-in control it displays. Your default browser opens the official OpenAI authorization page. Check the account and the access requested for Codex, complete sign-in and approve the request if you want to continue. The provider returns the result to Radik through a local browser callback. Return to the cockpit and wait for its ready status.</instruction>
+      <conditional>An existing valid authorization can make the sign-in screen unnecessary. The provider controls the wording and appearance of its page. Enter account credentials only on the official provider page. Keep your local callback URL private.</conditional>
+    </step>
+    <step id="task">
+      <heading>Send a task with files</heading>
+      <instruction>Enter your question and use Choose files to add the intended documents. Select Review task and files and inspect the text that will be shared with your model provider. Choose Send when ready. Open the saved task to inspect its result.</instruction>
+      <example>Attach flight_cedar.txt and flight_harbor.txt from the examples folder. Ask: Which airline costs less with one checked bag, and what is the difference? Review the two files before sending. A revised file can be compared from its saved task.</example>
+    </step>
+    <step id="station">
+      <heading>Open Liquid Transfer Station</heading>
+      <instruction>Use the station navigation control in Green. The station view shows the pump, instruments, synchronized observations and case timeline. The presentation pages in the earlier offline exhibition can also be opened separately to explore saved cases without signing in.</instruction>
+      <ui-label role="enter-station" status="pinned-source">Liquid Transfer Station</ui-label>
+      <ui-label role="return-to-green" status="pinned-source">Open Green cockpit</ui-label>
+    </step>
+    <step id="shift">
+      <heading>Authorize a live investigation shift</heading>
+      <instruction>With a live session ready, review Role attempts for this shift and enter the budget you want to grant within the displayed allowance. Choose Authorize and start shift. The roles may now send requests against that allowance. Watch the case timeline for a returned role result and its outcome.</instruction>
+      <conditional>The separate option Permit local training actions, including pause of P1 transfer grants simulated actions in this training station. Choose it only when the exercise calls for them. It is optional for observation.</conditional>
+      <conditional>If access expires and the case shows Sign in and continue this role, use the same account to continue that waiting role in its eligible session. Keep evidence and stop this case records a decline.</conditional>
+    </step>
+    <step id="leave">
+      <heading>Return to Green or finish the session</heading>
+      <instruction>Choose Open Green cockpit to return to your file tasks. To finish an active shift, use Stop shift. To close the session, use End live session when available, then Quit cockpit to exit the local service.</instruction>
+    </step>
+  </walkthrough>
+  <editor-note>The station shows synthetic signals. The offline exhibition contains separately recorded cases. Provider access, a second Mac and any extended shift remain separate checks. Keep provider URLs containing a callback or session fragment private.</editor-note>
+</curator-brief>

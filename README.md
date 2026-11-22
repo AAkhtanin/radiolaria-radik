@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**Apple Silicon preview.** [Download Green + Liquid Transfer Station](https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122). The installer includes Python. Read the [visitor guide](pilot/mac/README.md) and the local validation note in the release. The [offline exhibition](https://gitlab.com/radiolaria/radik/-/tree/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station) remains available for recorded cases.
+
 **[Download Radik Mac Pilot](https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118) — published 18 November 2026.**
 In **Assets**, choose **`Radik_Mac_Pilot_772c61f7.tar.gz`**. Extract it and open **`START_HERE_RU.txt`**.
 The package includes 12 dependency wheels that are absent from a Git clone and GitLab's generated source archives. Python is a separate prerequisite. The checked environment is **Apple Silicon, macOS 26.5.2 and the exact Homebrew CPython 3.14.5 build** checked by the package preflight.

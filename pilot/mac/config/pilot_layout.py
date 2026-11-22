@@ -74,6 +74,17 @@ def current(project=None):
     return value
 
 
+def task_store_version(project):
+    """Storage format follows the checked creation policy, independent of a live grant."""
+    value = current(project)
+    if value is None:
+        return genesis.LEGACY_TASKS
+    ref = json.loads(value.genesis_bytes)['policy_ref']
+    raw = genesis.read(value.data_root, genesis.POLICY)
+    genesis.require(genesis.reference(genesis.POLICY, raw) == ref, 'pilot_initial_store_policy_changed')
+    return genesis.task_store_version(json.loads(raw))
+
+
 def _approved_build(data_root, build, material, *, administrative_lock_fd=None):
     """Historical build approval is distinct from current source-byte use."""
     genesis.build_facts(build)
@@ -94,10 +105,15 @@ def _approved_build(data_root, build, material, *, administrative_lock_fd=None):
                         'pilot_layout_update_requires_approved_build_lineage')
 
 
-def read(project, relative, *, cap=16 * 1024 * 1024):
+def read(project, relative, *, cap=None):
     """Closed two-realm locator. AUTH private storage has its own existing reader."""
     value = current(project)
     genesis.require(value is not None, 'pilot_layout_required')
+    from app.station_history_dispatch import observed_file
+    return observed_file(project,relative,cap,_realm_read(value,relative,cap))
+
+
+def _realm_read(value,relative,cap):
     parts = genesis._parts(relative)
     if parts[0] == 'runtime':
         genesis.require(len(parts) > 1, 'pilot_layout_code_file')

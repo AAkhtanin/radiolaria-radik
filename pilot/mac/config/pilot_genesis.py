@@ -7,7 +7,9 @@ owner consent is a separate explicit setup decision. Existing state is never a
 fresh installation, including when setup stopped before its final commit.
 """
 from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
+from functools import lru_cache
 import fcntl
 import hashlib
 import json
@@ -47,9 +49,11 @@ def reference(path, raw):
     return dict(path=path, sha256=digest(raw), size_bytes=len(raw))
 
 
-def _parts(name):
+def _parts(name, *, blocked=None):
+    if blocked is None:
+        blocked = BLOCKED
     require(type(name) is str and name and not name.startswith('/') and '\\' not in name
-            and '\0' not in name and all(p not in ('', '.', '..') and p.lower() not in BLOCKED
+            and '\0' not in name and all(p not in ('', '.', '..') and p.lower() not in blocked
             for p in name.split('/')), 'pilot_genesis_owned_path')
     return name.split('/')
 
@@ -87,13 +91,23 @@ def _parent(root, name, *, create=False):
         os.close(fd)
 
 
-def read(root, name, cap=16 * 1024 * 1024):
+_STATION_ARTIFACT = re.compile(
+    r'(?:review/pilot_sessions/[0-9a-f]{32}/child_evidence/'
+    r'preview_(?:shift_witness|station_display|station_refusal)_[0-9a-f]{64}'
+    r'|review/direct_plan_passage/transport_observations/[0-9]+/(?:public_output|result)_[0-9a-f]{32}'
+    r'|workspace/owner_documents/output/[0-9a-f]{32}-[0-9a-f]{64})[.]json'
+)
+
+
+def read(root, name, cap=None):
+    if cap is None and not _STATION_ARTIFACT.fullmatch(name):
+        cap = 16 * 1024 * 1024
     with _parent(root, name) as (parent, leaf):
         fd = os.open(leaf, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
         with os.fdopen(fd, 'rb') as stream:
             a = os.fstat(stream.fileno())
             require(stat.S_ISREG(a.st_mode) and a.st_nlink == 1 and a.st_uid == os.getuid()
-                    and 0 <= a.st_size <= cap, 'pilot_genesis_regular_owned_file')
+                    and (cap is None or a.st_size <= cap), 'pilot_genesis_regular_owned_file')
             raw = stream.read(a.st_size + 1)
             z = os.fstat(stream.fileno())
             named = os.stat(leaf, dir_fd=parent, follow_symlinks=False)
@@ -145,6 +159,27 @@ class BuildBinding:
         return digest(self.manifest_bytes)
 
 
+_STATION_PIN_SYNTAX = ContextVar('station_pin_syntax', default=None)
+
+
+def _validate_pin_syntax(items, blocked):
+    for name, expected in items:
+        _parts(name, blocked=blocked)
+        require(type(expected) is str and re.fullmatch('[0-9a-f]{64}', expected), 'pilot_genesis_build_pin')
+
+
+@contextmanager
+def station_pin_syntax_scope():
+    """Reuse only syntax of identical immutable manifest entries within one station send."""
+    checked = lru_cache(maxsize=4)(_validate_pin_syntax)
+    token = _STATION_PIN_SYNTAX.set(checked)
+    try:
+        yield
+    finally:
+        _STATION_PIN_SYNTAX.reset(token)
+        checked.cache_clear()
+
+
 def _validate_build_material(manifest, review, manifest_ref, reviewer):
     require(type(manifest) is dict and set(manifest) == {'schema', 'platform', 'python', 'pins'}
             and manifest['schema'] == 'radik.mac_pilot.build.v01'
@@ -159,9 +194,12 @@ def _validate_build_material(manifest, review, manifest_ref, reviewer):
             and review.get('manifest_ref') == manifest_ref
             and review.get('model_or_effect_execution_allowed') is False,
             'pilot_genesis_independent_build_review')
-    for name, expected in manifest['pins'].items():
-        _parts(name)
-        require(type(expected) is str and re.fullmatch('[0-9a-f]{64}', expected), 'pilot_genesis_build_pin')
+    items = manifest['pins'].items()
+    checked = _STATION_PIN_SYNTAX.get()
+    if checked is None or not all(type(name) is str and type(value) is str for name, value in items):
+        _validate_pin_syntax(items, BLOCKED)
+    else:
+        checked(tuple(items), frozenset(BLOCKED))
 
 
 def admit_build(code_root, manifest_ref, review_ref, *, reviewer):
@@ -202,18 +240,45 @@ def recheck_build(binding):
     return binding.identity
 
 
+EXHIBITION_INITIAL = 'radik.exhibition.owner_policy.v01'
+EXHIBITION_CHANGE = 'radik.exhibition.owner_policy.v02'
+EXHIBITION_REDUCTION = 'radik.exhibition.cumulative_reduction.v01'
+EXHIBITION_LIMIT = 99
+
+
+LEGACY_TASKS = 'radik.dynamic.task_store.v01'
+EXHIBITION_TASKS = 'radik.exhibition.task_store.v01'
+
+
+def task_store_version(policy):
+    return EXHIBITION_TASKS if exhibition_policy(policy) else LEGACY_TASKS
+
+
+def store_limits(version):
+    if version == LEGACY_TASKS:
+        return (64, 64, 1048576)
+    require(version == EXHIBITION_TASKS, 'task_store_shape')
+    # At most one fresh task per counted attempt and four named inputs per task.
+    return (666, 4 * 666, 16 * 1024 * 1024)
+
+
+def exhibition_policy(policy):
+    return isinstance(policy, dict) and policy.get('schema') in (EXHIBITION_INITIAL, EXHIBITION_CHANGE, EXHIBITION_REDUCTION)
+
+
 def validate_policy(policy, *, installation_id, build_id, now, require_current=True):
-    changed = type(policy) is dict and policy.get('schema') == 'radik.mac_pilot.owner_policy.v02'
+    changed = type(policy) is dict and policy.get('schema') in ('radik.mac_pilot.owner_policy.v02', EXHIBITION_CHANGE, EXHIBITION_REDUCTION)
     require(type(policy) is dict and set(policy) == ({'schema', 'installation_id', 'initial_build_id',
             'approved_at', 'expires_at', 'max_cumulative_attempts', 'max_session_attempts', 'profiles',
             'E_allowed', 'SAVE_allowed', 'automatic_retry', 'owner_decision'}
             | ({'predecessor_policy_ref'} if changed else set()))
-            and policy['schema'] in ('radik.mac_pilot.owner_policy.v01', 'radik.mac_pilot.owner_policy.v02')
+            and policy['schema'] in ('radik.mac_pilot.owner_policy.v01', 'radik.mac_pilot.owner_policy.v02', EXHIBITION_INITIAL, EXHIBITION_CHANGE, EXHIBITION_REDUCTION)
+            and (policy['schema'] != EXHIBITION_REDUCTION or policy['max_cumulative_attempts']==EXHIBITION_LIMIT)
             and policy['installation_id'] == installation_id and policy['initial_build_id'] == build_id
             and type(policy['approved_at']) is int and type(policy['expires_at']) is int
             and 0 <= policy['approved_at'] < policy['expires_at']
-            and type(policy['max_cumulative_attempts']) is int and 3 <= policy['max_cumulative_attempts'] <= 90
-            and type(policy['max_session_attempts']) is int and policy['max_session_attempts'] == 9
+            and type(policy['max_cumulative_attempts']) is int and 3 <= policy['max_cumulative_attempts'] <= (666 if exhibition_policy(policy) else 90)
+            and type(policy['max_session_attempts']) is int and policy['max_session_attempts'] == (policy['max_cumulative_attempts'] if exhibition_policy(policy) else 9)
             and policy['profiles'] == ['compare', 'explain', 'verify']
             and policy['E_allowed'] is False and policy['SAVE_allowed'] is False
             and policy['automatic_retry'] is False
@@ -256,7 +321,7 @@ def _initial_values(intent):
             and set(intent['root_anchor']) == {'device', 'inode', 'uid'}
             and all(type(x) is int and x >= 0 for x in intent['root_anchor'].values()), 'pilot_genesis_intent')
     policy = dict(intent['owner_policy'], installation_id=intent['installation_id'])
-    require(policy.get('schema') == 'radik.mac_pilot.owner_policy.v01', 'pilot_genesis_initial_policy_version')
+    require(policy.get('schema') in ('radik.mac_pilot.owner_policy.v01', EXHIBITION_INITIAL), 'pilot_genesis_initial_policy_version')
     validate_policy(policy, installation_id=intent['installation_id'], build_id=intent['build_id'],
                     now=policy.get('approved_at'), require_current=False)
     genesis = dict(schema='radik.mac_pilot.genesis.v01', installation_id=intent['installation_id'],
@@ -267,7 +332,7 @@ def _initial_values(intent):
     ledger = dict(version=VERSION, scope='console', installation_id=intent['installation_id'],
                   genesis_ref=genesis_ref, attempts=[], active_attempt_id=None)
     ledger['ledger_sha256'] = digest(ledger)
-    tasks = dict(version='radik.dynamic.task_store.v01', selected_task_id=None, active_task_id=None,
+    tasks = dict(version=task_store_version(policy), selected_task_id=None, active_task_id=None,
                  sources={}, tasks={}, queue=[], sequence=0)
     values = {POLICY: policy, GENESIS: genesis, LEDGER: ledger, TASKS: tasks}
     commit = dict(schema='radik.mac_pilot.genesis_commit.v01', intent_ref=reference(INTENT, canonical(intent)),
@@ -275,7 +340,8 @@ def _initial_values(intent):
     return values, commit
 
 
-def initialize(root, build, *, max_cumulative_attempts, expires_at, approval, now=None):
+def initialize(root, build, *, max_cumulative_attempts, expires_at, approval, now=None, exhibition=False):
+    require(type(exhibition) is bool and (not exhibition or json.loads(build.review_bytes).get('exhibition_policy') == EXHIBITION_INITIAL), 'unreviewed_exhibition_installation')
     """Create one explicit new installation or reconcile its exact unfinished intent.
 
     Repeated setup returns the committed identity without comparing mutable state
@@ -307,7 +373,7 @@ def initialize(root, build, *, max_cumulative_attempts, expires_at, approval, no
             require(ledger.get('version') == VERSION
                     and ledger.get('installation_id') == intent['installation_id']
                     and ledger.get('genesis_ref') == reference(GENESIS, canonical(values[GENESIS]))
-                    and tasks.get('version') == 'radik.dynamic.task_store.v01',
+                    and tasks.get('version') == values[TASKS]['version'],
                     'pilot_setup_existing_state_missing_or_foreign')
             return dict(status='EXISTING_INSTALLATION_PRESERVED', installation_id=intent['installation_id'])
         if INTENT in names:
@@ -320,11 +386,12 @@ def initialize(root, build, *, max_cumulative_attempts, expires_at, approval, no
                     'pilot_partial_setup_binding_changed')
             require(intent['root_anchor'] == anchor, 'pilot_data_root_binding_changed')
         else:
+            require(not exhibition or (type(max_cumulative_attempts) is int and max_cumulative_attempts <= EXHIBITION_LIMIT), 'exhibition_new_policy_limit')
             require(names == {'pilot_setup.lock'}, 'pilot_existing_data_not_a_fresh_installation')
             identity = str(uuid.uuid4())
-            policy = dict(schema='radik.mac_pilot.owner_policy.v01', installation_id=identity,
+            policy = dict(schema=EXHIBITION_INITIAL if exhibition else 'radik.mac_pilot.owner_policy.v01', installation_id=identity,
                           initial_build_id=build_id, approved_at=now, expires_at=expires_at,
-                          max_cumulative_attempts=max_cumulative_attempts, max_session_attempts=9,
+                          max_cumulative_attempts=max_cumulative_attempts, max_session_attempts=max_cumulative_attempts if exhibition else 9,
                           profiles=['compare', 'explain', 'verify'], E_allowed=False, SAVE_allowed=False,
                           automatic_retry=False, owner_decision='EXPLICIT_LOCAL_SETUP_APPROVAL')
             validate_policy(policy, installation_id=identity, build_id=build_id, now=now)

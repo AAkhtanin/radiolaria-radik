@@ -19,6 +19,7 @@ let recordedCatalogue = '';
 let state, saved, files = [], active = 'outcome', following = true, writing = false;
 let rendered = '', reviewId, fileError = '', commandError = '';
 const defaultCriterion = $('criterion').value;
+let revisionOf = null, showHistory = false, historyStamp = '';
 
 function show(id,value) { $(id).hidden = !value; }
 function put(id,value) { $(id).textContent = value || ''; }
@@ -147,11 +148,85 @@ function updateCatalogue(entries) {
   menu.value=savedNumber;
 }
 
+function renderHistory(live, ready) {
+  show('history-panel',showHistory);
+  const key=JSON.stringify([live.history_rows,ready]);
+  if (!showHistory || key===historyStamp) return;
+  const list=$('history-list');
+  list.replaceChildren();
+  for (const row of live.history_rows || []) {
+    const item=element('li',row.goal+' · '+row.status+' ');
+    if (row.status==='COMPLETED' || row.status==='FAILED_AFTER_ACCEPTANCE') {
+      const open=element('button','Read saved answer','jump');
+      open.type='button';
+      open.disabled=!ready;
+      open.onclick=async ()=>{
+        if (await command('task_result',{ordinal:state.live.prompt.ordinal,number:row.number})) {
+          saved=null;savedNumber='0';sessionStorage.setItem('radik-recorded','0');
+          showHistory=false;revisionOf=null;$('compose').dataset.new='';following=true;active='outcome';render();
+        }
+      };
+      item.append(open);
+    }
+    list.append(item);
+  }
+  if (!list.children.length) list.append(element('li',ready?'No tasks returned.':'Reading task history…'));
+  historyStamp=key;
+}
+
+function renderFileWork(trace,outcome) {
+  const panel=$('file-work');
+  panel.replaceChildren();panel.hidden=!trace;
+  if (!trace) return;
+  panel.append(element('h3',trace.reason?'Proposal refused':'Verified file contributions'));
+  if (trace.reason) panel.append(element('p',trace.reason));
+  const tree=trace.tree || trace.partial;
+  if (tree) {
+    const nodes=Object.values(tree.nodes || {});
+    const label=n=>n.path.length?n.path.join(' → '):'Root';
+    const pathOf=id=>{const n=tree.nodes[id];return n?label(n):id;};
+    const counts=tree.counts || tree;
+    if (tree.counts) panel.append(element('p',counts.executed_cells+' cells executed · '+counts.work_invocations+' Work calls · depth '+counts.max_depth+
+      ' · '+counts.retained_cells+' retained · peak simultaneous Work '+counts.max_simultaneous_work));
+    const ordered=element('ol');
+    for (const event of tree.events) {
+      if (event.kind==='FOLLOWUP_PROPOSED') ordered.append(element('li',pathOf(event.cell)+' observed a quantity in boxes. The local proposal requests the admitted packing specification.'));
+      if (event.kind==='RETAINED_REVALIDATED') ordered.append(element('li',pathOf(event.cell)+' passed fresh checks and reused its saved return.'));
+      if (event.kind==='PARENT_CONSUMED') {
+        const child=event.child || event.child_cell;
+        const parent=event.parent || event.cell;
+        ordered.append(element('li',pathOf(parent)+' consumed the return from '+pathOf(child)+'.'));
+      }
+    }
+    panel.append(ordered);
+    const exact=element('details');exact.append(element('summary','Inspect exact returns and decisions'));
+    exact.ontoggle=()=>{if(exact.open && !exact.querySelector('pre'))exact.append(element('pre',JSON.stringify(tree,null,2)));};
+    panel.append(exact);
+  }
+  if (trace.stored_filename) panel.append(element('p','Saved in '+trace.stored_filename));
+  if (outcome && trace.result_id && !trace.reason) {
+    const revise=element('button','Revise this result','jump');revise.type='button';
+    revise.onclick=()=>{
+      revisionOf=trace.result_id;showHistory=false;$('compose').dataset.new='true';
+      $('goal').value=outcome.goal;$('criterion').value=outcome.criterion;$('profile').value='compare';files=[];paintFiles();
+      $('choose-files').focus();
+    };
+    panel.append(revise);
+  }
+}
+
+$('read-history').onclick=async ()=>{
+  if (showHistory) { showHistory=false;render();return; }
+  if (await command('task_history',{ordinal:state.live.prompt.ordinal})) {showHistory=true;historyStamp='';render();}
+};
+
 function renderInspection(view) {
   const outcome = active==='outcome' ? view.outcome : null;
   const airfare = active==='outcome' ? view.airfare : null;
   const cards = view.records.filter(card => card.section===active);
-  const signature = JSON.stringify([savedNumber,view.generation,active,outcome,airfare,cards]);
+  const trace = (active==='outcome' || active==='work') && (view.outcome?.file_trace || view.file_refusal);
+  const outcomeKey=outcome?.file_trace ? [outcome.file_trace.result_id,outcome.historical] : outcome;
+  const signature = JSON.stringify([savedNumber,view.generation,active,outcomeKey,airfare,cards,trace?.proof_ref?.sha256]);
   if (signature===rendered) return;
   put('panel-role',airfare ? 'Example · before and after' : outcome ? 'Outcome · Accepted result' :
       roles.has(active) ? 'Role · Model proposal' : active==='outcome' ? 'Execution' : 'Evidence & boundaries');
@@ -180,6 +255,7 @@ function renderInspection(view) {
       $('cards').append(makeCard(card,view,savedNumber));
     }
   }
+  renderFileWork(trace,view.outcome);
   rendered = signature;
 }
 
@@ -187,6 +263,7 @@ function renderReview(review) {
   if (review.review_id===reviewId) return;
   reviewId = review.review_id;
   put('review-goal',review.goal);
+  if (review.revision_of) $('review-goal').append(element('small',' Revising saved result '+review.revision_of));
   put('review-copy','Profile '+review.profile+' · '+review.criterion+
       (review.candidate ? '\nStatement to verify: '+review.candidate : ''));
   $('review-files').replaceChildren();
@@ -209,12 +286,16 @@ function render() {
   const review = !recorded && live.review;
   const inspection = recorded || (!review && live.generation>0 && !$('compose').dataset.new);
   const command = live.prompt?.field==='command';
+  $('read-history').disabled=writing || !command;
+  renderHistory(live,command);
+  show('revision-label',Boolean(revisionOf));
+  if (revisionOf) put('revision-label','Revision of '+revisionOf+'. Attach the current files, including unchanged contributions.');
   show('compose',!inspection && !review);
   show('review-pane',Boolean(review));
   show('inspection',inspection);
   if (review) renderReview(review);
   if (inspection) {
-    if (following) active = view.outcome ? 'outcome' : (view.active || 'outcome');
+    if (following) active = (view.outcome || view.file_refusal) ? 'outcome' : (view.active || 'outcome');
     renderInspection(view);
   }
   const badges = {unconfigured:'Create a local workspace',idle:'Ready to start a live session',
@@ -240,7 +321,7 @@ function render() {
   put('policy',state.maximum+' cumulative role attempts · up to 9 per session · E0 / SAVE0 · expires '+state.expiry);
   $('create').disabled=writing || !$('approval').checked;
   show('start',state.phase==='idle');
-  $('start').disabled=writing;
+  $('start').disabled=writing || Boolean(state.pending_unknown);
   $('review').disabled=writing || !command || !files.length || !$('goal').value.trim();
   $('send').disabled=writing || live.prompt?.field!=='confirmation' || live.review_changed;
   $('back').disabled=writing || live.prompt?.field!=='confirmation';
@@ -257,6 +338,7 @@ function render() {
     put('accept-profile','Use '+detected);
   }
   notice();
+  station.dispatchEvent(new Event('station-state'));
 }
 
 async function command(action,body) {
@@ -339,13 +421,115 @@ $('drop').addEventListener('dragleave',()=>$('drop').classList.remove('drag'));
 $('drop').addEventListener('drop',e=>{
   e.preventDefault();$('drop').classList.remove('drag');addFiles(Array.from(e.dataTransfer.files));
 });
+$('station').addEventListener('radik-station-file', event => {
+  if (event.detail instanceof File) addFiles([event.detail]);
+});
+const station = $('station');
+let stationShift, stationCursor = 0, stationPrevious = [], stationCursorNext = null;
+let stationReading = false;
+station.addEventListener('radik-station-shift', ({detail}) => {stationShift=detail.shift;});
+async function persistStation(detail, request) {
+  if (!state || ['unconfigured','installing','quitting'].includes(state.phase)) {
+    detail.done(false);
+    return;
+  }
+  try {
+    await api('station_observation',request);
+    detail.done(true);
+  } catch (error) {
+    $('station-status').textContent=error.message;
+    detail.done(false);
+  }
+}
+station.addEventListener('radik-station-observation', ({detail}) =>
+  persistStation(detail,{capture:detail.capture,sampler:detail.sampler}));
+station.addEventListener('radik-station-question', ({detail}) => persistStation(detail,detail.request));
+
+async function stationPage() {
+  if (!stationShift || stationReading || !state || ['unconfigured','installing','quitting'].includes(state.phase))
+    return;
+  stationReading=true;
+  try {
+    const selector = $('station-history-shift');
+    const chosen = selector.value;
+    const shifts = await api('station_shifts');
+    const choices = shifts.filter(id=>id!==stationShift);
+    const choicesKey = JSON.stringify(choices);
+    if (selector.dataset.choices!==choicesKey) {
+      selector.dataset.choices=choicesKey;
+      const options = choices.map(id=>{const choice=element('option',id);choice.value=id;return choice;});
+      const live = element('option','Current sampling shift');live.value='';
+      selector.replaceChildren(live,...options);
+      if (choices.includes(chosen)) selector.value=chosen;
+    }
+    const pageShift=selector.value || stationShift;
+    const page=await api('station_page?shift='+encodeURIComponent(pageShift)+'&before='+stationCursor);
+    if(pageShift!==(selector.value || stationShift)) return;
+    const rows=page.rows;
+    stationCursorNext=page.older;
+    $('station-older').disabled=stationCursorNext===null;
+    $('station-newer').disabled=!stationPrevious.length;
+    const ready = state.live.prompt?.field==='command';
+    const renderKey = JSON.stringify([rows,ready,writing]);
+    if ($('station-requests').dataset.render !== renderKey) {
+      $('station-requests').dataset.render = renderKey;
+      $('station-requests').replaceChildren(...rows.map(row => {
+        const changes = row.body.changes?.map(change=>change.finding+' '+change.transition).join(', ');
+        const item = element('li', row.window+' · '+row.kind+' · '+row.status+' · '+
+          (row.body.question || changes || 'Material evidence change'));
+        if (row.task_status)
+          item.append(' · Task '+row.task_status);
+        if (row.attempts?.length)
+          item.append(' · '+row.attempts.map(attempt=>attempt.id+' '+attempt.outcome).join(', '));
+        if ((!row.operation && row.status==='PENDING') || row.history_number) {
+          const button = element('button',row.history_number ? 'Open saved answer' : 'Review investigation','jump');
+          button.disabled=!ready || writing;
+          button.addEventListener('click',()=> {
+            const ordinal=state.live.prompt?.ordinal;
+            if (!Number.isInteger(ordinal) || ordinal < 0) return;
+            if (row.history_number) command('station_history',{ordinal,number:row.history_number});
+            else command('station_review',{ordinal,identity:row.identity});
+          });
+          item.append(' ',button);
+        }
+        return item;
+      }));
+    }
+    station.dispatchEvent(new CustomEvent('station-page',{detail:{rows,shift:selector.value || stationShift}}));
+  } catch (error) {
+    put('station-status',error.message);
+  } finally {
+    stationReading=false;
+  }
+}
+$('station-newer').addEventListener('click',()=> {
+  if (stationPrevious.length) stationCursor=stationPrevious.pop();
+  stationPage();
+});
+$('station-older').addEventListener('click',()=> {
+  if (stationCursorNext!==null) {stationPrevious.push(stationCursor);stationCursor=stationCursorNext;}
+  stationPage();
+});
+$('station-history-shift').addEventListener('change',()=> {
+  stationCursor=0;stationPrevious=[];stationCursorNext=null;stationPage();
+});
+setInterval(stationPage,1000);
+$('choose-files').addEventListener('click',()=>$('files').click());
+$('files').addEventListener('change',async e=>{await addFiles(Array.from(e.target.files));e.target.value='';});
+for (const type of ['dragenter','dragover']) $('drop').addEventListener(type,e=>{
+  e.preventDefault();$('drop').classList.add('drag');
+});
+$('drop').addEventListener('dragleave',()=>$('drop').classList.remove('drag'));
+$('drop').addEventListener('drop',e=>{
+  e.preventDefault();$('drop').classList.remove('drag');addFiles(Array.from(e.dataTransfer.files));
+});
 $('create').addEventListener('click',()=>command('setup',{approval:'APPROVE '+state.maximum}));
 $('start').addEventListener('click',()=>command('start',{}));
 $('review').addEventListener('click',()=>{
   const profile=$('profile').value;
   command('review',{ordinal:state.live.prompt.ordinal,draft:{goal:$('goal').value, profile,
     criterion:$('criterion').value, candidate:profile==='verify'?$('candidate').value:null,
-    files:files.map(({name,content})=>({name,content}))}});
+    ...(revisionOf ? {revision_of:revisionOf} : {}),files:files.map(({name,content})=>({name,content}))}});
 });
 $('accept-profile').addEventListener('click',()=>{
   $('profile').value=state.live.conflict[1];
@@ -373,6 +557,8 @@ $('quit').addEventListener('click',async ()=>{
   }
 });
 $('new-task').addEventListener('click',async ()=>{
+  revisionOf=null;
+  showHistory=false;
   if (savedNumber!=='0') await chooseRecorded('0');
   if (state.live.generation>0 && state.live.prompt?.field==='command') {
     $('compose').dataset.new='true';

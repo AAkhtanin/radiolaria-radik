@@ -98,7 +98,8 @@ def ensure_pilot_data_native(project):
         for name,pin in pins.items() if name.startswith(prefix)}
     modules = {name:ref for name,ref in rows.items()
         if name.startswith(('hedgehog/','demo/')) and name.endswith('.py')}
-    require(len(rows)==96 and len(modules)==62, 'pilot_data_native_exact_map')
+    from .pilot_profile import verify_native_inventory
+    verify_native_inventory(json.loads(value.build.review_bytes), rows, modules)
     namespace = value.code_root / prefix.rstrip('/')
     loaded = False
     for name,module in tuple(sys.modules.items()):
@@ -185,9 +186,11 @@ def install(project):
     pilot = selected.get('pilot') is True
     namespace_root = selected['manifest'].get('native_root') if stage08 or pilot else None
     if pilot:
+        from .pilot_profile import verify_native_inventory
+        expected = verify_native_inventory(selected['source_review'], rows, modules)
         require(namespace_root == 'runtime/review/stage08_full_minimal_stand_passage/v01/native_runtime'
-            and len(rows) == selected['manifest']['native_file_count'] == 96
-            and len(modules) == selected['manifest']['native_module_count'] == 62,
+            and (len(rows),len(modules)) == expected == (selected['manifest']['native_file_count'],
+                selected['manifest']['native_module_count']),
             'pilot_native_exact_map')
     if stage08:
         require(type(namespace_root) is str and namespace_root.startswith(

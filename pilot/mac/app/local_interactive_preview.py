@@ -127,6 +127,8 @@ class PreviewSession:
         self.project, self.client, self.operation = Path(project), client, operation
         self.scope, self.emit, self.store = scope, emit, store
         self.run_task, self.controllers = run_task, controllers
+        self.station_claim = None
+        self.file_predecessors = {}
         self.input_scope = stage08_regular.validate_input_scope(scope, stage08_regular.identity(scope),
             lambda ref: stage08_profile.reference(self.project, ref))
         self.cockpit = cockpit
@@ -137,6 +139,7 @@ class PreviewSession:
         self.workspace = self.project / scope['workspace']
         require(not self.workspace.exists() and not self.workspace.is_symlink(), 'preview_fresh_workspace')
         self.workspace.mkdir(mode=0o700)
+        self.growth_epoch = time.monotonic()
 
     def message(self, kind, text, *, task_id=None, role=None):
         text = str(text)
@@ -178,11 +181,11 @@ class PreviewSession:
             except UnicodeError:
                 text = None
             chosen = action
-            if action == 'submit' and (text is None or text.strip().lower() not in ('yes','да')):
+            if action == 'submit' and (text is None or text.strip().lower() not in ('yes','\N{CYRILLIC SMALL LETTER DE}\N{CYRILLIC SMALL LETTER A}')):
                 chosen = 'input'
             if command and text is not None:
                 verb = text.strip().partition(' ')[0].lower()
-                if verb in ('exit', 'quit', 'выход'):chosen = 'exit'
+                if verb in ('exit', 'quit', '\N{CYRILLIC SMALL LETTER VE}\N{CYRILLIC SMALL LETTER YERU}\N{CYRILLIC SMALL LETTER HA}\N{CYRILLIC SMALL LETTER O}\N{CYRILLIC SMALL LETTER DE}'):chosen = 'exit'
                 elif verb in ('help', 'history', 'result', 'details', 'memory'):chosen = verb;defer = True
         self.open_action = chosen
         self.ui('COMMAND_STARTED', action=chosen)
@@ -293,7 +296,7 @@ class PreviewSession:
         self.message('INFO', 'This is the task criterion, not consent to send. Enter keeps the displayed default. A separate yes confirmation follows. For a literal yes/no criterion use text: yes or text: no.')
         while True:
             criterion = self.read('CRITERION — Enter: '+DEFAULT_CRITERION+'; or your own text:').strip()
-            if criterion.lower() in ('yes', 'no', 'да', 'нет'):
+            if criterion.lower() in ('yes', 'no', '\N{CYRILLIC SMALL LETTER DE}\N{CYRILLIC SMALL LETTER A}', '\N{CYRILLIC SMALL LETTER EN}\N{CYRILLIC SMALL LETTER IE}\N{CYRILLIC SMALL LETTER TE}'):
                 self.message('INFO', 'This is not the send confirmation. Press Enter for the default, enter a criterion, or use text: '+criterion+' for literal text.')
                 continue
             criterion = criterion[6:] if criterion.startswith('text: ') else criterion or DEFAULT_CRITERION
@@ -306,13 +309,38 @@ class PreviewSession:
             self.message('SOURCE', row['path']+'\n'+str(len(row['raw']))+' bytes; SHA-256 '+row['sha256']+
                 '\nThis exact source text will be sent to the model (terminal controls are displayed literally):\n'+row['raw'].decode('utf-8'))
         answer = self.read('Send these selected texts to the model and run this task? yes / no', action='submit', defer=True)
-        if answer.strip().lower() not in ('yes','да'):
+        if answer.strip().lower() not in ('yes','\N{CYRILLIC SMALL LETTER DE}\N{CYRILLIC SMALL LETTER A}'):
             self.message('INFO','Submission cancelled before creating a task or model attempt.');self.finish();return
         self.submit(goal, profile, source_rows, criterion, candidate)
 
     def cockpit_task(self, draft):
-        input_require(type(draft) is dict and set(draft) == {
-            'goal', 'profile', 'criterion', 'paths', 'candidate'}, 'cockpit_draft_fields')
+        from . import pilot_station_queue as queue
+        request = None
+        shift_grant = None
+        if type(draft) is dict and set(draft) in ({'station_request'}, {'station_request','shift_grant'}):
+            shift_grant=draft.get('shift_grant')
+            from config import pilot_genesis as g
+            from .pilot_station_evidence import CONNECTED_FORM
+            with queue.opened(self.project) as connection:
+                request = queue.get(connection, draft['station_request'])
+                if shift_grant is not None:
+                    from .station_shift_grant import current
+                    current(connection,self.project,shift_grant,identity=request['identity'])
+                input_require(not connection.execute('SELECT 1 FROM claims WHERE identity=?',
+                    (request['identity'],)).fetchone(), 'station_request_already_recorded')
+            path = self.input_scope['source_root']+'/station-'+request['identity']+'.txt'
+            try:
+                g.exclusive(self.project, path, request['raw'])
+            except FileExistsError:
+                input_require(g.read(self.project, path, cap=16384) == request['raw'], 'station_capture_changed')
+            draft = dict(goal=request['question'], profile=CONNECTED_FORM, criterion=queue.CRITERION,
+                paths=[str(self.project/path)], candidate=None)
+        fields={'goal', 'profile', 'criterion', 'paths', 'candidate'}
+        input_require(type(draft) is dict and set(draft) in (fields,fields|{'revision_of'}),'cockpit_draft_fields')
+        revision_of=draft.get('revision_of')
+        if 'revision_of' in draft:
+            input_require(isinstance(revision_of,str) and re.fullmatch(r'green-file-result:[0-9a-f]{64}',revision_of),
+                          'green_file_revision_identity')
         goal, profile, criterion, paths, candidate = (
             draft[key] for key in ('goal', 'profile', 'criterion', 'paths', 'candidate'))
         for value, limit in ((goal, 2048), (criterion, 2048)):
@@ -320,8 +348,12 @@ class PreviewSession:
                 and '\0' not in value and '\r' not in value and len(value.encode('utf-8')) <= limit,
                 'cockpit_task_or_criterion_utf8_limit')
         classified = classify_intent(goal)
-        input_require(profile in ('compare', 'explain', 'verify'), 'cockpit_profile_matches_task_intent')
-        if classified is not None and classified != profile:
+        from . import pilot_growth_evidence as growth, pilot_station_evidence as station
+        input_require(profile in ('compare', 'explain', 'verify') or
+            profile==growth.FORM and growth.approved(self.project) or
+            (profile==station.FORM or profile==station.CONNECTED_FORM and request is not None)
+                and station.approved(self.project,connected=profile==station.CONNECTED_FORM), 'cockpit_profile_matches_task_intent')
+        if profile not in (growth.FORM, station.FORM, station.CONNECTED_FORM) and classified is not None and classified != profile:
             self.cockpit_message('profile_conflict', selected=profile, detected=classified)
             return
         if profile == 'verify':
@@ -336,9 +368,25 @@ class PreviewSession:
             path, raw = document_bytes(self.project, self.input_scope['source_root'], name)
             input_require(all(row['path'] != path for row in rows), 'preview_duplicate_source')
             rows.append(dict(path=path, raw=raw, sha256=digest(raw)))
+        if profile==growth.FORM:
+            try:
+                from .pilot_growth import parse_material
+                parse_material(rows)
+            except (ValueError, KeyError, TypeError) as error:
+                raise InputRefusal('local_growth_unsupported_need_or_material') from error
+        if profile in (station.FORM, station.CONNECTED_FORM):
+            try:
+                station.parse_capture(rows)
+            except (ValueError, KeyError, TypeError) as error:
+                raise InputRefusal('station_invalid_window') from error
         review = dict(goal=goal, profile=profile, criterion=criterion, candidate=candidate,
             sources=[dict(path=row['path'], sha256=row['sha256'], text=row['raw'].decode('utf-8'))
                 for row in rows], ordinal=self.ordinal, operation=self.operation['owner_operation_id'])
+        prior_task=None
+        if revision_of is not None:
+            from .green_file_case import match_revision
+            prior_task=match_revision(self,rows,goal,profile,criterion,revision_of)
+            review['revision_of']=revision_of
         review_id = digest(review)
         self.cockpit_message('review', review_id=review_id, **review)
         answer = self.cockpit_read('confirmation', review_id=review_id)
@@ -346,7 +394,42 @@ class PreviewSession:
             self.message('INFO', 'Review cancelled before creating a task or model attempt.')
             self.finish()
             return
-        self.submit(goal, profile, rows, criterion, candidate)
+        request_id = None
+        if request is not None:
+            self.check_route_budget(3 if shift_grant is not None else 1)
+            request_id = request['identity']
+            with queue.opened(self.project) as connection:
+                current = queue.get(connection, request_id)
+                input_require(current == request and rows[0]['raw'] == request['raw'], 'station_capture_changed')
+                claimed = queue.claim(connection, request_id, self.operation['owner_operation_id'])
+                input_require(claimed is not None, 'station_request_already_recorded')
+            self.station_claim = (request_id, claimed)
+            self.shift_grant = shift_grant
+        try:
+            self.submit(goal, profile, rows, criterion, candidate, station_request=request_id,
+                        file_revision=(prior_task,revision_of) if prior_task else None)
+        finally:
+            self.station_claim = None
+
+    def check_station_shift(self, task):
+        from . import pilot_station_queue as queue, station_shift_grant as grants
+        require(self.station_claim is not None and self.station_claim[1]==task,'station_shift_claim_changed')
+        with queue.opened(self.project) as db:
+            grants.current(db,self.project,self.shift_grant,identity=self.station_claim[0],task=task)
+
+    def station_request(self, task):
+        from . import pilot_station_queue as queue
+        require(self.station_claim is not None and self.station_claim[1] == task, 'station_live_request_binding')
+        with queue.opened(self.project) as connection:
+            return queue.execution(connection,self.station_claim[0],project=self.project,
+                operation=self.operation['owner_operation_id'],task=task)
+
+    def station_admission(self, task, root):
+        from . import pilot_station_queue as queue
+        require(self.station_claim is not None and self.station_claim[1] == task, 'station_live_request_binding')
+        with queue.opened(self.project) as connection:
+            queue.resolve(connection, self.station_claim[0], operation=self.operation['owner_operation_id'],
+                task=task, decision='ADMITTED', reason=root)
 
     def cockpit_read(self, field, *, review_id=None):
         require(self.open_action is None and not self.closed, 'preview_input_step_order')
@@ -383,6 +466,9 @@ class PreviewSession:
             while raw and not raw.endswith(b'\n'):
                 raw = sys.stdin.buffer.readline(65537)
         input_require(valid, 'cockpit_input_frame_or_prompt_changed')
+        if field == 'station_access':
+            input_require(value in ('AUTHORIZE BROWSER LOGIN','KEEP EVIDENCE AND STOP'), 'station_access_confirmation_required')
+            return value
         if field == 'confirmation':
             input_require(value in ('send','back'), 'cockpit_explicit_confirmation_required')
             return value
@@ -437,16 +523,80 @@ class PreviewSession:
             memory=rows, memory_origin=accepted.get('semantic_pipeline',{}).get('memory_origin'),
             temporal=accepted.get('temporal_binding'), work=accepted.get('work'),
             root=accepted.get('root',{}).get('result'))
-        self.cockpit_message('answer', **view)
+        if 'station' in accepted:
+            summary = accepted['station']
+            view.update(station=summary, uncertainty='Synthetic station observations; review coverage and provenance.',
+                evidence=result_text(accepted)+'\nObserved station window: '+str(summary['model_tick'])+
+                ' · native cells '+str(summary['native_cells'])+' · native provider attempts '+str(summary['provider_attempts']))
+            from . import pilot_station_evidence as station
+            if task['spec']['topic'] == station.SHIFT_TOPIC:
+                from config import pilot_layout
+                from .station_shift_case import display
+                view['station_trace']=display(accepted,lambda name:pilot_layout.read(self.project,name))
+            if task['spec']['topic'] == station.CONNECTED_TOPIC:
+                from config import pilot_layout
+                def read(name): return pilot_layout.read(self.project,name)
+                witness = station.read_witness(accepted['proof_ref'], read)
+                role = station.validate_proposal(witness['connected_proposal'],task['spec'],
+                    witness['sources'][0]['sha256'],read=read)
+                route = witness['root_route']
+                connected=witness['connected_proposal']
+                ref=connected['transport_result_ref']
+                def receipt(ref):
+                    raw=read(ref['path'])
+                    require(len(raw)==ref['size_bytes'] and digest(raw)==ref['sha256'],'station_display_receipt_changed')
+                    return json.loads(raw)
+                transport=receipt(ref)
+                view.update(station_trace=dict(
+                    summary=summary,accepted_at=accepted['accepted_at'],public_receipt=receipt(connected['public_response_ref']),
+                    references=dict(transport=ref,public=connected['public_response_ref'],witness=accepted['proof_ref']),
+                    transport=dict(outcome=transport['outcome'],terminal=transport['terminal_observed'],
+                        send_returned=any(p['point'] in ('REQUEST_RETURN','FIRST_SEND_RETURN') for p in transport['send_timing']['points']),
+                        finished=transport['utc_finished']),
+                    result_id=accepted['result_id'], window_sha256=witness['sources'][0]['sha256'],
+                    request=witness['request'], 
+                    proposal=role, root=route['root_decision_result'],
+                    work_id=witness['review_result_id'], consumed=witness['consumed'],
+                    native_cells=witness['native_record']['dispatched_cells'],
+                    native_work=witness['native_record']['native_work'],
+                    native_events=[dict(kind=row['kind'],event_id=row['event_id'],payload=row['artifact']['payload'])
+                        for row in witness['native_record']['events']]))
 
-    def submit(self, goal, profile, source_rows, criterion, candidate):
-        input_require(len(self.store.state['tasks']) < 64, 'preview_task_store_capacity')
+        if task.get('spec',{}).get('topic')=='green_file_investigation_v01':
+            from config import pilot_layout
+            from .green_file_case import display
+            trace=display(accepted,lambda name:pilot_layout.read(self.project,name))
+            trace['stored_filename']='workspace/owner_documents/output/'+next(
+                r['filename'] for r in task['results'] if r['result_id']==accepted['result_id'])
+            view.update(file_trace=trace, root=trace['root']['result'], decision=trace['root']['result']['decision'],
+                        reason=trace['root']['result']['reason_code'],uncertainty=trace['uncertainty'])
+        if 'growth' in accepted:
+            view['growth']=accepted['growth']
+            proof=accepted['growth']
+            view.update(root=proof['final_root'],decision=proof['final_root']['decision'],
+                reason=proof['final_root']['reason_code'],uncertainty='Finite local integer computation from the approved documents.')
+        if task['spec']['topic'] == 'station_shift_investigation_v02':
+            # Send a receipt on the UI event channel. The answer keeps its original length on disk.
+            ref = self.emit('preview_station_display', dict(kind='answer', **view))
+            self.cockpit_message('station_answer_ref', task_id=accepted['task_id'], reference=ref)
+        else:
+            self.cockpit_message('answer', **view)
+
+    def submit(self, goal, profile, source_rows, criterion, candidate, *, station_request=None, file_revision=None):
+        from . import pilot_growth_evidence as growth, pilot_station_evidence as station
+        local_growth=profile==growth.FORM
+        local_station=profile in (station.FORM, station.CONNECTED_FORM)
+        if local_station:
+            require(station.approved(self.project),'station_work_not_admitted')
+        if local_growth:
+            require(growth.approved(self.project),'local_growth_profile_not_admitted')
+        input_require(len(self.store.state['tasks']) < self.store.task_limit, 'preview_task_store_capacity')
         for row in source_rows:
             current_path, current = document_bytes(self.project,self.input_scope['source_root'],row['path'])
             input_require(current_path == row['path'] and current == row['raw'], 'preview_selected_document_changed_before_submit')
             row['logical_key'] = 'radik:preview-import:v01:'+canonical(dict(path=row['path'],sha256=row['sha256'])).decode('utf-8')
             row['source_ref'] = 'radik:source:'+digest(row['logical_key'].encode('utf-8'))[:32]
-        input_require(len(self.store.state['sources']) + sum(row['source_ref'] not in self.store.state['sources'] for row in source_rows) <= 64,
+        input_require(len(self.store.state['sources']) + sum(row['source_ref'] not in self.store.state['sources'] for row in source_rows) <= self.store.source_limit,
             'preview_source_store_capacity')
         for row in source_rows:
             if row['source_ref'] in self.store.state['sources']:
@@ -459,14 +609,24 @@ class PreviewSession:
             else:
                 source = self.store.register_source(row['logical_key'],Path(row['path']).name,row['raw'])
             require(source == row['source_ref'], 'preview_import_identity')
-        task = self.store.create(goal=goal,source_ids=tuple(r['source_ref'] for r in source_rows),profile=profile,
-            criterion=criterion, supplied_candidate=candidate, topic='local_informational',
-            predecessor_task_id=self.store.state['selected_task_id'])
+        from .green_file_case import matches_input, TOPIC as file_topic
+        file_task=self.cockpit and profile=='compare' and matches_input(self.project,source_rows)
+        input_require(file_revision is None or file_task,'green_file_revision_material_changed')
+        if file_task:self.check_route_budget(3)
+        predecessor=self.store.state['selected_task_id']
+        if file_task:predecessor=file_revision[0] if file_revision else None
+        task = self.store.create(goal=goal,source_ids=tuple(r['source_ref'] for r in source_rows),
+            profile='compare' if local_growth or local_station else profile,
+            criterion=criterion, supplied_candidate=candidate, topic=growth.TOPIC if local_growth else
+                station.SHIFT_TOPIC if station_request is not None and self.shift_grant else station.CONNECTED_TOPIC if station_request is not None else station.TOPIC if local_station else file_topic if file_task else 'local_informational',
+            predecessor_task_id=predecessor, station_request=station_request)
+        if file_revision:self.file_predecessors[task]=file_revision[1]
         receipt = dict(schema='radik.local_preview.submission.v01', task_id=task,
             owner_operation_id=self.operation['owner_operation_id'], input_scope_ref=self.scope['input_scope_ref'],
             spec_sha256=digest(self.store.spec(task).plain()),sources=[{k:r[k]for k in ('path','sha256','source_ref')}for r in source_rows],
             source_mode='EXACT_SELECTED_SNAPSHOT_NOT_LIVE_ORIGINAL_FILE',explicit_submission=True,
             prepare_continuation=False,E_allowed=False,SAVE_allowed=False)
+        if file_revision:receipt['revision_of']=file_revision[1]
         self.submissions[task] = canonical(receipt)
         self.submission_refs[task] = canonical(self.emit('preview_submission', receipt))
         if self.cockpit:
@@ -485,6 +645,38 @@ class PreviewSession:
                 from .stage04_diagnostics import record_secondary
                 record_secondary(primary,closing_error,phase='TASK_ROUND_CLOSE',step='INTERACTIVE_TASK')
         require(getattr(outcome,'status',None) != 'EXHAUSTED', 'preview_task_exhausted')
+        if file_task and isinstance(outcome,dict) and outcome.get('status')=='GREEN_FILE_PROPOSAL_REFUSED':
+            self.cockpit_message('file_refusal',task_id=task,reason=outcome['reason'],tree=outcome['tree'],partial=outcome['partial'],
+                                 roles=outcome['roles'],proof_ref=outcome['proof_ref'])
+            after=self.client.budget.snapshot()
+            self.cockpit_message('budget',used=len(after['attempts'])-self.initial_count,maximum=self.scope['max_model_attempts'])
+            self.finish()
+            return
+        if station_request is not None and isinstance(outcome,dict) and outcome.get('status')=='STATION_CRITIC_NOT_SENT':
+            self.message('INFO','Critic was not sent. The two earlier roles and native returns are saved. '+outcome['reason'],task_id=task)
+            self.finish()
+            return
+        if station_request is not None and isinstance(outcome,dict) and outcome.get('status') in ('STATION_WORK_REFUSED','STATION_WORK_DEFERRED','STATION_DELIVERY_UNKNOWN'):
+            if outcome['status']=='STATION_DELIVERY_UNKNOWN':
+                message='Delivery remains unknown. The attempt is charged. This case is closed without retry.'
+            elif outcome['status']=='STATION_WORK_DEFERRED':
+                reason = outcome['reason']
+                if reason == 'no_reviewable_claims':
+                    count = len(outcome['proposal']['returned_work']['nodes'])
+                    message = f'Case deferred. Native Work returned {count} cells. The Architect response supplied no grounded claim for the Critic to review.'
+                elif reason == 'local_measurement_capacity':
+                    message = 'Case deferred. The available local cell allowance could not fund a complete measurement.'
+                else:
+                    message = 'Case deferred. The recorded evidence supports no available measurement.'
+                message += ' The shift can take its next case.'
+            else:
+                message='A role response was recorded. Local station Work was refused: '+outcome['reason']+'.'
+            self.message('INFO',message,task_id=task)
+            after = self.client.budget.snapshot()
+            self.cockpit_message('budget',used=len(after['attempts'])-self.initial_count,
+                maximum=self.scope['max_model_attempts'])
+            self.finish()
+            return
         accepted = self.store.result(task)
         require(accepted is not None and accepted['task_id'] == task, 'preview_durable_result_required')
         self.result_refs.append(self.emit('preview_task_result',dict(task_id=task,submission=receipt,accepted_result=accepted)))
@@ -500,9 +692,16 @@ class PreviewSession:
             self.message('INFO','Role attempts in this session: '+str(len(after['attempts'])-self.initial_count)+' of 9. E and SAVE are unavailable.')
         self.finish()
 
+    def run_growth(self,spec,sources,read_current):
+        from . import pilot_growth
+        folder=self.workspace/'local_growth'
+        folder.mkdir(mode=0o700,exist_ok=True)
+        return pilot_growth.run(self.project,self.operation,spec,sources,read_current,self.emit,folder=folder,
+            session_tick=1000+int(time.monotonic()-self.growth_epoch))
+
     def check_route_budget(self, required_attempts):
         """A genuine eligible memory hit needs zero; a miss still needs all three."""
-        require(type(required_attempts) is int and required_attempts in (0, 3), 'preview_route_budget_shape')
+        require(type(required_attempts) is int and required_attempts in (0, 1, 3), 'preview_route_budget_shape')
         before = self.client.budget.snapshot()
         used = len(before['attempts']) - self.initial_count
         status = self.client.budget.scope_status()
@@ -556,7 +755,7 @@ class PreviewSession:
     def run(self):
         self.message('HELP','Local preview: task — a new multiline task; history; result [number]; details [number] [role]; memory; help; exit.\n'+
             'Scope: up to 9 role attempts per session; a cold answer usually uses up to 3. E, SAVE and source updates are unavailable.\n'+
-            'Source snapshots used: '+str(len(self.store.state['sources']))+' of 64. Copy a new local file into '+str(self.project/self.input_scope['source_root'])+'.')
+            'Source snapshots used: '+str(len(self.store.state['sources']))+' of '+str(self.store.source_limit)+'. Copy a new local file into '+str(self.project/self.input_scope['source_root'])+'.')
         try:
             while not self.closed:
                 try:
@@ -568,7 +767,7 @@ class PreviewSession:
                     else:
                         line = self.read('Command (task / history / result / details / memory / help / exit):',command=True)
                     command,_,argument = line.strip().partition(' ')
-                    if command in ('task','задача'):self.new_task()
+                    if command in ('task','\N{CYRILLIC SMALL LETTER ZE}\N{CYRILLIC SMALL LETTER A}\N{CYRILLIC SMALL LETTER DE}\N{CYRILLIC SMALL LETTER A}\N{CYRILLIC SMALL LETTER CHE}\N{CYRILLIC SMALL LETTER A}'):self.new_task()
                     elif command == 'help':
                         self.message('HELP','task → text until .end → 1–4 paths until .end → criterion → explicit yes. details [task number] [orchestrator|architect|critic] selects a trace. No internal IDs or JSON are required.');self.finish()
                     elif command == 'history':

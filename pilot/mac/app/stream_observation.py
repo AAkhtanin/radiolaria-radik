@@ -85,7 +85,7 @@ def _resource(kind, measurement, value, relation, limit, complete):
         limit=limit, traversal_complete=complete)
 
 
-def decode_event_json(raw):
+def decode_event_json(raw, *, parse_int=None):
     """Iterative strict event decoder, with storage/work bounded by event bytes.
 
     Frames replace the recursive object/array decoder. Decimal integer conversion
@@ -159,7 +159,10 @@ def decode_event_json(raw):
                 if match is None:
                     raise ValueError
                 token = match.group(); position = match.end()
-                if '.' not in token and 'e' not in token.lower():
+                is_integer = '.' not in token and 'e' not in token.lower()
+                if is_integer and parse_int is not None:
+                    value = parse_int(token)
+                elif is_integer:
                     digits = len(token) - int(token.startswith('-'))
                     if digits > MAX_JSON_INTEGER_DIGITS:
                         raise EventJSONRefusal('plan_json_integer_digit_limit', partial_event=root,

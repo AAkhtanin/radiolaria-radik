@@ -399,6 +399,17 @@ class LiveTerminal:
             if self.history_requested:
                 self.view.open(index)
                 self.history_requested=False
+        elif kind=='station_answer_ref':
+            import re
+            reference = value['reference']
+            if not re.fullmatch(r'review/pilot_sessions/[0-9a-f]{32}/child_evidence/preview_station_display_[0-9a-f]{64}\.json', reference['path']):
+                raise ValueError('station_display_reference')
+            wrapper = self.reader(reference)
+            if (wrapper.get('classification') != 'PORTABLE_EVIDENCE_NOT_LIVE_AUTHORITY'
+                    or wrapper.get('type') != 'builtins.dict' or wrapper['body'].get('kind') != 'answer'
+                    or wrapper['body'].get('task_id') != value['task_id']):
+                raise ValueError('station_display_reference')
+            self.answer(wrapper['body'])
         elif kind=='answer':
             self.answer(value)
 
@@ -458,6 +469,16 @@ class LiveTerminal:
             card('Native Work',f"{len(operations)} observed operation(s) · {work['provider_calls']} provider calls · {work['effects']} effects.\n"+
                  '\n'.join(str(row.get('status',row.get('outcome','Result recorded'))) for row in operations),
                  lambda:show_json(operations),history)
+        if 'growth' in value:
+            growth=value['growth']
+            explanations={
+                'SHORT':'B was already canonical. Existing operations used its checked value.',
+                'COLD':'B was raw. LocalDRS had no eligible source. The deterministic generator produced WAT and an independent 256-input oracle checked it.',
+                'WARM':'B was raw. A need-based LocalDRS search returned source bytes. The current task readmitted them using all 256 trials.'}
+            card('Native Work · local computation',explanations[growth['lane']]+'\n'+
+                f"Actual B value {growth['b']} went into the join with retained A {growth['a']}.\n"+
+                f"Workers reaped {growth['workers']}. D cells 0. The task scope is closed.",
+                lambda:show_json(growth),history)
         card('Effect Firewall','Informational profile · E0 / SAVE0.\n'+
              'Effect requested by final Root: '+str(root.get('effect_requested','not recorded'))+
              '\nFirewall denial: not observed for this task.')

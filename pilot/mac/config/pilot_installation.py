@@ -168,7 +168,7 @@ def current(root, genesis):
             and row['sequence'] == sequence and ref['path'] == BASE+'decisions/'+str(sequence)+'.json'
             and row['previous_ref'] == previous and type(row['approved_at']) is int
             and row['approved_at'] >= approved_at and type(row['counted']) is int
-            and previous_count <= row['counted'] <= 90
+            and previous_count <= row['counted'] <= _json(root, policy_ref)['max_cumulative_attempts']
             and type(row['operation_count']) is int
             and selections[selection_key]['operation_count'] <= row['operation_count'] <= 1024
             and all(type(row[key]) is str and re.fullmatch('[0-9a-f]{64}', row[key])
@@ -191,11 +191,17 @@ def current(root, genesis):
             prior = _json(root, policy_ref)
             g.validate_policy(policy, installation_id=genesis['installation_id'],
                 build_id=genesis['initial_build_id'], now=row['approved_at'], require_current=True)
-            g.require(policy['schema'] == 'radik.mac_pilot.owner_policy.v02'
+            reduced=policy['schema']==g.EXHIBITION_REDUCTION
+            if reduced:
+                signed_review=_json(root,selected_build['review_ref'],canonical_required=False)
+                g.require(signed_review.get('station_schedule_profile')=='radik.exhibition.8h.v01'
+                    and g.exhibition_policy(prior) and row['counted']<=g.EXHIBITION_LIMIT<prior['max_cumulative_attempts'],
+                    'exhibition_reduction_lineage')
+            g.require((reduced or policy['schema'] == (g.EXHIBITION_CHANGE if g.exhibition_policy(prior) else 'radik.mac_pilot.owner_policy.v02'))
                 and policy['predecessor_policy_ref'] == policy_ref
                 and policy['approved_at'] == row['approved_at']
-                and policy['max_cumulative_attempts'] >= prior['max_cumulative_attempts']
-                and row['owner_decision'] == policy_approval(policy['max_cumulative_attempts'], policy['expires_at']),
+                and (reduced or policy['max_cumulative_attempts'] >= prior['max_cumulative_attempts'])
+                and row['owner_decision'] == policy_approval(policy['max_cumulative_attempts'], policy['expires_at'], reduced=reduced, counted=row['counted']),
                 'pilot_installation_policy_approval')
             policy_ref = row['policy_ref']
             g.require(policy_ref['path'] == BASE+'policies/'+str(sequence)+'.json',
@@ -238,7 +244,9 @@ def initialize_archive(root, build):
         return current(root, material)
 
 
-def policy_approval(maximum, expires_at):
+def policy_approval(maximum, expires_at, *, reduced=False, counted=None):
+    if reduced:
+        return f'REDUCE LIFETIME LIMIT TO {maximum} AT {counted} CHARGED WITH {maximum-counted} REMAINING UNTIL {expires_at}'
     return 'APPROVE LIMIT '+str(maximum)+' UNTIL '+str(expires_at)
 
 
@@ -254,13 +262,21 @@ def approve_change(root, build, *, approval, maximum=None, expires_at=None):
             grants = pilot_state._json(root,pilot_state.INDEX)[1] if (Path(root)/pilot_state.INDEX).exists() else dict(
                 schema='radik.normal_grant_index.v02',grants=[])
             operation_index = pilot_state.validate_operations(root,ledger,_selected,grants,None)
+            closed_unknown = None
+            if (maximum is None and expires_at is None and build.identity != before['build']['build_id']
+                    and ledger.get('active_attempt_id') is not None
+                    and g.exhibition_policy(_selected['policy'])):
+                from app.station_unknown import find_closed
+                closed_unknown = find_closed(root,ledger,tasks)
         ledger_bytes, task_bytes = g.read(root,g.LEDGER), g.read(root,g.TASKS)
         g.require(ledger_bytes == g.canonical(ledger) and task_bytes == g.canonical(tasks),
             'pilot_installation_checked_preimage_changed')
         operation_bytes = g.read(root,pilot_state.OPERATIONS) if (Path(root)/pilot_state.OPERATIONS).exists() else g.canonical(operation_index)
         g.require(operation_bytes == g.canonical(operation_index), 'pilot_installation_operation_preimage_changed')
         g.require(ledger.get('genesis_ref') == before['index']['genesis_ref']
-            and ledger.get('active_attempt_id') is None and tasks.get('active_task_id') is None
+            and (ledger.get('active_attempt_id') is None or
+                 (closed_unknown and closed_unknown['attempt_id'] == ledger['active_attempt_id']))
+            and tasks.get('active_task_id') is None
             and not (Path(root)/'state/normal_session_active.json').exists(),
             'pilot_installation_change_requires_closed_idle_state')
         now, identity = int(time.time()), g.recheck_build(build)
@@ -273,10 +289,18 @@ def approve_change(root, build, *, approval, maximum=None, expires_at=None):
             selected_build, policy_ref, kind = _archive(root, build), before['policy_ref'], 'BUILD'
         else:
             old = _json(root, before['policy_ref'])
-            g.require(type(maximum) is int and maximum >= max(len(ledger['attempts']), old['max_cumulative_attempts'])
-                and type(expires_at) is int and approval == policy_approval(maximum, expires_at),
+            counted=len(ledger['attempts'])
+            reduced=type(maximum) is int and maximum<old['max_cumulative_attempts']
+            exhibition=g.exhibition_policy(old)
+            g.require(not exhibition or (type(maximum) is int and maximum<=g.EXHIBITION_LIMIT),'exhibition_new_policy_limit')
+            g.require(not reduced or (exhibition and maximum==g.EXHIBITION_LIMIT and
+                json.loads(build.review_bytes).get('station_schedule_profile')=='radik.exhibition.8h.v01'),'exhibition_reduction_target')
+            g.require(type(maximum) is int and maximum>=counted
+                and type(expires_at) is int and approval == policy_approval(maximum, expires_at, reduced=reduced, counted=counted),
                 'pilot_installation_policy_consent_required')
-            policy = dict(old, schema='radik.mac_pilot.owner_policy.v02', approved_at=now,
+            policy_schema=g.EXHIBITION_REDUCTION if reduced else (g.EXHIBITION_CHANGE if exhibition else 'radik.mac_pilot.owner_policy.v02')
+            policy = dict(old, schema=policy_schema, approved_at=now,
+                max_session_attempts=maximum if g.exhibition_policy(old) else 9,
                 expires_at=expires_at, max_cumulative_attempts=maximum,
                 predecessor_policy_ref=before['policy_ref'], owner_decision='EXPLICIT_LOCAL_POLICY_CHANGE')
             g.validate_policy(policy, installation_id=material['installation_id'],

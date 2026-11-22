@@ -117,33 +117,54 @@ def admit(operation, input_fields, output_fields, executor, host_ref):
         output_validator=validate_outputs, executor=executor, catalogue_revision=0, host_instance_ref=host_ref)
 
 
-def source_context(task_id, now):
+def source_context(task_id, now, *, growth=None, station=None):
     """Real owner-declared informational request; deterministic proposal is advisory."""
-    suffix = digest(dict(task=task_id, now=now))
-    route_id, proposal_id = 'stage07:route:' + suffix, 'stage07:proposal:' + suffix
-    vectors, guards = ('stage07:bounded_archive_label',), ('stage07:current_local_root',)
-    business = packets.build_business_request_context_packet(packet_id='stage07:business:' + suffix,
-        created_by='radik:stage07:owned_intake', domain='RADIK_ARCHIVE_SHELF', request_id=task_id,
-        business_subject='Archive shelf label', requested_action='derive_informational_shelf_label',
-        user_visible_summary='Derive a shelf label from approved current archive source.')
+    suffix = digest(dict(task=task_id, now=now) if growth is None
+                    else dict(task=task_id, now=now, approved_growth=growth))
+    prefix = 'stage07' if growth is None else 'pilot_growth'
+    subject = 'Archive shelf label' if growth is None else 'Bounded local computation'
+    action_name = 'derive_informational_shelf_label' if growth is None else 'combine_scoped_integer_contributions'
+    observation = ('The local task requests an informational shelf-label calculation.' if growth is None
+                   else 'The selected goal and two exact source revisions bind independently checked integer contributions.')
+    domain = 'RADIK_ARCHIVE_SHELF' if growth is None else 'RADIK_LOCAL_PURE_GROWTH'
+    guard = 'Bounded current shelf source requires local Root review.' if growth is None else 'Current typed materials require local Root review.'
+    vector_scope = ('Only the bounded shelf-label task is relevant.' if growth is None
+                    else 'The initial operation may use only the selected pure integer family.')
+    if station is not None:
+        require(growth is None, 'pure_distinct_source_modes')
+        suffix = digest(dict(task=task_id, now=now, admitted_station=station))
+        prefix, domain = 'pilot_station', 'RADIK_PIPELINE_STATION'
+        subject, action_name = 'Observed synthetic station interval', 'derive_station_interval_balance'
+        observation = 'The selected window binds precise readings, provenance and modeled acquisition.'
+        guard = 'The current owned station window requires local Root review.'
+        vector_scope = 'The admitted profile may assess only the synthetic liquid-section interval.'
+        vector = 'scoped_station_interval'
+    route_id, proposal_id = prefix+':route:' + suffix, prefix+':proposal:' + suffix
+    vector = 'bounded_archive_label' if growth is None else 'scoped_pure_integer'
+    vectors, guards = (prefix+':'+vector,), (prefix+':current_local_root',)
+    business = packets.build_business_request_context_packet(packet_id=prefix+':business:' + suffix,
+        created_by='radik:'+prefix+':owned_intake', domain=domain, request_id=task_id,
+        business_subject=subject, requested_action=action_name,
+        user_visible_summary=(station['goal'] if station is not None else
+            'Derive a shelf label from approved current archive source.' if growth is None else growth['goal']))
     reference = dict(source='G2C_BUSINESS_REQUEST_CONTEXT_PACKET_V01', packet_id=business['packet_id'],
         request_id=task_id, domain_id=business['domain'])
-    route = packets.build_orchestrator_route_context_packet(packet_id='stage07:route_context:' + suffix,
-        created_by='radik:stage07:deterministic_route', source_refs=(reference,), domain=business['domain'],
+    route = packets.build_orchestrator_route_context_packet(packet_id=prefix+':route_context:' + suffix,
+        created_by='radik:'+prefix+':deterministic_route', source_refs=(reference,), domain=business['domain'],
         allowed_routes=(route_id,), required_guards=guards, selected_vector_ids=vectors,
         route_validation_expectations=dict(root_review_required=True, selected_only_allowed_vectors=True),
         orchestrator_is_root=False, creates_action_commit_packet=False, calls_connectors=False)
     proposal = dict(proposal_id=proposal_id, suggested_route=route_id, selected_vector_ids=vectors,
-        required_guards=guards, reason='Bounded current shelf source requires local Root review.',
+        required_guards=guards, reason=guard,
         confidence=1.0, needs_review=True, uncertainty_notes=('Historical capability material creates no permission.',),
         root_review_required=True, truth_claimed=False, authority_claimed=False, action_permission_claimed=False,
         final_output_claimed=False, connector_command_claimed=False, drs_write_claimed=False,
         plan_graph_claimed=False, bypass_root_claimed=False,
-        semantic_observations=('The local task requests an informational shelf-label calculation.',),
+        semantic_observations=(observation,),
         route_reasoning=('Use approved source evidence and the current local Root.',),
         rejected_route_reasoning=('Direct effects are outside this task.',),
         guard_reasoning=('Current source, status and Root review are required.',),
-        vector_reasoning=('Only the bounded shelf-label task is relevant.',),
+        vector_reasoning=(vector_scope,),
         authority_boundary_reasoning=('A code candidate creates no authority before current admission.',))
     structured = rationale.build_orchestrator_structured_rationale(observed_semantics=proposal['semantic_observations'],
         route_selection_reason=proposal['route_reasoning'], rejected_routes=proposal['rejected_route_reasoning'],
@@ -152,7 +173,7 @@ def source_context(task_id, now):
         root_review_required=True)
     def item(text, kind):
         return packets.semantic_evidence_item(text, source='runtime_canonicalization', evidence_kind=kind, confidence_label='high')
-    bsep = packets.build_bounded_semantic_evidence_packet(packet_id='stage07:bsep:' + suffix,
+    bsep = packets.build_bounded_semantic_evidence_packet(packet_id=prefix+':bsep:' + suffix,
         source_refs=(reference,), domain=business['domain'], source_role='orchestrator', target_role='architect',
         source_route_id=route_id, source_proposal_id=proposal_id, source_context_packet_id=route['packet_id'],
         source_structured_rationale_ref='structured_rationale_v01:' + digest(structured),
@@ -172,7 +193,7 @@ def source_context(task_id, now):
         replay_reconstructed_domain_projection=None, replay_reconstructed_safe_file_contents=(), g2a_inspection=None,
         g2a_registry=None, g2a_packet_id=None, g2a_corridor=None, g2a_corridor_step=None,
         g2a_current_dependency_observations=(), g2a_logical_time_bridge=None, g2a_evaluation_time=now,
-        g2a_evaluation_time_source='radik:stage07:controlled_logical_u3', g2a_evaluation_context_id=task_id,
+        g2a_evaluation_time_source='radik:'+prefix+':controlled_logical_u3', g2a_evaluation_context_id=task_id,
         g2a_transition_registry_profile=None, g2b_resolution_report=None, g2b_compatibility_projections=(),
         g2b_use_time=None, g2b_root_kernel=None, g2b_root_decision_input=None, g2b_root_decision_result=None,
         g2b_writeback_evidence=None)

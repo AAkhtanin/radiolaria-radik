@@ -11,14 +11,15 @@ import stat
 import time
 
 from config import pilot_genesis as genesis, pilot_layout as layout, pilot_installation
-from . import pilot_ledger
+from . import pilot_ledger, station_unknown, station_history_dispatch
 
 require, canonical, digest = genesis.require, genesis.canonical, genesis.digest
 LEDGER, TASKS = genesis.LEDGER, genesis.TASKS
 ACTIVE = 'state/normal_session_active.json'
 INDEX = 'state/normal_grant_index.json'
 OPERATIONS = 'state/normal_operation_index.json'
-MODES = {'COLD': 3, 'MEMORY_ONLY': 0, 'NATIVE_CONTINUE': 0}
+MODES = {'COLD': 3, 'MEMORY_ONLY': 0, 'NATIVE_CONTINUE': 0, 'LOCAL_AFFINE_GROWTH_V01': 0, 'LOCAL_STATION_BALANCE_V01': 0,
+    'CONNECTED_STATION_BALANCE_V01': 1, 'STATION_SHIFT_INVESTIGATION_V02': 3, 'GREEN_FILE_WORK_V01': 3}
 
 
 def _json(project, name):
@@ -55,11 +56,11 @@ def directory(project, name):
                 named = os.stat(leaf, dir_fd=parent, follow_symlinks=False)
                 require((observed.st_dev, observed.st_ino) == (named.st_dev, named.st_ino),
                         'pilot_history_directory_changed')
-                return set(names)
+                return station_history_dispatch.observed_directory(project,name,set(names))
             finally:
                 os.close(fd)
     except FileNotFoundError:
-        return set()
+        return station_history_dispatch.observed_directory(project,name,set())
 
 
 def _close_head(ledger, count, active):
@@ -120,14 +121,14 @@ def _prefix(ledger, count):
     return before['ledger_sha256']
 
 
-def input_scope(operation_id):
+def input_scope(operation_id, session_limit=9, *, exhibition=False):
     """Finite factory output under installation consent; not an external grant."""
-    return dict(schema='radik.local_preview.input_scope.v01',
+    return dict(schema='radik.exhibition.input_scope.v01' if exhibition else 'radik.local_preview.input_scope.v01',
         profile='LOCAL_INTERACTIVE_PREVIEW_V01', operation_id=operation_id.replace('-', ''),
         source_root='workspace/local_preview_materials', profiles=['compare', 'explain', 'verify'],
         max_sources=4, max_source_bytes=16384, max_goal_bytes=2048,
         max_criterion_bytes=2048, max_candidate_bytes=4096,
-        maximum_model_attempts=9, maximum_task_model_attempts=3,
+        maximum_model_attempts=session_limit, maximum_task_model_attempts=3,
         E_allowed=False, SAVE_allowed=False, automatic_retry=False,
         source_identity='PATH_AND_EXACT_UTF8_HASH_V01', submission_required=True)
 
@@ -156,7 +157,7 @@ def operation_material(project, ref, ledger, selected):
             and value['ledger_head'] == _prefix(ledger, value['counted'])
             and pilot_ledger.is_hash(value['task_state_sha256'])
             and type(value['opened_at']) is int and value['opened_at'] >= selected['genesis']['created_at']
-            and type(value['max_model_attempts']) is int and value['max_model_attempts'] == 9,
+            and type(value['max_model_attempts']) is int,
             'pilot_operation_material')
     decision = value['installation_decision_ref']
     selected_head = selected['selections'].get(None if decision is None else decision.get('sha256'))
@@ -169,7 +170,8 @@ def operation_material(project, ref, ledger, selected):
     policy = reference(project, value['policy_ref'])
     genesis.validate_policy(policy, installation_id=selected['layout'].installation_id,
         build_id=selected['genesis']['initial_build_id'], now=value['opened_at'], require_current=True)
-    scope = input_scope(value['owner_operation_id'])
+    require(value['max_model_attempts'] == policy['max_session_attempts'], 'pilot_operation_session_policy')
+    scope = input_scope(value['owner_operation_id'], policy['max_session_attempts'], exhibition=genesis.exhibition_policy(policy))
     name = 'state/stage08_preview_scopes/' + value['owner_operation_id'].replace('-', '') + '.json'
     require(value['input_scope_ref'] == genesis.reference(name, canonical(scope))
             and reference(project, value['input_scope_ref']) == scope,
@@ -218,6 +220,14 @@ def round_material(project, binding, ledger, task_state, selected, *, before_beg
             'pilot_round_grant_material')
     task = task_state['tasks'][binding['task_id']]
     require(digest(task['spec']) == binding['task_spec_sha256'], 'pilot_round_task_changed')
+    require((proof['mode']=='LOCAL_AFFINE_GROWTH_V01')==(task['spec']['topic']=='local_affine_growth'),
+        'pilot_growth_round_profile')
+    require((proof['mode']=='GREEN_FILE_WORK_V01')==(task['spec']['topic']=='green_file_investigation_v01'),
+            'green_file_round_profile')
+    from .pilot_station_evidence import STATION_MODES
+    require(STATION_MODES.get(proof['mode']) ==
+        (task['spec']['topic'] if task['spec']['topic'] in STATION_MODES.values() else None),
+        'station_round_profile')
     starts = [event for event in task['history'] if event['kind'] == 'ROUND_STARTED']
     if historical_unstarted:
         require(not any(event.get('operation_round') == binding for event in starts)
@@ -341,16 +351,24 @@ def _memory_result_lineage(task_state, task_id, accepted, parts, prior_raw):
 
 def validate_history(project, ledger, task_state, selected):
     """No legacy prefix, ACK, synthetic attempt or borrowed exam prerequisite."""
+    from .pilot_station_evidence import STATION_MODES
     # Share genuine TaskStore predicates without invoking its constructor,
     # recovery, interrupt handling, mkdir or write branches.
     from .task_store import _validate_task_rows, _validate_task_selection
-    _validate_task_rows(task_state)
+    _validate_task_rows(task_state, genesis.task_store_version(selected['policy']))
     _validate_task_selection(task_state)
     from config import pilot_reconciliation
     administrative = pilot_reconciliation.history_material(project,ledger,task_state,selected)
+    station_history_dispatch.observed_admin(administrative)
     for approved in selected['selections'].values():
         if approved['decision_ref'] is not None:
-            require(approved['ledger_head'] == _prefix(ledger, approved['counted']),
+            count=approved['counted']
+            heads={_prefix(ledger,count)}
+            # A reviewed upgrade may have been signed after an exhibition operation
+            # closed UNKNOWN, before the owner separately disposed of its local slot.
+            if count and ledger['attempts'][count-1]['outcome']=='UNKNOWN':
+                heads.add(_close_head(ledger,count,ledger['attempts'][count-1]['attempt_id']))
+            require(approved['ledger_head'] in heads,
                     'pilot_history_decision_preimage')
     started, sequences = {}, set()
     for task_id, task in task_state['tasks'].items():
@@ -422,7 +440,8 @@ def validate_history(project, ledger, task_state, selected):
             require(len(requests) == binding['max_attempts']
                     and all(request['outcome'] == 'COMPLETED' for request in requests),
                     'pilot_history_accepted_without_completed_requests')
-            if binding['normal_round_scope']['mode'] == 'MEMORY_ONLY':
+            mode=binding['normal_round_scope']['mode']
+            if mode in ('MEMORY_ONLY','LOCAL_AFFINE_GROWTH_V01','GREEN_FILE_WORK_V01',*STATION_MODES):
                 terminal_sequence = next(event['sequence'] for event in row['history']
                     if event['kind'] == 'ROUND_ACCEPTED' and event['sequence'] > beginning['sequence']
                     and (end is None or event['sequence'] < end))
@@ -431,9 +450,27 @@ def validate_history(project, ledger, task_state, selected):
                 ref = row['results'][result_index]
                 raw, result = _json(project, 'workspace/owner_documents/output/' + ref['filename'])
                 require(digest(raw) == ref['sha256'], 'pilot_memory_registered_result_bytes')
-                validate_memory_result(project, task_state, binding['task_id'], result)
+                if mode=='MEMORY_ONLY':
+                    validate_memory_result(project, task_state, binding['task_id'], result)
+                elif mode=='GREEN_FILE_WORK_V01':
+                    from config.native_profile_loader import ensure_pilot_data_native
+                    ensure_pilot_data_native(project)
+                    from .green_file_case import validate_result
+                    validate_result(result, read=lambda name:layout.read(project,name),
+                                    tasks=task_state['tasks'], binding=binding, ledger=ledger)
+                else:
+                    if mode in STATION_MODES:
+                        from config.native_profile_loader import ensure_pilot_data_native
+                        ensure_pilot_data_native(project)
+                        from .pilot_station_evidence import validate_result
+                    else:
+                        from .pilot_growth_evidence import validate_result
+                    from config import pilot_layout
+                    options = {'attempts': requests} if mode in STATION_MODES else {}
+                    validate_result(result,task_id=binding['task_id'],read=lambda name:pilot_layout.read(project,name),
+                        task=row,round_binding=binding,**options)
     path = selected['layout'].data_root / INDEX
-    if not path.exists():
+    if not station_history_dispatch.present(path):
         require(not started and not ledger['attempts'], 'pilot_history_grant_index_missing')
         registry = dict(schema='radik.normal_grant_index.v02', grants=[])
     else:
@@ -455,7 +492,7 @@ def validate_history(project, ledger, task_state, selected):
                 == binding['normal_round_scope']['grant_ref'] for binding in started.values()),
             'pilot_history_unregistered_round')
     active_path = selected['layout'].data_root / ACTIVE
-    active = _json(project, ACTIVE)[1] if active_path.exists() else None
+    active = _json(project, ACTIVE)[1] if station_history_dispatch.present(active_path) else None
     for ref in registry['grants']:
         value = reference(project, ref)
         require(value.get('schema') == 'radik.normal_round_grant.v03'
@@ -516,7 +553,7 @@ def validate_operations(project, ledger, selected, registry, active):
     names = directory(project, 'state/normal_operations')
     input_names = directory(project, 'state/stage08_preview_scopes')
     path = selected['layout'].data_root / OPERATIONS
-    if path.exists():
+    if station_history_dispatch.present(path):
         _raw, index = _json(project, OPERATIONS)
     else:
         require(not names and not input_names and not registry['grants'] and not ledger['attempts'] and active is None,
@@ -607,9 +644,9 @@ def snapshot(project, *, require_current=False):
     chosen = settings()
     pilot_ledger.validate_rows(ledger, genesis_ref=selected['genesis_ref'],
         installation_id=selected['layout'].installation_id,
-        maximum=selected['policy']['max_cumulative_attempts'], settings={chosen['settings_sha256']: chosen})
+        exhibition=genesis.exhibition_policy(selected['policy']), maximum=selected['policy']['max_cumulative_attempts'], acknowledged=station_unknown.acknowledged(project,ledger), settings={chosen['settings_sha256']: chosen})
     _raw, tasks = _json(project, TASKS)
-    validate_history(project, ledger, tasks, selected)
+    station_history_dispatch.validated(project, ledger, tasks, selected)
     return selected, ledger, tasks
 
 
@@ -619,9 +656,9 @@ def validate_material(project, ledger):
     chosen = settings()
     pilot_ledger.validate_rows(ledger, genesis_ref=selected['genesis_ref'],
         installation_id=selected['layout'].installation_id,
-        maximum=selected['policy']['max_cumulative_attempts'], settings={chosen['settings_sha256']: chosen})
+        exhibition=genesis.exhibition_policy(selected['policy']), maximum=selected['policy']['max_cumulative_attempts'], acknowledged=station_unknown.acknowledged(project,ledger), settings={chosen['settings_sha256']: chosen})
     _raw, tasks = _json(project, TASKS)
-    validate_history(project, ledger, tasks, selected)
+    station_history_dispatch.validated(project, ledger, tasks, selected)
     return ledger
 
 
@@ -630,10 +667,11 @@ def read_state(project):
     selected, ledger, tasks = snapshot(project)
     maximum = selected['policy']['max_cumulative_attempts']
     unknown = [row['attempt_id'] for row in ledger['attempts'] if row['outcome'] == 'UNKNOWN']
+    released=[a for a in unknown if a!=ledger['active_attempt_id']]
     return dict(scope='console', state='IDLE' if ledger['active_attempt_id'] is None else 'ACTIVE_OR_UNKNOWN',
         counted=len(ledger['attempts']), maximum=maximum, remaining_attempts=maximum-len(ledger['attempts']),
         active_attempt_id=ledger['active_attempt_id'], unknown_attempt_ids=unknown,
-        unacknowledged_unknown_attempt_ids=unknown, acknowledged_remote_unknown_attempt_ids=[],
+        unacknowledged_unknown_attempt_ids=[a for a in unknown if a not in released], acknowledged_remote_unknown_attempt_ids=released,
         ledger_path=LEDGER, ledger_sha256=digest(canonical(ledger)), ledger_canonical_sha256=ledger['ledger_sha256'],
         model_settings=settings(), installation_id=selected['layout'].installation_id,
         policy_path=selected['policy_ref']['path'], policy_sha256=selected['policy_ref']['sha256'],

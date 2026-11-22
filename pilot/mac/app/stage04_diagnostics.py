@@ -2735,6 +2735,7 @@ PERSISTENCE_STATES = frozenset({"IN_MEMORY_ONLY", "DURABLE_READBACK_VERIFIED"})
 SAFE_ERROR_TYPES = frozenset({"Exception", "BaseException", "ValueError", "TypeError", "RuntimeError",
     "OSError", "PermissionError", "FileNotFoundError", "FileExistsError", "NotADirectoryError",
     "IsADirectoryError", "BlockingIOError", "TimeoutError", "ConnectionError", "BrokenPipeError",
+    "ConnectionResetError", "ConnectionAbortedError",
     "UnicodeError", "UnicodeDecodeError", "UnicodeEncodeError", "EOFError", "KeyError", "IndexError",
     "AttributeError", "AssertionError", "ImportError", "ModuleNotFoundError", "JSONDecodeError",
     "KeyboardInterrupt", "SystemExit", "OverflowError", "RecursionError", "MemoryError",
@@ -2743,12 +2744,12 @@ SAFE_ERROR_TYPES = frozenset({"Exception", "BaseException", "ValueError", "TypeE
     "ValidationError"}) | TYPED_GUARD_NAMES
 MAX_SECONDARY_FAILURES = 16
 CODE_HINTS = {
-    "dynamic_accepted_time":"Время принятого результата вне допустимого окна.",
-    "dynamic_saved_expired":"Запись DRS вне первоначального окна применимости; её срок не обновляется.",
-    "dynamic_family_expired":"Истекло окно текущего смыслового семейства.",
-    "dynamic_current_policy_changed_or_expired":"Текущая policy изменилась или её окно истекло.",
-    "dynamic_qualified_memory_required":"Подходящая текущая память DRS не прошла отбор; новый cold не запускается.",
-    "console_stage04_current_memory_miss_no_retry":"Текущее потребление памяти не подтвердило нулевой расход новых попыток."
+    "dynamic_accepted_time":"The accepted result time falls outside its validity window.",
+    "dynamic_saved_expired":"The DRS record has exceeded its original validity window.",
+    "dynamic_family_expired":"The current semantic family has expired.",
+    "dynamic_current_policy_changed_or_expired":"The current policy changed or expired.",
+    "dynamic_qualified_memory_required":"Current DRS memory did not qualify. No new cold run started.",
+    "console_stage04_current_memory_miss_no_retry":"Current memory consumption did not verify zero new attempts."
 }
 _STATE_KEY = "_radik_stage04_failure_observation"
 _PRINTED_EXCEPTIONS = []
@@ -3005,9 +3006,9 @@ def projection_line(value):
     secondary=value["secondary_failures"]
     durable=value.get("primary_persistence")=="DURABLE_READBACK_VERIFIED"
     details=", ".join(row["code"]+"["+row["type"]+"; "+row["phase"]+"/"+row["step"]+"]"
-        for row in secondary) if secondary else "нет"
+        for row in secondary) if secondary else "no"
     if value["secondary_failures_omitted"]:
-        details+="; ещё "+str(value["secondary_failures_omitted"])+" за пределами конечного списка"
+        details+="; plus "+str(value["secondary_failures_omitted"])+" outside the bounded list"
     event=value.get("stream_event")
     event_hint=""
     transport=value.get("transport_failure")
@@ -3015,12 +3016,12 @@ def projection_line(value):
         +"; original="+transport['original_type']+"/"+transport['original_code']+".") if transport else ""
     if type(event) is dict and event.get("observation")=="OBSERVED":
         token=event["json_type"]["token"] or event["json_type"]["state"]
-        event_hint=" Событие "+token+" #"+str(event["event_ordinal"])+"; состояние "+event["parser_state"]["phase"]+"."
+        event_hint=" Event "+token+" #"+str(event["event_ordinal"])+"; state "+event["parser_state"]["phase"]+"."
     return ("Radik: " + value["code"] + " [" + value["type"] + "; " + value["phase"]
-        + "/" + value["step"] + "]. Первичная причина сохранена"
-        + (" в проверенной долговечной записи" if durable else " в этом сообщении; запись отчёта не подтверждена")
-        + "; вторичные отказы: " + details + ". " + CODE_HINTS.get(value["code"],"")
-        + event_hint + transport_hint + " Автоматического повтора нет.")
+        + "/" + value["step"] + "]. The first failure is recorded"
+        + (" in a verified durable record" if durable else " in this message. Report persistence is unconfirmed")
+        + "; secondary failures: " + details + ". " + CODE_HINTS.get(value["code"],"")
+        + event_hint + transport_hint + " Automatic retry is disabled.")
 
 
 def failure_line(error):
@@ -3056,6 +3057,7 @@ import re as _stream_re
 _STREAM_SCHEMA = 'radik.public_stream_event_observation.v01'
 _STREAM_SCHEMA_V02 = 'radik.public_stream_event_observation.v02'
 _STREAM_SCHEMA_V03 = 'radik.public_stream_event_observation.v03'
+_STREAM_SCHEMA_V04 = 'radik.public_stream_event_observation.v04'
 _STREAM_MAX_OBSERVATION_BYTES = 16384
 _STREAM_MAX_PAYLOAD_BYTES = 262144
 _STREAM_RECENT_TYPE_COUNT = 8
@@ -3110,9 +3112,12 @@ def project_stream_event(value):
                     and item['sha256'] == _stream_sha(item['token'].encode('ascii')))
             else:
                 check(item['token'] is None)
-        check(type(value) is dict and value.get('schema') in (_STREAM_SCHEMA, _STREAM_SCHEMA_V02, _STREAM_SCHEMA_V03))
-        v03 = value['schema'] == _STREAM_SCHEMA_V03
-        current = value['schema'] in (_STREAM_SCHEMA_V02, _STREAM_SCHEMA_V03)
+        check(type(value) is dict and value.get('schema') in (_STREAM_SCHEMA, _STREAM_SCHEMA_V02, _STREAM_SCHEMA_V03, _STREAM_SCHEMA_V04))
+        station = value['schema'] == _STREAM_SCHEMA_V04
+        v03 = value['schema'] in (_STREAM_SCHEMA_V03, _STREAM_SCHEMA_V04)
+        current = value['schema'] == _STREAM_SCHEMA_V02 or v03
+        def measurement(number, legacy_maximum):
+            return type(number) is int and number >= 0 and (station or number <= legacy_maximum)
         if value.get('observation') == 'NOT_OBSERVED':
             check(set(value) == {'schema', 'observation'})
             return dict(value)
@@ -3124,7 +3129,7 @@ def project_stream_event(value):
         if v03:
             expected_fields.update(('decoder_resource', 'structure_scope'))
         check(set(value) == expected_fields
-            and value['observation'] == 'OBSERVED' and integer(value['event_ordinal'], 8193)
+            and value['observation'] == 'OBSERVED' and measurement(value['event_ordinal'], 8193)
             and value['event_ordinal'] > 0)
         name(value['sse_name']); name(value['json_type'])
         check(value['name_type_relation'] in ('JSON_TYPE_MISSING', 'MALFORMED', 'SSE_NAME_ABSENT', 'MATCH', 'MISMATCH')
@@ -3141,7 +3146,7 @@ def project_stream_event(value):
         else:
             check((value['json_state'] == 'PARSED') == (value['json_root_shape'] != 'NOT_PARSED'))
         check(type(value['payload']) is dict and set(value['payload']) == {'bytes', 'sha256'}
-            and integer(value['payload']['bytes'], _STREAM_MAX_PAYLOAD_BYTES) and hashed(value['payload']['sha256']))
+            and measurement(value['payload']['bytes'], _STREAM_MAX_PAYLOAD_BYTES) and hashed(value['payload']['sha256']))
         sequence = value['sequence']
         check(type(sequence) is dict and set(sequence) == {'shape', 'value', 'relation'}
             and sequence['shape'] in _STREAM_SHAPES and (sequence['value'] is None or integer(sequence['value'], 2**63 - 1))
@@ -3149,7 +3154,7 @@ def project_stream_event(value):
         state = value['parser_state']
         check(type(state) is dict and set(state) == {'phase', *_STREAM_COUNT_KEYS}
             and state['phase'] in ('BEFORE_RESPONSE', 'ACTIVE')
-            and all(integer(state[key], 8192) for key in _STREAM_COUNT_KEYS))
+            and all(measurement(state[key], 8192) for key in _STREAM_COUNT_KEYS))
         links = value['links']
         check(type(links) is dict and set(links) == {'response_relation', 'response_id_sha256', 'item_relation',
             'item_id_sha256', 'output_index', 'content_index', 'summary_index', 'annotation_index'}
@@ -3206,7 +3211,7 @@ def project_stream_event(value):
                 resource(value['decoder_resource'], decoder=True)
             check((value['json_state'] == 'DECODER_RESOURCE_REFUSED') == (value['decoder_resource'] is not None))
         if current:
-            check(integer(value['auxiliary_count'], 8193) and type(value['auxiliary_trace']) is list
+            check(measurement(value['auxiliary_count'], 8193) and type(value['auxiliary_trace']) is list
                 and len(value['auxiliary_trace']) == min(2, value['auxiliary_count']))
             previous = 0
             for item in value['auxiliary_trace']:

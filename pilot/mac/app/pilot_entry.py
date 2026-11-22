@@ -66,6 +66,14 @@ def _run(context,lifecycle,*,cockpit=False):
         kind=value.get('kind');event_phase=value.get('phase','PERSISTENCE')
         if kind=='PHASE_ENTER' and event_phase=='PROVIDER' and observer is not None:
             observer.observe('PRE_PROVIDER')
+        if value.get('stage')=='LOCAL_GROWTH_CALLBACKS' and observer is not None:
+            observer.observe('GROWTH_ENTRY')
+        if value.get('stage')=='GREEN_FILE_CALLBACKS' and observer is not None:
+            observer.observe('GREEN_FILE_ENTRY')
+        if value.get('stage')=='LOCAL_SHIFT_CALLBACKS' and observer is not None:
+            observer.observe('SHIFT_ENTRY')
+        if value.get('stage')=='LOCAL_STATION_CALLBACKS' and observer is not None:
+            observer.observe('STATION_ENTRY')
         if kind in timing.KINDS:
             data={key:item for key,item in value.items() if key not in ('kind','phase')}
             if 'readback_ref' in data:data['readback_ref']=_reference(project,data['readback_ref'])
@@ -97,7 +105,8 @@ def _run(context,lifecycle,*,cockpit=False):
         from hedgehog.kernel import diagnostic_telemetry_v01
         # Explicit browser recovery belongs to the parent before creating a
         # session. Child credentials remain fresh protected reads, never cached.
-        auth=PlanAuth(project,allow_refresh=False)
+        auth=PlanAuth(project,allow_refresh=False,
+            station_renewal=selected['source_review'].get('station_schedule_profile') == 'radik.exhibition.8h.v01')
         grant=auth.access_for_plan(permit_refresh=False)
         export('pilot_current_grant',grant.public_receipt())
         client=make_client(auth,scope='console')
@@ -121,7 +130,9 @@ def _run(context,lifecycle,*,cockpit=False):
         client.preflight()
         writer.emit('PHASE_EXIT','BOOTSTRAP',span_id='pilot_bootstrap',native=False)
         phase='INTERACTIVE'
-        result=main(client=client,interactive=True,stage08_context=dict(scope=scope,emit=events,cockpit=cockpit))
+        from .station_shift_refresh import session_connection
+        with session_connection(context,client,grant):
+            result=main(client=client,interactive=True,stage08_context=dict(scope=scope,emit=events,cockpit=cockpit))
         if result != 0:
             original=getattr(client,'_runtime_primary_error',None)
             if isinstance(original,BaseException):raise original

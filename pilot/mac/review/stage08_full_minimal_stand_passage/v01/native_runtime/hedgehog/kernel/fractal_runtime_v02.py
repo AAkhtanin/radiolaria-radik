@@ -14944,6 +14944,21 @@ def run_fractal_runtime_v02(
         )
 
 
+def run_registered_fractal_profile_v01(profile_id, source, *, revision=None):
+    """Closed native dispatch. The v02 public seam keeps its own nominal types."""
+    if profile_id == PROFILE_IDS[0] and revision is None:
+        return run_fractal_runtime_v02(source)
+    if profile_id == "fractal_conditional_descendant_v01":
+        from .fractal_conditional_v01 import Session, _WorkReviewSession
+        if type(source) is Session or type(source) is _WorkReviewSession and revision is None:
+            return source.run(revision)
+    if profile_id == "pipeline_station_balance_v01":
+        from .station_runtime_v01 import Session, _WorkReviewSession
+        if type(source) is Session or type(source) is _WorkReviewSession and revision is None:
+            return source.run(revision)
+    raise ValueError("unregistered_fractal_profile_or_source")
+
+
 def validate_fractal_runtime_report_against_sources_v02(
     value: object,
     *,
@@ -18739,6 +18754,14 @@ def _d4_finalize_cell_v02(
         }
 
 
+def _d4_child_slot_lifecycle(*, admit_slot, execute_cell, aggregate_child, accept_return):
+    """Own the admission, recursive dispatch, settlement and parent handoff order."""
+    child_context = admit_slot()
+    completed = execute_cell(child_context)
+    settled = aggregate_child(child_context, completed)
+    return accept_return(child_context, settled)
+
+
 def _d4_execute_cell_v02(
     state: dict[str, object],
     context: dict[str, object],
@@ -18823,57 +18846,69 @@ def _d4_execute_cell_v02(
                     consumption=consumption,artifact=artifact,current_prefix=prefix,
                     running_slot=slot_running,running_slot_artifact=slot_artifact))
                 continue
-            child_context = _d4_activate_child_v02(
-                state,
-                parent_input=cell_input,
-                slot_running=slot_running,
-                slot_artifact=slot_artifact,
-                dependency=dependencies[0],
-            )
-            diagnostic_progress_v01('FRESH_CHILD_ACTIVATED',lambda:dict(cell_id=child_context['cell_input'].cell_id,
-                node_id=node.node_id,record_id=child_context['cell_input'].cell_input_id,completed_count=1,total_count=1))
-            with diagnostic_phase_v01('D_FRESH_CHILD'):
-                child_completion = _d4_execute_cell_v02(state, child_context)
-            child_result = child_completion["result"]
-            child_result_artifact = child_completion["result_artifact"]
-            child_final = child_completion["final_cell_budget"]
-            child_global = child_completion["completion_global_budget"]
-            if (
-                type(child_result) is not FractalCellResultV02
-                or type(child_result_artifact) is not KernelArtifactV01
-                or type(child_final) is not FractalRuntimeBudgetV02
-                or type(child_global) is not FractalRuntimeBudgetV02
-            ):
-                raise ValueError("g2d_cell_result_invalid")
-            diagnostic_consumer_v01('FRESH_CHILD_COMPLETION',lambda:dict(child_input=child_context['cell_input'],
-                scope_projection=next(projection for projection in state['scope_projections']
-                    if projection.child_cell_id==child_result.cell_id),completion=child_completion))
-            child_index = context["nodes"].index(node) - 1
-            aggregate = _d4_budget_successor_v02(
-                state,
-                child_global,
-                event="CHILD_AGGREGATE",
-                cell_input=cell_input,
-                canonical_child_index=child_index,
-                paired_cell_budget=child_final,
-                child_result=child_result,
-            )
-            state["budgets"] = (*state["budgets"], aggregate)
-            _d4_indexes_v02(state)
-            _d4_finish_parent_slot_v02(
-                state,
-                running=slot_running,
-                running_artifact=slot_artifact,
-                node=node,
-                parent_input=cell_input,
-                dependencies=dependencies,
-                child_result=child_result,
-                child_result_artifact=child_result_artifact,
-            )
-            child_results.append(child_result)
-            diagnostic_progress_v01('FRESH_SLOT_RETURNED',lambda:dict(cell_id=cell_input.cell_id,
-                node_id=node.node_id,record_id=child_result.result_id,
-                completed_count=len(child_results),total_count=2))
+            def admit_slot():
+                return _d4_activate_child_v02(
+                    state,
+                    parent_input=cell_input,
+                    slot_running=slot_running,
+                    slot_artifact=slot_artifact,
+                    dependency=dependencies[0],
+                )
+
+            def execute_slot(child_context):
+                diagnostic_progress_v01('FRESH_CHILD_ACTIVATED',lambda:dict(cell_id=child_context['cell_input'].cell_id,
+                    node_id=node.node_id,record_id=child_context['cell_input'].cell_input_id,completed_count=1,total_count=1))
+                with diagnostic_phase_v01('D_FRESH_CHILD'):
+                    return _d4_execute_cell_v02(state, child_context)
+
+            def aggregate_child(child_context, child_completion):
+                child_result = child_completion["result"]
+                child_result_artifact = child_completion["result_artifact"]
+                child_final = child_completion["final_cell_budget"]
+                child_global = child_completion["completion_global_budget"]
+                if (
+                    type(child_result) is not FractalCellResultV02
+                    or type(child_result_artifact) is not KernelArtifactV01
+                    or type(child_final) is not FractalRuntimeBudgetV02
+                    or type(child_global) is not FractalRuntimeBudgetV02
+                ):
+                    raise ValueError("g2d_cell_result_invalid")
+                diagnostic_consumer_v01('FRESH_CHILD_COMPLETION',lambda:dict(child_input=child_context['cell_input'],
+                    scope_projection=next(projection for projection in state['scope_projections']
+                        if projection.child_cell_id==child_result.cell_id),completion=child_completion))
+                child_index = context["nodes"].index(node) - 1
+                aggregate = _d4_budget_successor_v02(
+                    state,
+                    child_global,
+                    event="CHILD_AGGREGATE",
+                    cell_input=cell_input,
+                    canonical_child_index=child_index,
+                    paired_cell_budget=child_final,
+                    child_result=child_result,
+                )
+                state["budgets"] = (*state["budgets"], aggregate)
+                _d4_indexes_v02(state)
+                return child_result, child_result_artifact
+
+            def accept_return(_child_context, settled):
+                child_result, child_result_artifact = settled
+                _d4_finish_parent_slot_v02(
+                    state,
+                    running=slot_running,
+                    running_artifact=slot_artifact,
+                    node=node,
+                    parent_input=cell_input,
+                    dependencies=dependencies,
+                    child_result=child_result,
+                    child_result_artifact=child_result_artifact,
+                )
+                child_results.append(child_result)
+                diagnostic_progress_v01('FRESH_SLOT_RETURNED',lambda:dict(cell_id=cell_input.cell_id,
+                    node_id=node.node_id,record_id=child_result.result_id,
+                    completed_count=len(child_results),total_count=2))
+
+            _d4_child_slot_lifecycle(admit_slot=admit_slot, execute_cell=execute_slot,
+                aggregate_child=aggregate_child, accept_return=accept_return)
         indexes = _d4_indexes_v02(state)
         latest_by_key = indexes.get("latest_by_key")
         if not isinstance(latest_by_key, dict):

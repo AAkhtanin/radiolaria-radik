@@ -7,6 +7,7 @@ import stat
 import time
 import uuid
 
+from config import pilot_genesis, pilot_layout
 from .contracts import canonical, digest, require
 from .intake import ApprovedSourceStore
 from .task_spec import TaskSpec, TASK_VERSION, STRUCTURAL_TASK_VERSION, TASK_ID, SOURCE_ID
@@ -23,12 +24,13 @@ def _copy(value):
     return json.loads(canonical(value))
 
 
-def _validate_task_rows(s):
+def _validate_task_rows(s, version=STORE_VERSION):
+    task_limit, source_limit, _ = pilot_genesis.store_limits(version)
     require(type(s) is dict and set(s) == {'version', 'selected_task_id', 'active_task_id',
-        'sources', 'tasks', 'queue', 'sequence'} and s['version'] == STORE_VERSION,
+        'sources', 'tasks', 'queue', 'sequence'} and s['version'] == version,
         'task_store_shape')
-    require(type(s['sources']) is dict and len(s['sources']) <= 64
-        and type(s['tasks']) is dict and len(s['tasks']) <= MAX_TASKS
+    require(type(s['sources']) is dict and len(s['sources']) <= source_limit
+        and type(s['tasks']) is dict and len(s['tasks']) <= task_limit
         and type(s['queue']) is list and len(set(s['queue'])) == len(s['queue'])
         and all(item in s['tasks'] for item in s['queue'])
         and type(s['sequence']) is int and s['sequence'] >= 0, 'task_store_inventory')
@@ -62,9 +64,9 @@ def _validate_task_selection(s):
         == int(s['active_task_id'] is not None), 'task_store_single_active')
 
 
-def retained_failure_postimage(state, task_id, accepted, at):
+def retained_failure_postimage(state, task_id, accepted, at, *, version=STORE_VERSION):
     """Pure existing late-failure representation; grants no mutation authority."""
-    _validate_task_rows(state);_validate_task_selection(state)
+    _validate_task_rows(state, version);_validate_task_selection(state)
     require(state['active_task_id']==task_id and state['tasks'][task_id]['status']=='RUNNING'
         and not state['tasks'][task_id]['results']and accepted.get('task_id')==task_id
         and accepted.get('version')=='radik.dynamic.result.v01'and type(at)is int
@@ -76,11 +78,13 @@ def retained_failure_postimage(state, task_id, accepted, at):
     row['status']='FAILED_AFTER_ACCEPTANCE';result['active_task_id']=None;result['sequence']+=1
     require(len(row['history'])<256,'task_store_history_limit')
     row['history'].append(dict(sequence=result['sequence'],at=at,kind='ACCEPTED_RESULT_RETAINED_WITH_LATE_FAILURE'))
-    _validate_task_rows(result);_validate_task_selection(result);return result
+    _validate_task_rows(result, version);_validate_task_selection(result);return result
 
 class TaskStore:
     def __init__(self, project, *, clock=None, require_existing=False):
         self.project = Path(project).resolve(strict=True)
+        self.version = pilot_layout.task_store_version(self.project.parent.parent)
+        self.task_limit, self.source_limit, self.byte_limit = pilot_genesis.store_limits(self.version)
         self.clock = clock or time.time
         self._source_successors = {}
         self.state_path = self._path('state', 'dynamic_tasks.json')
@@ -90,11 +94,11 @@ class TaskStore:
             self._path(name).mkdir(exist_ok=True)
         if self.state_path.exists():
             raw = self.state_path.read_bytes()
-            require(len(raw) <= MAX_STATE_BYTES, 'task_store_size')
+            require(len(raw) <= self.byte_limit, 'task_store_size')
             self.state = json.loads(raw)
             self._validate()
         else:
-            self.state = dict(version=STORE_VERSION, selected_task_id=None, active_task_id=None,
+            self.state = dict(version=self.version, selected_task_id=None, active_task_id=None,
                 sources={}, tasks={}, queue=[], sequence=0)
             self._save()
         # A stopped process cannot restore an in-memory native authority or retry.
@@ -124,7 +128,7 @@ class TaskStore:
 
     def _validate_full(self, state=None):
         s = self.state if state is None else state
-        _validate_task_rows(s)
+        _validate_task_rows(s, self.version)
         if any('operation_round' in event for row in s['tasks'].values() for event in row['history']):
             from . import console_continuation as continuation
             ledger=json.loads(continuation.read(self.project.parent.parent,'state/console_model_turns.json'))
@@ -136,7 +140,7 @@ class TaskStore:
         with _history_change(self.project.parent.parent):
             self._validate()
             raw = canonical(self.state)
-            require(len(raw) <= MAX_STATE_BYTES, 'task_store_size')
+            require(len(raw) <= self.byte_limit, 'task_store_size')
             pending = self._path('state', 'dynamic_tasks.pending')
             with pending.open('xb') as stream:
                 stream.write(raw); stream.flush(); os.fsync(stream.fileno())
@@ -156,7 +160,7 @@ class TaskStore:
         raw.decode('utf-8', errors='strict')
         source_id = 'radik:source:' + digest(logical_key.encode('utf-8'))[:32]
         filename = source_id.split(':')[-1] + '.txt'
-        require(source_id in self.state['sources'] or len(self.state['sources']) < 64, 'task_source_registry_limit')
+        require(source_id in self.state['sources'] or len(self.state['sources']) < self.source_limit, 'task_source_registry_limit')
         path, pending = self._path('input', filename), self._path('input', filename + '.pending')
         from .normal_session import _history_change
         with _history_change(self.project.parent.parent):
@@ -189,7 +193,7 @@ class TaskStore:
         intake = ApprovedSourceStore(self.project, registry, dynamic=True)
         def read():
             raw = self._path('state', 'dynamic_tasks.json').read_bytes()
-            require(len(raw) <= MAX_STATE_BYTES, 'task_store_size')
+            require(len(raw) <= self.byte_limit, 'task_store_size')
             current = json.loads(raw)
             self._validate(current)
             row = current['tasks'].get(spec.task_id)
@@ -235,7 +239,7 @@ class TaskStore:
                 value=stream.read(limit+1)
             require(len(value)<=limit,'task_preparation_regular_bound')
             return value
-        current=json.loads(raw(('state','dynamic_tasks.json'),MAX_STATE_BYTES))
+        current=json.loads(raw(('state','dynamic_tasks.json'),self.byte_limit))
         self._validate(current)
         row=current['tasks'].get(spec.task_id)
         require(row is not None and row['status']!='CANCELLED','task_cancelled_before_dispatch')
@@ -245,8 +249,8 @@ class TaskStore:
         registry={source_id:current['sources'][source_id]['filename'] for source_id in spec.source_ids}
         intake=ApprovedSourceStore(self.project,registry,dynamic=True)
         require(not intake.state.is_symlink(),'intake_symlink')
-        prior=json.loads(raw(('state',intake.state.name),65536)) if intake.state.exists() else {}
-        require(type(prior)is dict and len(prior)<=64 and all(type(item)is dict
+        prior=json.loads(raw(('state',intake.state.name),max(65536,self.source_limit * 256))) if intake.state.exists() else {}
+        require(type(prior)is dict and len(prior)<=self.source_limit and all(type(item)is dict
             and set(item)=={'revision','sha256'} and type(item['revision'])is int and item['revision']>=1
             and type(item['sha256'])is str and len(item['sha256'])==64 for item in prior.values()),
             'intake_revision_inventory')
@@ -261,10 +265,27 @@ class TaskStore:
         return tuple(sources)
 
     def create(self, *, goal, source_ids, profile=None, criterion=None, topic='document_conditions',
-               supplied_candidate=None, predecessor_task_id=None, required_route=None):
-        require(self.state['active_task_id'] is None and len(self.state['tasks']) < MAX_TASKS,
+               supplied_candidate=None, predecessor_task_id=None, required_route=None, station_request=None):
+        require(self.state['active_task_id'] is None and len(self.state['tasks']) < self.task_limit,
             'task_queue_capacity_or_active')
-        task_id = 'radik-task:' + uuid.uuid4().hex
+        if station_request is None:
+            task_id = 'radik-task:' + uuid.uuid4().hex
+        else:
+            from .pilot_station_evidence import CONNECTED_TOPIC
+            from .pilot_station_queue import get, opened
+            from .pilot_sessions import current
+            project = self.project.parent.parent
+            live = current(project)
+            from .station_shift_domain import TOPIC as SHIFT_TOPIC
+            require(topic in (CONNECTED_TOPIC, SHIFT_TOPIC) and live is not None, 'station_task_requires_live_claim')
+            with opened(project) as connection:
+                request = get(connection, station_request)
+                claim = connection.execute('SELECT operation,task,decision FROM claims WHERE identity=?',
+                    (station_request,)).fetchone()
+            require(claim is not None and claim[0] == live[1]['owner_operation_id'] and claim[2] is None
+                and claim[1] not in self.state['tasks'] and request['question'] == goal,
+                'station_task_claim_binding')
+            task_id = claim[1]
         draft = dict(goal=goal, source_ids=list(source_ids), resource_scope=list(source_ids), profile=profile,
             criterion=criterion, topic=topic, supplied_candidate=supplied_candidate,
             predecessor_task_id=predecessor_task_id, created_at=int(self.clock()))
@@ -495,7 +516,7 @@ class TaskStore:
     def complete(self, task_id, accepted, *, late_failure=False):
         require(self.state['active_task_id'] == task_id and type(accepted) is dict
             and type(late_failure) is bool
-            and accepted.get('task_id') == task_id and accepted.get('version') == 'radik.dynamic.result.v01'
+            and accepted.get('task_id') == task_id
             and all(key in accepted for key in ('result_id', 'accepted_at', 'valid_to')),
             'task_completion_binding')
         from . import console_continuation as continuation
@@ -506,6 +527,33 @@ class TaskStore:
             'normal_memory_result_required')
         from config import pilot_layout
         pilot = pilot_layout.current(self.project.parent.parent)
+        if normal is not None and normal['mode']=='GREEN_FILE_WORK_V01':
+            from .green_file_case import validate_result, approved
+            from .pilot_state import _json
+            project=self.project.parent.parent
+            require(pilot is not None and approved(project) and not late_failure, 'green_file_completion_scope')
+            validate_result(accepted,read=lambda name:pilot_layout.read(project,name),tasks=self.state['tasks'],
+                binding=started['operation_round'],ledger=_json(project,'state/console_model_turns.json')[1])
+        elif normal is not None and normal['mode']=='LOCAL_AFFINE_GROWTH_V01':
+            from .pilot_growth_evidence import approved, validate_result
+            project=self.project.parent.parent
+            require(pilot is not None and approved(project) and not late_failure,'local_growth_result_mode')
+            validate_result(accepted,task_id=task_id,read=lambda name:pilot_layout.read(project,name),
+                task=self.state['tasks'][task_id],round_binding=started['operation_round'])
+        elif normal is not None and normal['mode'] in ('LOCAL_STATION_BALANCE_V01', 'CONNECTED_STATION_BALANCE_V01', 'STATION_SHIFT_INVESTIGATION_V02'):
+            from .pilot_station_evidence import CONNECTED_MODE, approved, validate_result
+            project = self.project.parent.parent
+            require(pilot is not None and approved(project) and not late_failure, 'station_result_mode')
+            binding = started['operation_round']
+            attempts = []
+            if normal['mode'] in (CONNECTED_MODE, 'STATION_SHIFT_INVESTIGATION_V02'):
+                from .pilot_state import _json
+                attempts = [row for row in _json(project, 'state/console_model_turns.json')[1]['attempts']
+                    if row['round_binding'] == binding]
+            validate_result(accepted, task_id=task_id, read=lambda name: pilot_layout.read(project,name),
+                task=self.state['tasks'][task_id], round_binding=binding, attempts=attempts)
+        else:
+            require(accepted.get('version')=='radik.dynamic.result.v01','task_completion_binding')
         if pilot is not None and normal is not None and normal['mode']=='MEMORY_ONLY':
             from .pilot_state import validate_memory_result
             validate_memory_result(self.project.parent.parent, self.state, task_id, accepted)
@@ -528,7 +576,9 @@ class TaskStore:
                 and accepted['accepted_at']==memory['accepted_at'] and accepted['valid_to']<=memory['valid_to'],
                 'console_relative_memory_result_binding')
         raw = canonical(accepted)
-        require(len(raw) <= MAX_RESULT_BYTES, 'task_result_size')
+        # The station result has already been reconstructed from its role receipts and native Work.
+        if not (normal and normal['mode'] == 'STATION_SHIFT_INVESTIGATION_V02'):
+            require(len(raw) <= MAX_RESULT_BYTES, 'task_result_size')
         filename = task_id.split(':')[-1] + '-' + digest(raw) + '.json'
         path = self._path('output', filename)
         before = _copy(self.state)
@@ -540,7 +590,7 @@ class TaskStore:
         try:
             # Full historical validation below reads the actual output body.
             # Check structural/current-request preconditions before publishing it.
-            _validate_task_rows(self.state)
+            _validate_task_rows(self.state, self.version)
             _validate_task_selection(self.state)
             if path.exists():
                 require(path.read_bytes() == raw, 'task_result_identity')
@@ -594,7 +644,10 @@ class TaskStore:
             return None
         ref = refs[-1]
         raw = self._path('output', ref['filename']).read_bytes()
-        require(len(raw) <= MAX_RESULT_BYTES and digest(raw) == ref['sha256'], 'task_result_readback')
+        from .station_shift_domain import TOPIC as shift_topic
+        if self.state['tasks'][task_id]['spec']['topic'] != shift_topic:
+            require(len(raw) <= MAX_RESULT_BYTES, 'task_result_readback')
+        require(digest(raw) == ref['sha256'], 'task_result_readback')
         value = json.loads(raw)
         require(value['task_id'] == task_id and value['result_id'] == ref['result_id'], 'task_result_current_selection')
         return value

@@ -1,44 +1,26 @@
-Radik Green Mac Pilot
+Radik Green + Liquid Transfer Station — Apple Silicon Mac preview
 
-Verified platform
-Apple Silicon (arm64), macOS 26.5.2, and the exact Homebrew CPython 3.14.5
-prerequisite below were exercised on one Mac. Python is supplied separately.
-The shipped source and Python runtime surface are verified before execution.
+1. Extract the entire installer asset in a writable folder. Keep the files
+   together. Open Radik Green Station/OPEN_RADIK.command in Finder.
+   If Finder requests approval for an unsigned downloaded launcher, review the
+   release and the SHA-256 first. You may also run this from the extracted folder:
+       ./Radik\ Green\ Station/OPEN_RADIK.command
+2. Green opens first. Read the finite local policy and choose Create workspace
+   when prompted. A new folder named Green Station data sits beside the launcher
+   folder. Keep it for subsequent runs. Keep the installation location fixed
+   after creating the local wheel environment.
+3. For a file task, use New task and Choose files, then Review task and files.
+   Review the exact material. Start live session and provider sign-in are
+   separate choices. With a ready live session, choose Send to submit.
+4. Choose Liquid Transfer Station for the pump schematic, instrument trend and
+   instructor controls. The readings are synthetic. You can observe them
+   without signing in. Review the available role attempts and explicitly choose
+   Authorize and start shift for a live investigation shift. Local training
+   effects have their own optional consent. The receiver may return a new
+   observation when an eligible investigation requests it.
+5. Open Green cockpit returns to your task. Stop shift stops the authorized
+   station shift. End live session and Quit cockpit close the service.
 
-/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/bin/python3.14
-
-Open the pilot
-1. Download the installer from the GitLab Release assets and unpack it in a
-   writable folder. Spaces in the path are supported.
-2. Open Radik Mac Pilot/OPEN_RADIK.command. From Terminal in the extracted folder:
-      open 'Radik Mac Pilot/OPEN_RADIK.command'
-   First launch installs the pinned offline wheel set into this local copy.
-3. Use Recorded / Examples, then Airfare · baggage price changed. The fictional
-   fare sheets and calculated comparison are available immediately.
-
-Create a workspace and send a task
-1. Select New task. On first use, review the local policy and select Create
-   workspace. Keep the generated Radik Green Workspace beside the application
-   folder. Reopening the same copy keeps the task history and accounting.
-2. Select Start live session. When needed, use the official owner authorization
-   opened by Radik to sign in to your own account. Enter your credentials only
-   on the provider's authorization page.
-3. Enter a question and choose or drop one to four UTF-8 text files, each up to
-   16 KiB. Review task and files shows the exact text before you choose Send.
-   Use material appropriate to share with your own model provider.
-4. Use the Task Inspector to read completed roles and the accepted outcome.
-   End live session closes the working session when it is ready for input.
-   Quit cockpit closes the local service. Closing a tab leaves it running.
-
-The initial policy allows 18 role attempts cumulatively and up to nine per
-session, with an expiry 14 days from first setup. Ordinary cold tasks can
-use three roles. The browser and terminal are informational with E0 and SAVE0.
-Reopening or reinstalling the same workspace preserves its policy and history.
-The RUN and RUN --cockpit terminal modes remain available with --data-root
-pointing to the same local workspace.
-
-Check scope
-The public Example is based on the bundled fictional source texts. The live
-packaged check used an isolated provider fixture on this Mac. This establishes
-the observed browser, persistence and restart behavior. Live sign-in on the
-owner's account and operation on a second Mac remain to be checked.
+CPython and the offline dependency wheels are included. This preview targets
+Apple Silicon. Launch on a second physical Mac is pending.
+The standalone curator XML on the release records the exact validation scope.

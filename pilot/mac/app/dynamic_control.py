@@ -4,7 +4,7 @@ The builder can describe deterministic or nested control when required. Actual
 short business Work bypasses D. A declared nested route selects full_fractal
 and its two native child cells. Native policy is unchanged.
 """
-from dataclasses import fields
+from dataclasses import fields, replace
 
 from hedgehog.kernel import execution_mode_router_v01 as router
 from hedgehog.kernel import fractal_runtime_v02 as fractal
@@ -18,14 +18,22 @@ from .dynamic_semantics import DOMAIN
 from .dynamic_temporal import informational_valid_to, utc_epoch_seconds
 
 
-def build_control_source(program, common, *, route, now):
+def build_control_source(program, common, *, route, now, conditional=None):
     candidate = program.candidate
     item = candidate.items[-1]
-    scope = work.build_work_review_scope_ref_v01(candidate=candidate, item=item,
-        source_context=common['source_context'], semantic_proposal=common['semantic_proposal'])
+    context = dict(candidate=candidate, item=item, source_context=common['source_context'],
+        semantic_proposal=common['semantic_proposal'])
+    if conditional is None:
+        scope = work.build_work_review_scope_ref_v01(**context)
+    else:
+        require(route == 'nested', 'dynamic_conditional_requires_nested')
+        task, policy, source_revision = conditional
+        scope = work.build_work_conditional_review_scope_ref_v01(**context, task=task,
+            policy=policy, host_source_revision=source_revision)
     mode_selected = 'full_fractal' if route == 'nested' else 'deterministic'
     ids = dict(request_id=candidate.task_id, transaction_id=common['semantic_proposal'].transaction_id,
-        owning_root_id=item.owning_root_id, domain_id=DOMAIN)
+        owning_root_id=item.owning_root_id, domain_id=DOMAIN if conditional is None
+        else common['source_context'].business_request_context_packet['domain'])
     semantic_time = abi.kernel_artifact_to_plain_dict_v01(common['semantic_proposal'])['time_envelope']
     valid_to = informational_valid_to(now, utc_epoch_seconds(semantic_time['valid_to']),
         utc_epoch_seconds(semantic_time['pt_created_at']) + semantic_time['ttl_seconds'])
@@ -82,6 +90,22 @@ def build_control_source(program, common, *, route, now):
         decision_artifact=decision_artifact, root_route_transition_decision=after, route_eligibility_artifact=eligibility,
         runtime_policy=fractal.build_fractal_runtime_policy_v02(
             required_downstream_capability_ids=proposal.required_downstream_capability_ids, permitted_child_scope_refs=()))
+    if conditional is not None:
+        native = work.WorkConditionalReviewSourceV01(native, task, policy, source_revision)
     return native, dict(common, source_context=source)
+
+
+def prepare_conditional_review(program, common, *, rebuild, task, policy, observation, now):
+    """Bind the local owned observation and Work item to a genuine route Root."""
+    require(observation.evaluation_time == now, 'dynamic_conditional_current_observation')
+    source, common = build_control_source(program, common, route='nested', now=now,
+        conditional=(task, policy, observation.source_revision))
+    candidate = rebuild(program.candidate.items, common)
+    item = candidate.items[-1]
+    obligation = work.build_work_review_obligation_v01(candidate=candidate, item=item, source_context=source)
+    item = replace(item, review_obligation_id=obligation.obligation_id)
+    candidate = rebuild((*candidate.items[:-1], item), common)
+    obligation = work.build_work_review_obligation_v01(candidate=candidate, item=item, source_context=source)
+    return work.materialize_work_program_v01(candidate, **common), common, obligation, source
 
 

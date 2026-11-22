@@ -647,16 +647,18 @@ class PlanAuth:
 
     def __init__(self, project_root: Path | str, *, http: AuthHttp | None = None,
                  jwt_verifier: JwtVerifier | None = None, clock: Callable[[], float] | None = None,
-                 allow_refresh: bool = True, refresh_controller=None):
+                 allow_refresh: bool = True, refresh_controller=None, station_renewal: bool = False):
         from config.application_profile_gate import require_external_owner
         require_external_owner(project_root,'AUTH')
         self.store = _PrivateStore(Path(project_root))
         self.http = http if http is not None else FixedAuthHttp()
         self.verifier = jwt_verifier if jwt_verifier is not None else JwtVerifier()
         self.clock = clock if clock is not None else time.time
-        if type(allow_refresh) is not bool:
+        if type(allow_refresh) is not bool or type(station_renewal) is not bool or (
+                station_renewal and (allow_refresh or refresh_controller is not None)):
             raise PlanAuthError("AUTH_REFRESH_POLICY_INVALID", "grant")
         self.allow_refresh = allow_refresh
+        self.station_renewal = station_renewal
         from config import stage08_profile
         stage08 = stage08_profile.current(project_root)
         if refresh_controller is not None:
@@ -1048,9 +1050,16 @@ class PlanAuth:
                 if not REQUESTED_SCOPES <= set(raw["scopes"]):
                     raise PlanAuthError("AUTHORIZATION_REQUIRED", "scopes")
                 if not dispatch and raw["expires_at"] <= int(self.clock()) + 120:
-                    if not self.allow_refresh or not permit_refresh:
+                    if not permit_refresh:
                         raise PlanAuthError("AUTHORIZATION_REQUIRED", "grant")
-                    raw = self._refresh_locked(fd, raw)
+                    if self.allow_refresh:
+                        raw = self._refresh_locked(fd, raw)
+                    elif self.station_renewal:
+                        from .station_shift_refresh import authorized
+                        with authorized(self.store.root, raw['expires_at'], self.http):
+                            raw = self._refresh_locked(fd, raw)
+                    else:
+                        raise PlanAuthError("AUTHORIZATION_REQUIRED", "grant")
                 if raw["expires_at"] <= int(self.clock()) + (30 if dispatch else 15) or not REQUESTED_SCOPES <= set(raw["scopes"]):
                     raise PlanAuthError("AUTHORIZATION_REQUIRED", "grant")
                 if controller is not None:

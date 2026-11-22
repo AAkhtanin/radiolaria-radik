@@ -123,23 +123,29 @@ def build_source_family(spec, orchestrator_product, provenance, sources, *, poli
         and product.get('criterion') == spec.criterion and product.get('source_scope_sha256') == digest(descriptors)
         and product.get('route') in ('short', 'decomposed', 'nested'), 'dynamic_family_product')
     require_route(spec, product['route'])
-    require(type(product.get('uncertainty')) is str and bool(product['uncertainty'].strip())
-        and len(product['uncertainty']) <= 280 and len(product['uncertainty'].encode('utf-8')) <= 512,
-        'dynamic_family_uncertainty')
     require(type(provenance) is dict and provenance.get('task_id') == spec.task_id
         and provenance.get('role') == 'orchestrator' and provenance.get('product_sha256') == digest(product)
         and provenance.get('producer_kind') in ('DIRECT_PLAN_ORCHESTRATOR_EMITTED', 'DETERMINISTIC_MEMORY_ROUTE', 'HOST_BOUND_ORCHESTRATOR_EMITTED'),
         'dynamic_family_producer')
+    station_evidence = False
     if provenance['producer_kind'] == 'HOST_BOUND_ORCHESTRATOR_EMITTED':
-        from .dynamic_roles import validate_host_binding, host_provenance
+        from .dynamic_roles import STATION_ORCHESTRATOR_V3, validate_host_binding, host_provenance
         validate_host_binding(provenance['binding'], product=product)
         require(provenance == host_provenance(provenance['binding']), 'dynamic_family_host_binding')
+        station_evidence = json.loads(provenance['binding']['request']['context'])['version'] == STATION_ORCHESTRATOR_V3
+    note = product.get('uncertainty')
+    require(type(note) is str and (station_evidence or
+            (bool(note.strip()) and len(note) <= 280 and len(note.encode('utf-8')) <= 512)),
+            'dynamic_family_uncertainty')
+    # Keep arbitrary public commentary in the source-bound predecessor. A reference
+    # names it inside the frozen kernel's bounded evidence item, without truncation.
+    packet_note = 'uncertainty.sha256=' + digest(note.encode('utf-8')) if station_evidence else note
     require(type(policy) is dict and policy.get('save_allowed') is False and now < policy.get('valid_to', 0),
         'dynamic_family_no_effect_policy')
     transaction_id = 'radik:dynamic_transaction:' + digest(spec.plain())
     scope = dict(version=FAMILY_VERSION, task=spec.plain(), root_id=root_id, transaction_id=transaction_id,
         source_descriptors=descriptors, meaning_key=meaning_key(spec, sources), policy=_copy(policy),
-        created_at=now, valid_to=informational_valid_to(now, policy['valid_to']))
+        created_at=now, valid_to=policy['valid_to'] if station_evidence else informational_valid_to(now, policy['valid_to']))
     semantic_address = address.build_semantic_address_v01(namespace='radik', domain=DOMAIN,
         subject_class='bounded_informational_task', intent_class=spec.profile,
         meaning_schema_id='radik.dynamic.current', meaning_schema_version='v01')
@@ -178,6 +184,9 @@ def build_source_family(spec, orchestrator_product, provenance, sources, *, poli
         user_visible_summary='Use current approved source spans for the selected informational task.')
     business_ref = dict(source='G2C_BUSINESS_REQUEST_CONTEXT_PACKET_V01', packet_id=business['packet_id'],
         request_id=spec.task_id, domain_id=DOMAIN)
+    from .pilot_station_evidence import CONNECTED_TOPIC
+    station_fact = ('The checked station proposal requests ' + product['station_check'] + '.',) \
+        if spec.topic == CONNECTED_TOPIC else ()
     route_id, vectors, guards = 'dynamic:route:' + product['route'], ('dynamic:vector:' + ref,), ('dynamic:guard:current_root',)
     route = packets.build_orchestrator_route_context_packet(packet_id='dynamic:route_context:' + ref,
         created_by='radik:runtime_canonicalization', source_refs=(business_ref,), domain=DOMAIN,
@@ -186,11 +195,11 @@ def build_source_family(spec, orchestrator_product, provenance, sources, *, poli
         orchestrator_is_root=False, creates_action_commit_packet=False, calls_connectors=False)
     proposal = dict(proposal_id='dynamic:orchestrator:' + ref, suggested_route=route_id,
         selected_vector_ids=vectors, required_guards=guards, reason='Current checked source needs select ' + product['route'],
-        confidence=0.75, needs_review=True, uncertainty_notes=(product['uncertainty'],), root_review_required=True,
+        confidence=0.75, needs_review=True, uncertainty_notes=(packet_note,), root_review_required=True,
         truth_claimed=False, authority_claimed=False, action_permission_claimed=False, final_output_claimed=False,
         connector_command_claimed=False, drs_write_claimed=False, plan_graph_claimed=False, bypass_root_claimed=False,
         semantic_observations=('Current approved bytes constrain the finite informational program.',
-            'Profile: ' + spec.profile + '; source count: ' + str(len(descriptors)) + '.'),
+            'Profile: ' + spec.profile + '; source count: ' + str(len(descriptors)) + '.') + station_fact,
         route_reasoning=('The checked producer chooses bounded source spans and route.',),
         rejected_route_reasoning=('Expired and foreign material cannot be current evidence.',),
         guard_reasoning=('Current local Root reviews scope and hard masks.',),
@@ -210,7 +219,7 @@ def build_source_family(spec, orchestrator_product, provenance, sources, *, poli
         source_structured_rationale_ref='structured_rationale_v01:' + digest(structured),
         observed_semantic_facts=tuple(evidence(text, 'observed_fact') for text in proposal['semantic_observations']),
         missing_evidence=(evidence('External truth and entailment are not certified.', 'missing_evidence'),),
-        uncertainty_notes=(evidence(product['uncertainty'], 'uncertainty'),),
+        uncertainty_notes=(evidence(packet_note, 'uncertainty'),),
         risk_boundary_notes=(evidence('This task has no effect authority.', 'risk_boundary'),),
         rejected_action_routes=(evidence('Actions and arbitrary paths are forbidden.', 'rejected_route'),),
         required_approvals_or_conditions=(evidence('Independent current local Root validation.', 'approval_condition'),),
@@ -235,7 +244,8 @@ def build_source_family(spec, orchestrator_product, provenance, sources, *, poli
     native_sha = _native_digest(provisional)
     provisional = replace(provisional, native_sha=native_sha)
     projection = _consumer_projection(provisional)
-    require(len(canonical(projection)) <= 32768, 'dynamic_family_projection_budget')
+    if not station_evidence:
+        require(len(canonical(projection)) <= 32768, 'dynamic_family_projection_budget')
     return replace(provisional, _projection=canonical(projection))
 
 

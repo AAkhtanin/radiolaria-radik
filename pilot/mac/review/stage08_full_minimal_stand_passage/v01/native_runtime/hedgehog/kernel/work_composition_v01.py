@@ -4,6 +4,9 @@ The caller supplies validated semantic context and independently owned hosts.
 Capability code computes values; public Root review authorizes concrete effects.
 """
 from dataclasses import dataclass, fields, replace
+from datetime import datetime
+from hashlib import sha256
+import time
 import json
 from pathlib import Path
 import jsonschema
@@ -27,6 +30,12 @@ class WorkOutputBindingV01:
     predecessor_work_id: str
     output_field: str
     expected_type: str
+
+
+@dataclass(frozen=True)
+class WorkConditionalValueV01:
+    profile: str = 'fractal_conditional_descendant_v01'
+    expected_type: str = 'INTEGER'
 
 
 @dataclass(frozen=True)
@@ -59,7 +68,7 @@ class WorkContinuationContextV01:
 @dataclass(frozen=True)
 class WorkInputBindingV01:
     input_field: str
-    source: WorkLiteralV01 | WorkOutputBindingV01 | WorkHistoricalOutputV01
+    source: WorkLiteralV01 | WorkOutputBindingV01 | WorkHistoricalOutputV01 | WorkConditionalValueV01
 
 
 @dataclass(frozen=True)
@@ -133,6 +142,38 @@ class WorkReviewObligationV01:
     root_route_review: router.RootExecutionModeDecisionV01
 
 
+@dataclass(frozen=True)
+class WorkConditionalReviewSourceV01:
+    route: fractal.FractalRuntimeSourceContextV02
+    task: object
+    policy: object
+    host_source_revision: int
+
+    @property
+    def g2c_source_context(self):
+        return self.route.g2c_source_context
+
+
+@dataclass(frozen=True)
+class WorkConditionalReviewObligationV01:
+    ordinary: WorkReviewObligationV01
+    obligation_id: str
+    scope_ref: str
+
+    @property
+    def router_input(self):
+        return self.ordinary.router_input
+
+
+@dataclass(frozen=True)
+class WorkConditionalReviewResultV01:
+    record: bytes
+    record_sha256: str
+    observation: hosts.TrustedWorkSourceSnapshotV01
+    review_result_id: str
+    value: int
+
+
 def _require(ok, reason):
     if not ok:
         raise ValueError(reason)
@@ -149,7 +190,7 @@ def _plain(value):
         return [_plain(v) for v in value]
     if type(value) is abi.KernelArtifactV01:
         return abi.kernel_artifact_to_plain_dict_v01(value)
-    _require(type(value) in (WorkLiteralV01, WorkOutputBindingV01, WorkHistoricalOutputV01, WorkRevisionTriggerV01, WorkInputBindingV01,
+    _require(type(value) in (WorkLiteralV01, WorkOutputBindingV01, WorkHistoricalOutputV01, WorkConditionalValueV01, WorkRevisionTriggerV01, WorkInputBindingV01,
         WorkBudgetV01, WorkItemV01, WorkProgramCandidateV01, WorkItemResultV01,
         hosts.WorkTaskPolicyV01, hosts.WorkTaskUsageV01, hosts.WorkTaskSnapshotV01, WorkTaskPendingActionV01,
         abi.CausalConsumptionRefV01, firewall.BoundCapabilityInvocationV01,
@@ -254,6 +295,10 @@ def validate_work_program_candidate_v01(candidate, *, catalogue, source_context,
                 if type(source) is WorkLiteralV01:
                     _require(action.validate_action_effect_parameter_record_v01(source.value)[0], 'work_literal_value')
                     _require(source.value.parameter_name == binding.input_field, 'work_literal_name')
+                elif type(source) is WorkConditionalValueV01:
+                    _require(source.profile in ('fractal_conditional_descendant_v01', 'pipeline_station_balance_v01')
+                        and source.expected_type == 'INTEGER' and item.review_obligation_id is not None,
+                        'work_conditional_input_type')
                 else:
                     if type(source) is WorkHistoricalOutputV01:
                         _require(continuation_context is not None, 'work_historical_context_required')
@@ -379,11 +424,27 @@ def _validate_completed(candidate, item, value, definitions, host_map):
     _require(value.invocation.work_instance_id == _work_ref(candidate, item), 'work_result_instance')
 
 
-def _inputs(candidate, item, prior, definitions, host_map):
+def _inputs(candidate, item, prior, definitions, host_map, reviews=None):
     values, refs = [], []
     for binding in item.inputs:
         if type(binding.source) is WorkLiteralV01:
             value = binding.source.value
+        elif type(binding.source) is WorkConditionalValueV01:
+            host = host_map[item.owning_root_id]
+            receipt = None if reviews is None else reviews.get(item.review_obligation_id)
+            _require(receipt is not None and type(receipt[0]) is WorkConditionalReviewObligationV01
+                and any(receipt is row for row in _ledger(host, candidate.task_id).reviews),
+                'work_conditional_receipt_not_observed')
+            _, reviewed_source, observed = receipt
+            profile = _native_review_profile(reviewed_source.task).PROFILE
+            _require(binding.source.profile == profile, 'work_native_review_consumer_profile')
+            value = action.build_action_effect_parameter_record_v01(parameter_name=binding.input_field,
+                value_type='INTEGER', value=observed.value)
+            refs.append(abi.build_causal_consumption_ref_v01(producer_actor_id=profile,
+                source_artifact_id=observed.review_result_id, output_field='/result/value',
+                consumer_component='work_composition', downstream_artifact_id=_work_ref(candidate, item),
+                decision_effect='bind_input', disposition='USED', reason_code='used:conditional_review_output',
+                trace_refs=(candidate.task_id, candidate.revision_id, item.review_obligation_id)))
         else:
             value, ref = _consume(candidate, item, binding.source, prior, definitions, host_map)
             refs.append(ref)
@@ -394,8 +455,8 @@ def _inputs(candidate, item, prior, definitions, host_map):
 
 def _reviews(bindings):
     _require(type(bindings) is tuple and all(type(b) is tuple and len(b) == 3 and
-        type(b[0]) is WorkReviewObligationV01 for b in bindings), 'work_review_bindings_shape')
-    result = {o.obligation_id: (o, s, b) for o, s, b in bindings}
+        type(b[0]) in (WorkReviewObligationV01, WorkConditionalReviewObligationV01) for b in bindings), 'work_review_bindings_shape')
+    result = {row[0].obligation_id: row for row in bindings}
     _require(len(result) == len(bindings), 'work_duplicate_review')
     return result
 
@@ -418,7 +479,9 @@ def _readiness(candidate, item, prior, definitions, host_map, reviews, semantic_
         host = host_map[item.owning_root_id]
         _require(type(host) is hosts.RootWorkExecutionHostV01 and host.owning_root_id == item.owning_root_id, 'work_host_root')
         _require(any(definitions[item.definition_id] is a for a in host.admitted_catalogue), 'work_host_admission')
-        values, refs = _inputs(candidate, item, prior, definitions, host_map)
+        if any(type(binding.source) is WorkConditionalValueV01 for binding in item.inputs):
+            _require(definitions[item.definition_id].definition.effect_kind == 'PURE', 'work_conditional_requires_pure')
+        values, refs = _inputs(candidate, item, prior, definitions, host_map, reviews)
         if item.guard is not None:
             guard, ref = _consume(candidate, item, item.guard, prior, definitions, host_map)
             _require(guard.value_type == 'BOOLEAN' and type(guard.value) is bool, 'work_guard_type')
@@ -463,7 +526,7 @@ def validate_work_program_result_v01(program, results, *, catalogue, host_map,
                 _review(candidate, item, reviews, semantic_proposal)
                 _validate_completed(candidate, item, value, definitions, host_map)
                 _require(all(p in previous and previous[p].status in ('COMPLETED', 'SKIPPED_GUARD_FALSE') for p in item.depends_on), 'work_required_parent')
-                inputs, refs = _inputs(candidate, item, previous, definitions, host_map)
+                inputs, refs = _inputs(candidate, item, previous, definitions, host_map, reviews)
                 if item.guard is not None:
                     guard, ref = _consume(candidate, item, item.guard, previous, definitions, host_map)
                     _require(guard.value_type == 'BOOLEAN' and guard.value is True, 'work_guard_not_true')
@@ -473,7 +536,7 @@ def validate_work_program_result_v01(program, results, *, catalogue, host_map,
                 attempts = _attempts(candidate, item, host_map)
                 _require(len(attempts) == 1, 'work_attempt_not_observed')
                 actual = attempts[0]
-                inputs, refs = _inputs(candidate, item, previous, definitions, host_map)
+                inputs, refs = _inputs(candidate, item, previous, definitions, host_map, reviews)
                 if item.guard is not None:
                     guard, ref = _consume(candidate, item, item.guard, previous, definitions, host_map)
                     _require(guard.value is True, 'work_guard_not_true')
@@ -541,6 +604,9 @@ def _advance_work_program_v01(program, *, catalogue, source_context, semantic_pr
             if continuation_context is not None:
                 host._task_dispatch = (candidate.task_id, _work_ref(candidate, item), admitted.admission_id, values)
             try:
+                receipt = reviews.get(item.review_obligation_id)
+                if receipt is not None and type(receipt[0]) is WorkConditionalReviewObligationV01:
+                    _conditional_current(host, receipt[1], receipt[2].observation)
                 if admitted.definition.effect_kind == 'PURE':
                     invocation, result, _ = hosts.execute_admitted_pure_work_v01(host,
                         admission_id=admitted.admission_id, task_id=candidate.task_id,
@@ -659,7 +725,38 @@ def build_work_review_scope_ref_v01(*, candidate, item, source_context, semantic
         prefix='work_control_scope:', material=(('payload', canonical_json_bytes_v01(material).decode('utf-8')),))
 
 
+def _native_review_profile(task):
+    from . import fractal_conditional_v01 as arithmetic
+
+    if type(task) is arithmetic.Task:
+        return arithmetic
+    from . import station_runtime_v01 as station
+    _require(type(task) is station.Request, 'work_native_review_request_type')
+    return station
+
+
+def build_work_conditional_review_scope_ref_v01(*, candidate, item, source_context, semantic_proposal,
+    task, policy, host_source_revision):
+    profile = _native_review_profile(task)
+    profile.validate_task(task, policy)
+    _require((task.task_id, task.root_id) == (candidate.task_id, item.owning_root_id)
+        and type(host_source_revision) is int and host_source_revision >= 0, 'work_conditional_task')
+    _require(any(type(binding.source) is WorkConditionalValueV01 and binding.source.profile == profile.PROFILE
+        for binding in item.inputs), 'work_conditional_consumer')
+    upstream = build_work_review_scope_ref_v01(candidate=candidate, item=item,
+        source_context=source_context, semantic_proposal=semantic_proposal)
+    from .fractal_conditional_v01 import _wire
+
+    return _identity('work_conditional_scope', [profile.PROFILE, upstream, _wire(task),
+        _wire(policy), host_source_revision])
+
+
 def build_work_review_obligation_v01(*, candidate, item, source_context):
+    if type(source_context) is WorkConditionalReviewSourceV01:
+        ordinary = build_work_review_obligation_v01(candidate=candidate, item=item, source_context=source_context.route)
+        scope_ref = ordinary.root_route_review.accepted_scope_ref
+        return WorkConditionalReviewObligationV01(ordinary,
+            _identity('work_conditional_review', [ordinary.obligation_id, scope_ref]), scope_ref)
     _require(type(source_context) is fractal.FractalRuntimeSourceContextV02, 'work_review_source_type')
     value = WorkReviewObligationV01('', candidate.task_id, candidate.revision_id, item.work_id,
         item.owning_root_id, source_context.g2c_source_context.business_request_context_packet['packet_id'],
@@ -679,6 +776,9 @@ def _review_id(value):
 
 def validate_work_review_binding_v01(value, *, candidate, item, source_context, execution_bundle, semantic_proposal=None):
     try:
+        if type(value) is WorkConditionalReviewObligationV01:
+            _conditional_binding(value, candidate, item, source_context, semantic_proposal, execution_bundle)
+            return True, ()
         _require(type(value) is WorkReviewObligationV01 and type(source_context) is fractal.FractalRuntimeSourceContextV02 and
             type(execution_bundle) is fractal.FractalRuntimeExecutionBundleV02, 'work_review_type')
         _require(value == build_work_review_obligation_v01(candidate=candidate, item=item, source_context=source_context) and
@@ -1233,6 +1333,9 @@ def validate_work_continuation_outcome_v01(value, *, context, catalogue, source_
                 host_map={context.host.owning_root_id: context.host}, source_context=source_context,
                 semantic_proposal=semantic_proposal, review_bindings=review_bindings, continuation_context=context)
             _require(ok, reasons[0] if reasons else 'work_task_result_invalid')
+        elif value.reason == 'work_conditional_review_refused':
+            _require(any(event[0] == 'TASK_D_REVIEW_REFUSED' and event[2] == ledger.policy.task_id
+                for event in context.host.events), 'work_conditional_refusal_not_observed')
         else:
             _require(value.reason in ('work_task_revision_exhausted', 'work_task_compute_exhausted', 'work_task_children_exhausted'),
                 'work_task_exhaustion_reason')
@@ -1352,6 +1455,140 @@ def advance_work_program_v01(program, *, catalogue, source_context, semantic_pro
             host._task_dispatch = None
 
 
+def _conditional_binding(obligation, candidate, item, source, semantic_proposal, result=None):
+    from .fractal_conditional_v01 import _wire
+
+    _require(type(source) is WorkConditionalReviewSourceV01 and type(source.route) is fractal.FractalRuntimeSourceContextV02,
+        'work_conditional_source')
+    _require(obligation == build_work_review_obligation_v01(candidate=candidate, item=item, source_context=source)
+        and obligation.obligation_id == item.review_obligation_id, 'work_conditional_identity')
+    scope = build_work_conditional_review_scope_ref_v01(candidate=candidate, item=item,
+        source_context=source.g2c_source_context, semantic_proposal=semantic_proposal,
+        task=source.task, policy=source.policy, host_source_revision=source.host_source_revision)
+    route = source.route
+    profile = _native_review_profile(source.task)
+    snapshot = route.router_input.local_routing_snapshot
+    _require(snapshot.request_class == 'BOUNDED_REVIEW' and snapshot.action_class == 'NON_ACTION'
+        and route.router_input.request_id == candidate.task_id and route.router_input.owning_root_id == item.owning_root_id
+        and scope == snapshot.scope_ref == route.proposal.proposed_scope_ref == route.decision.accepted_scope_ref,
+        'work_conditional_scope')
+    _require(fractal.validate_fractal_runtime_source_context_v02(route).status == 'PASS', 'work_conditional_route')
+    valid_from = int(datetime.fromisoformat(snapshot.valid_from_utc).timestamp())
+    valid_to = int(datetime.fromisoformat(snapshot.valid_to_utc).timestamp())
+    policy = source.policy
+    _require(valid_from <= snapshot.evaluation_time_epoch_seconds <= policy.valid_from < policy.valid_to <= valid_to
+        and 1 <= policy.cells <= route.runtime_policy.max_total_cells
+        and policy.revisions == 0 and policy.cumulative_cells == policy.cells, 'work_conditional_policy')
+    if result is not None:
+        _require(type(result) is WorkConditionalReviewResultV01 and type(result.record) is bytes
+            and sha256(result.record).hexdigest() == result.record_sha256
+            and result.observation.source_revision == source.host_source_revision, 'work_conditional_result_bytes')
+        body = json.loads(result.record)
+        _require(canonical_json_bytes_v01(body) == result.record and body['policy'] == _wire(policy),
+            'work_conditional_result_scope')
+        if profile.PROFILE == 'pipeline_station_balance_v01':
+            for field in ('window', 'supplement', 'task_id', 'root_id', 'goal', 'criterion'):
+                _require(body[field] == _wire(getattr(source.task, field)), 'work_conditional_result_scope')
+            checked = profile.replay((body,), expected_sha256=(result.record_sha256,))
+            _require(checked['status'] == 'PASS', 'work_conditional_result_replay')
+        else:
+            _require(body['task'] == _wire(source.task), 'work_conditional_result_scope')
+            profile.replay(body, expected_sha256=result.record_sha256)
+        _require(result.value == body['result']['value'] and result.review_result_id ==
+            _identity('work_conditional_result', [obligation.obligation_id, result.record_sha256]),
+            'work_conditional_result_identity')
+
+
+def _conditional_current(host, source, expected):
+    revision = host.state_revision
+    current = host._source.read_current_v01()
+    hosts._validate_sources(current)
+    _require(revision == host.state_revision and current == expected == host.current_sources and current.source_revision == source.host_source_revision,
+        'work_conditional_source_changed')
+    _require(source.policy.valid_from <= current.evaluation_time < source.policy.valid_to
+        and source.policy.valid_from <= int(time.time()) < source.policy.valid_to, 'work_conditional_expired')
+
+
+def _reserve_review(host, ledger, current, obligation, reservation):
+    candidate = current.program.candidate
+    original_remaining = ledger.policy.max_children - ledger.usage.children - ledger.usage.reserved_children
+    revision_remaining = candidate.budget.max_children - (ledger.usage.children + ledger.usage.reserved_children -
+        current.accepted_usage.children - current.accepted_usage.reserved_children)
+    if reservation > min(original_remaining, revision_remaining):
+        _exhaust_task(host, candidate.task_id, 'work_task_children_exhausted')
+        return False
+    host._tasks[candidate.task_id] = replace(ledger, usage=replace(ledger.usage,
+        reserved_children=ledger.usage.reserved_children + reservation))
+    host._revision += 1
+    host._events.append(('TASK_D_REVIEW_RESERVED', host.state_revision, candidate.task_id, obligation.obligation_id, reservation))
+    return True
+
+
+def _settle_review(host, task_id, reservation, children, *, receipt=None, result_id=None):
+    _require(0 <= children <= reservation, 'work_task_review_accounting')
+    ledger = _ledger(host, task_id)
+    host._tasks[task_id] = replace(ledger, usage=replace(ledger.usage, children=ledger.usage.children + children,
+        reserved_children=ledger.usage.reserved_children - reservation),
+        reviews=ledger.reviews if receipt is None else (*ledger.reviews, receipt))
+    host._revision += 1
+    event = 'TASK_D_REVIEW_REFUSED' if receipt is None else 'TASK_D_REVIEW_COMPLETED'
+    host._events.append((event, host.state_revision, task_id, result_id, children))
+
+
+def _execute_conditional_review(host, ledger, current, item, obligation, source, semantic_proposal):
+    from .fractal_conditional_v01 import _Budget
+
+    profile = _native_review_profile(source.task)
+    candidate = current.program.candidate
+    _conditional_binding(obligation, candidate, item, source, semantic_proposal)
+    observation = host.current_sources
+    _conditional_current(host, source, observation)
+    existing = next((r for r in ledger.reviews if r[0] == obligation and r[1] == source), None)
+    if existing is not None:
+        _require(observation == existing[2].observation, 'work_conditional_source_changed')
+        return existing
+    reservation = source.policy.cells - 1
+    if not _reserve_review(host, ledger, current, obligation, reservation):
+        return _task_outcome(host, candidate.task_id)
+    started = _Budget(source.policy, 0)
+    host._active = True
+    session = None
+    try:
+        session = profile._WorkReviewSession(source.task, source.policy,
+            current=lambda: _conditional_current(host, source, observation), meter=started)
+        record = fractal.run_registered_fractal_profile_v01(profile.PROFILE, session)
+        _conditional_current(host, source, observation)
+        raw = canonical_json_bytes_v01(record)
+        digest = sha256(raw).hexdigest()
+        result = WorkConditionalReviewResultV01(raw, digest, observation,
+            _identity('work_conditional_result', [obligation.obligation_id, digest]), record['result']['value'])
+        _conditional_binding(obligation, candidate, item, source, semantic_proposal, result)
+        _conditional_current(host, source, observation)
+    except BaseException:
+        # The owned synchronous meter increments before each child begins.
+        # No background work can remain after this call unwinds.
+        children = max(0, started.started - 1)
+        _settle_review(host, candidate.task_id, reservation, children, result_id=obligation.obligation_id)
+        failure = None if session is None else session.last_failure()
+        if failure is not None and (type(failure['reason']) is not str or
+            not failure['reason'].startswith(('dcond_', 'work_conditional_')) or
+            not failure['reason'].replace('_', '').isalnum()):
+            failure['reason'] = None
+        evidence = canonical_json_bytes_v01(dict(profile=profile.PROFILE,
+            obligation_id=obligation.obligation_id, scope_ref=obligation.scope_ref,
+            revision_id=candidate.revision_id, reserved=reservation, children=children,
+            meter=started.row(), failure=failure))
+        host._events.append(('TASK_D_REVIEW_FAILURE_EVIDENCE', host.state_revision,
+            candidate.task_id, sha256(evidence).hexdigest(), evidence))
+        _exhaust_task(host, candidate.task_id, 'work_conditional_review_refused')
+        raise
+    finally:
+        host._active = False
+    receipt = (obligation, source, result)
+    _settle_review(host, candidate.task_id, reservation, started.started - 1, receipt=receipt, result_id=result.review_result_id)
+    return receipt
+
+
 def execute_work_task_review_v01(context, *, obligation, source_context, semantic_proposal):
     """Fixed public D execution, never a caller-provided privileged executor."""
     _require(type(context) is WorkContinuationContextV01, 'work_task_context_type')
@@ -1365,6 +1602,11 @@ def execute_work_task_review_v01(context, *, obligation, source_context, semanti
         item = next((i for i in candidate.items if i.review_obligation_id == obligation.obligation_id), None)
         _require(item is not None and obligation == build_work_review_obligation_v01(candidate=candidate,
             item=item, source_context=source_context), 'work_task_review_context')
+        if type(obligation) is WorkConditionalReviewObligationV01:
+            _require(type(source_context) is WorkConditionalReviewSourceV01
+                and _source_ref(source_context.g2c_source_context, semantic_proposal) == ledger.policy.source_ref,
+                'work_task_review_source')
+            return _execute_conditional_review(host, ledger, current, item, obligation, source_context, semantic_proposal)
         _require(_source_ref(source_context.g2c_source_context, semantic_proposal) == ledger.policy.source_ref, 'work_task_review_source')
         scope = build_work_review_scope_ref_v01(candidate=candidate, item=item,
             source_context=source_context.g2c_source_context, semantic_proposal=semantic_proposal)
@@ -1376,27 +1618,149 @@ def execute_work_task_review_v01(context, *, obligation, source_context, semanti
         # Reserve the public source policy's whole child ceiling, not a caller's
         # claimed eventual count. Release only known unused capacity on success.
         reservation = source_context.runtime_policy.max_total_cells - 1
-        original_remaining = ledger.policy.max_children - ledger.usage.children - ledger.usage.reserved_children
-        revision_remaining = candidate.budget.max_children - (ledger.usage.children + ledger.usage.reserved_children -
-            current.accepted_usage.children - current.accepted_usage.reserved_children)
-        if reservation > min(original_remaining, revision_remaining):
-            _exhaust_task(host, candidate.task_id, 'work_task_children_exhausted')
+        if not _reserve_review(host, ledger, current, obligation, reservation):
             return _task_outcome(host, candidate.task_id)
-        host._tasks[candidate.task_id] = replace(ledger, usage=replace(ledger.usage,
-            reserved_children=ledger.usage.reserved_children + reservation))
-        host._revision += 1
-        host._events.append(('TASK_D_REVIEW_RESERVED', host.state_revision, candidate.task_id, obligation.obligation_id, reservation))
         bundle, report = fractal.run_fractal_runtime_v02(source_context)
         _require(report.status == 'PASS' and bundle is not None, 'work_task_review_execution')
         ok, reasons = validate_work_review_binding_v01(obligation, candidate=candidate, item=item,
             source_context=source_context, execution_bundle=bundle, semantic_proposal=semantic_proposal)
         _require(ok, reasons[0] if reasons else 'work_task_review_invalid')
         children = len(bundle.cell_results) - 1
-        _require(0 <= children <= reservation, 'work_task_review_accounting')
-        ledger = _ledger(host, candidate.task_id)
         receipt = (obligation, source_context, bundle)
-        host._tasks[candidate.task_id] = replace(ledger, usage=replace(ledger.usage, children=ledger.usage.children + children,
-            reserved_children=ledger.usage.reserved_children - reservation), reviews=(*ledger.reviews, receipt))
-        host._revision += 1
-        host._events.append(('TASK_D_REVIEW_COMPLETED', host.state_revision, candidate.task_id, bundle.runtime_report.report_id, children))
+        _settle_review(host, candidate.task_id, reservation, children, receipt=receipt,
+            result_id=bundle.runtime_report.report_id)
         return receipt
+
+
+def _validate_retained_station_root(route, ordinary):
+    from . import root_decision_v01 as roots, transition_registry_v01 as transitions
+
+    outcome = ordinary['root_route_review']
+    typed = router.RootExecutionModeDecisionV01(**dict(outcome, reason_codes=tuple(outcome['reason_codes'])))
+    _require(router.validate_root_execution_mode_decision_v01(typed).validation_status == 'PASS',
+        'station_retained_route_decision')
+    native = route['root_decision_result']
+    native_input = route['root_decision_input']
+    transition = native['transition_decision']
+
+    def read_transition(row):
+        return transitions.TransitionDecisionV01(**dict(row, **{name: tuple(row[name]) for name in
+            ('required_guards', 'satisfied_guards', 'missing_guards')}))
+
+    read = roots.RootDecisionResultV01(**dict(native, transition_decision=read_transition(transition),
+        **{name: tuple(native[name]) for name in ('hard_failure_reasons', 'missing_evidence_refs', 'conflict_set_ids')}))
+    _require(roots.root_decision_result_to_plain_dict_v01(read) == native
+        and native['decision'] == outcome['source_root_decision'] == 'ACCEPT'
+        and read.reason_code == outcome['source_root_reason_code']
+        and read.decision_id == outcome['source_root_decision_id']
+        and read.decision_input_id == outcome['source_root_decision_input_id'] == native_input['decision_input_id']
+        and read.target_root_id == native_input['target_root_id'] == outcome['owning_root_id']
+        and read.transaction_id == native_input['transaction_id'] == outcome['transaction_id']
+        and read.selected_candidate_id == outcome['proposal_id']
+        and transition['decision'] == outcome['source_root_transition_decision']
+        and transition['decision_id'] == outcome['source_root_transition_decision_id']
+        and roots._hash(roots._INPUT_DOMAIN, {name: value for name, value in native_input.items()
+            if name != 'decision_input_id'}) == read.decision_input_id, 'station_retained_root_input_result')
+    route_transition = read_transition(route['root_route_transition_decision'])
+    registry = transitions.build_execution_mode_transition_registry_profile_v01()
+    _require(not transitions.validate_execution_mode_transition_decision_v01(registry=registry, decision=route_transition)
+        and route_transition.decision == 'ALLOW', 'station_retained_route_transition')
+
+    def artifact(name, domain, prefix, body):
+        data = route[name]
+        typed_body = abi.build_kernel_artifact_v01(**dict(data, trace_refs=tuple(data['trace_refs']),
+            parent_refs=tuple(data['parent_refs'])))
+        _require(not abi.validate_kernel_artifact_v01(typed_body)
+            and router._artifact_identity(typed_body, domain=domain, prefix=prefix) == data['artifact_id']
+            and data['lifecycle_state'] == 'ROOT_ACCEPTED'
+            and data['payload'] == body and data['owner_root_id'] == read.target_root_id
+            and data['transaction_id'] == read.transaction_id, 'station_retained_route_artifact')
+        return data
+
+    decision = artifact('decision_artifact', router._G2C_DECISION_ARTIFACT_DOMAIN_V01,
+        'emabi_decision_v01:', router._decision_payload(typed))
+    eligibility = artifact('route_eligibility_artifact', router._G2C_ROUTE_ARTIFACT_DOMAIN_V01,
+        'emabi_route_v01:', router._route_payload(decision=typed, registry=registry, transition=route_transition))
+    _require(eligibility == ordinary['route_eligibility_artifact']
+        and eligibility['parent_refs'] == [decision['artifact_id']]
+        and route['g2c_source_context'] == ordinary['source_context']
+        and route['proposal']['proposal_id'] == outcome['proposal_id'], 'station_retained_route_source')
+
+
+def validate_retained_station_work_review_v01(witness, *, code_sha256):
+    """Validate public evidence only. This does not rebuild a Host or review right."""
+    from . import station_runtime_v01 as station
+
+    record = witness['native_record']
+    program = witness['program']
+    candidate = program['candidate']
+    item, = candidate['items']
+    revision = _identity('work_revision', {name: value for name, value in candidate.items() if name != 'revision_id'})
+    _require(revision == candidate['revision_id']
+        and program['topology_artifact']['payload']['work_program'] == candidate
+        and program['ordered_work_ids'] == [item['work_id']], 'station_retained_program')
+    check = witness['commitment']
+    source = witness['g2c']
+    semantic = witness['semantic']
+    _require(check['profile'] == 'work_control_scope.v01' and check['task_id'] == candidate['task_id'] == record['task_id']
+        and check['dependency_program'] == [{name: value for name, value in item.items() if name != 'review_obligation_id'}]
+        and all(check[name] == candidate[name] for name in ('intent_ref', 'bsep_ref', 'semantic_proposal_ref',
+            'catalogue_revision', 'budget', 'trigger_evidence_refs'))
+        and check['reviewed_work_id'] == item['work_id'] and check['semantic_source'] == semantic
+        and semantic['artifact_id'] == candidate['semantic_proposal_ref']
+        and check['business_source'] == source['business_request_context_packet']
+        and check['bsep_sources'] == dict(packet=source['bsep_packet'], route=source['bsep_route_context_packet'],
+            proposal=source['bsep_orchestrator_proposal'], rationale=source['bsep_structured_rationale']),
+        'station_retained_scope_preimage')
+    upstream = action.build_domain_separated_identity_v01(domain='hedgehog.common_action.work_control_scope.v01',
+        prefix='work_control_scope:', material=(('payload', canonical_json_bytes_v01(check).decode('utf-8')),))
+    task = {key: record[key] for key in ('task_id', 'root_id', 'goal', 'criterion', 'window', 'supplement')}
+    scope = _identity('work_conditional_scope', [station.PROFILE, upstream, task, record['policy'],
+        witness['observation']['source_revision']])
+    obligation = witness['obligation']
+    ordinary = obligation['ordinary']
+    root_route = ordinary['root_route_review']
+    _validate_retained_station_root(witness['root_route'], ordinary)
+    _require(scope == obligation['scope_ref'] == root_route['accepted_scope_ref'] ==
+        ordinary['router_input']['local_routing_snapshot']['scope_ref']
+        and root_route['outcome'] == 'ACCEPT' and ordinary['source_context'] == source
+        and ordinary['business_request_ref'] == source['business_request_context_packet']['packet_id']
+        and (ordinary['task_id'], ordinary['revision_id'], ordinary['work_id'], ordinary['owning_root_id'],
+            ordinary['bsep_ref'], ordinary['semantic_proposal_ref']) ==
+            (candidate['task_id'], revision, item['work_id'], item['owning_root_id'],
+             candidate['bsep_ref'], candidate['semantic_proposal_ref']), 'station_retained_root')
+    ordinary_id = _identity('work_review', [ordinary['task_id'], ordinary['work_id'], ordinary['owning_root_id'],
+        ordinary['business_request_ref'], ordinary['bsep_ref'], ordinary['semantic_proposal_ref'],
+        ordinary['router_input'], ordinary['route_eligibility_artifact'], root_route])
+    obligation_id = _identity('work_conditional_review', [ordinary_id, scope])
+    _require(ordinary_id == ordinary['obligation_id'] and obligation_id == obligation['obligation_id'] ==
+        item['review_obligation_id'], 'station_retained_obligation')
+    native_ref = _identity('work_conditional_result', [obligation_id, witness['native_sha256']])
+    _require(native_ref == witness['review_result_id'], 'station_retained_review_result')
+    worker = firewall._native_read(firewall.CapabilityAdmissionSnapshotV01, witness['admission'])
+    invocation = firewall._native_read(firewall.BoundCapabilityInvocationV01, witness['invocation'])
+    result = firewall._native_read(firewall.CapabilityExecutionResultV01, witness['result'])
+    _require(not firewall.validate_capability_execution_result_v01(result, invocation, worker)
+        and worker.definition.operation_id == 'radik.station.consume' and worker.definition.effect_kind == 'PURE'
+        and worker.definition.definition_id == item['definition_id']
+        and dict(worker.definition.code_sha256s) == {
+            'app.pilot_station.station_input_v01': code_sha256, 'app.pilot_station.station_check_v01': code_sha256,
+            'app.pilot_station.station_consume_v01': code_sha256},
+        'station_retained_admission')
+    instance = _identity('work_instance', [record['task_id'], revision, item['work_id']])
+    edge = abi.build_causal_consumption_ref_v01(producer_actor_id=station.PROFILE, source_artifact_id=native_ref,
+        output_field='/result/value', consumer_component='work_composition', downstream_artifact_id=instance,
+        decision_effect='bind_input', disposition='USED', reason_code='used:conditional_review_output',
+        trace_refs=(candidate['task_id'], revision, obligation_id))
+    outcome = witness['outcome']
+    _require(invocation.work_instance_id == instance and _plain(edge) == witness['consumed']
+        and outcome['status'] == 'COMPLETED' and outcome['program'] == program
+        and outcome['snapshot']['usage']['children'] == record['dispatched_cells']-1
+        and outcome['snapshot']['usage']['reserved_children'] == 0
+        and outcome['snapshot']['usage']['compute_units'] == 1,
+        'station_retained_consumption')
+    final, = outcome['results']
+    _require(final['invocation'] == witness['invocation'] and final['result'] == witness['result']
+        and final['consumed_fields'] == [witness['consumed']] and final['status'] == 'COMPLETED',
+        'station_retained_outcome')
+    return True

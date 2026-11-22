@@ -587,8 +587,8 @@ class ConsoleProgress:
         if value.get('kind') == 'INTERACTIVE_STATE':
             print(value['message'], flush=True)
             if value['state'] == 'READY':
-                print('Пример: ' + json.dumps(value['example'], ensure_ascii=False), flush=True)
-                print('Выход: ' + json.dumps(value['exit'], ensure_ascii=False), flush=True)
+                print('Example: ' + json.dumps(value['example'], ensure_ascii=False), flush=True)
+                print('Exit: ' + json.dumps(value['exit'], ensure_ascii=False), flush=True)
 
     def _write_preview(self, value):
         kind = value.get('kind')
@@ -596,31 +596,31 @@ class ConsoleProgress:
             for line in self.escape_text(value['text']).split('\n'):
                 print('│ '+line, flush=True)
         elif kind == 'START':
-            print('Радик: подготовка; готовность ребёнка ещё не подтверждена.', flush=True)
+            print('Radik is preparing the child session.', flush=True)
         elif kind == 'INTERACTIVE_STATE':
             if value['state'] == 'READY' and not self.ready_displayed:
                 self.ready_displayed = True
-                print('Радик готов. Можно вводить новую задачу.', flush=True)
+                print('Radik is ready for a new task.', flush=True)
             elif value['state'] == 'COMMAND_STARTED' and value['action'] == 'submit':
-                print('Задание подтверждено. Проверяю выбранные материалы и память.', flush=True)
+                print('Task confirmed. Checking selected materials and memory.', flush=True)
             elif value['state'] == 'CLOSING':
-                print('Закрываю сеанс и сохраняю его состояние.', flush=True)
+                print('Closing the session and saving its state.', flush=True)
         elif kind == 'STATUS':
             if value.get('state') == 'WAITING_FOR_INPUT':
-                print('Ожидаю ваш ввод; задача не вычисляется.', flush=True)
+                print('Waiting for input. No task is running.', flush=True)
             else:
-                print('Работа продолжается; прошедшее время: '+str(round(value.get('wall_seconds', 0),1))+' с.', flush=True)
+                print('Work in progress. Elapsed time: '+str(round(value.get('wall_seconds', 0),1))+' s.', flush=True)
         elif kind == 'PHASE' and value.get('phase') == 'PROVIDER':
-            print('Ожидаю данные от провайдера (HTTP/SSE).' if value['transition'] == 'PHASE_ENTER'
-                else 'Ожидание провайдера завершено; проверяю итог.', flush=True)
+            print('Waiting for provider data (HTTP/SSE).' if value['transition'] == 'PHASE_ENTER'
+                else 'Provider wait ended. Checking the result.', flush=True)
         elif kind == 'PRIMARY_FAILURE':
-            print('Первичный отказ: '+self.escape_text(str(value['code']))+' / '+self.escape_text(str(value['error_class']))+
-                '; durable='+str(value['durable_first_failure_recorded'])+'. Автоматического повтора нет.', flush=True)
+            print('Primary failure: '+self.escape_text(str(value['code']))+' / '+self.escape_text(str(value['error_class']))+
+                '; durable='+str(value['durable_first_failure_recorded'])+'. Automatic retry is disabled.', flush=True)
         elif kind == 'SECONDARY_FAILURE':
-            print('Дополнительная диагностика: '+self.escape_text(str(value['code']))+
-                '; durable='+str(value['durable_diagnostic_recorded'])+'. Первая причина не заменена.', flush=True)
+            print('Additional diagnostic: '+self.escape_text(str(value['code']))+
+                '; durable='+str(value['durable_diagnostic_recorded'])+'. The first failure is retained.', flush=True)
         elif kind in ('CHILD_CLOSED', 'CLOSED'):
-            print('Закрытие: '+self.escape_text(str(value.get('display_state', value.get('status','UNKNOWN')))), flush=True)
+            print('Closure: '+self.escape_text(str(value.get('display_state', value.get('status','UNKNOWN')))), flush=True)
 
     @staticmethod
     def _label(value, fallback):
@@ -680,11 +680,11 @@ class ConsoleProgress:
             self.write(dict(kind='PREVIEW_MESSAGE', text=text, message_type=event['message_type'],
                 task_id=event['task_id'],role=event['role'],event_sequence=event['sequence']))
         if event['kind'] == 'INTERACTIVE_STATE':
-            messages = dict(READY='Радик готов. Ожидаю задачу/команду.',
-                INPUT_RECEIVED='Ввод получен. Проверяю команду.',
-                COMMAND_STARTED='Выполняю команду: ' + str(event['action']),
-                COMMAND_FINISHED='Команда завершена: ' + str(event['action']),
-                CLOSING='Завершаю сеанс. Сохраняю результаты и закрываю процессы.')
+            messages = dict(READY='Radik is ready for a task or command.',
+                INPUT_RECEIVED='Input received. Checking the command.',
+                COMMAND_STARTED='Running command: ' + str(event['action']),
+                COMMAND_FINISHED='Command finished: ' + str(event['action']),
+                CLOSING='Closing the session, saving results and releasing processes.')
             value = dict(kind='INTERACTIVE_STATE', state=event['state'],
                 input_ordinal=event['input_ordinal'], action=event['action'], input_kind=event['input_kind'],
                 owner_operation_id=event['owner_operation_id'], run_id=event['run_id'],
@@ -715,7 +715,7 @@ class ConsoleProgress:
                 waiting_wall_seconds=(now_ns-self.interactive.ready['at_monotonic_ns'])/10**9,
                 wall_scope='SESSION_ELAPSED_INCLUDING_HUMAN_WAIT',
                 child_CPU_sample_hidden_while_waiting=True, semantic_progress_credited=False,
-                message='Ожидаю ввод владельца. Команда не выполняется.'))
+                message='Waiting for owner input. No command is running.'))
             return
         native = self.clock.native_used_ns(now_ns)
         self.write(dict(kind='STATUS', phase=self.clock.phase,

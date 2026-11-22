@@ -72,12 +72,15 @@ def is_preview(admission):
 def validate_input_scope(admission, selected, read_ref):
     reference = _dependency_ref(admission.get('input_scope_ref'))
     scope = read_ref(reference)
+    exhibition = scope.get('schema') == 'radik.exhibition.input_scope.v01'
+    if exhibition:
+        require(admission.get('schema')=='radik.stage08.regular_admission.v04' and type(admission.get('max_model_attempts')) is int and 3<=admission['max_model_attempts']<=666,'exhibition_operation_scope')
     require(set(scope) == {'schema', 'profile', 'operation_id', 'source_root',
         'profiles', 'max_sources', 'max_source_bytes', 'max_goal_bytes',
         'max_criterion_bytes', 'max_candidate_bytes', 'maximum_model_attempts',
         'maximum_task_model_attempts', 'E_allowed', 'SAVE_allowed', 'automatic_retry',
         'source_identity', 'submission_required'}
-        and scope['schema'] == 'radik.local_preview.input_scope.v01'
+        and (exhibition or scope['schema'] == 'radik.local_preview.input_scope.v01')
         and scope['profile'] == PREVIEW_PROFILE
         and scope['operation_id'] == selected['compact_id']
         and reference['path'] == 'state/stage08_preview_scopes/' + selected['compact_id'] + '.json'
@@ -87,7 +90,7 @@ def validate_input_scope(admission, selected, read_ref):
         and all(type(scope[name]) is int and scope[name] == value for name, value in
             (('max_sources', 4), ('max_source_bytes', 16384), ('max_goal_bytes', 2048),
              ('max_criterion_bytes', 2048), ('max_candidate_bytes', 4096),
-             ('maximum_model_attempts', 9), ('maximum_task_model_attempts', 3)))
+             ('maximum_model_attempts', admission['max_model_attempts'] if exhibition else 9), ('maximum_task_model_attempts', 3)))
         and scope['E_allowed'] is False and scope['SAVE_allowed'] is False
         and scope['automatic_retry'] is False and scope['submission_required'] is True
         and scope['source_identity'] == 'PATH_AND_EXACT_UTF8_HASH_V01'

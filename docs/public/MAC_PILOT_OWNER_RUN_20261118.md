@@ -9,7 +9,7 @@ The first Mac Pilot was published on **18 November 2026** from commit [`772c61f7
 | Step | Observed result |
 | --- | --- |
 | First setup | The launcher obtained the owner's explicit approval for the displayed finite policy and reported `NEW_PILOT_INSTALLATION`. The installation summary reported `AUTH_model_calls: 0`. |
-| Authorization and readiness | The launcher requested separate owner browser authorization. Session preparation subsequently reached **«Радик готов»** — the application was ready for a typed task. |
+| Authorization and readiness | The launcher requested separate owner browser authorization. Session preparation subsequently reached **Radik is ready** (English translation), indicating that it was ready for a typed task. |
 | Task and disclosure | The owner entered a Russian question, selected `museum_a.txt` and `museum_b.txt`, reviewed their displayed text and confirmed sending it to the model with `yes`. |
 | Work and acceptance | Orchestrator, Architect and Critic products were reported as checked and consumed. The terminal reported actual native Work, the local Root's acceptance, a saved result and memory writeback confirmed by readback. The session reported **3 of 9 role attempts**. |
 | Inspection | The owner used `history`, `result`, `details` and `memory`. History showed one `COMPLETED` task. Details exposed the model-visible requests and checked role products. |

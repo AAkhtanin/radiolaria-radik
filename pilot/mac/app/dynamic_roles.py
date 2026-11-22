@@ -27,7 +27,21 @@ HOST_CONTEXT_VERSION = 'radik.dynamic.role_context.v03'
 HOST_CRITIC_CONTEXT_VERSION = 'radik.dynamic.critic_context.v03'
 HOST_BINDING_VERSION = 'radik.dynamic.host_binding.v01'
 HOST_CRITIC_ASSESSMENT_VERSION = 'radik.dynamic.critic_assessment.v03'
-HOST_CONTEXT_VERSIONS = (HOST_CONTEXT_VERSION, HOST_CRITIC_CONTEXT_VERSION)
+STATION_ARCHITECT_CONTEXT = 'radik.station.architect_fragments.v01'
+STATION_ARCHITECT_V2 = 'radik.station.architect_fragments.v02'
+STATION_ORCHESTRATOR_V3 = 'radik.station.orchestrator_evidence.v03'
+STATION_ARCHITECT_V3 = 'radik.station.architect_fragments.v03'
+STATION_CRITIC_V3 = 'radik.station.critic_claims.v03'
+STATION_EVIDENCE_CONTEXTS = (STATION_ORCHESTRATOR_V3, STATION_ARCHITECT_V3, STATION_CRITIC_V3)
+STATION_ARCHITECT_CONTEXTS = (STATION_ARCHITECT_CONTEXT, STATION_ARCHITECT_V2, STATION_ARCHITECT_V3)
+STATION_CRITIC_CONTEXT = 'radik.station.critic_claims.v01'
+STATION_CRITIC_V2 = 'radik.station.critic_claims.v02'
+STATION_CRITIC_CONTEXTS = (STATION_CRITIC_CONTEXT, STATION_CRITIC_V2, STATION_CRITIC_V3)
+FILE_TOPIC = 'green_file_investigation_v01'
+FILE_ARCHITECT_CONTEXT = 'radik.green.file_architect.v01'
+FILE_CRITIC_CONTEXT = 'radik.green.file_critic.v01'
+HOST_CRITIC_VERSIONS = (HOST_CRITIC_CONTEXT_VERSION, FILE_CRITIC_CONTEXT) + STATION_CRITIC_CONTEXTS
+HOST_CONTEXT_VERSIONS = (HOST_CONTEXT_VERSION, STATION_ORCHESTRATOR_V3, FILE_ARCHITECT_CONTEXT) + STATION_ARCHITECT_CONTEXTS + HOST_CRITIC_VERSIONS
 DYNAMIC_CONTEXT_VERSIONS = (CONTEXT_VERSION, 'radik.dynamic.role_context.v02') + CRITIC_CONTEXT_VERSIONS + HOST_CONTEXT_VERSIONS
 CRITIC_CHECKS = ('source_binding', 'candidate_binding', 'profile_contract',
     'native_work_binding', 'uncertainty')
@@ -41,6 +55,10 @@ PRODUCT_LIMITS = {'max_serialized_utf8_bytes': MAX_PRODUCT_BYTES,
     'max_quote_utf8_bytes': 2048,
     'instruction': 'Fit the entire JSON response, including keys, escaping and whitespace, within 16384 UTF-8 bytes. '
         'Individual field ceilings do not increase this joint limit. Select shorter exact spans when needed.'}
+# The station Critic writes directly to the final case record, after native Work.
+# Its commentary shares the wire product budget and never becomes a BSEP item.
+STATION_CRITIC_LIMITS = {k: v for k, v in PRODUCT_LIMITS.items()
+    if k not in ('max_uncertainty_chars', 'max_uncertainty_utf8_bytes')}
 
 
 def available_exact_spans(sources):
@@ -62,6 +80,30 @@ def available_exact_spans(sources):
                 sha256=source['sha256'], start=start, end=end))
             start = end
     return result
+
+
+def station_fragments(material):
+    """Name only exact UTF-8 fragments selected by the admitted predecessor."""
+    offered = material['available_exact_spans']
+    selected = material['predecessor']['orchestrator']['evidence_requests']
+    if material['version'] == STATION_ARCHITECT_V3:
+        from .bsep_station import selected_spans
+        require(type(selected) is list and selected_spans(material['sources'][0], offered, selected) == selected,
+                'station_architect_fragment_predecessor')
+    else:
+        require(type(selected) is list and 0 < len(selected) <= 8 and
+                len({canonical(row) for row in selected}) == len(selected) and
+                {canonical(row) for row in selected} <= {canonical(item) for item in offered},
+                'station_architect_fragment_predecessor')
+    return [dict(id='fragment:'+digest(row), **row) for row in selected]
+
+
+def file_fragments(material):
+    from .green_file_material import fragments
+    selected = material['predecessor']['orchestrator']['evidence_requests']
+    return [f for f in fragments(material['sources']) if any(
+        f['source_ref']==s['source_ref'] and f['revision']==s['revision'] and f['sha256']==s['sha256']
+        and s['start']<=f['start']<f['end']<=s['end'] for s in selected)]
 
 
 def _copy(value):
@@ -97,9 +139,25 @@ def _context(value, role):
     if type(value) is str:
         value = json.loads(value)
     version = value.get('version') if type(value) is dict else None
-    critic_v2 = version in CRITIC_CONTEXT_VERSIONS or version == HOST_CRITIC_CONTEXT_VERSION
+    if version in STATION_EVIDENCE_CONTEXTS:
+        from .pilot_station_evidence import EXHIBIT_CAPTURE
+        require(version == dict(zip(('orchestrator','architect','critic'), STATION_EVIDENCE_CONTEXTS)).get(role)
+                and value.get('topic') == 'station_shift_investigation_v02' and len(value.get('sources',())) == 1
+                and json.loads(value['sources'][0]['text']).get('schema') == EXHIBIT_CAPTURE, 'station_role_evidence_scope')
+    critic_v2 = version in CRITIC_CONTEXT_VERSIONS + HOST_CRITIC_VERSIONS
+    if version in STATION_CRITIC_CONTEXTS:
+        require(role == 'critic' and value.get('topic') == 'station_shift_investigation_v02',
+                'station_critic_claim_scope')
     typed = version in ('radik.dynamic.role_context.v02', CRITIC_CONTEXT_VERSIONS[1]) + HOST_CONTEXT_VERSIONS
     extra = ({'source_successor'} if typed else set()) | ({'subject'} if critic_v2 else set())
+    if version in (FILE_ARCHITECT_CONTEXT, FILE_CRITIC_CONTEXT):
+        require(value.get('topic')==FILE_TOPIC and role==('architect' if version==FILE_ARCHITECT_CONTEXT else 'critic'),
+                'green_file_role_scope')
+        if role=='architect':extra.add('admitted_fragments')
+    if version in STATION_ARCHITECT_CONTEXTS:
+        require(role == 'architect' and value.get('topic') == 'station_shift_investigation_v02',
+                'station_architect_fragment_scope')
+        extra.add('admitted_fragments')
     require(type(value) is dict and set(value) == extra | {'version', 'role', 'task_id', 'topic', 'task',
         'sources', 'policy', 'source_scope_sha256', 'available_exact_spans', 'span_unit', 'product_limits', 'intake',
         'predecessor', 'candidate', 'work'}
@@ -110,8 +168,9 @@ def _context(value, role):
         and {row['source_ref'] for row in source_scope(value['sources'])} == set(spec.source_ids)
         and value['source_scope_sha256'] == digest(source_scope(value['sources'])),
         'dynamic_role_context_binding')
+    limits = {} if version in STATION_EVIDENCE_CONTEXTS else STATION_CRITIC_LIMITS if version == STATION_CRITIC_V2 else PRODUCT_LIMITS
     require(value['span_unit'] == 'UTF8_BYTE_OFFSETS' and value['available_exact_spans']
-        == available_exact_spans(value['sources']) and value['product_limits'] == PRODUCT_LIMITS,
+        == available_exact_spans(value['sources']) and value['product_limits'] == limits,
         'dynamic_role_available_spans')
     intake = value['intake']
     require(type(intake) is dict and set(intake) == {'intake_root_ref', 'intake_root_sha256',
@@ -150,6 +209,11 @@ def _context(value, role):
         require((value['candidate'] is None and value['work'] is None) if role == 'architect'
             else type(value['candidate']) is dict and type(value['work']) is dict,
             'dynamic_role_downstream_context')
+    if version in STATION_ARCHITECT_CONTEXTS:
+        require(canonical(value['admitted_fragments']) == canonical(station_fragments(value)),
+                'station_architect_fragment_binding')
+    if version == FILE_ARCHITECT_CONTEXT:
+        require(value['admitted_fragments']==file_fragments(value), 'green_file_fragment_predecessor')
     if critic_v2:
         require(value['subject'] == critic_subject(spec, value['candidate'], value['work'], value['sources']),
             'dynamic_critic_context_subject')
@@ -166,6 +230,9 @@ def closed_role_schema(role, context):
     """Rebuild the only permitted dynamic schema from the exact bounded context."""
     require(role in ROLE_VERSIONS, 'dynamic_role_name')
     material, spec = _context(context, role)
+    if material['version'] in STATION_EVIDENCE_CONTEXTS:
+        from . import bsep_station
+        return bsep_station.schema(role, material, spec)
     critic_v2 = material['version'] in CRITIC_CONTEXT_VERSIONS
     common = {'version': {'const': CRITIC_PROPOSAL_VERSION if critic_v2 else ROLE_VERSIONS[role]}, 'task_id': {'const': spec.task_id},
         'profile': {'const': spec.profile}, 'criterion': {'const': spec.criterion}}
@@ -176,16 +243,51 @@ def closed_role_schema(role, context):
             'sha256': {'type': 'string', 'pattern': '^[0-9a-f]{64}$'},
             'start': {'type': 'integer', 'minimum': 0, 'maximum': 16384},
             'end': {'type': 'integer', 'minimum': 1, 'maximum': 16384}}
+        from .station_shift_domain import TOPIC as SHIFT_TOPIC, CHECKS
+        if spec.topic == SHIFT_TOPIC:
+            field = 'station_needs' if role == 'orchestrator' else 'station_checks'
+            common[field] = {'type': 'array', 'maxItems': len(CHECKS), 'uniqueItems': True,
+                'items': {'enum': list(CHECKS)}, 'description': 'Select useful observed checks. Empty defers. P2 is a separate loop. Distinct physical P1 origins are needed for P1 corroboration. Select the complete window in the source spans.'}
+        if spec.topic == FILE_TOPIC:
+            if role=='orchestrator':
+                common['file_operation']={'enum':['aggregate_units','defer'],
+                    'description':'Choose whether the task and evidence justify adding usable inventory in pieces. Select the relevant source spans.'}
+            else:
+                ids=[f['fragment_id'] for f in file_fragments(material)]
+                require(ids,'green_file_no_projected_fragments')
+                common['file_check']={'enum':['reconcile_units','defer'],
+                    'description':'Request reconciliation only if the selected records answer the question.'}
+                common['selection']=_object({'left':{'enum':ids,'description':'Direct piece contribution.'},
+                    'right':{'enum':ids,'description':'Independent second stock record.'},
+                    'packing':{'enum':[None,*ids],'description':'Select the matching unit conversion when needed, otherwise null.'}})
         if role == 'orchestrator':
+            from .pilot_station_evidence import CONNECTED_TOPIC
+            if spec.topic == CONNECTED_TOPIC:
+                route_schema = {'const': 'short'}
+                common['station_check'] = {'enum': ['interval_balance', 'defer'],
+                    'description': 'Use interval_balance when the window and question justify checking flow and inventory. Include every available span of the sole station source for this check. Otherwise defer and state what remains open.'}
             common.update(route=route_schema, evidence_requests={'type': 'array',
                 'minItems': len(spec.source_ids), 'maxItems': 8,
                 'items': {'enum': material['available_exact_spans']}}, uncertainty=_string(280))
         else:
-            span.update(quote=_string(2048), kind={'enum': list(CLAIM_KINDS)})
+            if material['version'] == FILE_ARCHITECT_CONTEXT:
+                span = {'fragment_id': {'enum': [f['fragment_id'] for f in material['admitted_fragments']]},
+                        'kind': {'enum': list(CLAIM_KINDS)}}
+            elif material['version'] in STATION_ARCHITECT_CONTEXTS:
+                span = {'fragment_id': {'enum': [r['id'] for r in material['admitted_fragments']],
+                    'description': 'Choose one admitted fragment by its exact ID. The host supplies its quote and byte offsets.'},
+                    'kind': {'enum': list(CLAIM_KINDS)}}
+            else:
+                span.update(quote=_string(2048), kind={'enum': list(CLAIM_KINDS)})
             common.update(claims={'type': 'array', 'minItems': 1, 'maxItems': 8, 'items': _object(span)},
                 statement=_string(2048), uncertainty=_string(280),
                 program=_object({'route': route_schema, 'optional_exceptions': {'type': 'boolean'}}))
     else:
+        if material['work'] and 'local_training_intents' in material['work']:
+            from .station_shift_grant import MOCK_ACTIONS
+            require(spec.topic=='station_shift_investigation_v02' and set(material['work']['local_training_intents'])==set(MOCK_ACTIONS),
+                    'station_training_proposal_profile')
+            common['station_action']={'enum':list(MOCK_ACTIONS),'description':'Propose a local training response to the measured evidence. Use monitor for insufficient evidence. A local policy can permit a reversible simulated P1 pause only on a current site alarm or a corroborated operating condition. The proposal grants no permission.'}
         if not critic_v2:
             common.update(candidate_sha256={'const': digest(material['candidate'])},
                 work_sha256={'const': digest(material['work'])})
@@ -195,6 +297,14 @@ def closed_role_schema(role, context):
             supporting_claims={'type': 'array', 'minItems': 0, 'maxItems': 8,
                 'uniqueItems': True, 'items': {'type': 'integer', 'minimum': 0, 'maximum': 7}},
             uncertainty=_string(280))
+        if material['version'] == STATION_CRITIC_V2:
+            common['uncertainty'] = {'type': 'string', 'minLength': 1}
+        if material['version'] in (*STATION_CRITIC_CONTEXTS, FILE_CRITIC_CONTEXT):
+            count = len(material['candidate']['claims'])
+            require(1 <= count <= 8, 'station_critic_claim_count')
+            common['supporting_claims'].update(maxItems=count,
+                description='Indexes of the accepted candidate claims, starting at zero. Use [] for none.')
+            common['supporting_claims']['items']['maximum'] = count - 1
     transition=material.get('source_successor')
     if transition is not None:
         if role=='orchestrator':common['route']={'const':transition['route']}
@@ -245,11 +355,7 @@ def validate_product(role, value, context):
             require(value['program']['route'] == material['predecessor']['projection']['route'],
                 'dynamic_role_route_binding')
     else:
-        require(tuple(check['name'] for check in value['checks']) == CRITIC_CHECKS
-            and all(index < len(material['candidate']['claims']) for index in value['supporting_claims']),
-            'dynamic_role_critic_reads')
-        require(value['verdict'] != 'ACCEPT' or all(check['passed'] for check in value['checks']),
-            'dynamic_role_critic_acceptance')
+        _validate_critic_checks(value, material)
     transition=material.get('source_successor')
     if transition is not None and role=='architect':
         changed=set(transition['changed_sources'])
@@ -258,25 +364,71 @@ def validate_product(role, value, context):
     return _copy(value)
 
 
+def _validate_critic_checks(value, material):
+    require(tuple(check['name'] for check in value['checks']) == CRITIC_CHECKS
+        and all(index < len(material['candidate']['claims']) for index in value['supporting_claims']),
+        'dynamic_role_critic_reads')
+    require(value['verdict'] != 'ACCEPT' or all(check['passed'] for check in value['checks']),
+        'dynamic_role_critic_acceptance')
+
+
 def _legacy_material(role, material):
     """Exact old native semantic input, never an edited model observation."""
     result = _copy(material)
+    if result['version'] in (*STATION_ARCHITECT_CONTEXTS, FILE_ARCHITECT_CONTEXT):
+        del result['admitted_fragments']
     result['version'] = CRITIC_CONTEXT_VERSIONS[1] if role == 'critic' else 'radik.dynamic.role_context.v02'
     return result
 
 
 def _semantic_product(role, value, material, spec):
     from jsonschema import Draft202012Validator
-    require(type(value) is dict and len(canonical(value)) <= MAX_PRODUCT_BYTES
-        and not list(Draft202012Validator(closed_role_schema(role, material)).iter_errors(value)),
-        'dynamic_role_semantic_body_schema')
     # Host-owned fields never appear on the new wire. Native semantic input keeps
     # its established contract; provenance explicitly names host materialization.
     product = dict(version=CRITIC_PROPOSAL_VERSION if role == 'critic' else ROLE_VERSIONS[role],
         task_id=spec.task_id, profile=spec.profile, criterion=spec.criterion)
     if role != 'critic':
         product['source_scope_sha256'] = material['source_scope_sha256']
+    if material['version'] in STATION_EVIDENCE_CONTEXTS:
+        from . import bsep_station
+        return dict(product, **bsep_station.project(role, value, material, spec))
+    require(type(value) is dict and len(canonical(value)) <= MAX_PRODUCT_BYTES
+        and not list(Draft202012Validator(closed_role_schema(role, material)).iter_errors(value)),
+        'dynamic_role_semantic_body_schema')
     product.update(_copy(value))
+    if material['version'] == STATION_CRITIC_V2:
+        require(bool(value['uncertainty'].strip()) and '\x00' not in value['uncertainty'],
+                'dynamic_role_product_text_budget')
+        _validate_critic_checks(value, material)
+        return product
+    if material['version'] in (*STATION_ARCHITECT_CONTEXTS, FILE_ARCHITECT_CONTEXT):
+        file_mode = material['version']==FILE_ARCHITECT_CONTEXT
+        id_key = 'fragment_id' if file_mode else 'id'
+        by_id = {row[id_key]: row for row in material['admitted_fragments']}
+        sources = {s['source_ref']: s['text'].encode('utf-8') for s in material['sources']}
+        claims = []
+        if material['version'] in (STATION_ARCHITECT_CONTEXT, FILE_ARCHITECT_CONTEXT):
+            # These two profiles require distinct fragment IDs.
+            require(len({r['fragment_id'] for r in value['claims']}) == len(value['claims']),
+                    'station_architect_duplicate_fragment')
+        # V2 coalesces identical typed selections in first-appearance order.
+        # V1's stricter predicate above has already rejected every repeated ID.
+        # The original wire list stays intact for both versions.
+        seen = set()
+        for selected in value['claims']:
+            identity = selected['fragment_id'], selected['kind']
+            if identity in seen:
+                continue
+            seen.add(identity)
+            row = by_id[selected['fragment_id']]
+            span = {k:row[k] for k in ('source_ref','revision','sha256','start','end')}
+            raw = sources[row['source_ref']][row['start']:row['end']]
+            claims.append(dict(**span, quote=raw.decode('utf-8'), kind=selected['kind']))
+        if file_mode and value['file_check']=='reconcile_units':
+            selected = set(value['selection'].values())-{None}
+            require(selected <= {c['fragment_id'] for c in value['claims']},'green_file_selection_unclaimed')
+        product['claims'] = claims
+        require(len(canonical(product)) <= MAX_PRODUCT_BYTES, 'station_architect_materialized_claim_budget')
     return validate_product(role, product, _legacy_material(role, material))
 
 
@@ -310,7 +462,7 @@ def validate_host_binding(binding, *, product=None):
         'schema_sha256', 'body_sha256'}, 'dynamic_host_request_shape')
     context, spec = _context(request['context'], role)
     require(context['version'] in HOST_CONTEXT_VERSIONS
-        and (context['version'] == HOST_CRITIC_CONTEXT_VERSION) == (role == 'critic')
+        and (context['version'] in HOST_CRITIC_VERSIONS) == (role == 'critic')
         and binding['task_spec_sha256'] == digest(spec.plain())
         and binding['source_scope_sha256'] == context['source_scope_sha256']
         and binding['predecessor_sha256'] == digest(context['predecessor']),
@@ -481,12 +633,28 @@ class DynamicRoleRun:
             work=json.loads(self._work_plain) if role == 'critic' else None)
         if self.controller.informational_delta:
             context.update(version='radik.dynamic.role_context.v02',source_successor=self.controller.source_successor_context())
-        if self.controller.informational_delta:
+        from .pilot_station_evidence import CONNECTED_TOPIC
+        from .station_shift_domain import TOPIC as SHIFT_TOPIC
+        host_context = self.controller.informational_delta or self.spec.topic in (CONNECTED_TOPIC, SHIFT_TOPIC, FILE_TOPIC)
+        if host_context:
             context.update(version=HOST_CONTEXT_VERSION, source_successor=self.controller.source_successor_context())
+        if self.spec.topic == SHIFT_TOPIC and len(self.sources) == 1:
+            from .pilot_station_evidence import EXHIBIT_CAPTURE
+            if json.loads(self.sources[0]['text']).get('schema') == EXHIBIT_CAPTURE:
+                context.update(version=STATION_EVIDENCE_CONTEXTS[self.stage], product_limits={})
+                if role == 'architect':
+                    context.update(admitted_fragments=station_fragments(context))
+        if self.spec.topic==FILE_TOPIC:
+            if role=='architect':
+                context.update(version=FILE_ARCHITECT_CONTEXT,admitted_fragments=file_fragments(context))
+            elif role=='critic':
+                context['version']=FILE_CRITIC_CONTEXT
         if role == 'critic':
-            context['version'] = HOST_CRITIC_CONTEXT_VERSION if self.controller.informational_delta else CRITIC_CONTEXT_VERSIONS[0]
+            if context['version'] not in (*STATION_CRITIC_CONTEXTS, FILE_CRITIC_CONTEXT):
+                context['version'] = HOST_CRITIC_CONTEXT_VERSION if host_context else CRITIC_CONTEXT_VERSIONS[0]
             context['subject'] = critic_subject(self.spec, self.candidate, json.loads(self._work_plain), self.sources)
-        require(len(canonical(context)) <= 131072, 'dynamic_role_context_budget')
+        if context['version'] not in STATION_EVIDENCE_CONTEXTS:
+            require(len(canonical(context)) <= 131072, 'dynamic_role_context_budget')
         return canonical(context).decode('utf-8'), closed_role_schema(role, context)
 
     def issue(self, role):
@@ -504,9 +672,9 @@ class DynamicRoleRun:
             minimum = dict(subject=json.loads(context)['subject'], request=dict(role='critic',
                 context=context, wire_profile=json.loads(self._wire_profile),
                 schema_sha256=digest(request.schema_bytes), body_sha256=digest(request.body)))
-            require(len(canonical(minimum)) + len(self._work_plain) + len(self._products['architect'])
-                + len(canonical(self._provenance)) <= 131072,
-                'dynamic_critic_persistence_minimum_budget')
+            if json.loads(context)['version'] != STATION_CRITIC_V3:
+                require(len(canonical(minimum)) + len(self._work_plain) + len(self._products['architect'])
+                    + len(canonical(self._provenance)) <= 131072, 'dynamic_critic_persistence_minimum_budget')
             self._critic_subject = canonical(json.loads(context)['subject'])
         self.pending = request
         return request
@@ -613,6 +781,24 @@ class DynamicRoleRun:
         return product
 
 
+    def station_proposal(self):
+        from .pilot_station_evidence import CONNECTED_TOPIC
+        require(self.spec.topic == CONNECTED_TOPIC and self.pending is None and self.stage == 1,
+            'station_role_predecessor')
+        return self.station_role_evidence('orchestrator')
+
+    def station_role_evidence(self, role):
+        self.current()
+        binding = json.loads(self._bindings[role])
+        receipt, _ = self._receipts[role]
+        attempt = receipt.reservation_id.removeprefix('radik-call:')
+        by_path = {ref['path']: ref for ref in self.sender._evidence_refs}
+        folder = self.sender.observation_directory + '/'
+        public = by_path.get(folder + 'public_output_' + attempt + '.json')
+        result = by_path.get(folder + 'result_' + attempt + '.json')
+        require(public is not None and result is not None, 'station_public_response_ref')
+        return dict(host_binding=binding, public_response_ref=dict(public), transport_result_ref=dict(result))
+
     def accept_critic_assessment(self, assessment, projection):
         require(self.stage == 3 and self.pending is None and self._critic_assessment is not None
             and not self._critic_assessment_used and canonical(assessment) == self._critic_assessment,
@@ -634,20 +820,39 @@ class DynamicRoleRun:
             'dynamic_critic_assessment_request_receipt')
         validate_critic_assessment(assessment, self.spec, self.candidate,
             projection.plain(), self.sources, self._provenance['critic'])
-        semantic = observation.value
-        require(semantic['verdict'] == 'ACCEPT' and all(row['passed'] for row in semantic['checks']),
-            'dynamic_critic_refused')
+        semantic = json.loads(self._products['critic'])
+        from .station_shift_domain import TOPIC as shift_topic
+        if self.spec.topic==FILE_TOPIC and semantic['verdict']=='REVISE':
+            from .green_file_case import FileProjection
+            require(type(projection) is FileProjection and projection.run is self, 'green_file_objection_origin')
+        elif self.spec.topic==shift_topic and semantic['verdict']=='REVISE':
+            from .station_shift_case import ShiftProjection
+            require(type(projection) is ShiftProjection and projection.run is self, 'station_shift_objection_origin')
+        else:
+            require(semantic['verdict']=='ACCEPT' and all(row['passed'] for row in semantic['checks']),
+                    'dynamic_critic_refused')
         self._critic_assessment_used = True
         return _copy(assessment)
 
     def bind_native_work(self, projection):
+        from .station_shift_domain import TOPIC as SHIFT_TOPIC
         from .dynamic_native import NativeWorkProjection
-        require(self.stage == 2 and self.pending is None and self._work is None
-            and type(projection) is NativeWorkProjection, 'dynamic_role_native_work_origin')
+        if self.spec.topic == FILE_TOPIC:
+            from .green_file_case import FileProjection
+            valid=type(projection) is FileProjection and projection.run is self
+        elif self.spec.topic == SHIFT_TOPIC:
+            from .station_shift_case import ShiftProjection
+            valid=type(projection) is ShiftProjection and projection.run is self
+        else:
+            valid=type(projection) is NativeWorkProjection
+        require(self.stage==2 and self.pending is None and self._work is None and valid,
+                'dynamic_role_native_work_origin')
         self.current()
         projection.validate(self.spec, self.candidate, self.family)
         plain = projection.plain()
-        require(type(plain) is dict and len(canonical(plain)) <= 49152, 'dynamic_role_native_work_budget')
+        station_evidence = json.loads(self._requests['architect'].context)['version'] == STATION_ARCHITECT_V3
+        require(type(plain) is dict and (station_evidence or len(canonical(plain)) <= 49152),
+                'dynamic_role_native_work_budget')
         self._work, self._work_plain = projection, canonical(plain)
 
 

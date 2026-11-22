@@ -32,8 +32,14 @@ def _reference(project,value):
     from config.application_profile_gate import require,_read
     path=Path(value['path']);path=path if path.is_absolute()else Path(project)/path
     require(path.is_relative_to(Path(project)),'ordinary_event_owned_reference')
-    raw=_read(project,str(path.relative_to(project)))
+    name = str(path.relative_to(project))
     size=value.get('size_bytes',value.get('bytes'))
+    from config.pilot_genesis import _STATION_ARTIFACT
+    if _STATION_ARTIFACT.fullmatch(name):
+        require(type(size) is int and size >= 0, 'ordinary_event_readback')
+        raw = _read(project, name, cap=size)
+    else:
+        raw = _read(project, name)
     require(type(size)is int and len(raw)==size and hashlib.sha256(raw).hexdigest()==value['sha256'],'ordinary_event_readback')
     return dict(path=str(path.relative_to(project)),sha256=value['sha256'],size_bytes=size)
 

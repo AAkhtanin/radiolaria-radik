@@ -233,18 +233,18 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
             preview.progress(event)
         if client.owner_event_sink is not None:client.owner_event_sink(event)
         messages={
-            'DYNAMIC_INTAKE_ROOT_ACCEPTED':'Приём задачи подтверждён; проверяю текущую память.',
-            'PRE_ARCHITECT_BSEP':'Источники и BSEP проверены; следующий шаг — Architect.',
-            'DYNAMIC_NATIVE_REVIEW_START':'Проверяю вложенные native Work и их связи.',
-            'DYNAMIC_NATIVE_WORK_START':'Выполняю допущенный native Work.',
-            'DYNAMIC_NATIVE_WORK_RETURN':'Native Work завершён; проверяю фактический результат.',
-            'DYNAMIC_RESULT_ACCEPTED':'Локальный Root принял результат; сохраняю память.',
-            'DYNAMIC_MEMORY_WRITEBACK':'Запись памяти проверена чтением.',
-            'DYNAMIC_WARM_COMPLETE':'Текущая память потреблена; новых вызовов модели нет.'}
+            'DYNAMIC_INTAKE_ROOT_ACCEPTED':'Task intake accepted. Checking current memory.',
+            'PRE_ARCHITECT_BSEP':'Sources and BSEP checked. Next role: Architect.',
+            'DYNAMIC_NATIVE_REVIEW_START':'Checking nested native Work and its dependencies.',
+            'DYNAMIC_NATIVE_WORK_START':'Running admitted native Work.',
+            'DYNAMIC_NATIVE_WORK_RETURN':'Native Work returned. Checking the result.',
+            'DYNAMIC_RESULT_ACCEPTED':'Local Root accepted the result. Saving it to memory.',
+            'DYNAMIC_MEMORY_WRITEBACK':'Memory write verified by readback.',
+            'DYNAMIC_WARM_COMPLETE':'Current memory consumed with zero new model calls.'}
         message=messages.get(event.get('stage'))
         if message is not None:print(message,flush=True)
         elif event.get('stage')=='DYNAMIC_NATIVE_ACTIVITY':
-            print('Проверка native Work продолжается.',flush=True)
+            print('Native Work checks continue.',flush=True)
 
     def legacy_summary():
         if legacy is None:return None
@@ -254,7 +254,7 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
             'reuse_state':'DISTINCT_PROFILE_CRITERION_POLICY_NOT_ADAPTED',
             'authority_on_restart':'NOT_RESTORED'}
     if stage08_context is None:
-        print('Radik: задачи сравнения, объяснения условий и проверки предложенного ответа по 1–4 разрешённым UTF-8 документам. task <текст>, queue, select <id>, clarify, run, run-memory, continue, cancel, result, memory, status, settings и exit. run — один новый конечный раунд; run-memory — только текущая пригодная память без модели. compare сохраняет прежний ввод двух документов. SAVE не допущен.',flush=True)
+        print('Radik compares, explains and verifies using 1–4 permitted UTF-8 documents. Commands include task <text>, queue, select <id>, clarify, run, run-memory, continue, cancel, result, memory, status, settings and exit. Run starts one bounded round. Run-memory uses eligible memory without a model. Compare accepts two documents. SAVE is disabled.',flush=True)
 
     def selected(argument=''):
         task_id=argument or store.state['selected_task_id']
@@ -265,7 +265,7 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
         require(type(count) is int and 1<=count<=4,'console_source_count')
         source_ids=[]
         for index in range(count):
-            name=read_console('source_path','Путь к документу '+str(index+1)+': ',source_index=index+1).strip()
+            name=read_console('source_path','Path to document '+str(index+1)+': ',source_index=index+1).strip()
             raw=_document_bytes(name)
             key=str(Path(name).expanduser().absolute())
             source_ids.append(store.register_source(key,Path(key).name,raw))
@@ -276,13 +276,13 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
         if task_id=='legacy':
             require(legacy is not None,'console_legacy_result_unavailable')
             print(legacy['content'],flush=True)
-            print('Исторический результат прежнего профиля; срок и разрешения не продлевались. Для новой задачи требуется свежая проверка источников и памяти.',flush=True)
+            print('Historical result from a prior profile. A new task requires fresh source and memory checks.',flush=True)
             return
         accepted=store.result(task_id)
-        if accepted is None:print('У этой задачи ещё нет принятого результата.',flush=True)
+        if accepted is None:print('This task has no accepted result yet.',flush=True)
         else:
             print(accepted['content'],flush=True)
-            print('Сохранённый материал результата; свежесть, источники и локальный Root проверяются заново при использовании. SAVE не разрешён.',flush=True)
+            print('Stored result. Freshness, sources and local Root are rechecked at use. SAVE is disabled.',flush=True)
 
     def run_task(task_id, condition=None, *, require_memory=False, operation_action=None, source_update=False,
             prepare_continuation=True):
@@ -292,6 +292,25 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
         from .dynamic_native import DynamicDocumentController, DynamicAcceptedResult
         spec=store.spec(task_id)
         preview = getattr(client, '_local_preview', None)
+        growth = spec.topic=='local_affine_growth'
+        file_task=spec.topic=='green_file_investigation_v01'
+        if file_task:
+            from . import green_file_case
+            require(preview is not None and green_file_case.approved(preview.project) and not source_update and
+                    not require_memory and not prepare_continuation and condition is None, 'green_file_runtime_scope')
+        from . import pilot_station_evidence as station_evidence
+        station = spec.topic in station_evidence.STATION_MODES.values()
+        shift_station = spec.topic == station_evidence.SHIFT_TOPIC
+        connected_station = shift_station or spec.topic == station_evidence.CONNECTED_TOPIC
+        if station:
+            station_mode = station_evidence.SHIFT_MODE if shift_station else station_evidence.CONNECTED_MODE if connected_station else station_evidence.MODE
+            station_approved = station_evidence.approved
+            require(preview is not None and station_approved(preview.project) and not source_update
+                and condition is None and not require_memory and not prepare_continuation, 'station_runtime_scope')
+        if growth:
+            from .pilot_growth_evidence import MODE as growth_mode, approved
+            require(preview is not None and approved(preview.project) and not source_update
+                and condition is None and not require_memory and not prepare_continuation,'local_growth_runtime_scope')
         reader=store.source_reader(spec) if preview is None else store.source_reader(spec,
             expected_sources=preview.source_bindings(task_id),
             expected_submission=(json.loads(preview.submission_refs[task_id]), preview.submissions[task_id]))
@@ -307,7 +326,7 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
         dependencies={'meaning_key':meaning_key(spec,sources),
             'sources':[{key:row[key] for key in ('source_ref','revision','sha256')} for row in sources]}
         prepared_route = None
-        if getattr(client.budget, '_pilot_genesis', None) is not None and condition is None and not source_update:
+        if not (growth or station or file_task) and getattr(client.budget, '_pilot_genesis', None) is not None and condition is None and not source_update:
             controller=DynamicDocumentController(workspace,client,task_spec=spec,source_reader=reader,
                 policy_reader=_information_policy_reader(workspace,informational_valid_to(int(time.time())),informational_delta=informational_delta),
                 on_event=progress,informational_delta=informational_delta,operation_deadline=operation_deadline)
@@ -319,9 +338,9 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
             require(task_id in controllers,'console_continuation_requires_current_native_result')
         operation_round=client.budget.begin_task_round(task_id=task_id,profile=spec.profile,
             task_spec_sha256=digest(spec.plain()),dependencies_sha256=digest(dependencies),
-            max_attempts=0 if memory_only or condition is not None else 3,
+            max_attempts=3 if shift_station else 1 if connected_station else 0 if growth or station or memory_only or condition is not None else 3,
             operation_action=operation_action,
-            mode=('INFORMATIONAL_DELTA' if source_update else 'NATIVE_CONTINUE' if condition is not None else 'MEMORY_ONLY' if memory_only else 'COLD')
+            mode=(green_file_case.MODE if file_task else station_mode if station else growth_mode if growth else 'INFORMATIONAL_DELTA' if source_update else 'NATIVE_CONTINUE' if condition is not None else 'MEMORY_ONLY' if memory_only else 'COLD')
                 if client.budget._normal_operation is not None else None,
             source_successor_ref=transition.staged_ref if transition is not None else None)
         last_round_observation=dict(task_id=task_id,binding=operation_round,
@@ -334,7 +353,129 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
             previous_result=store.result(task_id)
             store.begin(task_id,sources,operation_round=operation_round,source_transition=transition);started=True
             last_round_observation['started']=True
-            print('Шаг '+active_step+': проверяю источники и память; при необходимости вызываю Orchestrator. Затем — native Work и локальный Root.',flush=True)
+            if file_task:
+                from . import pilot_sessions,green_file_work
+                from .dynamic_roles import DynamicRoleRun
+                from .pilot_state import basis
+                preview.emit({'stage':'GREEN_FILE_CALLBACKS'})
+                def current_file_sources():
+                    pilot_sessions.validate_current_round(preview.project,operation_round,for_dispatch=True)
+                    return reader()
+                until=informational_valid_to(int(time.time()),basis(preview.project,require_current=True)['policy']['expires_at'])
+                controller=DynamicDocumentController(workspace,client,task_spec=spec,source_reader=current_file_sources,
+                    on_event=progress,policy_reader=_information_policy_reader(workspace,until,informational_delta=True),
+                    informational_delta=True,operation_deadline=operation_deadline)
+                controllers[task_id]=controller
+                controller.admit_intake()
+                role_run=DynamicRoleRun(controller,spec,sources)
+                controller.role_run=role_run
+                result=green_file_case.run_case(preview,role_run,sources,operation_round,store)
+                if result.get('status')=='GREEN_FILE_PROPOSAL_REFUSED':
+                    store.fail(task_id);last_round_observation['outcome_status']='FAILED'
+                else:
+                    store.complete(task_id,result);last_round_observation['outcome_status']='COMPLETED'
+                return result
+            if not (growth or station):
+                print('Step '+active_step+': checking sources and memory, then Orchestrator if needed, followed by native Work and local Root.',flush=True)
+            if station:
+                from . import pilot_sessions, pilot_station
+                def current_station_sources():
+                    if shift_station:
+                        preview.check_station_shift(task_id)
+                    pilot_sessions.validate_current_round(preview.project, operation_round, for_dispatch=True)
+                    return reader()
+                role_run = None
+                if connected_station:
+                    if shift_station:
+                        from . import station_shift_case, station_shift_cells, station_shift_grant, station_shift_memory, station_shift_trace, station_shift_checkpoint, station_shift_refresh
+                        preview.emit({'stage':'LOCAL_SHIFT_CALLBACKS'})
+                    from .dynamic_roles import DynamicRoleRun
+                    from .pilot_state import basis
+                    station_policy = basis(preview.project, require_current=True)['policy']
+                    from config.pilot_genesis import exhibition_policy
+                    owner_timed = shift_station and exhibition_policy(station_policy)
+                    valid_to = station_policy['expires_at'] if owner_timed else informational_valid_to(
+                        int(time.time()), station_policy['expires_at'])
+                    controller = DynamicDocumentController(workspace, client, task_spec=spec,
+                        source_reader=current_station_sources, on_event=progress,
+                        policy_reader=_information_policy_reader(workspace, valid_to, informational_delta=True),
+                        operation_deadline=operation_deadline)
+                    controllers[task_id] = controller
+                    if shift_station:
+                        controller.station_consent_bytes=canonical(preview.shift_grant)
+                        controller.station_owner_timed = owner_timed
+                    intake = controller.admit_intake()
+                    preview.station_admission(task_id, intake['intake_root_ref'])
+                    role_run = DynamicRoleRun(controller, spec, sources)
+                    controller.role_run=role_run
+                    if not shift_station:
+                        role = role_run.issue('orchestrator')
+                        role_run.consume(role, client.propose(role=role.role, context=role.context,
+                            output_schema=json.loads(role.schema_bytes), role_request=role))
+                from .station_shift_checkpoint import AccessWait
+                from .station_shift_case import UncertainDelivery
+                request = (lambda: preview.station_request(task_id)) if connected_station else None
+                try:
+                    if shift_station:
+                        from .station_shift_case import run as station_run, take_role
+                        take_role(role_run, 'orchestrator')
+                    else:
+                        station_run=pilot_station.run
+                    accepted = station_run(preview.project, preview.operation, spec, sources,
+                        current_station_sources, preview.emit, role_run=role_run, read_request=request)
+                except AccessWait as wait:
+                    require(shift_station and role_run.stage==2 and wait.role=='critic','station_wait_scope')
+                    store.fail(task_id)
+                    last_round_observation['outcome_status']='FAILED'
+                    return dict(status='STATION_CRITIC_NOT_SENT',task_id=task_id,reason=wait.code,proof_ref=wait.ref)
+                except UncertainDelivery as failure:
+                    store.fail(task_id)
+                    last_round_observation['outcome_status']='FAILED'
+                    evidence = dict(status='STATION_DELIVERY_UNKNOWN', task_id=task_id, disposition=failure.disposition)
+                    if failure.evidence is not None:
+                        from . import pilot_station_queue as queue
+                        evidence.update(operation=preview.operation['owner_operation_id'], request=preview.station_claim[0],
+                                        reason=failure.evidence['reason'], proposal=failure.evidence)
+                        ref = preview.emit('preview_station_refusal', evidence)
+                        with queue.opened(preview.project) as db:
+                            queue.record_refusal(db, preview.project, evidence, ref)
+                    return evidence
+                except station_evidence.StationWorkRefusal as refusal:
+                    require(connected_station and role_run is not None, 'station_refusal_scope')
+                    rejected = shift_station and isinstance(refusal, station_shift_case.CompletedRoleRefusal)
+                    advisory = refusal.evidence if rejected else (
+                        role_run.station_role_evidence(('orchestrator','architect','critic')[role_run.stage-1])
+                        if shift_station else role_run.station_proposal())
+                    store.fail(task_id)
+                    last_round_observation['outcome_status'] = 'FAILED'
+                    deferred = shift_station and isinstance(refusal, station_shift_case.DeferredStationWork)
+                    status = 'STATION_WORK_DEFERRED' if deferred else 'STATION_WORK_REFUSED'
+                    evidence = dict(status=status, task_id=task_id, reason=str(refusal),
+                        proposal=advisory)
+                    if rejected:
+                        evidence.update(operation=preview.operation['owner_operation_id'], request=preview.station_claim[0])
+                    refusal_ref = preview.emit('preview_station_refusal', evidence)
+                    if rejected:
+                        from . import pilot_station_queue as queue
+                        with queue.opened(preview.project) as db:
+                            queue.record_refusal(db, preview.project, evidence, refusal_ref)
+                    return evidence
+                store.complete(task_id, accepted)
+                last_round_observation['outcome_status'] = 'COMPLETED'
+                if shift_station:
+                    from .station_shift_memory import remember
+                    remember(preview.project,accepted)
+                return accepted
+            if growth:
+                print('Checking typed material, local Root and native Work. No model call.',flush=True)
+                from . import pilot_sessions
+                def current_growth_sources():
+                    pilot_sessions.validate_current_round(preview.project,operation_round,for_dispatch=True)
+                    return reader()
+                accepted=preview.run_growth(spec,sources,current_growth_sources)
+                store.complete(task_id,accepted)
+                last_round_observation['outcome_status']='COMPLETED'
+                return accepted
             if source_update:
                 controller=controllers[task_id]
                 outcome=controller.update_sources(sources,store=store,source_transition=transition)
@@ -353,7 +494,7 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
                 last_round_observation['native_refusal_type']=type(outcome).__module__+'.'+type(outcome).__name__
                 store.fail(task_id)
                 last_round_observation['outcome_status']='EXHAUSTED'
-                print('Исчерпан исходный бюджет продолжения; прежний результат сохранён в истории.',flush=True)
+                print('The continuation budget is exhausted. The previous result remains in history.',flush=True)
                 return outcome
             accepted=outcome.plain
             store.complete(task_id,accepted)
@@ -494,7 +635,7 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
                 task_id=task_actions[label]
                 active_step=label;active_phase='TASK_EXECUTION'
                 report.update(current_phase=active_phase,current_step=active_step)
-                print('Связанный сценарий: '+label+'.',flush=True)
+                print('Connected scenario: '+label+'.',flush=True)
                 store.select(task_id);before=len(client.budget.snapshot()['attempts'])
                 run_task(task_id,require_memory=label=='A_CURRENT_MEMORY',
                     operation_action=label if continuation_context is not None and 'proposal_ref' in continuation_context else None)
@@ -514,7 +655,7 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
             raise
         active_phase='RETURN_PUBLICATION';active_step='REPORT'
         report.update(current_phase=active_phase,current_step=active_step)
-        print('Информационные результаты сохранены; собираю и проверяю отчёт.',flush=True)
+        print('Informational results saved. Assembling and verifying the report.',flush=True)
         try:
             from review.package_direct_plan_return import publish_stage04_owner_result
             delivery=publish_stage04_owner_result(PROJECT,report_relative,client.observation_directory)
@@ -523,7 +664,7 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
                 budget=client.budget,controllers=controllers,write_report=write_report)
             raise
         client.last_stage04_return=delivery
-        print('Связанный информационный сценарий завершён. Отчёт: '+delivery['report_status']+'. Конечный recovery scope закрыт; консоль завершает работу. Для обычной новой сессии используйте --console. Native G2-E остаётся заблокирован публичным NO_EFFECTS контрактом.',flush=True)
+        print('Connected informational scenario finished. Report: '+delivery['report_status']+'. The recovery scope closed. Use --console for a regular session. The public NO_EFFECTS contract blocks native G2-E.',flush=True)
         return 0
 
     if native_scenario:
@@ -575,8 +716,8 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
             from review.package_direct_plan_return import publish_stage04_owner_result
             delivery=publish_stage04_owner_result(PROJECT,report_relative,client.observation_directory)
             client.last_stage04_return=delivery
-            print('Наблюдения native сценария сохранены. Отчёт: '+delivery['report_status']+
-                '. Обычная рабочая сессия продолжена; новые задачи автоматически не запускаются.',flush=True)
+            print('Native scenario observations saved. Report: '+delivery['report_status']+
+                '. The ordinary session remains open. New tasks require input.',flush=True)
         except BaseException as error:
             if active_phase!='RETURN_PUBLICATION':
                 safe=project_error(error,phase=report.get('current_phase',active_phase),
@@ -591,7 +732,7 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
     observe_command('ready','READY',client.budget.snapshot(),time.monotonic_ns(),time.process_time_ns())
     while True:
         try:
-            line=read_console('command','Команда: ').strip()
+            line=read_console('command','Command: ').strip()
             command,_,argument=line.partition(' ')
             command=command.lower();argument=argument.strip()
         except EOFError:return 0
@@ -601,23 +742,23 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
         last_round_observation=None
         command_status='COMPLETED';command_error=None
         try:
-            if command in ('exit','quit','выход'):
+            if command in ('exit','quit','\N{CYRILLIC SMALL LETTER VE}\N{CYRILLIC SMALL LETTER YERU}\N{CYRILLIC SMALL LETTER HA}\N{CYRILLIC SMALL LETTER O}\N{CYRILLIC SMALL LETTER DE}'):
                 command_status='EXIT'
                 return 0
             if command=='compare':
                 task_id=store.create(goal=GOAL,source_ids=read_sources(2),profile='compare',criterion=CRITERION,
                     topic='support_conditions')
-                print('Задача '+task_id,flush=True)
+                print('Task '+task_id,flush=True)
                 run_task(task_id)
-            elif command in ('task','задача'):
-                goal=argument or read_console('task_goal','Опишите информационную задачу: ').strip()
+            elif command in ('task','\N{CYRILLIC SMALL LETTER ZE}\N{CYRILLIC SMALL LETTER A}\N{CYRILLIC SMALL LETTER DE}\N{CYRILLIC SMALL LETTER A}\N{CYRILLIC SMALL LETTER CHE}\N{CYRILLIC SMALL LETTER A}'):
+                goal=argument or read_console('task_goal','Describe the informational task: ').strip()
                 profile=classify_intent(goal)
-                source_ids=read_sources(int(read_console('source_count','Число разрешённых документов [1–4]: ').strip()))
-                criterion=read_console('criterion','Критерий или условия ответа: ').strip() or None
-                candidate=read_console('candidate','Предложенный ответ для проверки: ').strip() if profile=='verify' else None
+                source_ids=read_sources(int(read_console('source_count','Number of permitted documents [1–4]: ').strip()))
+                criterion=read_console('criterion','Criterion or conditions for the answer: ').strip() or None
+                candidate=read_console('candidate','Proposed answer to verify: ').strip() if profile=='verify' else None
                 task_id=store.create(goal=goal,source_ids=source_ids,profile=profile,criterion=criterion,
                     supplied_candidate=candidate or None,predecessor_task_id=store.state['selected_task_id'])
-                print('Задача '+task_id+'; '+store.state['tasks'][task_id]['status'],flush=True)
+                print('Task '+task_id+'; '+store.state['tasks'][task_id]['status'],flush=True)
             elif command in ('queue','tasks'):
                 print(json.dumps({'selected_task_id':store.state['selected_task_id'],
                     'historical_result':legacy_summary(),
@@ -627,17 +768,17 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
                         for task_id in store.state['queue']]},ensure_ascii=False),flush=True)
             elif command=='select':
                 store.select(selected(argument))
-                print('Выбрана задача '+store.state['selected_task_id'],flush=True)
+                print('Selected task '+store.state['selected_task_id'],flush=True)
             elif command=='clarify':
                 task_id=selected(argument)
                 row=store.state['tasks'][task_id]
                 require(row['status'] in ('CLARIFICATION_REQUIRED','QUEUED','INTERRUPTED'),
                     'console_completed_clarification_requires_continuation')
-                profile=read_console('task_profile','Профиль [compare/explain/verify]: ').strip().lower()
-                criterion=read_console('criterion','Критерий или условия ответа: ').strip()
-                candidate=read_console('candidate','Предложенный ответ для проверки: ').strip() if profile=='verify' else None
+                profile=read_console('task_profile','Profile [compare/explain/verify]: ').strip().lower()
+                criterion=read_console('criterion','Criterion or conditions for the answer: ').strip()
+                candidate=read_console('candidate','Proposed answer to verify: ').strip() if profile=='verify' else None
                 store.clarify(task_id,{'profile':profile,'criterion':criterion,'supplied_candidate':candidate})
-                print('Уточнение сохранено; задача готова к run.',flush=True)
+                print('Refinement saved. Task ready to run.',flush=True)
             elif command=='experience':
                 require(not argument and informational_delta, 'qualified_experience_ordinary_scope')
                 from .qualified_experience_scenario import run as run_experience
@@ -656,12 +797,12 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
                 task_id=selected(argument)
                 if task_id not in controllers:
                     command_status='REFUSED_NO_CURRENT_CONTROLLER'
-                    print('Продолжение требует актуального native результата в этом процессе. Выберите задачу и выполните run для свежей проверки источников и памяти.',flush=True)
+                    print('Continuation requires a current native result in this process. Select the task and run it to check sources and memory.',flush=True)
                 else:
                     kinds={'conditions':'focus_conditions','exceptions':'focus_exceptions','unknowns':'review_unknowns'}
-                    kind=read_console('continue_kind','Уточнение [conditions/exceptions/unknowns]: ').strip().lower()
+                    kind=read_console('continue_kind','Refinement [conditions/exceptions/unknowns]: ').strip().lower()
                     require(kind in kinds,'console_continuation_condition')
-                    indexes=read_console('continue_indexes','Номера оснований от 1 через запятую (Enter — все): ').strip()
+                    indexes=read_console('continue_indexes','Comma-separated evidence numbers starting at 1 (Enter for all): ').strip()
                     claims=controllers[task_id].candidate['claims']
                     allowed={'conditions':('condition',),'exceptions':('exception',),'unknowns':('unknown','contradiction')}[kind]
                     count=len(claims)
@@ -673,7 +814,7 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
                     run_task(task_id,{'kind':kinds[kind],'claim_indexes':chosen})
             elif command=='cancel':
                 task_id=selected(argument);store.cancel(task_id)
-                print('Задача отменена для следующих запусков. Отмена удалённого запроса не утверждается; сохранённые результаты оставлены в истории.',flush=True)
+                print('Task cancelled for future runs. Remote cancellation is unconfirmed. Saved results remain in history.',flush=True)
             elif command=='result':
                 show_result('legacy' if argument=='legacy' or not argument
                     and store.state['selected_task_id'] is None and legacy is not None else selected(argument))
@@ -719,10 +860,10 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
                 run_task(task_id,source_update=True)
             elif command=='save':
                 command_status='REFUSED_SAVE'
-                print('SAVE не допущен в информационном профиле.',flush=True)
+                print('SAVE is disabled for the informational profile.',flush=True)
             else:
                 command_status='UNKNOWN_COMMAND'
-                print('Неизвестная команда.',flush=True)
+                print('Unknown command.',flush=True)
         except BaseException as error:
             command_error=error;command_status='REFUSED'
             observe_failure(error,phase='TASK_EXECUTION',step='INTERACTIVE_TASK')

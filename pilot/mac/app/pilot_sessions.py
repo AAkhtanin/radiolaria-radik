@@ -191,14 +191,16 @@ def reserve_operation(project, *, lock_fd, auth):
                     'pilot_cumulative_budget_exhausted')
     operation_id = str(uuid.uuid4())
     scope_name = 'state/stage08_preview_scopes/' + operation_id.replace('-', '') + '.json'
-    scope_raw = genesis.canonical(pilot_state.input_scope(operation_id))
+    genesis.require(not genesis.exhibition_policy(selected['policy']) or selected['policy']['max_cumulative_attempts']<=genesis.EXHIBITION_LIMIT,
+        'exhibition_owner_policy_reduction_required')
+    scope_raw = genesis.canonical(pilot_state.input_scope(operation_id, selected['policy']['max_session_attempts'], exhibition=genesis.exhibition_policy(selected['policy'])))
     operation = dict(schema='radik.normal_operation.v03', owner_operation_id=operation_id,
         run_id=operation_id.replace('-', '')[:12], genesis_ref=selected['genesis_ref'],
         policy_ref=selected['policy_ref'], build_id=selected['build_id'],
         source_identity_sha256=selected['source_identity_sha256'],
         settings_sha256=pilot_state.settings()['settings_sha256'], ledger_head=ledger['ledger_sha256'],
         counted=len(ledger['attempts']), task_state_sha256=genesis.digest(genesis.canonical(tasks)),
-        opened_at=now, max_model_attempts=9, profile_ref=pilot_state.profile_reference(selected),
+        opened_at=now, max_model_attempts=selected['policy']['max_session_attempts'], profile_ref=pilot_state.profile_reference(selected),
         input_scope_ref=genesis.reference(scope_name, scope_raw),
         installation_decision_ref=selected['installation_decision_ref'])
     name = 'state/normal_operations/' + operation_id.replace('-', '') + '.json'
@@ -335,6 +337,19 @@ def prepare_round(project, ledger, binding, *, operation_ref, mode, source_succe
     genesis.require(actual_ledger == ledger and ledger['active_attempt_id'] is None
         and tasks['active_task_id'] is None, 'pilot_round_preparation_state_changed')
     task = tasks['tasks'][binding['task_id']]
+    from . import pilot_growth_evidence as growth, pilot_station_evidence as station
+    topic = task['spec']['topic']
+    genesis.require(station.STATION_MODES.get(mode) ==
+        (topic if topic in station.STATION_MODES.values() else None)
+        and (mode not in station.STATION_MODES or station.approved(project, connected=mode==station.CONNECTED_MODE)), 'pilot_round_station_not_admitted')
+    genesis.require((mode==growth.MODE)==(task['spec']['topic']==growth.TOPIC)
+        and (mode!=growth.MODE or growth.approved(project)),'pilot_round_growth_not_admitted')
+    genesis.require((mode=='GREEN_FILE_WORK_V01')==(topic=='green_file_investigation_v01') and
+                    (mode!='GREEN_FILE_WORK_V01' or json.loads(selected['layout'].build.review_bytes).get('green_file_mode')==mode),
+                    'green_file_round_not_admitted')
+    if mode==station.SHIFT_MODE:
+        genesis.require(json.loads(selected['layout'].build.review_bytes).get('station_shift_mode')==mode,
+                       'pilot_shift_build_not_admitted')
     genesis.require(genesis.digest(task['spec']) == binding['task_spec_sha256'], 'pilot_round_task_changed')
     _raw, active = pilot_state._json(project, pilot_state.ACTIVE)
     genesis.require(active == dict(schema='radik.normal_active_operation.v02', operation_ref=ref),
@@ -416,7 +431,8 @@ def reservation_context(project, ledger, binding, *, operation):
     validate_current_round(project, binding, for_dispatch=True)
     selected, actual, _tasks = pilot_state.snapshot(project, require_current=True)
     genesis.require(actual == ledger, 'pilot_budget_preimage_changed')
-    return dict(cumulative_limit=selected['policy']['max_cumulative_attempts'],
+    return dict(session_limit=admitted['max_model_attempts'], exhibition=genesis.exhibition_policy(selected['policy']),
+                cumulative_limit=selected['policy']['max_cumulative_attempts'],
                 session_operation_id=admitted['owner_operation_id'], session_counted=admitted['counted'])
 
 

@@ -24,7 +24,47 @@ ADMIN_REQUIRED = {
     'config.pilot_reconciliation': ('inspect_material','history_material','apply'),
     'hedgehog.work_execution_host_v01': ('observe_local_capability_code_v01',),
 }
-PHASES = ('ENTRY','PRE_PROVIDER','EXIT','FAILURE')
+PHASES = ('ENTRY','PRE_PROVIDER','GROWTH_ENTRY','STATION_ENTRY','SHIFT_ENTRY','GREEN_FILE_ENTRY','EXIT','FAILURE')
+STATION_REQUIRED = {
+    'app.pilot_station': ('run','station_input_v01','station_check_v01','station_consume_v01'),
+    'app.pilot_station_evidence': ('parse_capture','validate_result'),
+    'hedgehog.kernel.station_runtime_v01': ('station_execute_v01','station_input_check_v01','station_output_check_v01','replay'),
+    'hedgehog.kernel.fractal_runtime_v02': ('run_registered_fractal_profile_v01',),
+    'hedgehog.kernel.work_composition_v01': ('execute_work_task_review_v01','advance_work_program_v01'),
+    'hedgehog.work_execution_host_v01': ('execute_admitted_pure_work_v01',),
+}
+SHIFT_REQUIRED = {
+    'app.station_shift_checkpoint': ('capture','verify','critic','transition'),
+    'app.station_shift_refresh': ('reserve_renewal','current_critic','recover_critic'),
+    'app.station_shift_case': ('run','checked_role','verify_result','display'),
+    'app.station_shift_memory': ('lookup','remember','check_origin'),
+    'app.station_shift_trace': ('replay',),
+    'app.station_shift_domain': ('basis','measure','plan','summary'),
+    'app.station_shift_cells': ('execute_tree','verify_tree','root_decision','execute_slot','check_input','check_output','execute'),
+    'app.station_shift_grant': ('current','facts','get'),
+    'hedgehog.work_execution_host_v01': ('execute_admitted_pure_work_v01','admit_local_capability_v01'),
+    'hedgehog.kernel.fractal_conditional_v01': ('scope_for','validate_parent_returns'),
+}
+FILE_REQUIRED = {
+    'app.green_file_case': ('run_case','validate_result','final_review','projection'),
+    'app.green_file_material': ('fragments','chosen','work_value'),
+    'app.green_file_work': ('execute_work','verify_tree','checked_slot','execute','check_input','check_output'),
+    'hedgehog.work_execution_host_v01': ('admit_local_capability_v01','execute_admitted_pure_work_v01'),
+}
+GROWTH_REQUIRED = {
+    'app.pilot_growth': ('run','execute_bound_task','parse_material','validate_inputs','validate_outputs',
+        'execute_contribution','execute_observation','execute_join'),
+    'app.pilot_growth_worker': ('worker_route',),
+    'hedgehog.capability_admission_v01': ('generate_controlled_pure_candidate_v01',
+        'admit_pure_candidate_v01','validate_admitted_pure_package_v01','validate_pure_guest_evidence_v01',
+        'validate_pure_bridge_inputs_v01','execute_pure_bridge_v01','validate_pure_bridge_output_v01'),
+    'hedgehog.work_execution_host_v01': ('install_admitted_pure_capability_v01','execute_admitted_pure_work_v01'),
+    'hedgehog.wasm_pure_worker_v01': ('run_pure_wasm_worker_v01',),
+    'hedgehog.capability_memory_binding_v01': ('search_pure_need_v01','retrieve_pure_memory_v01',
+        'write_pure_memory_v01'),
+    'hedgehog.kernel.work_composition_v01': ('advance_work_program_v01',
+        'observe_missing_pure_need_v01','revise_work_program_v01'),
+}
 REQUIRED = {
     'app.dynamic_work': ('validate_inputs','validate_outputs','execute_extract','execute_gate',
         'execute_audit','execute_revision_gate','execute_revision_audit','execute_business'),
@@ -61,6 +101,8 @@ class SourceObservation:
         g.require(profile in (PROFILE,ADMIN_PROFILE),'pilot_observation_unknown_profile')
         self.project,self.selected,self.export=Path(project),selected,export
         self.profile,self.bindings=profile,{}
+        self.shift_entered=False
+        self.file_entered=False
         self.last=None
 
     def _origin(self,module):
@@ -83,6 +125,35 @@ class SourceObservation:
         self.last=dict(profile=self.profile,phase=phase,observed_names=observed,missing_names=missing,checking=None)
         groups=dict(ADMIN_REQUIRED if self.profile==ADMIN_PROFILE else REQUIRED)
         groups.update({name:names for name,names in OPTIONAL.items() if name in sys.modules})
+        g.require(phase!='GROWTH_ENTRY' or self.profile==PROFILE,'pilot_observation_growth_scope')
+        observed_growth = any(name.startswith('app.pilot_growth.') for name in self.bindings)
+        for name,names in GROWTH_REQUIRED.items():
+            if phase=='GROWTH_ENTRY' or observed_growth or name=='app.pilot_growth' and name in sys.modules:
+                groups[name]=(*groups.get(name,()),*names)
+        g.require(phase!='STATION_ENTRY' or self.profile==PROFILE,'pilot_observation_station_scope')
+        observed_station = 'app.pilot_station.run' in self.bindings
+        for name,names in STATION_REQUIRED.items():
+            loaded_reader = name in ('app.pilot_station_evidence','hedgehog.kernel.station_runtime_v01') and name in sys.modules
+            if phase=='STATION_ENTRY' or observed_station or loaded_reader:
+                groups[name]=tuple(dict.fromkeys((*groups.get(name,()),*names)))
+        if phase=='GREEN_FILE_ENTRY':
+            g.require(self.profile==PROFILE and self.selected['source_review'].get('green_file_mode')==
+                      'GREEN_FILE_WORK_V01','pilot_observation_file_scope')
+            self.file_entered=True
+        for name,names in FILE_REQUIRED.items():
+            if self.file_entered or any(name+'.'+fn in self.bindings for fn in names) or (
+                    name.startswith('app.green_file_') and name in sys.modules):
+                groups[name]=tuple(dict.fromkeys((*groups.get(name,()),*names)))
+        if phase=='SHIFT_ENTRY':
+            g.require(self.profile==PROFILE and self.selected['source_review'].get('station_shift_mode')==
+                      'STATION_SHIFT_INVESTIGATION_V02','pilot_observation_shift_scope')
+            self.shift_entered=True
+        for name,names in SHIFT_REQUIRED.items():
+            # Historical readers can load a subset before a live shift is entered.
+            # A previously observed group remains required even after module removal.
+            if self.shift_entered or any(name+'.'+fn in self.bindings for fn in names) or (
+                    name.startswith('app.station_shift_') and name in sys.modules):
+                groups[name]=tuple(dict.fromkeys((*groups.get(name,()),*names)))
         for module_name,names in groups.items():
             module=sys.modules.get(module_name)
             if type(module) is not types.ModuleType:

@@ -270,7 +270,7 @@ def _original_case(root,plan,held,*,historical=False):
     g.require(selected['genesis_ref']==g.reference(g.GENESIS,held['genesis'])
         and (historical or selected['build_id']in(LEGACY_BUILD,plan['implementation_build_id'])), 'reconciliation_current_approved_build')
     pilot_ledger.validate_rows(ledger,genesis_ref=selected['genesis_ref'],installation_id=plan['installation_id'],
-        maximum=values['policy']['max_cumulative_attempts'],settings={pilot_state.settings()['settings_sha256']:pilot_state.settings()})
+        exhibition=g.exhibition_policy(values['policy']),maximum=values['policy']['max_cumulative_attempts'],settings={pilot_state.settings()['settings_sha256']:pilot_state.settings()})
     pilot_state.round_material(root,binding,ledger,tasks,selected)
     _required_dependencies(root,plan,values,held)
     accepted=values['output'];origin=accepted['semantic_pipeline']['memory_origin'];selection=origin['selection_origin']
@@ -298,7 +298,8 @@ def _original_case(root,plan,held,*,historical=False):
 def _bodies(root,plan,raw,decision):
     from app.task_store import retained_failure_postimage
     base=prefix(plan);held=_inputs(root,plan,journal=(Path(root)/MARKER).exists())
-    tasks=json.loads(held['tasks']);after=retained_failure_postimage(tasks,plan['task_id'],json.loads(held['output']),decision['approved_at'])
+    from .pilot_layout import task_store_version
+    tasks=json.loads(held['tasks']);after=retained_failure_postimage(tasks,plan['task_id'],json.loads(held['output']),decision['approved_at'],version=task_store_version(root))
     decision_raw=g.canonical(decision);decision_ref=g.reference(base+'decision.json',decision_raw)
     ledger=json.loads(held['ledger']);common=dict(final_head=ledger['ledger_sha256'],counted=len(ledger['attempts']),active_attempt_id=None,automatic_retry=False)
     round_close=dict(schema=ROUND_CLOSE,grant_ref=plan['refs']['grant'],administrative_decision_ref=decision_ref,**common)

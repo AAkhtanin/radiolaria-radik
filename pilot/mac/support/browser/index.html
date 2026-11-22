@@ -6,14 +6,20 @@
 <title>Radik · Cockpit</title>
 <link rel="stylesheet" href="/cockpit.css">
 <script src="/cockpit.js" defer></script>
+<script src="/station_plant.js" defer></script>
+<script src="/station_overview.js" defer></script>
+<script src="/station_capture.js" defer></script>
+<script src="/station_desk.js" defer></script>
 </head>
 <body>
 <main>
 <header class="mast">
   <div class="wordmark"><span aria-hidden="true" class="sig">&gt;_</span> RADIK</div>
+  <button type="button" class="back" id="switch-view">Liquid Transfer Station</button>
   <div class="mast-actions">
     <strong class="badge" id="mode">Workspace</strong>
     <button type="button" class="back" id="new-task">New task</button>
+    <button type="button" class="back" id="read-history" disabled>Task history</button>
     <label class="micro" for="recorded">Recorded / Examples</label>
     <select id="recorded"><option value="0">Choose a view</option></select>
   </div>
@@ -25,6 +31,82 @@
   <p class="context" id="session-measurement"></p>
   <p class="notice" id="notice" role="status" hidden></p>
 </div>
+<section id="station" aria-labelledby="station-heading">
+  <div class="station-title"><div><p class="micro">Synthetic station signals</p><h1 id="station-heading">Liquid transfer station</h1></div><div class="sample-id"><b id="sample-mode">Live</b> <strong id="latest-window">—</strong><br><span id="station-time"></span></div></div>
+  <div class="floor-grid">
+    <div class="instruments">
+      <section aria-label="Station schematic"><div class="plantmap">
+          <div class="train-title"><b>P1</b> Transfer train</div>
+          <div class="lane">
+            <button class="module" data-inspect="suction"><span class="glyph inlet" aria-hidden="true"></span><span>Inlet</span><strong data-reading="suction">—</strong></button>
+            <button class="module" data-inspect="power"><span class="glyph pump" aria-hidden="true">P1</span><span>Pump</span><strong data-reading="power">—</strong></button>
+            <button class="module" data-inspect="endPressure"><span class="glyph section" aria-hidden="true"></span><span>Liquid section</span><strong data-reading="endPressure">—</strong></button>
+            <button class="module" data-inspect="flowOut"><span class="glyph outlet" aria-hidden="true"></span><span>Outlet</span><strong data-reading="flowOut">—</strong></button>
+          </div>
+          <div class="reference"><div><div class="train-title"><b>P2</b> Reference loop</div><small>Separate hydraulic circuit</small></div><button data-inspect="p2Flow">Flow <strong data-reading="p2Flow">—</strong></button><button data-inspect="p2Vib">Vibration <strong data-reading="p2Vib">—</strong></button></div>
+        </div>
+      </section>
+      <section class="floor-panel trend"><div class="cap"><div><h2>Instrument trend</h2><span id="trend-scope"></span></div><label>Signal <select id="trend-channel"></select></label></div>
+      <canvas id="trend-plot" height="140" role="img" aria-label="Instrument trend by station window"></canvas><p id="trend-note"></p></section>
+      <section class="floor-panel"><div class="cap"><h2>Instructor controls</h2><span id="applied-window" role="status"></span></div>
+      <div class="actions"><button id="armageddon">Armageddon · all five</button><button id="clear-all">Clear all</button>
+      <button id="sample-pause">Pause</button><button id="sample-step">Step</button><button id="slower" aria-label="Slower simulation">−</button><output id="sample-speed"></output><button id="faster" aria-label="Faster simulation">+</button></div>
+      <div id="station-interventions"></div>
+      <div class="knobs"><label for="pressure-target">Pressure offset <output id="pressure-value"></output></label><input type="range" id="pressure-target" min="-0.84" max="0.84" step="0.07" value="0">
+      <label for="temperature-target">Liquid temperature offset <output id="temperature-value"></output></label><input type="range" id="temperature-target" min="-5.6" max="5.6" step="0.4" value="0"></div>
+      <label>Apply adjustment <select id="transition"><option value="4">Ramp over 4 samples</option><option value="1">Step at next sample</option></select></label>
+      </section>
+    </div>
+    <section class="floor-panel case-panel" aria-labelledby="case-title"><div class="cap"><p class="micro" id="case-mode">Investigation</p><button id="follow-case">Follow latest case</button></div>
+      <h2 id="case-title">Waiting for observed change</h2><p id="case-window"></p>
+      <div id="case-lines"></div><p id="case-wait" role="status"></p>
+      <div class="actions"><button id="case-review" hidden>Review frozen input</button><button id="case-history" hidden>Read saved answer</button><button id="case-timeline">Show timeline</button></div>
+      <div id="station-inline-review"></div>
+      <ol id="case-events" hidden></ol><details id="amend-case" hidden><summary>Amend this window’s outlet calibration</summary><label>Measured correction (g/s) <input type="number" min="-500" max="500" value="100" id="calibration-offset"></label><button type="button" id="calibration-apply">Record a revision</button></details><section id="shift-tree" aria-label="Investigation branches" hidden></section>
+      <button id="export-case" hidden>Download case</button> <button id="export-shift" hidden>Download shift diagnostics</button>
+      <details id="case-exact"><summary>Public JSON and receipts</summary><button id="copy-evidence">Copy evidence</button><pre id="case-json" tabindex="0"></pre></details>
+      <p id="case-counts"></p>
+      <h3>Investigations</h3><div class="case-list" id="floor-cases"></div>
+      <details><summary>Shift counts and coverage</summary><p id="shift-counts"></p></details>
+    </section>
+  </div>
+  <section class="floor-panel"><div class="cap"><h2>Ask about the shift</h2><span id="floor-session"></span></div>
+    <label for="floor-question">Visitor question</label><input type="text" id="floor-question" maxlength="420">
+    <button id="station-question">Queue question on latest window</button>
+    <div id="prior-unknown" hidden>
+      <p id="prior-unknown-detail"></p>
+      <button id="prior-unknown-close" type="button">Keep this attempt charged and close the case without retry</button>
+    </div>
+    <div id="floor-session-controls"></div>
+    <fieldset id="shift-control"><legend>Unattended investigation shift</legend>
+      <label>Role attempts for this shift <input id="shift-cap" type="number" value="6" min="3" max="9"></label>
+      <button id="shift-start" type="button" disabled>Authorize and start shift</button>
+      <label id="mock-consent" hidden><input type="checkbox" id="mock-effects"> Permit local training actions, including pause of P1 transfer</label>
+      <label id="unknown-consent" hidden><input type="checkbox" id="continue-after-unknown"> If delivery is uncertain, close that case without retry and continue the shift with other cases</label>
+      <div id="station-access" hidden>
+        <p id="station-access-detail" aria-live="polite"></p>
+        <button id="station-login" type="button">Sign in and continue this role</button>
+        <button id="station-keep" type="button">Keep evidence and stop this case</button>
+      </div>
+      <span id="renewal-notice" hidden>An automatic shift can renew this workspace’s existing Codex access while it is active.</span>
+      <button id="shift-stop" type="button" disabled>Stop shift</button>
+      <output id="shift-state" aria-live="polite">Manual mode</output>
+    </fieldset><p id="floor-notice" role="status"></p><p id="station-status" role="status"></p>
+  </section>
+  <details><summary>Instrument register and shift history</summary><p>Sampling shift <span id="station-identity"></span></p><label>Investigation shift <select id="station-history-shift"><option value="">Current sampling shift</option></select></label><ul id="station-requests"></ul><button id="station-older">Previous page</button><button id="station-newer">Next page</button><dl id="station-readings"></dl>
+    <label>Example questions <select id="station-questions"><option>Choose a question</option></select></label><button id="station-attach">Attach latest window to cockpit draft</button></details>
+  <div id="station-trace" hidden></div>
+  <details id="station-desk">
+    <summary>Local training notification · operator action</summary>
+    <label for="station-note">Note to the training receiver</label>
+    <input id="station-note" type="text" maxlength="240">
+    <button type="button" id="station-proposal">Prepare note</button>
+    <button type="button" id="station-send">Authorize one local send</button>
+    <button type="button" id="station-look">Check receiver</button>
+    <button type="button" id="station-ack">Acknowledge receipt</button>
+    <p><output aria-live="polite"></output></p>
+  </details>
+</section>
 <div class="workspace">
   <nav aria-labelledby="nav-heading">
     <h2 id="nav-heading" class="micro">Task inspector</h2>
@@ -55,6 +137,7 @@
         <label for="goal">What would you like Radik to do?</label>
         <textarea id="goal" placeholder="Compare these quotes and explain which fits my needs." required></textarea>
       </div>
+      <p id="revision-label" class="notice" hidden></p>
       <div class="drop" id="drop">
         <button type="button" class="jump" id="choose-files">Choose files</button>
         <input type="file" id="files" multiple hidden>
@@ -68,6 +151,8 @@
             <option value="compare">Compare</option>
             <option value="explain">Explain</option>
             <option value="verify">Verify</option>
+            <option value="station_balance">Local computation · station interval balance</option>
+            <option value="local_affine">Local computation · affine u8 and sum</option>
           </select>
         </div>
         <div>
@@ -110,6 +195,7 @@
       <div><p class="micro" id="panel-role"></p><h2 id="inspection-title"></h2></div>
       <p class="muted" id="pending-card" hidden></p>
       <div class="answer-copy" id="answer" hidden></div>
+      <section id="file-work" class="card" aria-label="Verified native work" hidden></section>
       <div class="limits" id="limits" hidden><h3>Uncertainty</h3><p id="uncertainty"></p></div>
       <div id="answer-sources" hidden><h3>Sources</h3><ul class="source-list" id="source-links"></ul></div>
       <div class="jumpbar" id="outcome-links" hidden>
@@ -120,6 +206,7 @@
     </section>
   </div>
 </div>
+<section id="history-panel" class="task-panel" aria-label="Task history" hidden><h2>Task history</h2><ol id="history-list"></ol></section>
 <section class="task-panel" aria-labelledby="task-heading">
   <h2 id="task-heading">Task</h2><p id="task-text"></p>
 </section>

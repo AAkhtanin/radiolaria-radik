@@ -148,6 +148,7 @@ class DynamicDocumentController:
         self.informational_delta = informational_delta
         self.operation_deadline = operation_deadline
         self.elapsed_owner_context = None
+        self.station_owner_timed = False
         self.informational_context = self.source_transition = self.source_transition_store = self.final_root = None
         self.project, self.client, self.spec = Path(project), client, task_spec
         self.source_reader = source_reader
@@ -208,6 +209,8 @@ class DynamicDocumentController:
             self.on_event(_copy(event))
 
     def role_deadline(self, started_at):
+        if self.station_owner_timed:
+            return self.initial_policy['valid_to']
         if not self.informational_delta:
             return started_at + 3600
         return (self.initial_policy['valid_to'] if self.elapsed_owner_context is not None
@@ -434,7 +437,7 @@ class DynamicDocumentController:
                 elapsed = int(time.monotonic() - started)
                 self.emit('DYNAMIC_NATIVE_ACTIVITY', native_stage=stage, elapsed_seconds=elapsed)
                 if self.on_event is None:
-                    print('Нативная обработка: ' + stage + ', прошло ' + str(elapsed) + ' с.', flush=True)
+                    print('Native processing: ' + stage + ', elapsed ' + str(elapsed) + ' s.', flush=True)
         thread = Thread(target=report, name='radik-native-progress', daemon=True)
         thread.start()
         try:
@@ -839,20 +842,20 @@ class DynamicDocumentController:
 
 
 def render_result(result):
-    lines = [result['statement'], '', 'Основания и границы:']
+    lines = [result['statement'], '', 'Evidence and limits:']
     if result['profile'] == 'compare':
         claims = [claim for branch in result['sources'] for claim in branch['selected']]
     elif result['profile'] == 'explain':
         claims = [claim for key in ('obligations', 'conditions', 'exceptions', 'unknowns') for claim in result[key]]
     else:
-        lines.append('Проверяемое утверждение: ' + result['supplied_candidate'])
+        lines.append('Claim being checked: ' + result['supplied_candidate'])
         claims = [claim for key in ('supporting_evidence', 'contradicting_evidence', 'qualifications') for claim in result[key]]
     for claim in claims:
         lines.append(claim['source_ref'] + ' [' + str(claim['start']) + ':' + str(claim['end']) + '] ' + claim['quote'])
     if 'revision_focus' in result:
-        lines.append('Уточнение: ' + result['revision_focus']['kind'])
-    lines.extend(('', 'Неопределённость: ' + result['uncertainty'],
-        'Проверены точные байты цитат и источники. Внешняя истинность и смысловое следование не удостоверены.'))
+        lines.append('Refinement: ' + result['revision_focus']['kind'])
+    lines.extend(('', 'Uncertainty: ' + result['uncertainty'],
+        'Exact quotations and sources were checked. External truth and semantic entailment were not certified.'))
     content = '\n'.join(lines) + '\n'
     require(len(content.encode('utf-8')) <= 49152, 'dynamic_render_budget')
     return content

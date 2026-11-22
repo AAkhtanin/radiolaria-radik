@@ -24,6 +24,9 @@ class ApprovedSourceStore:
                 for v in self.registry.values()), 'intake_closed_registry')
         require(len(set(self.registry.values())) == len(self.registry), 'intake_duplicate_file')
         if dynamic:
+            from config import pilot_layout, pilot_genesis
+            version = pilot_layout.task_store_version(self.project.parent.parent)
+            self.source_limit = pilot_genesis.store_limits(version)[1]
             from .task_spec import SOURCE_ID
             require(all(SOURCE_ID.fullmatch(key) is not None for key in self.registry), 'intake_dynamic_source_id')
 
@@ -34,7 +37,7 @@ class ApprovedSourceStore:
                 and self.directory.resolve().parent == self.project, 'intake_owned_directory')
         self.state.parent.mkdir(parents=True, exist_ok=True)
         prior = json.loads(self.state.read_bytes()) if self.state.exists() else {}
-        require(type(prior) is dict and (len(prior) <= 64 if self.dynamic else not prior or set(prior) == set(self.registry)),
+        require(type(prior) is dict and (len(set(prior) | set(self.registry)) <= self.source_limit if self.dynamic else not prior or set(prior) == set(self.registry)),
                 'intake_revision_inventory')
         for previous in prior.values():
             require(type(previous) is dict and set(previous) == {'revision', 'sha256'}

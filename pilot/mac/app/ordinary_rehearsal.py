@@ -107,9 +107,9 @@ def _synthetic_claims(context):
             quoted=line.rstrip(b'\r\n');start=offset;offset+=len(line)
             if not quoted:continue
             quote=quoted.decode('utf-8');text=quote.casefold()
-            kind=('exception' if re.search(r'\b(exception|except|unless)\b|исключени|кроме',text)
-                else 'unknown' if re.search(r'\b(unknown|unspecified|unconfirmed)\b|not stated|not specified|неизвест|не указан',text)
-                else 'condition' if re.search(r'\b(condition|if|provided)\b|only when|only with|только|если|услови',text)
+            kind=('exception' if re.search(r'\b(exception|except|unless)\b|\N{CYRILLIC SMALL LETTER I}\N{CYRILLIC SMALL LETTER ES}\N{CYRILLIC SMALL LETTER KA}\N{CYRILLIC SMALL LETTER EL}\N{CYRILLIC SMALL LETTER YU}\N{CYRILLIC SMALL LETTER CHE}\N{CYRILLIC SMALL LETTER IE}\N{CYRILLIC SMALL LETTER EN}\N{CYRILLIC SMALL LETTER I}|\N{CYRILLIC SMALL LETTER KA}\N{CYRILLIC SMALL LETTER ER}\N{CYRILLIC SMALL LETTER O}\N{CYRILLIC SMALL LETTER EM}\N{CYRILLIC SMALL LETTER IE}',text)
+                else 'unknown' if re.search(r'\b(unknown|unspecified|unconfirmed)\b|not stated|not specified|\N{CYRILLIC SMALL LETTER EN}\N{CYRILLIC SMALL LETTER IE}\N{CYRILLIC SMALL LETTER I}\N{CYRILLIC SMALL LETTER ZE}\N{CYRILLIC SMALL LETTER VE}\N{CYRILLIC SMALL LETTER IE}\N{CYRILLIC SMALL LETTER ES}\N{CYRILLIC SMALL LETTER TE}|\N{CYRILLIC SMALL LETTER EN}\N{CYRILLIC SMALL LETTER IE} \N{CYRILLIC SMALL LETTER U}\N{CYRILLIC SMALL LETTER KA}\N{CYRILLIC SMALL LETTER A}\N{CYRILLIC SMALL LETTER ZE}\N{CYRILLIC SMALL LETTER A}\N{CYRILLIC SMALL LETTER EN}',text)
+                else 'condition' if re.search(r'\b(condition|if|provided)\b|only when|only with|\N{CYRILLIC SMALL LETTER TE}\N{CYRILLIC SMALL LETTER O}\N{CYRILLIC SMALL LETTER EL}\N{CYRILLIC SMALL LETTER SOFT SIGN}\N{CYRILLIC SMALL LETTER KA}\N{CYRILLIC SMALL LETTER O}|\N{CYRILLIC SMALL LETTER IE}\N{CYRILLIC SMALL LETTER ES}\N{CYRILLIC SMALL LETTER EL}\N{CYRILLIC SMALL LETTER I}|\N{CYRILLIC SMALL LETTER U}\N{CYRILLIC SMALL LETTER ES}\N{CYRILLIC SMALL LETTER EL}\N{CYRILLIC SMALL LETTER O}\N{CYRILLIC SMALL LETTER VE}\N{CYRILLIC SMALL LETTER I}',text)
                 else 'support')
             rows.append(dict(source_ref=source['source_ref'],revision=source['revision'],sha256=source['sha256'],
                 start=start,end=start+len(quoted),quote=quote,kind=kind))

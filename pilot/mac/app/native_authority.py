@@ -449,12 +449,22 @@ def admit_save(host_ref):
 
 def prepare_save(admitted, inputs, source, checks, *, root_id, task_id, transaction_id, consent_ref):
     """Prepare a genuine current pending owned output command without dispatch."""
+    operation = admitted.definition.operation_id
+    if operation == 'radik.document.save.v01':
+        action_class, effect_class, resource = 'mock_action:radik_owned_save', 'RADIK_OWNED_OUTPUT', 'radik:owned_output'
+        namespace, adapter = 'radik.output', 'mock_adapter:radik_owned_output'
+        object_prefix, lifecycle = 'radik:output:', 'radik:reviewed_owned_save_lifecycle.v01'
+    else:
+        require(operation == 'radik.station.training_action.v01', 'unknown_local_action')
+        action_class, effect_class, resource = 'mock_action:station_training', 'STATION_TRAINING', 'radik:local_station'
+        namespace, adapter = 'radik.station', 'mock_adapter:station_receiver'
+        object_prefix, lifecycle = 'radik:training:', 'radik:training_action_lifecycle.v01'
     current = source.current()
     clock = source.sample()
     now = clock.evaluation_time
     expires = min(current["policy"]["valid_to"], now + PENDING_SAVE_SECONDS)
     require(expires > now and consent_ref == current["policy"]["consent_ref"], "save_no_current_consent")
-    object_ref = "radik:output:" + digest(dict(task=task_id, inputs=values(inputs)))
+    object_ref = object_prefix + digest(dict(task=task_id, inputs=values(inputs)))
     dep_id = "radik:dependency:" + digest(dict(task=task_id, object_ref=object_ref))
     sha = source.scope_sha256(current)
     ref = "radik:source_scope:" + sha
@@ -468,22 +478,22 @@ def prepare_save(admitted, inputs, source, checks, *, root_id, task_id, transact
     dependency = action.build_dependency_set_candidate_v01(dependency_records=(dependency_record,))
     policy = action.build_action_authority_policy_profile_v01(policy_version=POLICY, owning_local_root_id=root_id,
         authority_rule_refs=("radik:current_local_root",), kill_switch_condition_refs=("radik:policy_withdrawn",),
-        retry_policy="NON_CONSUMING_RETRY", supersession_policy="ROOT_DECISION_ONLY", logical_effect_namespace="radik.document.save.v01",
-        allowed_logical_effect_classes=("RADIK_OWNED_OUTPUT",), allowed_business_object_namespaces=("radik.output",),
+        retry_policy="NON_CONSUMING_RETRY", supersession_policy="ROOT_DECISION_ONLY", logical_effect_namespace=operation,
+        allowed_logical_effect_classes=(effect_class,), allowed_business_object_namespaces=(namespace,),
         allowed_corridor_classes=("radik.local.mock",))
     packet = action.build_native_action_commit_packet_v01(transaction_id=transaction_id, owning_local_root_id=root_id,
-        canonical_permission_ref=consent_ref, selected_canonical_action="mock_action:radik_owned_save",
+        canonical_permission_ref=consent_ref, selected_canonical_action=action_class,
         normalized_subject_scope=action.build_action_subject_scope_profile_v01(included_subject_refs=(root_id,), excluded_subject_refs=()),
-        normalized_target_scope=action.build_action_target_scope_profile_v01(included_target_refs=("radik:owned_output",), excluded_target_refs=()),
-        normalized_permission_scope=action.build_action_permission_scope_profile_v01(allowed_action_classes=("mock_action:radik_owned_save",),
-            forbidden_action_classes=(), allowed_adapter_ids=("mock_adapter:radik_owned_output",), forbidden_adapter_ids=(),
+        normalized_target_scope=action.build_action_target_scope_profile_v01(included_target_refs=(resource,), excluded_target_refs=()),
+        normalized_permission_scope=action.build_action_permission_scope_profile_v01(allowed_action_classes=(action_class,),
+            forbidden_action_classes=(), allowed_adapter_ids=(adapter,), forbidden_adapter_ids=(),
             required_approval_refs=(consent_ref,), prohibited_effect_classes=()),
         adapter_binding=action.build_action_adapter_binding_profile_v01(corridor_class="radik.local.mock",
-            adapter_id="mock_adapter:radik_owned_output", adapter_kind="DETERMINISTIC_MOCK", adapter_version="v01"),
+            adapter_id=adapter, adapter_kind="DETERMINISTIC_MOCK", adapter_version="v01"),
         dependency_candidate=dependency, temporal_authority=action.build_action_temporal_authority_profile_v01(issued_at_utc=now,
             expires_at_utc=expires, ttl_seconds=expires-now, temporal_policy_version=POLICY), authority_policy=policy,
         business_object_identity=action.build_action_business_object_identity_profile_v01(business_object_class="DOMAIN_OBJECT",
-            business_object_namespace="radik.output", business_object_ref=object_ref, owning_effect_root_id=root_id),
+            business_object_namespace=namespace, business_object_ref=object_ref, owning_effect_root_id=root_id),
         consequential_effect_parameters=action.build_action_consequential_effect_parameters_profile_v01(
             amount_decimal=None, currency_code=None, quantity_decimal=None, parameter_records=inputs),
         evaluation_time=now, evaluation_time_source=clock.evaluation_time_source, evaluation_context_id=clock.evaluation_context_id,
@@ -515,7 +525,7 @@ def prepare_save(admitted, inputs, source, checks, *, root_id, task_id, transact
         bindings = tuple(action.build_transition_evidence_binding_v01(action_packet_transition_registry_profile=profile,
             transition_rule_id=rule_id, evidence_code=code, evidence_ref="radik:lifecycle:" + digest(dict(packet=packet_id, code=code)),
             evidence_sha256=digest(dict(packet=packet_id, root=review[2].decision_id, code=code)),
-            validator_profile_id="radik:reviewed_owned_save_lifecycle.v01") for code in rule.required_evidence_codes)
+            validator_profile_id=lifecycle) for code in rule.required_evidence_codes)
         attempt = action.build_action_execution_attempt_identity_v01(packet_id=packet_id,
             idempotency_key=packet.idempotency_identity.idempotency_key, attempt_ordinal=1,
             evaluation_context_id=clock.evaluation_context_id) if rule_id == "g2a_t03_pending" else None

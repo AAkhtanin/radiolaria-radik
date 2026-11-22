@@ -19,7 +19,7 @@ import stat
 import sys
 import uuid
 
-REVIEWER='/root/english_terminal_reviewer'
+REVIEWER='/root/preview_reviewer'
 ROOT=Path(__file__).absolute().parent.parent
 
 
@@ -167,11 +167,11 @@ def setup(args,build, *, browser_approval=None):
     require(args.expires_at is not None,'pilot_first_setup_expiry_required')
     until=expiry(args.expires_at)
     print('First setup for build '+build.identity,flush=True)
-    print('Cumulative model attempts: '+str(args.max_attempts)+'; per session:9; profiles:compare/explain/verify; E0/SAVE0/no retries.',flush=True)
+    print('Cumulative model attempts: '+str(args.max_attempts)+'; per session:'+str(args.max_attempts if args.exhibition else 9)+'; profiles:compare/explain/verify; E0/SAVE0/no retries.',flush=True)
     print('Policy expires at UTC epoch '+str(until)+'. INSTALL does not start a model task or browser authorization.',flush=True)
     approved=(input('Type APPROVE '+str(args.max_attempts)+': ')
               if browser_approval is None else browser_approval)
-    installed=g.initialize(project,build,max_cumulative_attempts=args.max_attempts,expires_at=until,approval=approved)
+    installed=g.initialize(project,build,max_cumulative_attempts=args.max_attempts,expires_at=until,approval=approved,exhibition=args.exhibition)
     installation.initialize_archive(project,build)
     for name in ('museum_a.txt','museum_b.txt'):
         source='examples/'+name;body=raw(source)
@@ -190,12 +190,17 @@ def main():
     parser=argparse.ArgumentParser(description='Source-reviewed Mac informational Radik pilot.')
     action=parser.add_mutually_exclusive_group(required=True)
     action.add_argument('--install',action='store_true');action.add_argument('--run',action='store_true')
+    action.add_argument('--station-history-readback',action='store_true')
     action.add_argument('--status',action='store_true');action.add_argument('--collect',action='store_true')
     action.add_argument('--change-policy',action='store_true');action.add_argument('--child-launch')
     action.add_argument('--reconcile-preflight',action='store_true');action.add_argument('--reconcile-memory',action='store_true')
+    action.add_argument('--inspect-stopped-shift',action='store_true')
+    action.add_argument('--close-stopped-shift',metavar='OPERATION_ID')
     action.add_argument('--recorded',type=Path,metavar='ARCHIVE')
     action.add_argument('--browser',nargs='?',const=True,type=Path,metavar='OPTIONAL_RECORDING')
     parser.add_argument('--browser-recording',action='append',type=Path,default=[])
+    parser.add_argument('--growth-recording',type=Path)
+    parser.add_argument('--growth-recording-sha256')
     action.add_argument('--prepare-browser',action='store_true')
     parser.add_argument('--no-browser-open',action='store_true')
     parser.add_argument('--data-root')
@@ -204,15 +209,23 @@ def main():
     parser.add_argument('--recover-auth',action='store_true')
     parser.add_argument('--reconciliation-plan');parser.add_argument('--plan-sha256')
     parser.add_argument('--reconciliation-review');parser.add_argument('--plan-review-sha256')
-    parser.add_argument('--max-attempts',type=int,default=18)
+    parser.add_argument('--exhibition',action='store_true')
+    parser.add_argument('--max-attempts',type=int)
     parser.add_argument('--expires-at')
     selection=parser.add_mutually_exclusive_group()
     selection.add_argument('--operation-id');selection.add_argument('--start-failure-id')
     args=parser.parse_args()
+    if args.max_attempts is None:
+        args.max_attempts=99 if args.exhibition else 18
+    if args.exhibition and not (args.install or args.browser is not None):
+        parser.error('--exhibition requires --install or --browser')
     if args.recorded is None and not args.prepare_browser and args.data_root is None:
         parser.error('--data-root is required for installation and live operations')
     if args.browser_recording and args.browser is None:
         parser.error('--browser-recording requires --browser')
+    if bool(args.growth_recording)!=bool(args.growth_recording_sha256) or (
+            args.growth_recording and args.browser is None):
+        parser.error('--growth-recording and --growth-recording-sha256 require --browser')
     if args.no_browser_open and args.browser is None:
         parser.error('--no-browser-open requires --browser')
     if args.cockpit and not args.run:
@@ -228,6 +241,39 @@ def main():
             print('Recording unavailable ('+type(error).__name__+
                   '). Verify the recording and the local BUILD.',file=sys.stderr,flush=True)
             return 2
+    if args.station_history_readback:
+        data_root = Path(args.data_root).absolute().resolve(strict=True)
+        roots = (ROOT.resolve(strict=True),Path(sys.base_prefix).resolve(strict=True),data_root)
+        special = {Path('/dev/null'), Path('/System/Library/CoreServices/SystemVersion.plist')}
+        forbidden = {'.private','.codex','.ssh','.aws','.env','registration.json','connection.json','host.json'}
+        def data_only(event, args):
+            if event.startswith(('socket.','subprocess.','sqlite3.','os.exec','os.spawn')) or event in (
+                    'os.system','os.fork','os.forkpty','os.posix_spawn','os.remove','os.rmdir','os.mkdir',
+                    'os.rename','os.chmod','os.chown','os.truncate','os.link','os.symlink','os.kill','os.chdir'):
+                raise PermissionError('station_history_worker_read_only')
+            if event=='open':
+                filename, _mode, flags = args
+                if flags & (os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND):
+                    raise PermissionError('station_history_worker_read_only')
+                if isinstance(filename,(str,bytes)):
+                    path = Path(os.fsdecode(filename))
+                    if path.is_absolute():
+                        resolved = path.resolve(strict=False)
+                        if resolved not in special and not any(resolved.is_relative_to(root) for root in roots):
+                            raise PermissionError('station_history_worker_read_scope')
+                        if resolved.is_relative_to(data_root):
+                            relative = resolved.relative_to(data_root)
+                            if relative.parts and relative.parts[0] not in (
+                                    'state','workspace','review','pilot_setup_intent.json'):
+                                raise PermissionError('station_history_worker_read_scope')
+                            if any(part in forbidden or part=='private' for part in relative.parts):
+                                raise PermissionError('station_history_worker_read_scope')
+                    # Directory-relative reads inherit an already opened root. Each
+                    # next component stays below it and is independently no-follow.
+                    elif (len(path.parts) != 1 or path.name in forbidden | {'..','private'}
+                            or not flags & os.O_NOFOLLOW):
+                        raise PermissionError('station_history_worker_read_scope')
+        sys.addaudithook(data_only)
     build=admit_sources()
     if args.prepare_browser:
         from config import pilot_dependencies as dependency
@@ -241,24 +287,45 @@ def main():
     from config import pilot_genesis as g,pilot_layout,pilot_installation as installation
     project=Path(args.data_root).expanduser().absolute()
     enter_environment(build)
+    if args.station_history_readback:
+        from app.station_history_dispatch import serve
+        serve(build,project,sys.stdin.buffer,sys.stdout.buffer)
+        return 0
+    if args.inspect_stopped_shift or args.close_stopped_shift:
+        from config import pilot_stopped_shift
+        def consent(words):
+            print('Record the stopped operation as FAILED_OR_UNKNOWN and retain its charged attempts. Enter '+words,flush=True)
+            return input()
+        result=pilot_stopped_shift.operate(project,build,args.close_stopped_shift,
+                    approve=consent if args.close_stopped_shift else None)
+        print(json.dumps(result,sort_keys=True),flush=True)
+        return 0
     if args.browser is not None:
         require(args.expires_at is not None,'pilot_browser_owner_policy_expiry_required')
         from app.pilot_airfare_example import SOURCES
         from app.pilot_browser import run_browser
         from config.pilot_parent import run
-        names = ('index.html','cockpit.css','cockpit.js')
+        names = ('index.html','cockpit.css','cockpit.js','station_plant.js','station_capture.js','station_desk.js','station_overview.js','station_recording.json')
+        if args.exhibition:
+            names += ('exhibition_view.js',)
         files = (*('support/browser/'+name for name in names),*SOURCES)
         material = {name:raw(name) for name in files}
         require(all(build_fingerprint(build,name)==g.digest(body) for name,body in material.items()),
                 'pilot_browser_asset_pin')
         assets = {name:material['support/browser/'+name] for name in names}
+        if args.exhibition:
+            assets['station_capture.js'] = assets['exhibition_view.js']
         recordings = ([args.browser] if args.browser is not True else []) + args.browser_recording
         require(len(recordings)<=2,'pilot_browser_recording_limit')
+        growth_records=()
+        if args.growth_recording:
+            from app.pilot_growth_evidence import open_recording
+            growth_records=open_recording(args.growth_recording,args.growth_recording_sha256)
         return run_browser(project, recordings, assets,
             {name:material[name] for name in SOURCES}, expiry(args.expires_at), args.max_attempts,
             lambda approval:setup(args,build,browser_approval=approval),
             lambda bridge:run(build,project,recover_auth=True,browser=bridge),
-            open_browser=not args.no_browser_open)
+            open_browser=not args.no_browser_open,growth_recordings=growth_records,exhibition=args.exhibition,build_id=build.identity,approved_build=build)
     if args.reconcile_preflight or args.reconcile_memory:
         from config import pilot_reconciliation as reconciliation
         plan_raw,plan,admission=reconciliation.load_plan(args.reconciliation_plan,args.plan_sha256,
@@ -283,7 +350,12 @@ def main():
         require(args.expires_at is not None,'pilot_policy_change_expiry_required')
         until=expiry(args.expires_at)
         print('Cumulative bound '+str(args.max_attempts)+'; UTC expiry '+str(until)+'; no accounting reset.',flush=True)
-        approval=input('Type '+installation.policy_approval(args.max_attempts,until)+': ')
+        material=json.loads(g.read(project,g.GENESIS))
+        selected=installation.current(project,material)
+        prior=g.checked_json(project,selected['policy_ref'])
+        spent=len(json.loads(g.read(project,g.LEDGER))['attempts'])
+        reduced=args.max_attempts<prior['max_cumulative_attempts']
+        approval=input('Type '+installation.policy_approval(args.max_attempts,until,reduced=reduced,counted=spent)+': ')
         value=installation.approve_change(project,build,approval=approval,maximum=args.max_attempts,expires_at=until)
         print(json.dumps(dict(status='EXPLICIT_POLICY_DECISION_RECORDED',policy_ref=value['policy_ref'])),flush=True)
         return 0
@@ -334,7 +406,10 @@ def main():
 if __name__=='__main__':
     try:raise SystemExit(main())
     except Exception as error:
-        if '--reconcile-preflight' in sys.argv:
+        if '--station-history-readback' in sys.argv:
+            # An incomplete private frame is a failed readback, never a PASS.
+            raise SystemExit(2)
+        if '--reconcile-preflight' in sys.argv or '--inspect-stopped-shift' in sys.argv:
             # Read-only operator preflight has no diagnostic-file side effect.
             code=error.args[0]if type(error)is ValueError and error.args else 'reconciliation_preflight_refused'
             print(json.dumps(dict(status='RECONCILIATION_PREFLIGHT_REFUSED',error_class=type(error).__name__,code=code)),flush=True)

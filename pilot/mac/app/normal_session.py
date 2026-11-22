@@ -1896,13 +1896,16 @@ def validate_round(project, binding, *, task_state=None, before_begin=False, cur
 
 def validate_history(project, ledger, task_state):
     if ledger.get('version') == 'radik.console_turn_ledger.v06':
-        from . import pilot_state, pilot_ledger
+        from . import pilot_state, pilot_ledger, station_unknown
+        from config.pilot_genesis import exhibition_policy
         selected = pilot_state.basis(project)
         chosen = pilot_state.settings()
         pilot_ledger.validate_rows(ledger, genesis_ref=selected['genesis_ref'],
             installation_id=selected['layout'].installation_id,
-            maximum=selected['policy']['max_cumulative_attempts'], settings={chosen['settings_sha256']: chosen})
-        return pilot_state.validate_history(project, ledger, task_state, selected)
+            exhibition=exhibition_policy(selected['policy']), maximum=selected['policy']['max_cumulative_attempts'],
+            settings={chosen['settings_sha256']: chosen},acknowledged=station_unknown.acknowledged(project,ledger))
+        from .station_history_dispatch import validated
+        return validated(project, ledger, task_state, selected)
     with _checked_history_phase(project):
         reused, result = _phase_result(project, 'structural_history_snapshot', (ledger, task_state))
         if reused: return result

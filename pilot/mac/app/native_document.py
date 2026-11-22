@@ -602,14 +602,14 @@ def advance(task, program):
 
 
 def render_result(compared):
-    lines = [compared["statement"], "", "Проверенные основания:"]
+    lines = [compared["statement"], "", "Checked evidence:"]
     for side in ("left", "right"):
         material = compared[side]
         lines.append(material["source_ref"] + " / revision " + str(material["revision"]) + " / sha256 " + material["sha256"])
         for claim in material["selected"]:
             lines.append("  [" + str(claim["start"]) + ":" + str(claim["end"]) + "] " + claim["quote"])
-    lines.extend(("", "Ограничения: " + compared["uncertainty"],
-        "Сопоставление является интерпретацией. Проверены ссылки и точные байты цитат; истинность внешних документов не удостоверена."))
+    lines.extend(("", "Limits: " + compared["uncertainty"],
+        "The comparison is an interpretation. References and exact quotations were checked. External facts were not certified."))
     content = "\n".join(lines) + "\n"
     require(len(content.encode()) <= MAX_RESULT_BYTES, "accepted_result_byte_budget")
     return content

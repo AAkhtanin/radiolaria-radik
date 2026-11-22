@@ -346,12 +346,18 @@ def role_record(role, descriptor, reader, observed):
                 if consumer is not None and observed is not None else 'not observed')
     def summary():
         body, public, consumer = material()
-        value = json.loads(public)
-        readable = ('Verdict: '+str(value['verdict']) if 'verdict' in value
-            else value.get('statement') or 'Proposed route: '+str(value.get('route','not recorded')))
-        if 'checks' in value:
-            readable += '\nModel-reported checks: '+', '.join(x['name']+'='+str(x['passed']) for x in value['checks'])
-        context = json.loads(body['input'][0]['content'][0]['text'])
+        from .openai_plan_transport import station_evidence_context
+        encoded_context = body['input'][0]['content'][0]['text']
+        context = json.loads(encoded_context)
+        if station_evidence_context(encoded_context):
+            # Raw public text can be a note, a mixed proposal or an abstention.
+            value, readable = {}, public
+        else:
+            value = json.loads(public)
+            readable = ('Verdict: '+str(value['verdict']) if 'verdict' in value
+                else value.get('statement') or 'Proposed route: '+str(value.get('route','not recorded')))
+            if 'checks' in value:
+                readable += '\nModel-reported checks: '+', '.join(x['name']+'='+str(x['passed']) for x in value['checks'])
         task = context.get('task') or {}
         received = str(context.get('goal') or task.get('goal') or 'Task context')
         if task.get('criterion'):
