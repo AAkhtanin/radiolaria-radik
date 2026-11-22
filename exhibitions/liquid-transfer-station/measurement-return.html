@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; style-src 'sha256-NP/g21sbo1JItoOdRHLAuzLISXg1cBHnpIRBGBgyMW0='">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Returned outlet measurements | Radik</title><style>
+:root{color-scheme:dark;--bg:#101817;--panel:#192322;--line:#384943;--ink:#f0f4e9;--muted:#b9c7c0;--accent:#b9efbb;--gold:#ffca79}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:22px clamp(16px,4vw,46px) 42px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.brand,code,.over,.unit{font: .83rem/1.4 ui-monospace,monospace}
+.brand{font-size:1rem;font-weight:700;letter-spacing:.07em}.brand span,.result h3{color:var(--accent)}
+.over{color:var(--muted);margin:6px 0}.intro{max-width:70ch;margin:6px 0 26px;color:var(--muted)}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.04;letter-spacing:-.055em;margin:36px 0 12px}
+h2{font-size:1.45rem;line-height:1.25;margin:6px 0 10px}h3{font-size:.94rem;margin:0}p{margin:0 0 12px}
+a{color:var(--accent);text-underline-offset:3px}
+.pair,article{padding:clamp(15px,3vw,25px);background:var(--panel);border:1px solid var(--line);border-radius:8px}
+fieldset{border:0;margin:18px 0 0;padding:0;min-inline-size:0}
+legend{color:var(--muted);font-size:.89rem;margin:0 0 8px;padding:0}
+input[type=radio]{position:absolute;width:1px;height:1px;opacity:0}
+label{display:inline-block;cursor:pointer;border:1px solid #61756b;border-radius:5px;padding:7px 13px;margin:0 3px 5px 0;font-variant-numeric:tabular-nums}
+input:checked+label{background:var(--accent);border-color:var(--accent);color:#15251c;font-weight:650}
+input:focus-visible+label,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.values{display:none;grid-template-columns:1fr 1fr 1.24fr;gap:12px;margin:14px 0}
+#equal:checked~#panel-equal,#different:checked~#panel-different{display:grid}
+.instrument,.result{border:1px solid var(--line);border-radius:5px;padding:13px 14px}
+.instrument h3,code,.unit{color:var(--muted)}
+.result{background:#203329;border-color:#476052}
+.value{margin:10px 0 6px;font:600 clamp(1.5rem,3.15vw,2.08rem)/1.2 ui-monospace,monospace;white-space:nowrap;letter-spacing:-.04em}
+.value small{font-size:.85rem;letter-spacing:0;font-weight:400}.result strong{font-size:.92rem}
+details{font-size:.9rem;color:var(--muted)}summary{cursor:pointer;width:fit-content}details p{margin-top:8px;overflow-wrap:anywhere}
+.later{margin-top:30px}.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}.cases h3{font-size:1.12rem;margin-bottom:8px}
+.cases .delta{font-family:ui-monospace,monospace;color:var(--accent);font-weight:600}
+@media(max-width:760px){.values,.cases{grid-template-columns:1fr}.value{margin:4px 0}.values{gap:6px}.instrument,.result{padding:10px 13px}}
+</style></head>
+<body><main>
+<header><span class="brand"><span>&gt;_</span> RADIK</span><a href="measurement-return.xml">Read measurement evidence (XML)</a></header>
+<h1>Returned outlet measurements</h1>
+<p class="intro">Liquid Transfer Station · Offline replay of synthetic instruments and controlled role responses. All readings on this page come from saved test records.</p>
+<section class="pair"><p class="over">Controlled comparison · Case W3</p>
+<h2>One request, two possible returns</h2>
+<p>Each run starts at the same receiver checkpoint. Select a recorded return to see how changing the spot reading changes the follow-up. The original answer stays intact in both runs.</p>
+<fieldset><legend>Returned spot reading at W5</legend>
+<input type="radio" name="return" id="equal" checked><label for="equal">3.200 kg/s</label>
+<input type="radio" name="return" id="different"><label for="different">3.575 kg/s</label>
+<section class="values" id="panel-equal" aria-label="Recorded result with spot reading 3.200 kilograms per second">
+  <div class="instrument"><h3>Main outlet meter</h3><p class="value">3.200 <small>kg/s</small></p><code>bench-flowOut</code></div>
+  <div class="instrument"><h3>Independent spot meter</h3><p class="value">3.200 <small>kg/s</small></p><code>bench-outletSpot</code></div>
+  <div class="result"><h3>Spot minus main</h3><p class="value">0.000 <small>kg/s</small></p><strong>The independent outlet readings agree at recorded precision.</strong></div></section>
+<section class="values" id="panel-different" aria-label="Recorded result with spot reading 3.575 kilograms per second">
+  <div class="instrument"><h3>Main outlet meter</h3><p class="value">3.200 <small>kg/s</small></p><code>bench-flowOut</code></div>
+  <div class="instrument"><h3>Independent spot meter</h3><p class="value">3.575 <small>kg/s</small></p><code>bench-outletSpot</code></div>
+  <div class="result"><h3>Spot minus main</h3><p class="value">+0.375 <small>kg/s</small></p><strong>The independent outlet readings disagree at recorded precision.</strong></div></section>
+</fieldset>
+<details><summary>Request and receiver evidence</summary><p>W3 requested an outlet mass-flow comparison for P1. The local training receiver acknowledged it at W4. Both W5 samples carry fresh readings from two synthetic instrument origins. The runs share request ID <code>db1dadfdc6287bcabbfb1d6c8729496874caaa6b56841bc0e282061a77eda4f3</code>.</p></details>
+</section>
+<section class="later"><h2>What happened in the three-case session</h2><p>W3 recorded agreement. Two later requests received measurements from acquisition W8.</p>
+<div class="cases"><article><p class="over">W6 · Endpoint pressure</p><h3>Pressure remains open</h3><p>The case requested endpoint pressure in bar. The returned instruments measured outlet mass flow in kg/s. The follow-up recorded <code>WRONG_QUANTITY</code>.</p></article>
+<article><p class="over">W7 · Outlet mass flow</p><h3>New reading, historical citation</h3><p>LocalDRS linked the earlier W3 agreement. At W8 the spot meter read 3.200 kg/s and the main meter read 3.700 kg/s. W7 recorded its own difference of <span class="delta">−0.500 kg/s</span>.</p></article></div>
+</section>
+<p><a href="index.html">Station exhibits</a></p></main></body></html>

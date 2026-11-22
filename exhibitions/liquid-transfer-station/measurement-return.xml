@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<measurement-return version="1" language="en" source="controlled synthetic station" build-sha256="c250893b85b945faede529af84d0fa9a69eae1b1df8fbcfd8d7c3fb19a36a5a4">
+  <description>Evidence extracted from an offline verification. Returned measurements produce deterministic follow-ups. Original role answers remain separately recorded.</description>
+  <provenance private-archive-sha256="5a8c397c7628da95a25c5559224694663e553d9d2283a39153eacd8845206f27">
+    <source member="result/CONTROL_RESULT.json" sha256="3d4a89b04d89c5c875c3ae6cbcfd716be3b502c4a747eec8cba92e0aa24b2df6" />
+    <source member="result/EXAMPLE.json" sha256="4652cc23594ab6a683710ee69cb6bb1d7a45c5a372f7be227e71c273ef43256f" />
+    <source member="review/ACTUAL_REVIEW_01.json" sha256="4be788b3a990647a763b4b94cd62ec5946ff85d641081b67f789eb6fce9a0d56" />
+    <source member="result/SCHEDULED.json" sha256="e5567b80d77af23b6223694fde4483a16fadaf0dd57404570beec17aa0e87b15" />
+    <source member="bindings.json" sha256="f79a1353c58600daccd37b165f67cc04970a20ec5d8c9e839759f987a95a7fa0" />
+    <source member="review/FINAL_CHECKED_REFS_01.json" sha256="b22427657fa65daf2f5d7cf03bb49279a852536b794d0aef060a987dcc47eef5" />
+  </provenance>
+  <method>Flow comparison uses independent spot minus main mass flow at the same outlet and sample, at recorded precision. Agreement here concerns the two simulated instruments.</method>
+  <paired-control case="W3" request-id="db1dadfdc6287bcabbfb1d6c8729496874caaa6b56841bc0e282061a77eda4f3" requested-quantity="outlet mass flow" original-answer-sha256="e1440e0ec01aba3db8bf5f2dec464f0744c713cae96b469cd4aa802a7c6e02e9">
+    <description>Each alternative starts from the same receiver checkpoint. Only the spot value in the returned sample differs.</description>
+    <alternative id="equal" return-window="W5" outcome="AGREES">
+      <reading channel="flowOut" value="3.200" unit="kg/s" origin="bench-flowOut" quality="current" sequence="5" />
+      <reading channel="outletSpot" value="3.200" unit="kg/s" origin="bench-outletSpot" quality="current" sequence="5" />
+      <spot-minus-main unit="kg/s">0.000</spot-minus-main>
+    </alternative>
+    <alternative id="different" return-window="W5" outcome="DIFFERS">
+      <reading channel="flowOut" value="3.200" unit="kg/s" origin="bench-flowOut" quality="current" sequence="5" />
+      <reading channel="outletSpot" value="3.575" unit="kg/s" origin="bench-outletSpot" quality="current" sequence="5" />
+      <spot-minus-main unit="kg/s">0.375</spot-minus-main>
+    </alternative>
+  </paired-control>
+  <ordinary-session disposition="EXITED" cases="3" synthetic-role-requests="9" native-cells="9" real-provider-requests="0" real-equipment-actions="0" additional-actions-on-reopen="0" />
+  <session-cases>
+    <case window="W3" id="aff494e3f0fbc11bca17ac99382e3d06c5db47f2cfd3d1b21d10c5d3b0f30771" return-window="W5" outcome="AGREES" original-answer-sha256="e1440e0ec01aba3db8bf5f2dec464f0744c713cae96b469cd4aa802a7c6e02e9" acknowledgment-window="W4" request-id="db1dadfdc6287bcabbfb1d6c8729496874caaa6b56841bc0e282061a77eda4f3">
+      <receiver-acknowledgment sha256="395b07c3e876f19a1f4389f31ee572d2a550be57afa1d7744a1c43bf289c61f9" />
+      <reading channel="flowOut" value="3.200" unit="kg/s" origin="bench-flowOut" quality="current" sequence="5" />
+      <reading channel="outletSpot" value="3.200" unit="kg/s" origin="bench-outletSpot" quality="current" sequence="5" />
+      <spot-minus-main unit="kg/s">0.000</spot-minus-main>
+    </case>
+    <case window="W6" id="8ef7d9c63ae5f3f22c61c642d43f9085f4b985226b21d5176f55c4da60fdcac4" return-window="W8" outcome="WRONG_QUANTITY" original-answer-sha256="d5f62d653d29931a1ae0c6132eb79fca2f857eb56e5356db516ad04298ab183f" acknowledgment-window="W7" request-id="58fbc84e9e7f5fedc68fc88e243c14878459e42f45c24f87f80df4dc9b99ca73">
+      <requested quantity="pressure" point="endpoint" unit="bar" />
+      <returned quantity="mass flow" point="outlet" unit="kg/s" />
+      <finding>Endpoint pressure remains open.</finding>
+      <receiver-acknowledgment sha256="888525238593b8be2d1ce0cb4dff10ae496d510f1136a0f8565022584c9209ad" />
+      <reading channel="flowOut" value="3.700" unit="kg/s" origin="bench-flowOut" quality="current" sequence="8" />
+      <reading channel="outletSpot" value="3.200" unit="kg/s" origin="bench-outletSpot" quality="current" sequence="8" />
+    </case>
+    <case window="W7" id="76d3ade6eed8d6f3a719b464dd1f4c98c429dbae8f5ff76d755123579ea5743a" return-window="W8" outcome="DIFFERS" original-answer-sha256="d3270881523d842e9e7343c6d78968049310d9a5593f6d6fa4006a7f9c8fcee5" acknowledgment-window="W7" request-id="5af50ea9e80b1c75e96bbb17d45cc41e24c16c89638dab575844f318f6092d74">
+      <receiver-acknowledgment sha256="30a33175af45e3d6574f91871cb03b3b10512f307cb6daf7bdcca17a0b47770f" />
+      <reading channel="flowOut" value="3.700" unit="kg/s" origin="bench-flowOut" quality="current" sequence="8" />
+      <reading channel="outletSpot" value="3.200" unit="kg/s" origin="bench-outletSpot" quality="current" sequence="8" />
+      <spot-minus-main unit="kg/s">-0.500</spot-minus-main>
+      <historical-citation original-case="W3" cited-case-id="aff494e3f0fbc11bca17ac99382e3d06c5db47f2cfd3d1b21d10c5d3b0f30771" recorded-outcome="AGREES" record-sha256="984977e0380390a91edcd177f8ac9bbb5a78b92f836d833a4a2b8bb99f217243" />
+    </case>
+  </session-cases>
+  <held-out-control controls="mass deficit and unavailable spot meter" settlement="UNAVAILABLE">
+    <reading channel="flowOut" value="3.200" unit="kg/s" origin="bench-flowOut" quality="current" sequence="5" />
+    <reading channel="outletSpot" value="3.200" unit="kg/s" origin="bench-outletSpot" quality="stale" sequence="4" />
+  </held-out-control>
+</measurement-return>

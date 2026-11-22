@@ -4,6 +4,8 @@
 In **Assets**, choose **`Radik_Mac_Pilot_772c61f7.tar.gz`**. Extract it and open **`START_HERE_RU.txt`**.
 The package includes 12 dependency wheels that are absent from a Git clone and GitLab's generated source archives. Python is a separate prerequisite. The checked environment is **Apple Silicon, macOS 26.5.2 and the exact Homebrew CPython 3.14.5 build** checked by the package preflight.
 
+**[Liquid Transfer Station offline exhibition](exhibitions/liquid-transfer-station/index.html).** Download and extract this review branch, then open `exhibitions/liquid-transfer-station/index.html` in your browser. Choose a recorded station incident or a controlled measurement comparison. Both work offline.
+
 Stage08's nine finite functional criteria are accepted on ratified composite
 evidence. Original Actual25 failed dispositions and historical UNKNOWN records
 remain unchanged. The finite FULL03 optimization is separately accepted.
