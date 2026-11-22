@@ -1,8 +1,59 @@
-# Radik — interactive application and Mac Pilot
+# Radik — give it a task, follow the work
 
-**[Download Radik Mac Pilot](https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118) — published 18 November 2026.**
-In **Assets**, choose **`Radik_Mac_Pilot_772c61f7.tar.gz`**. Extract it and open **`START_HERE_RU.txt`**.
-The package includes 12 dependency wheels that are absent from a Git clone and GitLab's generated source archives. Python is a separate prerequisite. The checked environment is **Apple Silicon, macOS 26.5.2 and the exact Homebrew CPython 3.14.5 build** checked by the package preflight.
+**Radik is an interactive application built on the Radiolaria reference kernel.** Bring a question and the files it depends on. Follow the model contributions, local work and decisions behind the saved outcome.
+
+**Green** is the browser workspace. **Liquid Transfer Station** is a domain application with synthetic instrument readings, investigation cases and inspectable work. Both are included in the current Mac preview.
+
+**[Download Radik Green for Apple Silicon](https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122/downloads/Radik_Green_Station_Mac_Preview_20261122.tar.gz)** · **[Installation guide](https://gitlab.com/radiolaria/radik/-/wikis/green-station-mac-preview)** · **[Wiki](https://gitlab.com/radiolaria/radik/-/wikis/home)** · **[FAQ](https://gitlab.com/radiolaria/radik/-/wikis/faq)**
+
+Extract the complete archive and open `Radik Green Station/OPEN_RADIK.command`. CPython 3.14.5 and the required dependencies are included. Green opens first; **Liquid Transfer Station** opens the station, and **Open Green cockpit** returns to the same draft.
+
+## See why the history matters
+
+- **A source changes.** An inventory total starts at 28 pieces. The amended source reports boxes; a child branch returns the packing conversion and the total becomes 36. [Explore the controlled file exercise](https://gitlab.com/radiolaria/radik/-/wikis/green-file-task).
+- **A measurement returns.** New evidence changes a station determination while the earlier answer remains recorded. A later case retrieves the old result and uses its own fresh readings. [Inspect the measurement-return experiment](https://gitlab.com/radiolaria/radik/-/wikis/liquid-transfer-station#what-a-returned-measurement-changes).
+- **A case stops.** A declined request or an uncertain role outcome retains its own status. A receiver acknowledgment and a signal's recovery remain distinct events. [Follow the recorded station cases](https://gitlab.com/radiolaria/radik/-/wikis/liquid-transfer-station).
+
+These examples have separate evidence records. The [version map](https://gitlab.com/radiolaria/radik/-/wikis/evidence-and-status) identifies what was observed in each one.
+
+## Current Mac preview — 22 November 2026
+
+The package was checked on **Apple Silicon, macOS 26.5.2 (25F84), Chrome 157.0.8103.80**. The local check covered launch, workspace creation, two selected files, draft retention across navigation, updating synthetic telemetry and orderly shutdown, with **zero model attempts**.
+
+The next acceptance checks are live sign-in, submission through **Send**, a complete connected station investigation on this package, then installation and a first task on a second physical Mac.
+
+| Entry | Use it for |
+| --- | --- |
+| [Release and installer](https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122) | Download the complete Mac package |
+| [Use Radik](https://gitlab.com/radiolaria/radik/-/wikis/use-radik) | Prepare a question, review files and follow the outcome |
+| [Recorded exhibition](https://gitlab.com/radiolaria/radik/-/archive/389d6450995855e472f5913d927601adf2ab3465/radik-389d6450995855e472f5913d927601adf2ab3465.zip) | Extract and open `exhibitions/liquid-transfer-station/index.html`; no new model requests |
+| [Engineer start](https://gitlab.com/radiolaria/radik/-/wikis/engineer-start) | Follow the source and evidence for each version |
+| [READ_RADIK.xml — start here with an AI assistant](https://gitlab.com/radiolaria/radik/-/raw/main/docs/public/READ_RADIK.xml) | One reading map for installation, architecture, current source, examples and historical evidence |
+| [Release curator XML](https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122/downloads/green-station-curator.xml) | Inspect the exact package, station inventory and recorded checks |
+| [Roadmap](https://gitlab.com/radiolaria/radik/-/wikis/roadmap) | See the next acceptance checks and planned expansion |
+
+**Source:** [`8622a8b`](https://gitlab.com/radiolaria/radik/-/tree/8622a8b0cd17d65a7615db559a37fa9a557577e1), tag `mac-green-station-preview-20261122`. The default `main` branch is the documentation entry. The release asset supplies the installable runtime; the pinned preview tree supplies its source.
+
+Installer SHA-256:
+
+```text
+e3f8b77166f3ca70a3b91eea7db07f8fab5913e2586c383f42d537341ce1d7a4
+```
+
+## One entry for your AI assistant
+
+Give your assistant **[READ_RADIK.xml](https://gitlab.com/radiolaria/radik/-/raw/main/docs/public/READ_RADIK.xml)** and ask it to follow the reading map. It connects the application, installation guide, architecture, current browser source, reference kernel, recorded examples and Stage01–08 history.
+
+The map explains which documents to read and which questions to trace through the code. It keeps implementation, observed runs and planned work attached to their versions. The linked source and evidence provide the detail behind each claim.
+
+## Architecture and earlier evidence
+
+[How it works](https://gitlab.com/radiolaria/radik/-/wikis/how-it-works) · [Authority and data](https://gitlab.com/radiolaria/radik/-/wikis/authority-and-data) · [Memory and time](https://gitlab.com/radiolaria/radik/-/wikis/memory-and-time) · [Work and branching](https://gitlab.com/radiolaria/radik/-/wikis/work-and-branching)
+
+The 17 November terminal run, 18 November Mac Pilot and Stage01–08 records remain historical evidence with their own versions. Their installation requirements and measurements apply to those releases. The current Green package starts with the download above.
+
+<details>
+<summary>Read the preserved terminal-pilot and Stage08 documentation</summary>
 
 Stage08's nine finite functional criteria are accepted on ratified composite
 evidence. Original Actual25 failed dispositions and historical UNKNOWN records
@@ -10,11 +61,11 @@ remain unchanged. The finite FULL03 optimization is separately accepted.
 
 ## Radik: an interactive application on Radiolaria
 
-Type a task, choose the source texts and follow the work behind the answer. Radik combines model-role proposals with native execution, local acceptance, source bindings and task memory. The current local terminal supports comparison, explanation and verification tasks, successive task entry within an admitted session, result inspection and normal exit.
+Type a task, choose the source texts and follow the work behind the answer. Radik combines model-role proposals with native execution, local acceptance, source bindings and task memory. At the 17 November checkpoint, the local terminal supported comparison, explanation and verification tasks, successive task entry within an admitted session, result inspection and normal exit.
 
 The subject of a task comes from the user. The current capabilities set the boundaries of what Radik can do with it. One recorded free-input run compares two museums; that is an example of the interactive path, not the application's domain.
 
-**Mac Pilot, 18 November 2026.** The versioned package now provides installation, separate owner login and repeated-session entry. A [recorded installation and task on the author's Mac](docs/public/MAC_PILOT_OWNER_RUN_20261118.md) reached a result, checked memory writeback and normal closure. The next independent check is another Mac, its user's own account and their first task.
+**Mac Pilot, 18 November 2026.** That versioned package provided installation, separate owner login and repeated-session entry. A [recorded installation and task on the author's Mac](docs/public/MAC_PILOT_OWNER_RUN_20261118.md) reached a result, checked memory writeback and normal closure. The next independent check is another Mac, its user's own account and their first task.
 
 - [Wiki home](https://gitlab.com/radiolaria/radik/-/wikis/home)
 - [Use Radik](https://gitlab.com/radiolaria/radik/-/wikis/use-radik)
@@ -28,7 +79,6 @@ The subject of a task comes from the user. The current capabilities set the boun
 - [Interactive source baseline, 17 November](https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd)
 
 Radik is the application. [Radiolaria](https://radiolaria.dev/) supplies its reference kernel and runtime architecture.
-
 
 - [Accepted Stage08 source and dossier](https://gitlab.com/radiolaria/radik/-/tree/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01)
 - [FULL03 measurement and scope](https://gitlab.com/radiolaria/radik/-/blob/5acff8196504ed0b5a6aaa8f4692cd8779696456/review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md)
@@ -51,7 +101,7 @@ versus 20, separate guest tickets and unknown conditions. Missing evening detail
 for A is not treated as a prohibition. This is evidence from supplied texts,
 not an external fact check. Raw receipts remain unchanged; acceptance is separate.
 
-The new v03 response contract separates semantic model fields from host-supplied
+At that checkpoint, the v03 response contract separated semantic model fields from host-supplied
 identity/request bindings. Exact stored model responses and public final text
 remain visible; neither model output nor memory grants action permission. Current
 Root/Host, consent, source and execution checks remain in force.
@@ -96,3 +146,7 @@ The package's [controlled acceptance record](https://gitlab.com/radiolaria/radik
 Follow `START_HERE_RU.txt` for the environment check, installation, your own login and the supplied museum example. For later sessions, use its installed `RUN --recover-auth` instructions with the same data root; history and remaining budget persist. The pilot remains informational: E0 / effect SAVE0.
 
 See [LICENSE](LICENSE). Existing attribution and evidence authorship are retained.
+
+</details>
+
+See [LICENSE](LICENSE). Existing licensing, attribution and evidence authorship are retained.
