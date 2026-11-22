@@ -1,79 +1,200 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<radik_handoff version="3.1" status="mac_pilot_documentation" as_of="2026-11-18" language="en">
-  <purpose>Read Radik as a working interactive application on the Radiolaria reference kernel. Begin with user task entry and follow actual work, local decisions, memory and time. A museum comparison is one recorded input, not the product definition.</purpose>
-  <versions>
-    <mac_pilot commit="772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793" url="https://gitlab.com/radiolaria/radik/-/tree/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac" release="https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118" />
-    <source scope="historical_interactive_preview_20261117" commit="e8537504264f5ea8fa5d38d5895e6cad533c64cd" url="https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd" />
-    <landing scope="historical_landing_baseline" commit="f09cc384f54632160e31d0a1f78e2a40c875c850" url="https://gitlab.com/radiolaria/radik/-/tree/f09cc384f54632160e31d0a1f78e2a40c875c850" />
-    <reference commit="800f38c3407b3f4ec93dc943c977ffeecb614881" url="https://gitlab.com/radiolaria/radiolaria-os/-/tree/800f38c3407b3f4ec93dc943c977ffeecb614881" />
-  </versions>
+<?xml version="1.0" encoding="UTF-8"?>
+<radik_handoff version="4.0" status="green_station_preview_reading_map" as_of="2026-11-22" language="en">
+  <title>Read Radik: application, runtime, installation, source and evidence</title>
+  <entry url="https://gitlab.com/radiolaria/radik/-/raw/main/docs/public/READ_RADIK.xml" />
+  <overview>
+    <radiolaria>Radiolaria provides the reference kernel and runtime: the machinery that connects model proposals, admitted program work, local decisions and retained evidence.</radiolaria>
+    <radik>Radik is the interactive application built on that machinery. A user brings a question and selected files, follows the work and inspects the saved outcome.</radik>
+    <green>Green is the browser workspace. Liquid Transfer Station is one application domain inside it, with synthetic observations and inspectable investigation cases.</green>
+    <purpose>Begin with the working application, then trace each question through its source, local decisions and evidence. A museum comparison, an inventory and a station case are examples, not the product definition.</purpose>
+  </overview>
+  <how_to_read>
+    <instruction>This XML is a reading map. Open the linked documents and source files; the map alone does not contain their full contents.</instruction>
+    <instruction>Follow read_order for orientation, current_source_route for the browser implementation, and historical_source_route and application_history for earlier accepted work.</instruction>
+    <instruction>Attach the version and evidence family to each claim. Separate implementation, recorded observation and planned expansion.</instruction>
+    <instruction>Trace a proposal to the work that consumed it, the decision that admitted it and the record retained afterwards. Distinguish a model answer, local acceptance, receiver acknowledgment, returned measurement and signal recovery.</instruction>
+    <instruction>If a linked source cannot be read, identify that missing source. A documentation review does not require launching Radik or sending model requests.</instruction>
+    <instruction>Use current_release and the current source pin for this package. Use historical observations for the claims they actually establish; a successful earlier run is not a new acceptance result for a later build.</instruction>
+  </how_to_read>
+  <current_release date="2026-11-22" tag="mac-green-station-preview-20261122">
+    <release url="https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122" />
+    <installer name="Radik_Green_Station_Mac_Preview_20261122.tar.gz" url="https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122/downloads/Radik_Green_Station_Mac_Preview_20261122.tar.gz" sha256="e3f8b77166f3ca70a3b91eea7db07f8fab5913e2586c383f42d537341ce1d7a4" />
+    <launch>Extract the complete archive and open Radik Green Station/OPEN_RADIK.command. CPython 3.14.5 and dependency wheels are bundled.</launch>
+    <source commit="8622a8b0cd17d65a7615db559a37fa9a557577e1" branch="preview/mac-green-station-20261122" url="https://gitlab.com/radiolaria/radik/-/tree/8622a8b0cd17d65a7615db559a37fa9a557577e1" />
+    <documentation_branch>The main branch is the maintained documentation surface. The pinned preview tree is the application source; the named release asset is the installable package.</documentation_branch>
+    <checked_environment hardware="Apple Silicon" os="macOS 26.5.2 (25F84)" browser="Chrome 157.0.8103.80" />
+    <observed>Relocated launch with the bundled runtime, workspace creation, two selected files, retained draft across Green and Station, synthetic acquisition and normal shutdown; zero model attempts.</observed>
+    <next_checks>Live sign-in, Send through the provider and a complete connected station investigation on this exact package; then another physical Mac, its user's own account and a first task.</next_checks>
+    <companion url="https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122/downloads/green-station-curator.xml" sha256="6ae7e084179744a80e3bca7515fe087f745f043ae98925c3ab2714515b59399a">Published package companion: installation controls, historical station inventory, selected cases and the controlled measurement-return experiment.</companion>
+  </current_release>
   <read_order>
-    <document url="https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118" purpose="Download Radik_Mac_Pilot_772c61f7.tar.gz from Assets, extract it and read START_HERE_RU.txt" />
-    <document path="MAC_PILOT_OWNER_RUN_20261118.md" purpose="Separate author-Mac installation, informational task and normal closure observed on 18 November" />
-    <document url="https://gitlab.com/radiolaria/radik/-/wikis/home" status="publication_destination" purpose="Working application and reader routes" />
-    <document url="https://gitlab.com/radiolaria/radik/-/wikis/use-radik" status="publication_destination" purpose="Own task, material selection, actual prompts, inspection and another task in the same session" />
-    <document url="https://gitlab.com/radiolaria/radik/-/wikis/how-it-works" status="publication_destination" purpose="Cold/warm boundary, roles, AVF, route Root, BSEP, native Work and acceptance" />
-    <document url="https://gitlab.com/radiolaria/radik/-/wikis/authority-and-data" status="publication_destination" purpose="Explicit disclosure, non-transitive authority, current permission and effect boundary" />
-    <document url="https://gitlab.com/radiolaria/radik/-/wikis/memory-and-time" status="publication_destination" purpose="Present eligibility, retained history and separate accepted reuse profiles" />
-    <document url="https://gitlab.com/radiolaria/radik/-/wikis/work-and-branching" status="publication_destination" purpose="Actual typed consumption, finite current CONTROL nesting and variable composition roadmap" />
-    <document url="https://gitlab.com/radiolaria/radik/-/wikis/evidence-walkthrough" status="publication_destination" purpose="One freely typed task through the application" />
-    <document path="ENGINEER_HANDOFF.md" purpose="Pinned source map and evidence boundaries" />
-    <document path="ROADMAP.md" purpose="Pointer to the canonical product roadmap" />
-    <document url="https://gitlab.com/radiolaria/radik/-/wikis/faq" status="publication_destination" purpose="Agent/role distinctions, review stopping, unknown outcomes, replay and common architectural safeguards" />
-    <document url="https://gitlab.com/radiolaria/radik/-/wikis/engineer-start" status="publication_destination" purpose="Question-to-mechanism index, exact source route and independent installation requirements" />
-    <document url="https://gitlab.com/radiolaria/radik/-/wikis/evidence-and-status" status="publication_destination" purpose="Stage01 through Stage08, FULL03 and local preview: separate versions, scopes and original outcomes" />
-    <document url="https://gitlab.com/radiolaria/radik/-/wikis/roadmap" status="publication_destination" purpose="Published Mac Pilot, independent other-Mac verification, variable work and independently operated participants" />
+    <document order="1" url="https://gitlab.com/radiolaria/radik/-/wikis/home" purpose="What Radik does and where to begin" />
+    <document order="2" url="https://gitlab.com/radiolaria/radik/-/wikis/green-station-mac-preview" purpose="Download, workspace, own account, first task, station allowance and normal exit" />
+    <document order="3" url="https://gitlab.com/radiolaria/radik/-/wikis/use-radik" purpose="Enter a question, select and review files, follow work and inspect a result" />
+    <document order="4" url="https://gitlab.com/radiolaria/radik/-/wikis/green-file-task" purpose="Complete input records for the controlled inventory example: 28 pieces becomes 36 through a child conversion" />
+    <document order="5" url="https://gitlab.com/radiolaria/radik/-/wikis/liquid-transfer-station" purpose="Open the station or inspect the separate recorded exhibition and measurement returns" />
+    <document order="6" url="https://gitlab.com/radiolaria/radik/-/wikis/how-it-works" purpose="Roles, explicit context, AVF, BSEP, native Work and local acceptance" />
+    <document order="7" url="https://gitlab.com/radiolaria/radik/-/wikis/authority-and-data" purpose="Selected data, capability, current permission, Host, Effect Firewall and non-transitive authority" />
+    <document order="8" url="https://gitlab.com/radiolaria/radik/-/wikis/memory-and-time" purpose="Retained history, current applicability, changed sources and Time-in-the-Loop" />
+    <document order="9" url="https://gitlab.com/radiolaria/radik/-/wikis/work-and-branching" purpose="Dependencies, parent and child work, actual consumption and bounded continuation" />
+    <document order="10" url="https://gitlab.com/radiolaria/radik/-/wikis/engineer-start" purpose="Question-to-mechanism index and the source routes for current and historical versions" />
+    <document order="11" url="https://gitlab.com/radiolaria/radik/-/wikis/evidence-and-status" purpose="Versions, accepted scope, original outcomes and Stage01 through Stage08" />
+    <document order="12" url="https://gitlab.com/radiolaria/radik/-/wikis/faq" purpose="Common questions about roles, reviews, permissions, memory, replay and unknown outcomes" />
+    <document order="13" url="https://gitlab.com/radiolaria/radik/-/wikis/roadmap" purpose="Next acceptance checks and planned product expansion" />
   </read_order>
-  <existing_public_entry scope="historical_interactive_preview_20261117" url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md" />
-  <current_installation_entry url="https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118" asset="Radik_Mac_Pilot_772c61f7.tar.gz" sha256="8ab7944b454c0969fc6ef9d1ec98bd744995172475f7a7a076093707215a9ce4" start_here="START_HERE_RU.txt" dependency_wheels="12" wheels_in_git_clone="false" python_bundled="false" />
-  <pilot_environment hardware="Apple_Silicon" os="macOS_26.5.2" interpreter="Homebrew_CPython_3.14.5" exact_binary_build_required="true" preflight="START_HERE_RU.txt" />
-  <terms>
-    <term name="BSEP" expansion="Bounded Semantic Evidence Packet">Runtime-built, scoped evidence with relational provenance; not action permission or executable topology.</term>
-    <term name="AVF" expansion="Attractor Viability Field">Constrain and rank candidate directions; local Root retains the decision.</term>
-    <term name="Root">Native local decision machinery, not an additional model role.</term>
-    <term name="RuntimeExecutionTopology">Runtime-owned execution structure.</term>
-  </terms>
-  <implemented>
-    <pilot_lifecycle source_commit="772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793" cumulative_role_attempts="18" policy_duration_days="14" per_session_role_attempts="9" repeated_session_entry="RUN --recover-auth" retained_history_and_accounting="true" E="0" effect_SAVE="0" />
-    <interactive profiles="compare explain verify" successive_task_command="true" live_runtime_events="true" />
-    <inspection commands="help history result details memory exit" details_requires_available_controller="true" />
-    <memory eligibility="current_source_policy_owner_time_and_exact_meaning_scope" warm_path="implemented" />
-  </implemented>
-  <observed>
+  <current_source_route commit="8622a8b0cd17d65a7615db559a37fa9a557577e1" scope="published_browser_preview">
+    <source order="1" url="https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/pilot/mac/README.md" question="How is this package installed and opened?" />
+    <source order="2" url="https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/pilot/mac/OPEN_RADIK.command" question="How does the packaged launcher start the local service?" />
+    <source order="3" url="https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/pilot/mac/app/pilot_browser.py" question="How does the loopback browser interface connect input and application events?" />
+    <source order="4" url="https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/pilot/mac/support/browser/index.html" question="Which controls does the browser workspace expose?" />
+    <source order="5" url="https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/pilot/mac/app/green_file_case.py" question="How do proposals, local Work, verified history and selective revision form one file case?" />
+    <source order="6" url="https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/pilot/mac/app/green_file_material.py" question="Which exact file material is offered to the roles?" />
+    <source order="7" url="https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/pilot/mac/app/green_file_work.py" question="How does admitted calculation use a PURE Host under each cell's Root?" />
+    <source order="8" url="https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/pilot/mac/app/bsep_station.py" question="Which observation is retained and which bound selections enter station Work?" />
+    <source order="9" url="https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/pilot/mac/app/pilot_station.py" question="Where does owned station input enter registered Work and its observed consumption?" />
+    <source order="10" url="https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/pilot/mac/app/station_shift_case.py" question="How are role input, local admission, Work, Critic and historical joins connected?" />
+    <source order="11" url="https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/pilot/mac/app/station_shift_grant.py" question="Which allowance belongs to this investigation shift?" />
+    <source order="12" url="https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/pilot/mac/app/station_shift_memory.py" question="Which completed measurements become bounded LocalDRS records?" />
+    <source order="13" url="https://gitlab.com/radiolaria/radik/-/blob/8622a8b0cd17d65a7615db559a37fa9a557577e1/pilot/mac/support/browser/station_overview.js" question="How does the station overview connect to the desk, plant and capture views?" />
+    <trace name="Green file task">Start at pilot_browser.py. Follow green_file_case.py for the case and role orchestration, green_file_material.py for offered inputs, and green_file_work.py for admitted calculation. Confirm the actual call and consumer at this source pin.</trace>
+    <trace name="Station investigation">Start at pilot_browser.py and station_shift_case.py. Read bsep_station.py and pilot_station.py for bound observations and Work, station_shift_grant.py for allowance, and station_shift_memory.py for retained measurements.</trace>
+    <trace name="Runtime boundary">Follow the called constructors, validators and identity bindings from these pinned adapter files. The reference_architecture section supplies the kernel contract; historical_source_route remains attached to the earlier terminal checkpoint.</trace>
+  </current_source_route>
+  <reference_architecture commit="800f38c3407b3f4ec93dc943c977ffeecb614881">
+    <tree url="https://gitlab.com/radiolaria/radiolaria-os/-/tree/800f38c3407b3f4ec93dc943c977ffeecb614881" />
+    <contract url="https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/specs/current_architecture_lock_v01.md" />
+    <term name="BSEP" expansion="Bounded Semantic Evidence Packet">Runtime-built scoped evidence with relational provenance. Read the version-specific adapter to see its construction and consumer projection.</term>
+    <term name="AVF" expansion="Attractor Viability Field">Constraints and ranking for candidate directions; local Root retains the acceptance decision.</term>
+    <term name="Local Root">Local runtime decision machinery. A model proposal, memory record or another owner's receipt does not supply its permission.</term>
+    <term name="Host and Effect Firewall">Current execution checks and the bounded effect corridor for a separately authorized action.</term>
+    <term name="MultiRoot">Independent local owners. Evidence may cross a boundary; the recipient applies its own current decisions.</term>
+    <term name="DRS and time">Retained material is found and checked for its present use. Historical acceptance does not renew permission or make old observations current.</term>
+    <term name="RuntimeExecutionTopology">The execution structure is owned by runtime; actual predecessor products must reach their admitted consumers.</term>
+    <game_theory>The historical terminal's finite AVF route selector, Stage05's pressure and budget allocation, and the reference kernel's finite Nash-product bargaining criterion are distinct mechanisms. Ranking remains advisory.</game_theory>
+    <bargaining_source url="https://gitlab.com/radiolaria/radiolaria-os/-/blob/800f38c3407b3f4ec93dc943c977ffeecb614881/hedgehog/gate4_strategy_reference_v01.py" />
+  </reference_architecture>
+  <mechanisms_and_review_questions>
+    <mechanism name="Model roles" source="https://gitlab.com/radiolaria/radik/-/wikis/how-it-works">
+      <description>Orchestrator proposes a direction, Architect proposes a bounded work product, and Critic assesses the candidate and supplied native work. Runtime prepares and checks the material passed between roles.</description>
+      <inspect>What exactly did each role receive and return, and which checked part reached the next consumer?</inspect>
+    </mechanism>
+    <mechanism name="Native Work" source="https://gitlab.com/radiolaria/radik/-/wikis/work-and-branching">
+      <description>Admitted programs perform the supported calculation or source check and return a concrete product. In the inventory exercise, the child supplies the packing conversion that the parent actually consumes.</description>
+      <inspect>Which calculation or check was executed, which source bytes did it use, and which later Work consumed its output?</inspect>
+    </mechanism>
+    <mechanism name="Local Root" source="https://gitlab.com/radiolaria/radik/-/wikis/authority-and-data">
+      <description>Local Root is runtime decision machinery. Its decision belongs to the local owner, submitted material, scope and applicable conditions.</description>
+      <inspect>Where is the current local decision recorded, what does it cover, and which proposed action remains outside that decision?</inspect>
+    </mechanism>
+    <mechanism name="Host and Effect Firewall" source="https://gitlab.com/radiolaria/radik/-/wikis/authority-and-data">
+      <description>Host performs the supported execution checks. In an effect-capable path, Effect Firewall controls the bounded executor handle under the admitted action packet. TaskStore persistence and effect SAVE have distinct paths.</description>
+      <inspect>Is this PURE calculation, application persistence or an authorized effect? For an effect, which current scoped packet reaches the executor?</inspect>
+    </mechanism>
+    <mechanism name="AVF and BSEP" source="https://gitlab.com/radiolaria/radik/-/wikis/how-it-works">
+      <description>AVF constrains and ranks candidate directions. BSEP organizes bounded semantic evidence and its provenance for the next step. The source map identifies the version-specific adapters.</description>
+      <inspect>Which candidates failed required conditions, which route was accepted, and how is the next role's context bound to that route and evidence?</inspect>
+    </mechanism>
+    <mechanism name="Memory and LocalDRS" source="https://gitlab.com/radiolaria/radik/-/wikis/memory-and-time">
+      <description>Retained work can be inspected and considered by a later consumer. Saved-result reopening, checked memory writeback and qualified reuse are different observations.</description>
+      <inspect>Did a new consumer use the retained material under present checks, or did the application only reopen an existing result?</inspect>
+    </mechanism>
+    <mechanism name="Time-in-the-Loop" source="https://gitlab.com/radiolaria/radik/-/wikis/memory-and-time">
+      <description>Observation time, evidence acceptance, current eligibility and action validity have separate roles. A later read preserves the original event's identity and age.</description>
+      <inspect>Which observation is current for this question, which condition has expired, and what must be checked again before continuing?</inspect>
+    </mechanism>
+    <mechanism name="Branching and revision" source="https://gitlab.com/radiolaria/radik/-/wikis/work-and-branching">
+      <description>A task can expose a dependency that needs child work. The controlled Green revision provides a concrete parent, branch B, child B1 and consumed conversion result.</description>
+      <inspect>Why was the child needed, what bound the returned product to its obligation, and which completed work remained applicable after the source changed?</inspect>
+    </mechanism>
+    <mechanism name="Independent owners" source="https://gitlab.com/radiolaria/radik/-/wikis/authority-and-data">
+      <description>The reference MultiRoot rule keeps local decisions separate. The accepted Stage06 profile records exchange between two local peers; independently operated networked Radiks are a separate product step.</description>
+      <inspect>What evidence was disclosed, for which use, and where did the recipient make its own current decision?</inspect>
+    </mechanism>
+    <mechanism name="Retained failure and uncertain outcomes" source="https://gitlab.com/radiolaria/radik/-/wikis/faq">
+      <description>A saved answer, confirmed failure and unknown delivery have different meanings. The station inventory retains failed and uncertain dispositions alongside successful results.</description>
+      <inspect>What is known locally, what external outcome remains unresolved, which earlier receipts survive, and what evidence would a later reconciliation require?</inspect>
+    </mechanism>
+  </mechanisms_and_review_questions>
+  <evidence_families>
+    <family id="current_package" kind="packaging_smoke" date="2026-11-22" source="https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122">
+      <established>Bundled-runtime launch, workspace, two files, Green and Station navigation, draft retention, synthetic readings and normal shutdown on the stated Mac.</established>
+      <accounting model_attempts="0" />
+      <scope>Live sign-in, Send, a connected station investigation and a second physical Mac are next checks for this exact package.</scope>
+    </family>
+    <family id="green_file" kind="controlled_role_exchange_and_native_work" source="https://gitlab.com/radiolaria/radik/-/wikis/green-file-task">
+      <established>Baseline 6 + 22 = 28 pieces. After the East input becomes 6 boxes, child B1 supplies 5 pieces per box and the parent obtains 6 + (6 x 5) = 36. With the packing source absent, conversion is unsupported.</established>
+      <accounting controlled_role_exchanges="11" native_work="real_local_work" />
+      <scope>Reopening the saved result made no new role requests. This is a separate controlled exercise, not live-provider acceptance of the current installer.</scope>
+    </family>
+    <family id="station_history" kind="recorded_operation_with_synthetic_plant" source="https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122/downloads/green-station-curator.xml">
+      <established>Retained night-and-morning inventory: 3206 observation rows, 15 incidents, 14 task records, 6 saved results, 8 failed tasks and 1 unclaimed incident.</established>
+      <accounting role_attempts="36" completed="31" failed="1" uncertain="4" native_returns="47" recoveries="10" acquisition_gap_events="5" />
+      <public_projection cases="4" windows="182" night_windows="152" earlier_W59_windows="30">Three selected night cases and an earlier training-request case; not the complete private journal.</public_projection>
+      <scope>Model and task outcomes are recorded against synthetic station observations. A receiver ACK, a saved answer and signal recovery establish different events.</scope>
+    </family>
+    <family id="measurement_return" kind="separate_controlled_experiment" source="https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/measurement-return.xml">
+      <established>Two W3 runs start from the same checkpoint: independent-minus-main flow is 0.000 or +0.375 kg/s. W7 retrieves W3's old agreement but computes -0.500 kg/s from its own new readings. W6 still needs pressure in bar.</established>
+      <accounting synthetic_role_calls="9" native_cells="9" real_provider_requests="0" real_equipment_actions="0" />
+      <scope>New determinations are appended while the original accepted answer remains available. These controlled returns are separate from the recorded night run.</scope>
+    </family>
+  </evidence_families>
+  <recorded_exhibition commit="389d6450995855e472f5913d927601adf2ab3465">
+    <archive url="https://gitlab.com/radiolaria/radik/-/archive/389d6450995855e472f5913d927601adf2ab3465/radik-389d6450995855e472f5913d927601adf2ab3465.zip" />
+    <open>Extract the archive and open exhibitions/liquid-transfer-station/index.html in a browser. The saved exhibition uses local files without Python, account sign-in or new model requests.</open>
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/README.md" />
+    <cases url="https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/historical-cases.json" />
+    <verifier url="https://gitlab.com/radiolaria/radik/-/blob/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station/verify.py" />
+  </recorded_exhibition>
+  <historical_versions>
+    <terminal date="2026-11-17" commit="e8537504264f5ea8fa5d38d5895e6cad533c64cd" url="https://gitlab.com/radiolaria/radik/-/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd" />
+    <mac_pilot date="2026-11-18" commit="772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793" url="https://gitlab.com/radiolaria/radik/-/tree/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac" release="https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118" />
+    <landing scope="historical_landing_baseline" commit="f09cc384f54632160e31d0a1f78e2a40c875c850" url="https://gitlab.com/radiolaria/radik/-/tree/f09cc384f54632160e31d0a1f78e2a40c875c850" />
+    <handoff date="2026-11-18" url="https://gitlab.com/radiolaria/radik/-/blob/1d8823275ef146501055b08aec58a8b7fe3f5a5b/docs/public/ENGINEER_HANDOFF.md" purpose="Preserved terminal and Mac Pilot source map and acceptance boundaries" />
+    <owner_record date="2026-11-18" url="https://gitlab.com/radiolaria/radik/-/blob/1d8823275ef146501055b08aec58a8b7fe3f5a5b/docs/public/MAC_PILOT_OWNER_RUN_20261118.md" />
+    <stage08_reader url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/review/stage08_full_minimal_stand_passage/v01/READ_RADIK_STAGE08.xml" />
+    <scope>The old Homebrew requirement, START_HERE_RU.txt and terminal policy limits belong to the earlier pilot. Use current_release for the Green package.</scope>
+  </historical_versions>
+  <historical_source_route commit="e8537504264f5ea8fa5d38d5895e6cad533c64cd" scope="terminal_checkpoint_20261117">
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md" purpose="User commands and recorded preview scope" />
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/local_interactive_preview.py" purpose="User-entered task, source selection, confirmation and command loop" />
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/task_spec.py" purpose="Task profiles, limits and meaning bindings" />
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/dynamic_roles.py" purpose="Issued role requests, checked responses and actual consumption" />
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/dynamic_semantics.py" purpose="Finite AVF route, route Root and BSEP construction" />
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/dynamic_native.py" purpose="Native execution and local acceptance" />
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/dynamic_work.py" purpose="Concrete Work inputs, outputs and source checks" />
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/memory.py" purpose="Current memory eligibility and checked writeback" />
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/dynamic_temporal.py" purpose="Time and source applicability" />
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/task_store.py" purpose="Durable tasks, results and history" />
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/stage08_entry.py" purpose="Opening the admitted operation" />
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/normal_session.py" purpose="Session checks and closure" />
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/prepared_dispatch.py" purpose="Prepared dispatch and current request bindings" />
+    <source url="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/openai_plan_transport.py" purpose="The selected text and request fields crossing the provider boundary" />
+  </historical_source_route>
+  <historical_observations>
     <stage08 criteria="9/9" basis="composite_evidence" original_failed_and_unknown_statuses_preserved="true" />
-    <free_input observed_date="2026-11-17" profile="compare" role_calls="3" memory="fresh_checked_writeback" closure="normal" E="0" effect_SAVE="0" />
-    <full03 installed="true" published="true" whole_process_reduction_percent="21.88" scope="one_complete_isolated_E_pair" />
-    <pilot_controlled_acceptance source="https://gitlab.com/radiolaria/radik/-/blob/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac/PILOT_ACCEPTANCE.json" provider_responses="synthetic" sessions="2" native_work="genuine" />
-    <pilot_owner_run observed_date="2026-11-18" evidence="MAC_PILOT_OWNER_RUN_20261118.md" evidence_basis="owner_supplied_terminal" installation="author_Mac" role_attempts="3" profile="compare" memory="fresh_checked_writeback" closure="CLOSED" independent_other_Mac="false" E="0" effect_SAVE="0" />
-  </observed>
-  <boundaries>
-    <boundary>Selected texts are sent to the configured model provider after explicit consent. Request bindings are not a universal confidentiality proof.</boundary>
-    <boundary>Later roles receive checked products through runtime; the current role context also includes selected sources.</boundary>
-    <boundary>Architect receives a checked source-family projection and BSEP binding. The full BSEP remains in the native source family.</boundary>
-    <boundary>Informational native execution uses PURE capabilities and no action-packet registry entries. Effect SAVE has separate accepted evidence.</boundary>
-    <boundary>Implementation, recorded observation and planned product expansion remain distinct.</boundary>
-    <boundary>The Mac Pilot is published and has an owner-run observation. Another physical Mac with its user's own account and first task remains the next independent check.</boundary>
-    <boundary>Historical replay verifies a retained record; it creates neither a new live request nor a renewed permission.</boundary>
-    <boundary>Unknown outcomes remain distinct from confirmed failure and completion. A separately admitted engineering recovery path can preserve unresolved remote outcome while closing local occupancy. It is not a command in the current interactive menu.</boundary>
-    <boundary>Nine model-role attempts in the current session and nine native work units in historical Stage05 allocation are different budgets.</boundary>
-  </boundaries>
-  <next_product_steps>Independent installation on another Mac, own account and first task; closure and restart with retained accounting; clearer existing events; variable bounded composition and memory use; independent Radiks; external DRS.</next_product_steps>
-  <game_theory_scopes>
-    <current_preview mechanism="finite_AVF_route_adapter" bargaining_solver_called="false" />
-    <stage05 mechanism="reference_pressure_and_budget_allocator" selected_checks="7" native_work_units="9" basis="retained_accepted_allocation_evidence" />
-    <reference_kernel mechanism="finite_Nash_product_bargaining_criterion" advisory_only="true" equilibrium_or_truthfulness_proof="false" />
-  </game_theory_scopes>
+    <free_input date="2026-11-17" profile="compare" role_calls="3" memory="fresh_checked_writeback" closure="normal" E="0" effect_SAVE="0" source="https://gitlab.com/radiolaria/radik/-/wikis/evidence-walkthrough" />
+    <pilot_controlled source="https://gitlab.com/radiolaria/radik/-/blob/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac/PILOT_ACCEPTANCE.json" provider_responses="synthetic" sessions="2" native_work="genuine" />
+    <pilot_owner date="2026-11-18" installation="author_Mac" role_attempts="3" profile="compare" memory="fresh_checked_writeback" closure="CLOSED" independent_other_Mac="false" E="0" effect_SAVE="0" />
+    <full03 whole_process_reduction_percent="21.88" scope="one_complete_isolated_E_pair">A separate finite optimization measurement, not a provider or current-package latency claim.</full03>
+    <budgets>Nine model-role attempts in the historical terminal session and nine native work units in Stage05 allocation are different budgets. Current station allowance is reviewed for its own session and shift.</budgets>
+  </historical_observations>
   <application_history canonical_url="https://gitlab.com/radiolaria/radik/-/wikis/evidence-and-status#from-stage01-to-the-interactive-application">
     <milestone name="Stage01: canonical semantics and separated role contexts" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/g2e_successor_passage/publication_drafts/stage04_examination_v01/READ_RADIK_STAGE04.xml#L91">A defined semantic path with distinct inputs and outputs for the model roles.</milestone>
     <milestone name="Stage02: the owner's authorization" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/g2e_successor_passage/publication_drafts/stage04_examination_v01/READ_RADIK_STAGE04.xml#L92">An actual authorization path, with current applicability checked again for subsequent operations.</milestone>
-    <milestone name="Stage03: fixed live work and a basic console" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/g2e_successor_passage/publication_drafts/stage04_examination_v01/READ_RADIK_STAGE04.xml#L93">Model contributions connected to native work, cold/warm/delta paths and a real local file write.</milestone>
-    <milestone name="Stage04: tasks that can continue and survive a normal restart" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/g2e_successor_passage/p31_actual_acceptance/reference_navigation.json">Dynamic document tasks, bounded same-task continuation, switching between tasks, selective source-change recomputation and qualified memory.</milestone>
-    <milestone name="Stage05: experience changes the next check" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage05_qualified_experience_passage/v10_actual_acceptance/stage05_acceptance.json">Source-bound experience that affects a later admitted native operation or bounded allocation.</milestone>
+    <milestone name="Stage03: fixed live work and a basic console" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/g2e_successor_passage/publication_drafts/stage04_examination_v01/READ_RADIK_STAGE04.xml#L93">Model contributions connected to native work, cold, warm and delta paths, and a real local file write.</milestone>
+    <milestone name="Stage04: tasks continue and survive a normal restart" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/g2e_successor_passage/p31_actual_acceptance/reference_navigation.json">Dynamic document tasks, bounded same-task continuation, task switching, selective recomputation and qualified memory.</milestone>
+    <milestone name="Stage05: experience changes the next check" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage05_qualified_experience_passage/v10_actual_acceptance/stage05_acceptance.json">Source-bound experience affects a later admitted native operation or bounded allocation.</milestone>
     <milestone name="Stage06: a result crosses an owner boundary" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage06_external_drs_passage/v01/actual_acceptance_01/README.md">External DRS exchange between two local peers with distinct Roots, state and signer capabilities.</milestone>
-    <milestone name="Stage07: acquire a missing finite PURE capability" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage07_pure_capability_passage/v01/actual_acceptance_01/README.md">A missing capability can be generated, independently admitted and consumed by the same task; a later task can rediscover and readmit it.</milestone>
-    <milestone name="Stage08: connect the finite minimal stand" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/README.md">Bring role reasoning, selective change, peer evidence, PURE capability, composition and a permission-bound SAVE into the integrated profile.</milestone>
+    <milestone name="Stage07: acquire a missing finite PURE capability" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage07_pure_capability_passage/v01/actual_acceptance_01/README.md">Generate and independently admit a missing capability for the same task; a later task can rediscover and readmit it.</milestone>
+    <milestone name="Stage08: connect the finite minimal stand" source="https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/README.md">Connect role reasoning, selective change, peer evidence, PURE capability, composition and a permission-bound SAVE.</milestone>
     <milestone name="FULL03: measure one optimization separately" source="https://gitlab.com/radiolaria/radik/-/blob/5acff8196504ed0b5a6aaa8f4692cd8779696456/review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md">Reuse a guarded historical digest projection within its valid live scope while preserving fresh checks.</milestone>
-    <milestone name="Local interactive preview: enter a task of your own" source="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md">A terminal entry path over the existing application, with chosen documents, live events, result inspection, history and normal exit.</milestone>
-    <milestone name="Mac Pilot published, 18 November 2026" source="https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118">Versioned installation asset with dependencies, separate authorization and repeated-session entry; next verification is another Mac, its user's own account and first task.</milestone>
+    <milestone name="Local interactive preview, 17 November" source="https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md">Enter a task with chosen documents and inspect live events, result, history and normal exit.</milestone>
+    <milestone name="Mac Pilot published, 18 November" source="https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118">Versioned installation with dependencies, separate authorization and repeated-session entry.</milestone>
+    <milestone name="Green and Station Mac preview published, 22 November" source="https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122">Browser workspace and synthetic station packaged together with a Python runtime; package checks have their separately recorded scope.</milestone>
   </application_history>
+  <continuation>
+    <roadmap url="https://gitlab.com/radiolaria/radik/-/wikis/roadmap" />
+    <next>Complete the current package's live-work and independent-Mac checks. Follow the roadmap for broader work composition, memory, independently operated Radiks and external DRS.</next>
+    <review_question>Which exact material reached which consumer, under whose current decision, and what evidence records the outcome?</review_question>
+  </continuation>
 </radik_handoff>
