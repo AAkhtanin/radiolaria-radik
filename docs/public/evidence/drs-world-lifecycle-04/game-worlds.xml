@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gameWorldLifecycle milestone="WORLD-04" date="2026-11-27" language="en">
+  <scope hosts="1" currency="GAME_EUR" minorUnitsPerUnit="100" />
+  <chromeWorlds>
+    <world label="A" state="CLOSED" openingBalanceMinor="3000" closingBalanceMinor="600" debits="1" kitchenTickets="1" nativePureWork="4" childProcessesClosedIncludingRestarts="7">
+      <order amountMinor="2400" bankDecision="POSTED" />
+      <order amountMinor="3000" bankDecision="REFUSED" />
+    </world>
+    <world label="B" state="CLOSED" openingBalanceMinor="3000" closingBalanceMinor="600" debits="1" kitchenTickets="1" nativePureWork="4" childProcessesClosedIncludingRestarts="7">
+      <order amountMinor="2400" bankDecision="POSTED" />
+      <order amountMinor="3000" bankDecision="REFUSED" />
+    </world>
+  </chromeWorlds>
+  <closedHistory world="A" applicationRelaunched="true" unchangedWorldFilesOnDiskAfterB="271" sameBankAndKitchenLedgerBytes="true" newOrders="0" newDebits="0" newTickets="0" newWork="0" currentAuthorityRestored="false" />
+  <receiverCheck evidence="component check during browser run" receiver="game B bank" source="exact signed request from game A" originalWireBytesSha256="5150f2e954219d17e9bd0d190eea63b2c3528c3809d1c5d55ba56ba3e8106102" reason="signature_invalid" balanceMinorAfter="3000" ordersAfter="0" debitsAfter="0" kitchenTicketsAfter="0" />
+  <controlledPair worlds="2" oldRequestWithinOriginalValidityWindow="true" />
+  <allFourWorlds worlds="4" nativePureWork="16" nativeBankEffects="4" nativeKitchenEffects="4" gameDebits="4" kitchenTickets="4" modelCalls="0" realBankActions="0" realOrders="0" allOwnedProcessesClosed="true" />
+  <limits>Completed games on the tested build and one Mac. Interrupted open-game recovery, history migration across versions and cross-host operation were outside this run.</limits>
+  <provenance candidateBuildSha256="6d9ec5ad2e62ad399966267253913d4415b7ae0dcc17d114dd5cfe94e6dab3cb" privateEvidenceArchiveSha256="930105740942de7cd782d714348dd00a1bf39d439c3d1b6e1fe843d1ac828fc5" />
+</gameWorldLifecycle>
