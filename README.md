@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**Direct menu lookup over TCP on one Mac, 27 November 2026.** The customer found the pizzeria through DRS and fetched its menu directly. When the owner changed the unit price from 12 to 15 GAME_EUR, two pizzas produced a second draft for 30, alongside the original draft for 24. [Read the recorded exchange and its XML.](docs/public/evidence/drs-network-discovery-05/)
+
 **Two game worlds on one Mac, 27 November 2026.** Green reopened the first game's receipts after restart. The second game's bank refused the old request and posted a debit only after a fresh customer confirmation. [Inspect the two worlds and the XML.](docs/public/evidence/drs-world-lifecycle-04/)
 
 **Pizzeria on one Mac, 27 November 2026.** The customer recovered both the payment receipt and the kitchen ticket after separate service restarts. The bank posted one debit and the kitchen issued one ticket. [Trace the order in Green and inspect its XML.](docs/public/evidence/drs-pizzeria-fulfillment-03/)

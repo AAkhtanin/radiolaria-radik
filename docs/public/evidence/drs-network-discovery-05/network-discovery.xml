@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<networkDiscoveryEvidence version="1" date="2026-11-27" currency="GAME_EUR" minorUnitsPerUnit="100">
+  <scope hostCount="1" transport="IPv4 loopback TCP" peerProvisioning="owner" finalBuild="90a4a648ff90b391e9bcf581608647ff07e850a8f253a105274ccdc52dba20af">
+    <route>Green customer queries discovery for the endpoint, then retrieves the offer directly from the pizzeria. Three independent processes use separate owner stores.</route>
+    <untested>Cross-host networking, TLS confidentiality, and the path of synthetic cardholder data to downstream recipients.</untested>
+  </scope>
+  <chromeRun nativeWork="4" publisherWork="2" customerWork="2" childrenReaped="3">
+    <draft revision="1" quantity="2" unitPriceMinor="1200" amountMinor="2400" id="draft:40882baa69c05b9d71eb35ad6adfbe60c318ca5cf037944022b702f19eddf9e2" consumedWork="work_results:908a39ed839d3d5c30a3660ddf79091bc651cb473846370ad7dc6a49e94cf502"/>
+    <priceUpdate actor="pizzeria owner" interface="separate owner control" acknowledged="true"/>
+    <draft revision="2" quantity="2" unitPriceMinor="1500" amountMinor="3000" id="draft:640ec7d29621982251d6c1a3cee095ee41788a7debddf130725e61b949e5721a" consumedWork="work_results:bf49dd1b798ee368227bcd73ce88c85016d9082a7ba4c840fb715f6b35677131"/>
+    <observation>Both revisions appeared in the rendered view. The accessibility update lagged storage of the second draft. No additional fetch was sent.</observation>
+  </chromeRun>
+  <controls>
+    <controlledFinalRun nativeWork="4"/>
+    <passiveFinalReads runs="2" additionalWork="0" newEffects="0" liveAuthorityRestored="false"/>
+    <readerChecks acceptedIntact="1" rejectedModified="5" modifiedFields="draft witness native discovery endpoint"/>
+    <boundaryChecks sourceBuild="19b1f00f177a9913d670ae1399b7e01875423254eb666e205e86426fabb51b8d" allowed="1" refused="10"/>
+    <preservedFailures>Initial ordering, Green asset file boundary, and prior-build passive reader.</preservedFailures>
+    <nativeWorkAcrossExecutionRuns total="14" initialOrderingFailure="1" priorControlledPass="4" greenAssetFailure="1" finalControlledPass="4" finalChromePass="4"/>
+  </controls>
+  <effects modelCalls="0" providerCalls="0" orders="0" payments="0" bankEffects="0" kitchenEffects="0"/>
+  <integrity algorithm="SHA-256">
+    <archive scope="compressed private archive bytes" sha256="47a773d63d8978c0b338a5ffacbd2f9580622cf960ac18b11dd76b7bb02f3992"/>
+    <record logicalPath="FINAL_RECEIPT.json" sha256="4f7cc14679b28cbd96c8db403e8452b442d082193ae147d0200f991cf02b869b"/>
+    <record logicalPath="UI_OBSERVATION_01.json" sha256="508f12a59477e4dda0231dc505c51a797c3899b0774f9769a22d576220586103"/>
+    <record logicalPath="LOGS/boundary_01.stdout.raw" sha256="8b88f029e0124d6d5bbbcf034b226955adaa1e9d45c921ad63b65c4f0b5a583c"/>
+    <record logicalPath="LOGS/readback_01.stdout.raw" sha256="409453b39bbe73b50a09b1d399651b7da80e006375188cba21d059e0e7aeed0f"/>
+    <record logicalPath="LOGS/passive_ui_02.stdout.raw" sha256="e6cd0f9f2cbbd98d5f972115073aeb243a030e63f2fe554cf5dcd599b6923ca3"/>
+    <record logicalPath="REVIEWER/final_acceptance.json" sha256="f5695a04e790745c0915a017034bfc30c3044a00f880b91475e4f1c2bc8fcda3"/>
+  </integrity>
+</networkDiscoveryEvidence>
