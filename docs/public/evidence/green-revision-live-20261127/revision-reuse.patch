@@ -1,0 +1,279 @@
+--- a/app/green_file_case.py
++++ b/app/green_file_case.py
+@@ -118,7 +118,7 @@
+ def validate_result(value,*,read,tasks,binding,ledger):
+     """Replay exact public roles, native returns and the decision for this persisted result."""
+     from .dynamic_roles import source_scope
+-    from .green_file_work import verify_tree
++    from .green_file_revision import verify_tree
+     from .pilot_station_evidence import read_witness
+     from .station_shift_case import checked_terminal_role
+     task_id=binding['task_id'];row=tasks[task_id];spec=TaskSpec.from_plain(row['spec'])
+@@ -158,7 +158,7 @@
+ 
+ 
+ def run_case(preview,role_run,sources,binding,store):
+-    from .green_file_work import execute_work, verify_tree, FileWorkRefusal
++    from .green_file_revision import execute_work, verify_tree, FileWorkRefusal
+     from .dynamic_roles import source_scope
+     from .station_shift_case import take_role,CompletedRoleRefusal
+     ctrl=role_run.controller;spec=role_run.spec;roles=[];tree=None
+--- /dev/null
++++ b/app/green_file_revision.py
+@@ -0,0 +1,102 @@
++"""Versioned file revision orchestration; released Work callbacks stay byte-exact.
++
++A retained observation is selected by exact material and verified predecessor
++consumption, independently of the old branch label. This module creates no
++permission and delegates all fresh Root/Host/currentness checks to the released
++Work driver. Unmarked historical trees retain their original interpretation.
++"""
++import json
++from pathlib import PurePosixPath
++
++from .contracts import canonical, digest, require
++from . import green_file_work as work
++
++CONTRACT = 'radik.green.file_revision_reuse.v02'
++FileWorkRefusal = work.FileWorkRefusal
++
++
++def prior_contribution(spec, selected, prior, read, source_bindings, valid_from, source_profile):
++    if prior is None:
++        return None
++    ref = prior['proof_ref']
++    path = PurePosixPath(ref['path'])
++    require(not path.is_absolute() and '..' not in path.parts and len(path.parts)==5
++        and path.parts[:2]==('review','pilot_sessions') and path.parts[3]=='child_evidence'
++        and callable(read), 'green_prior_custody')
++    raw=read(ref['path'])
++    require(type(raw) is bytes and len(raw)==ref['size_bytes'] and digest(raw)==ref['sha256'], 'green_prior_bytes')
++    wrapper=json.loads(raw);old=prior['tree']
++    require(set(wrapper)=={'classification','type','body'} and wrapper['classification']=='PORTABLE_EVIDENCE_NOT_LIVE_AUTHORITY'
++        and wrapper['type']=='builtins.dict' and wrapper['body']['tree']==old
++        and wrapper['body']['task']==old['task'], 'green_prior_witness')
++    require(spec.predecessor_task_id==old['task'] and old['profile']==work.PROFILE and not old['retained']
++        and old['goal']==spec.goal and old['criterion']==spec.criterion
++        and old['basis']['profile']==spec.profile and old['basis']['topic']==spec.topic
++        and old['basis']['callback_pins']==source_profile
++        and old['basis']['valid_from']<=valid_from<old['basis']['valid_to'], 'green_prior_lineage')
++    matching=[key for key in ('left','right') if old['selected'][key]==selected['left']]
++    require(len(matching)==1, 'green_prior_changed_dependencies')
++    prior_fragment=old['selected'][matching[0]]
++    changed=old['selected']['right' if matching[0]=='left' else 'left']
++    require(changed['sha256']!=selected['right']['sha256'] and
++        sorted([v for v in old['basis']['sources'] if v['source_ref']!=changed['source_ref']],key=lambda v:v['source_ref'])==
++        sorted([v for v in source_bindings if v['source_ref']!=selected['right']['source_ref']],key=lambda v:v['source_ref']),
++        'green_prior_changed_dependencies')
++    root=old['nodes'][old['root_cell']]
++    # Labels describe the old trace; receipt material and its consuming parent
++    # establish applicability. Equal numbers alone never select a return.
++    candidates=[n for n in old['nodes'].values() if n['parent']==root['cell']
++        and n['mode']=='executed' and list(n['work'])==['observe'] and not n['children']
++        and n['return_body']['value'].get('source')==prior_fragment['fragment_id']]
++    require(len(candidates)==1, 'green_prior_contribution_origin')
++    node,=candidates
++    value=work._verified_value(node['work']['observe'],old['task'],node['owner'],node['cell']+'/observe',
++        dict(operation='read_stock',fragment=prior_fragment),source_profile)
++    terminal=dict(cell=node['cell'],parent=node['parent'],value=value,children=[],
++        work=[node['work']['observe']['result']['result_id']])
++    edge=dict(cell=node['cell'],parent=root['cell'],return_id=node['return_id'])
++    require(node['return_body']==terminal and node['return_id']=='file-return:'+digest(terminal)
++        and root['children'].count(edge)==1 and root['return_body']['children']==root['children']
++        and root['return_body']['value']['contributors']==[e['return_id'] for e in root['children']]
++        and root['return_id']=='file-return:'+digest(root['return_body']), 'green_prior_contribution_consumption')
++    return dict(previous_task=old['task'],proof_ref=ref,cell=node['cell'],return_id=node['return_id'],body=terminal,
++        source=prior_fragment['fragment_id'],previous_parent_consumption=edge,valid_to=old['basis']['valid_to'])
++
++
++def execute_work(controller, sources, o, a, prior=None):
++    from config import pilot_layout
++    from .dynamic_roles import DynamicRoleRun
++    run=controller.role_run
++    require(type(run) is DynamicRoleRun and run.controller is controller and run.stage==2 and run.pending is None
++        and run.family is controller.family and run.family.product==o and run.candidate==a==controller.candidate,
++        'green_role_origin')
++    run.current();current=controller.current()
++    require(work.sources_scope(current)==work.sources_scope(sources)
++        and [s['text'] for s in current]==[s['text'] for s in sources], 'green_current_file_scope')
++    selected=work.chosen(sources,o,a);codes=work._code_pins();spec=controller.spec
++    binding=dict(profile=spec.profile,topic=spec.topic,sources=work.sources_scope(sources),orchestrator=digest(o),architect=digest(a),
++        family_ref=run.family.family_ref,bsep=run.family.source_context.bsep_packet['packet_id'],
++        valid_from=controller.now(),valid_to=run.family.scope['valid_to'],callback_pins=codes)
++    keep=prior_contribution(spec,selected,prior,lambda p:pilot_layout.read(controller.client.project,p),
++        binding['sources'],binding['valid_from'],codes)
++    tree=work._machine(work._Live(controller),spec,controller.root_id,selected,binding,keep,codes)
++    if prior is not None:
++        tree['revision_contract']=CONTRACT
++    return tree
++
++
++def verify_tree(tree, sources, o, a, spec, root, read=None, prior=None):
++    if 'revision_contract' not in tree:
++        return work.verify_tree(tree,sources,o,a,spec,root,read=read,prior=prior)
++    require(tree['revision_contract']==CONTRACT and prior is not None, 'green_revision_contract')
++    binding=tree['basis'];codes=work._code_pins()
++    require(set(binding)=={'profile','topic','sources','orchestrator','architect','family_ref','bsep','valid_from','valid_to','callback_pins'}
++        and binding['sources']==work.sources_scope(sources) and binding['orchestrator']==digest(o) and binding['architect']==digest(a)
++        and binding['profile']==spec.profile and binding['topic']==spec.topic and binding['callback_pins']==codes
++        and binding['valid_from']<binding['valid_to'] and tree['task']==spec.task_id and tree['root']==root, 'green_replay_basis')
++    selected=work.chosen(sources,o,a)
++    keep=prior_contribution(spec,selected,prior,read,binding['sources'],binding['valid_from'],codes)
++    expected=work._machine(work._Historical(tree),spec,root,selected,binding,keep,codes)
++    expected['revision_contract']=CONTRACT
++    require(canonical(tree)==canonical(expected),'green_replay_body_or_order')
++    return tree['value']
+--- a/app/pilot_observation.py
++++ b/app/pilot_observation.py
+@@ -46,6 +46,7 @@
+     'hedgehog.kernel.fractal_conditional_v01': ('scope_for','validate_parent_returns'),
+ }
+ FILE_REQUIRED = {
++    'app.green_file_revision': ('execute_work','verify_tree','prior_contribution'),
+     'app.green_file_case': ('run_case','validate_result','final_review','projection'),
+     'app.green_file_material': ('fragments','chosen','work_value'),
+     'app.green_file_work': ('execute_work','verify_tree','checked_slot','execute','check_input','check_output'),
+--- a/app/runtime.py
++++ b/app/runtime.py
+@@ -354,7 +354,7 @@
+             store.begin(task_id,sources,operation_round=operation_round,source_transition=transition);started=True
+             last_round_observation['started']=True
+             if file_task:
+-                from . import pilot_sessions,green_file_work
++                from . import pilot_sessions,green_file_work,green_file_revision
+                 from .dynamic_roles import DynamicRoleRun
+                 from .pilot_state import basis
+                 preview.emit({'stage':'GREEN_FILE_CALLBACKS'})
+--- a/config/pilot_cli.py
++++ b/config/pilot_cli.py
+@@ -19,7 +19,7 @@
+ import sys
+ import uuid
+ 
+-REVIEWER='/root/preview_reviewer'
++REVIEWER='/root/green_revision_reviewer'
+ ROOT=Path(__file__).absolute().parent.parent
+ 
+ 
+--- a/config/pilot_profile.py
++++ b/config/pilot_profile.py
+@@ -79,6 +79,10 @@
+         genesis.require({'app/green_file_case.py','app/green_file_work.py','app/green_file_material.py'} <= set(build['pins']),
+                        'green_file_review_sources')
+         modes['GREEN_FILE_WORK_V01']=3
++    if 'green_file_revision_reuse' in review:
++        genesis.require(review['green_file_revision_reuse']=='radik.green.file_revision_reuse.v02'
++            and review.get('green_file_mode')=='GREEN_FILE_WORK_V01'
++            and 'app/green_file_revision.py' in build['pins'], 'green_file_revision_review_sources')
+     if station:
+         modes['LOCAL_STATION_BALANCE_V01'] = 0
+     if station and review.get('station_connected_scope') == 'CONNECTED_STATION_BALANCE_V01':
+--- a/BUILD.json
++++ b/BUILD.json
+@@ -40,8 +40,9 @@
+     "app/exhibition_trace.py": "43d1076d686183ba020106c13c988b69c4445b2b700b9de638568ede4538575a",
+     "app/external_drs.py": "054a4354a222a4e773871bd44e0ca278f7155b4f4102533c6c8ea0f574b1ee08",
+     "app/external_drs_work.py": "fd6bf83fe85aa5db223ffb26865362399eb5b14b0b692965b8fb8260434c8b1b",
+-    "app/green_file_case.py": "2facef890d1d16ea237181397e001262ddf960ccfe3771e45ce4559bb29b84e2",
++    "app/green_file_case.py": "46f021b4b7ebdff7043818c3e8418125c94d092a522c40c9b9668e68397b60b6",
+     "app/green_file_material.py": "ece603dea74da26a317587e022111881c107d32b9b367e858e40fb76d274ee63",
++    "app/green_file_revision.py": "0619e9a5cdcd393bc6ad2879c23ba965b264ce3d6c6824c7f0144d701493e486",
+     "app/green_file_work.py": "6b3dad50af19a47c6c527817a61b55fded4ee5e114694b3120ff751cea81d328",
+     "app/informational_control.py": "8cf81c4c4309d6bdbc6e9220f1d161aebdcb184f706af6ad8d050629c476963d",
+     "app/informational_core.py": "47b0b750b4908460c768b8ba716644ec4fc8da868f40dda2b60506e819554a12",
+@@ -70,7 +71,7 @@
+     "app/pilot_growth_evidence.py": "c5fdb476708af7ae51e7f7a052f06cf28a302011aea4812e2e24d249ffa48045",
+     "app/pilot_growth_worker.py": "7a560cf3a3d6a077bc67ecb4958da0bbfc2c4e313a8a0b21a09e30965fb2a60f",
+     "app/pilot_ledger.py": "a4a86754a3aa4d6403cf19a0a7c63ab320b3e68eb6326d7e716923a3cf3f5f89",
+-    "app/pilot_observation.py": "fa76deeea6b5c52e2bef1e07bef454d54f25672d07286e55a0346b27b8b9c41c",
++    "app/pilot_observation.py": "f92a668086f8a171c832ec2c07b80603451f20ccc25b60d4f89c54c25c871dc6",
+     "app/pilot_sessions.py": "716265ba9bb4aa82f6dbaca15463a34ba9fa2e5ce178c79075982f6750a9de5e",
+     "app/pilot_state.py": "c06e6eaca5d6eb043beced6e3e03e72aa47218823e9e9f11e4a0efe44b238ad4",
+     "app/pilot_station.py": "dad83d3cb3721b97e8d5f9042a109ea7209f2d6afc8abfb3db1671d0ad59a0e6",
+@@ -85,7 +86,7 @@
+     "app/qualified_experience_scenario.py": "4b45793c8e491f3bbf4bf92c4e910ac5658b60bd6c48425c13af07be6cbb1500",
+     "app/qualified_experience_work.py": "ef418576e5d8afbe4a6a35bf57f1e41de11f142f9ef76b261561bc997ee5763e",
+     "app/qualified_strategy.py": "c1daaae54eda1fc6dbcd7edb3af5766ce7ce63996d9054bc2879bb573b38a9ac",
+-    "app/runtime.py": "61f35a6bd910654048dc5b538546fcb804206e403db68cd3d04975364270874a",
++    "app/runtime.py": "49d06236fe0979620128f85b1f3de99e49d783f59b3bfee41b5ebac76ee638a3",
+     "app/save_quota.py": "9054abb89c7dff722a8bc8e62beaa46b3dd8284e6b9acfe5ae9af6514c239730",
+     "app/semantic_membrane.py": "4c584fcd6021dba6401230412977925c494bf56b03d12fb423e43a34d1a64c99",
+     "app/source_admission.py": "e2edaf81547ce2f3133d80393c3728a51547e898f77353e9d3b60d7497703ccc",
+@@ -124,14 +125,14 @@
+     "config/document_profile.json": "ca4301f053b64ad427aec3f10ea97dc14b66b65fa9c8c7c3bb0a1a528b2b9ff3",
+     "config/native_profile_loader.py": "8db8587895d726f2890a3c5ddd40452385f7e3b4054f224b48e6a19e672df953",
+     "config/normal_session_policy.json": "4adebadc7930c74c87b6c7ca6664077950b48b9405a73989c588d400e45a71de",
+-    "config/pilot_cli.py": "b60ea161412cf2e5371554bc83d4453f43b01617a0f4bcedf5e2af28465fd45b",
++    "config/pilot_cli.py": "17d0b5cb66e4fd93d8bf03aceaa075d6228ded05b85d9a82a0483638e5e94333",
+     "config/pilot_dependencies.py": "5ebc64f4357eb6b5f59cb81753cec2d30df70a6416b90effb8b3b04cf56ed551",
+     "config/pilot_diagnostics.py": "d35d412a4bdef29b5f5b0fea2ae1ee4d4470f847fc99324d5a9587911f079b9e",
+     "config/pilot_genesis.py": "9ac86843a1ae7f5d2adf47b5f88d5b45460eed51dd7ed34a9eb103e2e3dff73d",
+     "config/pilot_installation.py": "47218abbc84ffaf2e35a76a9771154d391948f0713c3fe217b7abcde317c55be",
+     "config/pilot_layout.py": "df250d3718a783b614991c208f6959b936ec6a6f28c523e0305b7d282e8eb4e6",
+     "config/pilot_parent.py": "11234e4ead80dd1405e2f4779cb1f1bbb4250a329cab809bfdc9380214308358",
+-    "config/pilot_profile.py": "db76c82aa5fd9858e63d85b3def5f0b02fed798290af556c583a40835a13e9ec",
++    "config/pilot_profile.py": "6dbc5928e2c12d61f0ce9b04604ee79061bb52d153c49488d0f3b71f19993458",
+     "config/pilot_reconciliation.py": "1964faa037a384bb066927032c337737041ad810d736576a0cfc0b730c512bf9",
+     "config/pilot_stopped_shift.py": "5cb4769b1a6c56a1bbe981abb91a74bf37b4dbf382ef40cf42cba10f80ca27da",
+     "config/preflight.py": "d743c12e2f0966e6e69154063e34d57db60e2d2938f3aa3a80692ef16d8ec991",
+--- a/REVIEW.json
++++ b/REVIEW.json
+@@ -1,42 +1,36 @@
+ {
+   "author": "/root",
+-  "build_file_count": 279,
++  "build_file_count": 280,
+   "evidence_limits": [
+-    "Independent static review and byte readback covered 279 direct pins and the 615 runtime bodies pinned through the admitted runtime profile. Both input kits have the same 99 native file pins and all 99 pins are carried forward exactly.",
+-    "The pre-import application finder retains checked sources. CPython uses the package-relative base prefix and observed process image. The reviewed upstream build statically links the builtin _ctypes module. The Python ctypes wrapper has its own pinned source. The working wheel environment is generated offline at the extraction location.",
+-    "Green starts by default. Source review establishes the Station route and return in one page, with shared workspace controls. Live start and station shift authorization remain separate explicit commands. No private recordings are seeded into the public Station directory.",
+-    "Green file and Station role validation retain distinct fragment and grant boundaries. Station review reinitializes the file revision binding. Station renewal and uncertain delivery release remain station scoped. These are source findings only.",
+-    "This source review provides no owner account or inference authority. No application source, live model, station exercise, E or SAVE was executed by the reviewer. Launch, effective account scope, finished asset custody and release readback must be recorded separately. Launch on a second physical Mac is pending."
++    "Independent static exact-source/import/I/O review covers 280 direct pins and all 615 pinned bundled runtime files. No application module or model/Work execution was performed by this reviewer.",
++    "The released green_file_work.py is byte-identical, retaining all three whole-file callback hashes and its genuine native Root/Host/_machine/current_return route. All99 native source pins and registered ABI/transition/executor bytes remain unchanged.",
++    "The new versioned revision adapter selects a unique old executed leaf by exact selected fragment/material, validates its Work receipt and exact return, and verifies actual old immediate-parent consumption/contributors. Fresh source/currentness, task/output, callback, expiry and Root decisions remain in their original consumers.",
++    "Unmarked historical trees use the released verifier unchanged. The v02 marker selects the new historical reconstruction; unknown markers refuse. Compatibility on genuine saved28 and prior same-position evidence must be established by the reviewed controls, not assumed from these static findings.",
++    "The new orchestration callbacks are explicit observed FILE_REQUIRED members; runtime imports them before GREEN_FILE_CALLBACKS. Profile closure requires the new source under the declared revision contract. No authority is cached or restored.",
++    "This review authorizes no provider/account access or production operation. Only separately source-pinned offline controls may execute synthetic role I/O and fresh isolated native Work after harness/runtime/fence review. No owner installation update, deployment or publication is covered.",
++    "The first controlled integration refused before reservation at capability_public_callable because the new helper had a private name. The helper is now genuinely public prior_contribution and observed under that exact symbol; no alias or native callable restriction was weakened. The first failed fixture/scope is retained; a new isolated fixture is required."
+   ],
+   "exhibition_policy": "radik.exhibition.owner_policy.v01",
+   "fixture_only": false,
+   "green_file_mode": "GREEN_FILE_WORK_V01",
++  "green_file_revision_reuse": "radik.green.file_revision_reuse.v02",
+   "local_growth_scope": "LOCAL_AFFINE_GROWTH_V01",
+   "manifest_ref": {
+     "path": "BUILD.json",
+-    "sha256": "29b067333ae097e344e653ea0ad92b9859b7a4b237d2075d3e6d0f2b05a6ec60",
+-    "size_bytes": 35903
++    "sha256": "25ff6d63a8c6f0fa42202b1e50394d08bc244dc096365d9dfe9afaf0fd78dd1a",
++    "size_bytes": 36005
+   },
+   "model_or_effect_execution_allowed": false,
+   "native_distribution": "RADIK_PRIVATE_NATIVE_99_65_V01",
+   "platform_scope": "DARWIN_ARM64_BUNDLED_CPYTHON_3_14_5_MAC_PREVIEW",
+-  "review_refresh": {
+-    "finding": "The initial cumulative policy is nine attempts, matching both input launchers. Installer and browser mode arguments are otherwise byte-identical.",
+-    "only_changed_pin": "OPEN_RADIK.command",
+-    "previous_manifest_sha256": "1ab89159f3e78c6a8f05ed50e0dc33c21c66040f93d7454ab628960e34c8bb45"
+-  },
+-  "reviewer": "/root/preview_reviewer",
+-  "runtime_review_refresh": {
+-    "finding": "The standalone launcher is longer than 16 MiB. The copied launcher is read once per verification through the owned reader, with the exact profile-pinned length as its cap and an exact length and SHA-256 check. The verified observed process image selects whether that read already occurred. File ownership, no-follow, identity stability and the generic cap remain intact.",
+-    "only_changed_pin": "config/pilot_dependencies.py",
+-    "previous_manifest_sha256": "f091c7fa3b6c70bcae1050f756eb2841c84e0eea927c35d91c455026ab01e035"
+-  },
++  "reviewer": "/root/green_revision_reviewer",
+   "runtime_scope": "RADIK_MAC_PILOT_INFORMATIONAL_V01",
+   "schema": "radik.mac_pilot.build_review.v01",
+-  "scope": "INDEPENDENT_SOURCE_IMPORT_IO_MAC_PREVIEW",
++  "scope": "INDEPENDENT_SOURCE_IMPORT_IO_PRIVATE_GREEN_REVISION_REUSE",
+   "source_inputs": {
+-    "green_file_tasks": "25c796e6a13a69efa45ca7629f6fee6013c27530589e940296dae8e3b9b1ad96",
+-    "station_measurement_return": "c250893b85b945faede529af84d0fa9a69eae1b1df8fbcfd8d7c3fb19a36a5a4"
++    "live_refusal_archive": "91ae93a4ebf31cbb8274ce3855afc30d712b1e367633c82145028e00e466bd54",
++    "released_base_build": "29b067333ae097e344e653ea0ad92b9859b7a4b237d2075d3e6d0f2b05a6ec60",
++    "released_commit": "8622a8b0cd17d65a7615db559a37fa9a557577e1"
+   },
+   "station_access_recovery": "radik.station.access.v01",
+   "station_connected_scope": "CONNECTED_STATION_BALANCE_V01",
