@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gameBank milestone="BANK-02" date="2026-11-27" language="en">
+  <scope hostCount="1" channel="local" currency="GAME_EUR" minorUnitsPerUnit="100" simulated="true">
+    <participants>Customer, pizzeria, discovery service and simulated bank</participants>
+    <result>One confirmed game debit survived a bank restart and reconciliation after loss of its acknowledgement.</result>
+  </scope>
+  <chromeRun>
+    <beforeConfirmation orders="0" debits="0" balanceMinor="3000"/>
+    <order state="POSTED" amountMinor="2400" balanceBeforeMinor="3000" balanceAfterMinor="600" reason="SUFFICIENT_GAME_FUNDS">
+      <delivery>After commit the acknowledgement was withheld. The customer saw UNKNOWN_DELIVERY and selected Reconcile after the bank restarted.</delivery>
+      <receipt sha256="4f3733d256a5132965fd73abfa9c721ff88baf645cd3eee3f46b48926ca13940" digestScope="original signed receipt bytes" originalRecovered="true"/>
+      <merchant observedState="BANK_POSTED_OBSERVED_NO_FULFILLMENT" fulfillment="false"/>
+    </order>
+    <order state="REFUSED" amountMinor="3000" balanceBeforeMinor="600" balanceAfterMinor="600" reason="INSUFFICIENT_GAME_FUNDS">
+      <receipt sha256="674e165fdc806487e0101e3ea686edec6da580822f1e622f18e8285cbcf4129d" digestScope="original signed receipt bytes"/>
+      <merchant observedState="BANK_REFUSED_OBSERVED_NO_FULFILLMENT" fulfillment="false"/>
+    </order>
+    <readback ledgerByteIdentical="true" newOrders="0" newDebits="0" newWork="0" liveAuthorityRestored="false"/>
+  </chromeRun>
+  <runs independentLedgers="3" clock="supervisor" browserTimingIncludesOperatorAndToolWaits="true">
+    <run kind="controlled" elapsedNs="5820343042" pureWork="4" nativeBankEffects="1" gameDebits="1"/>
+    <run kind="chrome-confirm-and-reconcile" elapsedNs="103766368541" pureWork="4" nativeBankEffects="1" gameDebits="1"/>
+    <run kind="chrome-stop-at-draft" elapsedNs="27824890500" pureWork="2" nativeBankEffects="0" gameDebits="0" orders="0" finalBalanceMinor="3000"/>
+  </runs>
+  <allRuns modelCalls="0" providerCalls="0" realBankActions="0" allStartedProcessesClosed="true"/>
+  <limits>One-host game ledgers and bank process restart. Cross-host deployment, power-loss recovery, live payment and merchant fulfillment were outside this demonstration.</limits>
+  <provenance candidateBuild="c78960c02daba964779974112fd77fc4a0ef6c04ffbf333c2c477afb339985b2" privateEvidenceArchiveSha256="823f96a9eaf2ceef5279393ae49cf92a90710bd4c323a98d5fbe6a58637731c2"/>
+</gameBank>

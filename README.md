@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**Game bank on one Mac, 27 November 2026.** After the first reply was lost, the bank recovered the original receipt for a 24 GAME_EUR debit. A second order for 30 exceeded the remaining balance of 6. [Read the two order outcomes and the XML.](docs/public/evidence/drs-game-bank-02/)
+
 **External DRS on one Mac, 27 November 2026.** A customer discovered a menu offer and used its price in a local draft. [Inspect the two revisions, signed refusal and readback.](docs/public/evidence/external-drs-loopback-01/)
 
 **Green engineering report, 27 November 2026.** A live inventory revision preserved an earlier contribution and recalculated the other from a packing sheet. [Read the four-page presentation, inspect the XML, or review the tested source patch.](docs/public/evidence/green-revision-live-20261127/)
