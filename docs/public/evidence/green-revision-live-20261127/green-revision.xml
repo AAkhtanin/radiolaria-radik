@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<green-revision-report version="1" date="2026-11-27" language="en">
+  <title>A saved stock contribution survives a change of branch</title>
+  <finding>On a fresh private Green installation, one live baseline accepted 28 pieces. One live file revision accepted 36. Both Roots consumed the exact same West terminal return.</finding>
+  <scope domain="inventory" host="single-mac" transport="live" pairs="1">
+    <condition>The records leave overlap between the stock entries unresolved. Both totals assume separate, additive stock.</condition>
+    <coverage>This run covers file revision, native Work, and reading both answers after a fresh process start. Cross-owner and external DRS exchange are outside the measured scope.</coverage>
+    <release-state>The private candidate was exercised. The owner installation and publicly released build were unchanged by this run.</release-state>
+  </scope>
+  <build algorithm="SHA-256" digest="25ff6d63a8c6f0fa42202b1e50394d08bc244dc096365d9dfe9afaf0fd78dd1a" />
+  <inputs description="SHA-256 values identify the original UTF-8 file bytes. Values below are normalized for arithmetic.">
+    <input id="east-baseline" label="East" quantity="22" unit="piece" sha256="08355504d21b24c630aa02393c3f1548aa550c1d3e8215f1de399d57d9ca0cd6" />
+    <input id="east-amended" label="East" quantity="6" unit="box" sha256="a48292172d1ca086f3af911292c4d20fad7543de1d7a67e5ee7c06daac0ed2b0" />
+    <input id="west" label="West" quantity="6" unit="piece" sha256="52a6ec565a24c86f3743d18f6a635aacb4410af2723beca6969f4ef359b10d3a" />
+    <input id="carton" label="Packing" quantity="5" unit="piece-per-box" sha256="6ed76456edb5c42af89204a81645068cd92a5e10f0d944f4a53213038363c400" />
+  </inputs>
+  <cases digestAlgorithm="SHA-256">
+    <case id="baseline" acceptedPieces="28" outputDigest="da55e05f72fe2a8a3779b0cf782e29a38462a2a589a68bcbde6671b82f6f0f2d" witnessDigest="012c755df8311b1136a61e4e822b2962cd2766ca14e0751eba378e224313c42d" newNativeCells="3" retainedContributions="0" workInvocations="3" uiSubmitToFinishSeconds="88">
+      <cell id="base-east" slot="A" mode="executed" returns="0e380f22f25d0b244da8731f1823409dafe881ab2b21082093516401e81f14a3" quantity="22" unit="piece">
+        <input-ref ref="east-baseline" />
+      </cell>
+      <cell id="base-west" slot="B" mode="executed" returns="c2aedb3824e50a41e8b413a0d98012501f56510389848e0893eb3560a02d2210" quantity="6" unit="piece">
+        <input-ref ref="west" />
+      </cell>
+      <cell id="base-root" slot="Root" mode="executed" returns="6c7b109bc59ed6af745586c404e4c8e3cc1ce9db7ce40170ee187b2facf39bc7" quantity="28" unit="piece">
+        <consumes cell="base-east" />
+        <consumes cell="base-west" />
+      </cell>
+    </case>
+    <case id="revision" acceptedPieces="36" outputDigest="fbe03d00f79b8f9efc135333ebae627a98979d85c7cdcf6e47701d51463e0701" witnessDigest="1b3fdc1d58ca4a27d8e3c7fa3e120a488a24d1e99dfe7f0a062f009df46cdd2e" newNativeCells="3" retainedContributions="1" workInvocations="4" uiSubmitToFinishSeconds="190" predecessor="baseline">
+      <cell id="revised-west" slot="A" mode="retained" returns="c2aedb3824e50a41e8b413a0d98012501f56510389848e0893eb3560a02d2210" quantity="6" unit="piece">
+        <input-ref ref="west" />
+        <reuses cell="base-west" />
+      </cell>
+      <cell id="packing-factor" slot="B/B1" mode="executed" returns="5b0f85b0699c33a79db373eae3a0398cc9e56fc205e9ad95ccd8da4e6fa69d41" quantity="5" unit="piece-per-box">
+        <input-ref ref="carton" />
+      </cell>
+      <cell id="converted-east" slot="B" mode="executed" returns="20d40e0b412917d887ebaf06629c314727b76c280a5c160244c6877e53a6cef9" quantity="30" unit="piece">
+        <input-ref ref="east-amended" />
+        <consumes cell="packing-factor" />
+      </cell>
+      <cell id="revised-root" slot="Root" mode="executed" returns="357157dc20ae120b8d0ab41d3d8f3f2738883724764461c05d69429ddb22848e" quantity="36" unit="piece">
+        <consumes cell="revised-west" />
+        <consumes cell="converted-east" />
+      </cell>
+    </case>
+  </cases>
+  <accounting realRoleAttempts="6" completed="6" syntheticRoleAttempts="0" httpRetries="0" nativeProviderCalls="0" externalEffects="0">
+    <role name="Orchestrator" baseline="1" revision="1" />
+    <role name="Architect" baseline="1" revision="1" />
+    <role name="Critic" baseline="1" revision="1" />
+  </accounting>
+  <readback process="fresh" historyAnswers="2" attemptsBefore="6" attemptsAfter="6" additionalAttempts="0" ledgerBytes="identical" taskStoreBytes="identical" normalExitSessions="2" />
+  <reproduction>
+    <step number="1">On the recorded candidate, start a fresh Green workspace and submit the two stock sheets and the packing sheet. Ask for usable pieces across the supplied records and request each contribution with its units.</step>
+    <step number="2">Open the saved answer from Task history and choose Revise this result. Reattach the same West and packing sheets, replacing only East with the amended six-box entry. Keep the prior goal and criterion.</step>
+    <step number="3">Verify that the accepted baseline and revised outputs give 28 and 36. Trace the old West return into both Roots, the packing child into the conversion, and the converted East return into the revised Root.</step>
+    <step number="4">Close the session. Reopen in a fresh process, read both saved answers, compare result and witness identities, and verify that the durable attempt count is unchanged.</step>
+    <variability>Real model proposals may assign different slots in another run. Report the observed assignment. A matching total alone does not establish retained work.</variability>
+  </reproduction>
+  <verification>This public extract enables checks of unit arithmetic, digest equality and declared consumption links. Recomputing the original content digests requires the exact source and witness bytes from the evidence collection.</verification>
+</green-revision-report>

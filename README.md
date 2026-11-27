@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**Green engineering report, 27 November 2026.** A live inventory revision preserved an earlier contribution and recalculated the other from a packing sheet. [Read the four-page presentation, inspect the XML, or review the tested source patch.](docs/public/evidence/green-revision-live-20261127/)
+
 **Apple Silicon preview.** [Download Green + Liquid Transfer Station](https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122). The installer includes Python. Read the [visitor guide](pilot/mac/README.md) and the local validation note in the release. The [offline exhibition](https://gitlab.com/radiolaria/radik/-/tree/389d6450995855e472f5913d927601adf2ab3465/exhibitions/liquid-transfer-station) remains available for recorded cases.
 
 **[Download Radik Mac Pilot](https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118) — published 18 November 2026.**
