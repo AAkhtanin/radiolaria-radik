@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkoutEvidence version="1" profile="private WORLD-04 derivative" stage="Hop 1" currency="GAME_EUR">
+  <scope acceptedControls="1 2 3 4" pendingControls="5 6 7 8" deployment="one Mac" funds="synthetic" buildSha256="1c28f0437270b275abd80c4783cf7c79b444e20c9fc04dd17a7a3f4b21fad150"/>
+  <greenRun nativeWork="4" committedGameDebits="1" kitchenTickets="1">
+    <order alias="O1" amount="24" quantity="2" payment="posted" kitchenExecutorStarts="1" tickets="1"/>
+    <order alias="O3" amount="30" merchantOutcome="generic decline" tickets="0"/>
+    <states>Bank outcome unknown. Payment confirmed and kitchen acceptance unknown. Kitchen receipt recovered.</states>
+    <history additionalWork="0" newAuthority="0" newDebits="0" newTickets="0"/>
+  </greenRun>
+  <applicability venue="actual kitchen receiver" orderedBefore="acceptance of O1">
+    <order alias="O2" independentIntent="true" termsEqualTo="O1" bankOrders="0" executorStarts="0" tickets="0"/>
+    <merchantStatement alias="P1" issuedFor="O1" signatureValid="true" applicableToO2="false" subsequentlyAcceptedForO1="true"/>
+  </applicability>
+  <lostReplies>
+    <bank cut="after commit" recovery="original signed merchant statement" originalBytesMatch="true" additionalDebits="0"/>
+    <kitchen cut="after commit" recovery="original kitchen receipt" originalBytesMatch="true" additionalTickets="0"/>
+  </lostReplies>
+  <inputCheck venue="isolated component" incorrectChallengeDebits="0"/>
+  <receiptVisibility detailedStatement="private bank and customer path" merchantAndKitchen="separate signed merchant statement" merchantDecline="generic"/>
+  <otherRuns>
+    <controlledRun outcome="pass" nativeWork="4" committedGameDebits="1" kitchenTickets="1"/>
+    <earlierRun outcome="post-execution reporting failure" nativeWork="4" committedGameDebits="1" kitchenTickets="1"/>
+  </otherRuns>
+  <observationBasis>
+    <signedTrace statements="2" tickets="1" modifiedCopyRejected="true" keyScope="conformance test"/>
+    <ledgerObservations scope="independent local private reads">Debit, executor and ticket counts.</ledgerObservations>
+    <issuerTrust>A verifier establishing issuer identity needs an independently trusted key.</issuerTrust>
+  </observationBasis>
+  <effects modelCalls="0" providerCalls="0" realOrders="0" realPayments="0" cooking="false" delivery="false"/>
+  <open>Model-boundary capture, paired private inputs, final portable evidence and the new-profile cross-world assessment.</open>
+  <separateMilestone>Cross-computer checkout.</separateMilestone>
+</checkoutEvidence>
