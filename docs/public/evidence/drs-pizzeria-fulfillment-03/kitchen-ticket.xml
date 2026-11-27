@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pizzeriaFulfillment milestone="PIZZERIA-03" date="2026-11-27" language="en">
+  <scope hosts="1" localTransport="inherited pipes" simulated="true" currency="GAME_EUR" minorUnitsPerUnit="100"/>
+  <chromeRun>
+    <beforeConfirmation bankOrders="0" debits="0" balanceMinor="3000" kitchenTickets="0"/>
+    <paidOrder item="margherita" quantity="2" amountMinor="2400" balanceAfterMinor="600" debits="1" kitchenTickets="1">
+      <bank decision="POSTED" receiptSha256="5525aa67fb46548e4573a28f5e14e5dd2f03bd16a9fc0de7c0e1380de1f704fb"/>
+      <kitchen action="issued simulated kitchen ticket" receiptSha256="0724455705ad9fc8e343821154f62a944b4eb1ad068504edda745a3c4fdfdc6f" linkedBankReceiptSha256="5525aa67fb46548e4573a28f5e14e5dd2f03bd16a9fc0de7c0e1380de1f704fb" ticketId="kitchenticket:9a9cfa35f6330976391783d8f11e7aab4e8524d5e889a740841b9a03929972a8"/>
+      <recovery service="bank" failure="first acknowledgement withheld after commit" outcome="original bank receipt returned"/>
+      <recovery service="kitchen" failure="first acknowledgement withheld after commit" outcome="original merchant receipt and ticket returned"/>
+      <kitchenJournal observation="before kitchen reconciliation" reservations="1" tickets="1" events="3"/>
+      <kitchenJournal observation="after reconciliation and second order refusal" reservations="1" tickets="1" events="3"/>
+    </paidOrder>
+    <secondOrder item="margherita" quantity="2" amountMinor="3000" balanceAfterMinor="600" debitsForOrder="0" kitchenTicketsForOrder="0">
+      <bank decision="REFUSED" reason="INSUFFICIENT_GAME_FUNDS" receiptSha256="96267c08d14bf534cf6a5709c734ab81b0f06cd185fba22297d1e983081af7b6"/>
+    </secondOrder>
+    <digestScope>SHA-256 over the original signed receipt bytes retained by the customer. The ticket ID identifies the kitchen record.</digestScope>
+    <readback databaseBytesUnchanged="true" newOrders="0" newDebits="0" newKitchenTickets="0" newWork="0" liveAuthorityRestored="false"/>
+  </chromeRun>
+  <runs independentLedgerPairs="2">
+    <run kind="chrome" pureWork="4" nativeBankEffects="1" nativeKitchenEffects="1" gameDebits="1" kitchenTickets="1" childProcessesClosedIncludingRestarts="7"/>
+    <run kind="controlled-owner-input" pureWork="4" nativeBankEffects="1" nativeKitchenEffects="1" gameDebits="1" kitchenTickets="1" childProcessesClosedIncludingRestarts="7"/>
+  </runs>
+  <allRuns modelCalls="0" realBankActions="0" realOrders="0" cooking="false" handover="false" delivery="false"/>
+  <provenance candidateBuildSha256="eb3fddd43e9cbb3cf2507e820920bfe905aa1b662e4b1103febed5c9a837242d" privateEvidenceArchiveSha256="7f4a7c25a5fe9ddb94b6fa0cab5d2d85827680696cc1512af72fa87fd4d5c9b2"/>
+</pizzeriaFulfillment>

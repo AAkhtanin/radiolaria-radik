@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**Pizzeria on one Mac, 27 November 2026.** The customer recovered both the payment receipt and the kitchen ticket after separate service restarts. The bank posted one debit and the kitchen issued one ticket. [Trace the order in Green and inspect its XML.](docs/public/evidence/drs-pizzeria-fulfillment-03/)
+
 **Game bank on one Mac, 27 November 2026.** After the first reply was lost, the bank recovered the original receipt for a 24 GAME_EUR debit. A second order for 30 exceeded the remaining balance of 6. [Read the two order outcomes and the XML.](docs/public/evidence/drs-game-bank-02/)
 
 **External DRS on one Mac, 27 November 2026.** A customer discovered a menu offer and used its price in a local draft. [Inspect the two revisions, signed refusal and readback.](docs/public/evidence/external-drs-loopback-01/)
