@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<menu-exchange-report version="1" language="en" date="2026-11-27">
+  <title>Green local menu discovery and recipient-side draft calculation</title>
+  <scope host-count="1" transport="inherited-local-pipes" input="deterministic-synthetic-menu" record="historical-evidence-summary"
+         build-sha256="294e69161cc6a47776becac4e194cd7d402e406fb203fd275862d6070cc8df7e"/>
+  <entry application="private Green cockpit" control="Start local menu exchange"/>
+  <participants distinct-processes="3" separate-roots="true" separate-keys="true" separate-stores="true">
+    <participant role="pizzeria">Produce and publish a signed offer pointer. Deliver the offer body to an eligible recipient through the addressed exchange.</participant>
+    <participant role="discovery">Resolve published pointers and permitted metadata. The offer body and publisher-only cost data stay outside discovery.</participant>
+    <participant role="customer">Validate the received offer and use its price in a locally accepted draft.</participant>
+  </participants>
+  <drafts item="margherita" currency="EUR" price-unit="euro-cent" status="DRAFT_NOT_SUBMITTED">
+    <draft offer-revision="1" quantity="2" unit-price-minor="1200" amount-minor="2400"
+           offer-body-sha256="8c1bdf9f3f4486876686f65501826e580d48a3abada61d0ff78881d4a54b4354"
+           consumed-work-ref="work_results:3a3a1984be73ddd78cc377160060c0f6747f560e32a40d21e3fe4b36f65d76a4"/>
+    <draft offer-revision="2" quantity="2" unit-price-minor="1500" amount-minor="3000"
+           offer-body-sha256="a9a47967c249f5d24e4861e39489f3ecfb4058abfde92e39fc5fb4a2fbc86f55"
+           consumed-work-ref="work_results:9edd9d4f84996aa1c3a2fe1a380f38193ab10b8b185e054da04c2648b1ab02fe"/>
+  </drafts>
+  <refusal operation="FETCH" use-class="AUDIT" offer-revision="1" revision-status="SUPERSEDED"
+           signed-response="true" offer-bodies-returned="0" drafts-before="2" drafts-after="2" accepted-drafts-for-request="0"/>
+  <accounting successful-route-native-work="4" pizzeria-native-work="2" customer-native-work="2"
+              earlier-unsuccessful-runs-native-work="3" total-native-work-across-three-runs="7"
+              model-calls="0" orders-submitted="0" payments="0"/>
+  <readback process="fresh" persisted-drafts="2" new-dispatches="0" new-native-work="0" new-orders="0" current-authority-restored="false"/>
+  <closure exchange-processes-exited-normally="3" exchange-processes-reaped="3" cockpit-action="Quit cockpit" cockpit-exit-code="0"/>
+  <verification>For each revision, multiply the received unit price by quantity and compare it with the saved amount. Content identities refer to original offer bytes and customer Work records held in the evidence collection. Scope is local discovery, recipient acceptance and draft persistence on one Mac.</verification>
+</menu-exchange-report>

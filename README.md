@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**External DRS on one Mac, 27 November 2026.** A customer discovered a menu offer and used its price in a local draft. [Inspect the two revisions, signed refusal and readback.](docs/public/evidence/external-drs-loopback-01/)
+
 **Green engineering report, 27 November 2026.** A live inventory revision preserved an earlier contribution and recalculated the other from a packing sheet. [Read the four-page presentation, inspect the XML, or review the tested source patch.](docs/public/evidence/green-revision-live-20261127/)
 
 **Liquid Transfer Station, 27 November 2026.** In a synthetic ten-second observation, falling section inventory accounted for the excess outlet flow. [Inspect case W13, its saved answer and the separate export check.](docs/public/evidence/station-w13/)
