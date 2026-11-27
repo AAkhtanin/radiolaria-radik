@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<station-case-report version="1" language="en" date="2026-11-27">
+  <title>Liquid Transfer Station manual interval balance, window W13</title>
+  <live-case release-commit="8622a8b0cd17d65a7615db559a37fa9a557577e1"
+             build-sha256="29b067333ae097e344e653ea0ad92b9859b7a4b237d2075d3e6d0f2b05a6ec60"
+             window="W13" revision="1" trigger="manual-visitor-question" data-origin="synthetic-training-bench">
+    <question>What changed in the current observed flow and inventory, and which independent checks are needed?</question>
+    <measurements elapsed-seconds="10" source-sha256="5f465e94fb80189a49ff16d8078f0d79485bc55e79c70c39112bd49e32bdf08a">
+      <window tick="12" inlet-kg-per-s="3.200" outlet-kg-per-s="3.360" inventory-kg="348.8"/>
+      <window tick="13" inlet-kg-per-s="3.200" outlet-kg-per-s="3.360" inventory-kg="347.2"/>
+    </measurements>
+    <calculation>
+      <net-flow unit="kg/s" value="-0.160">inlet - outlet</net-flow>
+      <inventory-change unit="kg" value="-1.600">ending inventory - starting inventory</inventory-change>
+      <inventory-rate unit="kg/s" value="-0.160">inventory change / elapsed seconds</inventory-rate>
+      <residual unit="kg/s" value="0.000">net flow - inventory rate</residual>
+      <training-band rule="absolute-residual-at-most" unit="kg/s" value="0.300" classification="WITHIN_SYNTHETIC_BALANCE_BAND"/>
+    </calculation>
+    <route name="short" station-check="interval_balance" real-role-attempts="1" native-cells="3" native-work-invocations="3" native-provider-calls="0">
+      <role name="Orchestrator" outcome="COMPLETED"/>
+      <native-consumption root-return="dcond-return:dc5dd998812d7900b00d08d98ea9e08b0c5ea5b8192e096e3800ad17114ae626"
+                          consumed-result="work_conditional_result:cadc2fe21fbd044e784ed195c6d699b5bfe628d54befebbc0ec3de06526be154"
+                          consumer="work_composition" disposition="USED"/>
+    </route>
+    <saved-answer record-sha256="c195221ff5e9c15309494d78a0e873af9b85dff24c8d7dcc9cacd8fba894a681"
+                  witness-sha256="e59bbd98e8713bc4ade0a940ff79a73210f407733fab3d81a57804ed21a0a85c">Shift window 13: residual 0.000 kg/s. Within the training balance band.</saved-answer>
+    <readback entry="Task history" process="fresh" attempts-before="1" attempts-after="1" additional-attempts="0"
+              source-and-result-unchanged="true" normal-exit-sessions="2"/>
+    <interpretation>The decrease in section inventory accounts for the observed excess of outlet over inlet flow. Physical sensor independence, calibration, timing alignment and unmeasured boundary flows remain unresolved.</interpretation>
+  </live-case>
+  <export-check>
+    <released-ui action="Download case" outcome="refused"/>
+    <released-handler-reproduction reason="station_export_ref_shape">A manual case and a shift case use different evidence formats.</released-handler-reproduction>
+    <offline-repair build-sha256="cba4c8a38b6c5b1a189bb55228b23b472bddb6d4e63a5b0ab823172132625f1c"
+                    entry="application-export-handler" new-provider-calls="0" repaired-browser-click="untested">
+      <portable-archive sha256="cceaa881460251a79b23a88fac6839ff403c4f8307795a89d71b7c0242dbb63d"
+                        members="20" standalone-verification="passed" saved-answer-digest-matched="true"/>
+      <compatibility old-shift-archive-read="passed" old-shift-case-reexport="passed"/>
+      <negative-controls altered-evidence="rejected" mismatched-operation="rejected"/>
+    </offline-repair>
+  </export-check>
+  <verification>Values in this extract support independent calculation of the residual. Digest verification of complete stored records requires their original bytes. The live observation and the offline export repair used separate builds.</verification>
+</station-case-report>
