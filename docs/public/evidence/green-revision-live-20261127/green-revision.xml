@@ -28,6 +28,7 @@
       </cell>
     </case>
     <case id="revision" acceptedPieces="36" outputDigest="fbe03d00f79b8f9efc135333ebae627a98979d85c7cdcf6e47701d51463e0701" witnessDigest="1b3fdc1d58ca4a27d8e3c7fa3e120a488a24d1e99dfe7f0a062f009df46cdd2e" newNativeCells="3" retainedContributions="1" workInvocations="4" uiSubmitToFinishSeconds="190" predecessor="baseline">
+      <workAccounting countedEvent="WORK_START">9 B read_stock, 14 B/B1 read_packing, 18 B convert_stock, 22 Root sum_stock. Each invocation returned. A revalidated the retained West return at event 4 and issued zero Work invocations.</workAccounting>
       <cell id="revised-west" slot="A" mode="retained" returns="c2aedb3824e50a41e8b413a0d98012501f56510389848e0893eb3560a02d2210" quantity="6" unit="piece">
         <input-ref ref="west" />
         <reuses cell="base-west" />
