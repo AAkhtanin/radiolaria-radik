@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<evidenceSummary experiment="NETWORK-12" language="en" performedOn="2026-11-28">
+  <title>Participant knowledge of simulated kitchen readiness</title>
+  <provenance>
+    <upstream experiment="NETWORK-11" buildSha256="99e31011a701329a04fab4ee546696d1bfb82662f5662e5a69ece7a78f969749"/>
+    <observedBuild sha256="f9d69925c9cee7a8b930a10e412f931b4d494f84d0578bf7de06f5e75230d8ad" scope="live local game, signed status reads and fresh-process history"/>
+    <privateDelivery algorithm="SHA-256">f15e58ca82682899c05ae9dd71970218a5b568a549a00d14fd92a308b644cf25</privateDelivery>
+    <records>EVIDENCE/OUTCOME.json EVIDENCE/COUNTS.json EVIDENCE/PROGRESS_EVENTS.json EVIDENCE/SPLIT.json EVIDENCE/STATUS_WIRE_BOUNDARY.json EVIDENCE/HISTORY.json EVIDENCE/LEGACY_READBACK.json EVIDENCE/OBSERVATION_REFUSALS.json reviewer/final_acceptance.json</records>
+  </provenance>
+  <question>Is the first order ready?</question>
+  <firstOrder subject="same order and ticket in all three observations" simulated="true">
+    <observation point="after-first-progress-read" kitchenStage="PREPARING" kitchenSequence="1" customerLastVerifiedStage="PREPARING" customerSequence="1"/>
+    <observation point="ready-before-customer-refresh" kitchenStage="READY" kitchenSequence="2" customerLastVerifiedStage="PREPARING" customerSequence="1" customerCanConfirmCurrentReadiness="false"/>
+    <observation point="after-explicit-customer-refresh" kitchenStage="READY" kitchenSequence="2" customerLastVerifiedStage="READY" customerSequence="2" customerCanConfirmCurrentReadiness="true"/>
+    <ordering>Both records share a wall-clock second. The signed predecessor chain and measured order of customer reads bracket the split observation.</ordering>
+  </firstOrder>
+  <modelInputs location="inside private archive" generatedModelAnswers="0" cutoff="ready-before-customer-refresh">
+    <input participant="kitchen" path="EVIDENCE/SPLIT_INPUTS/KITCHEN_FIRST_ORDER_EN.txt" bytes="493" sha256="ee1fdfb0a50c92e468db0f3fd02a3baacc65bd115ebf9edb3ccb9a26ae0abb8f"/>
+    <input participant="customer" path="EVIDENCE/SPLIT_INPUTS/CUSTOMER_FIRST_ORDER_EN.txt" bytes="595" sha256="70e85dcdff4667867f155cfd5420e0b328bbff10e80f92b1cd69c25dbb8cdecc"/>
+  </modelInputs>
+  <authority service="kitchen" grantingRoot="pizzeria" duplicateSubmissions="original records returned" recoveryService="read-only" closedHistory="read-only">The original ticket establishes acceptance. Two later signed application events establish simulated preparation. The customer can read its own ticket status.</authority>
+  <orders currency="GAME_EUR" minorUnitsPerUnit="100">
+    <purchase ordinal="1" menuRevision="1" totalMinor="1350" finalKitchenStage="READY"/>
+    <draft menuRevision="3" totalMinor="3925" disposition="DECLINED_NO_EFFECT"/>
+    <purchase ordinal="2" menuRevision="3" totalMinor="2125" finalKitchenStage="ACCEPTED" originalTicketRecoveredAfterAcknowledgementLoss="true"/>
+  </orders>
+  <counts scope="one training game" bankDebits="2" paidTotalMinor="3475" originalKitchenTickets="2" nativePureMenuWork="7" nativeBankExecutorCommits="2" nativeTicketExecutorCommits="2" rootApprovedPreparationRecords="2" preparingRecords="1" readyRecords="1" nativeProgressExecutorAttempts="0" externalModelAttempts="0" realPayments="0" physicalCooking="0" handover="0" delivery="0"/>
+  <network physicalHosts="1" distinctRoleStores="5" sharedCodeKits="1" mutualTlsVersion="1.3" loopbackConnections="32" statusReadRequests="4" statusReadResponses="4" paymentEvidenceInStatusExchange="false"/>
+  <interface>Isolated headless Chrome forms and screenshots, supplemented by normal local HTTP controls.</interface>
+  <history freshProcess="true" sameBuild="true" unchangedCustomerRecords="224" newBusinessRequests="0" newNativeWork="0" preparationRecordsBefore="2" preparationRecordsAfter="2"/>
+  <compatibility priorGame="NETWORK-11" unchangedCustomerRecords="200"/>
+  <limits>One simulated game on a single physical host. Duplicate submissions were exercised in the original active process. Stale and unrelated signed observations were checked by the passive reader. Live language-model behavior and physical fulfillment remain outside this run.</limits>
+</evidenceSummary>

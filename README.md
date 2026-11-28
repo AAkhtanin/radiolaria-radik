@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**Is the first order ready? 28 November 2026.** The kitchen had marked the order ready while the customer's last verified update still showed preparation in progress. A signed status read brought the two views into agreement. [Follow what each participant knew and download the XML.](docs/public/evidence/network-kitchen-progress-12/)
+
 **Two purchases and a missing kitchen reply, 28 November 2026.** Green showed the second order as unconfirmed by the kitchen even though the ticket already existed. After a kitchen restart, the customer recovered that same ticket. The game ended with two debits totaling 34.75 GAME_EUR and two tickets. [Inspect both sides of the missing reply and the XML.](docs/public/evidence/network-second-order-11/)
 
 **The menu changed after checkout, 28 November 2026.** A pepperoni ticket kept its original price of 13.50 GAME_EUR through two menu updates. The customer declined a new 39.25 draft. The bank and kitchen still recorded one debit and one ticket. [Inspect the three menu revisions, historical readback and XML.](docs/public/evidence/network-pizzeria-menu-10/)
