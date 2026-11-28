@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**One debit, two views of the payment, 28 November 2026.** The game bank recorded 13.50 GAME_EUR while the customer still saw an unconfirmed payment. Green explained how to look up the original signed statement. One read recovered it, and the bank ledger still showed a single debit. [Inspect the five-window run, the three audited bank requests and the XML.](docs/public/evidence/network-15-bank-five-windows/)
+
 **A customer verified the new menu from a live Green proposal, 28 November 2026.** The merchant approved mushroom pizza at 14.25 GAME_EUR and removed pepperoni from sale. One second after confirmation, the independent customer recorded signed revision 2 with the same menu digest as the pizzeria. [Read both sides of the exchange and download the XML.](docs/public/evidence/network-14r-merchant-handoff/)
 
 **Live merchant preview, 28 November 2026.** Green completed three role calls and the pizzeria received the exact proposed edits. The preview was ready with 228 seconds left on the merchant grant. The grant expired without a recorded confirmation and the customer verified signed revision 1. [Read the evidence and download the XML.](docs/public/evidence/network-14r-live-acceptance/)

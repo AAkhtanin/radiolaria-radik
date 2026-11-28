@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<report id="NETWORK-15-BANK-AND-FIVE-WINDOWS" date="2026-11-28" language="en" status="PASS_NETWORK15_COMPOSITE_ONE_BANK_CASE">
+  <finding>The bank posted one training debit. The customer recovered the original signed statement after a lost reply. A live bank Green task explained the distinction before the customer performed the lookup.</finding>
+  <scene hosts="1" windows="5" domainNetwork="loopback TCP with mTLS" liveModelParticipants="1">
+    <view role="customer" mode="participant view" />
+    <view role="pizzeria" mode="participant view" />
+    <view role="bank" mode="read-only owner projection" />
+    <view role="kitchen" mode="participant view" />
+    <view role="drs" mode="read-only owner projection" />
+  </scene>
+  <payment amountMinor="1350" currency="GAME_EUR" bankRecord="POSTED" posts="1" committedDebits="1" readRequests="1" kitchenTickets="0" realFinancialActions="0" />
+  <customer before="BANK_DELIVERY_UNKNOWN" after="PAYMENT_CONFIRMED" sameOrder="true" originalStatementBytesPreserved="true" statementSha256="35dafa06d5efd472477621dcc9e25fd7b969503d8b5b9362a35f65aaabd30240" originalIssuerDistinctFromReadConnection="true" />
+  <bankGreen tasks="1" attempts="3" terminalCompletions="3" providerRetries="0" nativeWork="1" childTasks="0">
+    <role name="orchestrator" sourceCount="1" />
+    <role name="architect" sourceCount="1" />
+    <role name="critic" sourceCount="1" />
+    <answer resultSha256="66e8db9b579f98d7ac55383d344c0c433a6ca521394ec38daf5e8242f797487a">The bank recorded the debit. Merchant receipt and fulfillment were unknown to the bank. The answer directs the customer to reconcile this order and states that the lookup result had yet to be supplied.</answer>
+  </bankGreen>
+  <inputAudit inspectedLocalSerializedRoleRequests="3" releasedRawBodies="false">
+    <permittedBusinessField name="amount_minor" />
+    <permittedBusinessField name="bank_disposition" />
+    <permittedBusinessField name="currency" />
+    <permittedBusinessField name="order_alias" />
+    <permittedBusinessField name="read_only_lookup" />
+    <scope>The review compared each local outbound request with the approved bank source and permitted prior role products or Work. The reviewed bodies contained none of the retained test holder, card number or expiry values. The private-input code path kept the verification code and challenge transient. The observation covers this run.</scope>
+  </inputAudit>
+  <workAccounting bankGreenWork="1" liveGameMenuWork="2" trainingBankExecutorStarts="1" totalPureWorkIncludingEngineeringPreflights="8" />
+  <history extraAttempts="0" extraEffects="0" directOriginalBeforeAfterSnapshot="false">The original and historical answers matched apart from the historical flag. Original UI acknowledgements, event order and the closed ledger support the zero additional dispatch count. The recovery reader separately checked that the ledger and task files stayed unchanged during recovery.</history>
+  <reportRecovery runnerStatus="PARTIAL_NO_AUTOMATIC_RETRY" recoveredStatus="PASS_NETWORK15_COMPOSITE_ONE_BANK_CASE" repeatPurchases="0" repeatModelCalls="0">The history comparator raised KeyError after the cockpit recorded the history read. Independent passive evidence review established the composite result. The first reporting failure is retained.</reportRecovery>
+  <limits>The bank alone called live models. The signed statement was verified against the local game anchors during the original run. The independent reviewer used retained verification records and checked local accounting.</limits>
+  <source archive="RADIK_NETWORK_15_BANK_AND_FIVE_WINDOWS_20261128T211031Z.tar.gz" sha256="db7b684c8607e7c4ca2b28ed487f1b7bfa70d6924e27caf1b6352d5145ee5c70">
+    <record path="NETWORK15.xml" sha256="4cfd131328823cfe7f8bb43a86a8dc5b25ea772ba4b7f0e6758b67f0fe333f25" />
+    <record path="EVIDENCE/BEFORE_RECONCILIATION.json" sha256="ffce274a83727a564da6ee4e55509e57d2371f3a68d48b39d7ff360990f22c49" />
+    <record path="EVIDENCE/AFTER_RECONCILIATION.json" sha256="d3c881616b85f201d04ba8e60bf72286c5b1cba3bdb669b3ac6aa17a17f092c7" />
+    <record path="EVIDENCE/ROLE_INPUTS.json" sha256="ea8fe767a0866cf0584810a4ac5e9a6e08cbedd34afe07b66da60f075fe65f60" />
+    <record path="EVIDENCE/FIRST_FAILURE.json" sha256="22998e3215f4b9238ef3d5042178d7091967ce9befee5d5a55df1dfae18c897e" />
+    <record path="EVIDENCE/RECOVERED_RESULT.json" sha256="c4f617a32137715ef6784e7a94282d4c329bd61a91e06e0e08938da03fddb615" />
+    <record path="EVIDENCE/GREEN_HISTORY.json" sha256="ca04c6b24909fcd2627b7136edc4617cd4349d17ca34324e048769a2b058f4b0" />
+    <record path="reviewer/outcome15.json" sha256="dbc9d3e911d8bf4608909a26043a85c8c188700998b44393c1f5413a380264d3" />
+  </source>
+</report>
