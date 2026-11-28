@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<networkBankEvidence version="1" date="2026-11-28" currency="GAME_EUR" minorUnitsPerUnit="100">
+  <scope physicalHosts="1" installationDirectories="4" interfaceScope="loopback" sourceBuildSha256="3b7209e3003568786a33a58bec3f02d9c65b31f45050f77fef2af084ba0a1abf"/>
+  <route customer="Green" directory="DRS" publisher="pizzeria" debitOwner="game bank"/>
+  <browser application="Chrome" observedActions="Discover Confirm Reconcile Quit" evidence="recorded UI observations" screenshotsInArchive="false"/>
+  <draft quantity="2" unitPriceMinor="1200" amountMinor="2400" menuWork="2" ordersBeforeConfirm="0" debitsBeforeConfirm="0"/>
+  <confirmedOrder bankBusinessPostCount="1" confirmedPostRetries="0" executorStarts="1" committedGameDebits="1" originalMerchantStatements="1"/>
+  <lostReply cut="after bank commit, before response" customerState="UNKNOWN_DELIVERY"/>
+  <recovery bankProcessInstances="2" ownerEnrolledFreshIdentity="true" restartedBankAuthority="read only" readRequests="2" receivedConfirmations="2" uniqueRecoveredStatements="1" originalStatementBytesMatch="true" additionalDebits="0"/>
+  <transport mechanism="mutual TLS" version="TLSv1.3" cipher="TLS_AES_256_GCM_SHA384" connections="9" directionalObservations="18"/>
+  <controls>
+    <beforeConfirmation alteredIntent="refused" debits="0"/>
+    <bankReceiver informationalGrantDebit="refused" readOnlyGrantDebit="refused" executorStarts="0"/>
+    <passiveReader intact="accepted" editedTracesRefused="3" missingNativeReturn="refused" newWork="0" newAuthority="0" newNetworkOperations="0" newDebits="0"/>
+  </controls>
+  <historicalFailures>Build metadata validation, followed by an early visual startup failure and cleanup correction. The early visual run issued no bank POST.</historicalFailures>
+  <observationBasis merchantStatement="signed public business outcome" accounting="independent local private ledger and executor inspection" privateBankLedgerExported="false"/>
+  <effects externalModelCalls="0" externalAuthCalls="0" realPayments="0" kitchenEffects="0"/>
+  <limits>One owner-approved bank restart and a read-only recovery session. Customer crash recovery, general reconnection and cross-host operation remain unverified.</limits>
+</networkBankEvidence>
