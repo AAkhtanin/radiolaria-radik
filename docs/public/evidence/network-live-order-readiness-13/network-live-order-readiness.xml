@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<evidenceSummary experiment="NETWORK-13" language="en" performedOn="2026-11-28">
+  <title>Two live answers about one kitchen ticket</title>
+  <provenance>
+    <observations experiment="NETWORK-12" buildSha256="f9d69925c9cee7a8b930a10e412f931b4d494f84d0578bf7de06f5e75230d8ad" archiveSha256="f15e58ca82682899c05ae9dd71970218a5b568a549a00d14fd92a308b644cf25"/>
+    <liveGreenRuntime buildSha256="8cf460d74bb0f96e47a21c795d862ca5c2046ce4b48260fc36a3c8867ca540a0">Previously reviewed informational Green runtime used in NETWORK-09.</liveGreenRuntime>
+    <privateDelivery algorithm="SHA-256">9540690a18af9304d57f237ebb6d6f30e5bb97d16dd67d9c4e99da8b86b88e78</privateDelivery>
+    <records>INPUT_BINDINGS.json OUTPUT_CUSTOMER.json OUTPUT_KITCHEN.json AUDIT_WHOLE_ENVELOPES.json CROSS_PERSPECTIVE_BOUNDARY.json RUN_SUMMARY.json HISTORY_CUSTOMER_AFTER.json HISTORY_KITCHEN_AFTER.json reviewer/final_outcome_review_01.json</records>
+  </provenance>
+  <question>Is the first order ready?</question>
+  <criterion>Answer from the attached observation. State what it establishes and any uncertainty that matters.</criterion>
+  <comparison subject="one recorded training order and ticket" tasks="2" mode="sequential" caseDocumentsPerTask="1" summaries="paraphrases of the first accepted answers">
+    <case participant="customer" observationSequence="1" observedStage="PREPARING" recordedReadinessConclusion="CURRENT_READINESS_UNKNOWN" taskWallNanoseconds="57438827167">
+      <source bytes="595" sha256="70e85dcdff4667867f155cfd5420e0b328bbff10e80f92b1cd69c25dbb8cdecc"/>
+      <answer>The customer's last verified update showed preparation in progress. The unrefreshed observation leaves current readiness unknown.</answer>
+      <acceptedStatement textTreatment="verbatim">The first order is not confirmed ready. In this training game, its last verified status was PREPARING (simulated preparation) at 2026-11-28T15:11:27+00:00. The observation has not been refreshed, so it does not establish whether the order is ready now.</acceptedStatement>
+    </case>
+    <case participant="kitchen" observationSequence="2" observedStage="READY" recordedReadinessConclusion="SIMULATED_READY_AT_OBSERVATION" taskWallNanoseconds="74660334125">
+      <source bytes="493" sha256="ee1fdfb0a50c92e468db0f3fd02a3baacc65bd115ebf9edb3ccb9a26ae0abb8f"/>
+      <answer>The kitchen recorded the first order as ready in the simulation at the observation time. Physical readiness and later status remained unverified.</answer>
+      <acceptedStatement textTreatment="verbatim">Yes—within the training game, the first order is recorded as READY in the local kitchen ledger after simulated preparation, as of 2026-11-28T15:11:27+00:00.</acceptedStatement>
+    </case>
+    <timing>Task phase entry to exit measured by the parent process; excludes operator waiting before submission.</timing>
+  </comparison>
+  <isolation localProviderBodiesInspected="6" otherObservationIncluded="false" otherAcceptedAnswerIncluded="false" opaquePredecessorTaskIdInKitchenContext="true" providerInternalState="unobserved">
+    Both tasks shared the order and ticket references. The audit checked local serialized requests for the roles and the intermediate products each received. It cannot address unobservable provider-side context.
+  </isolation>
+  <execution ownerApprovedAggregateLimit="6" realRoleAttempts="6" confirmedDispatches="6" terminalReturns="6" attemptsPerTask="3" nativeWork="2" nativeWorkPerTask="1" nativeProviderCalls="0" admittedChildBranches="0" newGameEffects="0">
+    <internalRoles perTask="3">Orchestrator, Architect, Critic</internalRoles>
+  </execution>
+  <history answersRead="2" process="same child as each original task" additionalRoleAttempts="0" savedAnswerHashesMatched="true"/>
+  <scope>Live informational explanations of two recorded role-specific facts. Both source documents explicitly state the observed stage. The original game stayed closed. This experiment made no new business decisions and provides no evidence of physical preparation, handover or delivery.</scope>
+</evidenceSummary>

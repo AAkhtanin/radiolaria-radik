@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**Two live answers about one kitchen ticket, 28 November 2026.** From its last update the customer could confirm only that preparation had started. The kitchen could confirm recorded readiness. Each Green task received one observation about the same order. [Read the answers and examine the scope of the six-request audit.](docs/public/evidence/network-live-order-readiness-13/)
+
 **Is the first order ready? 28 November 2026.** The kitchen had marked the order ready while the customer's last verified update still showed preparation in progress. A signed status read brought the two views into agreement. [Follow what each participant knew and download the XML.](docs/public/evidence/network-kitchen-progress-12/)
 
 **Two purchases and a missing kitchen reply, 28 November 2026.** Green showed the second order as unconfirmed by the kitchen even though the ticket already existed. After a kitchen restart, the customer recovered that same ticket. The game ended with two debits totaling 34.75 GAME_EUR and two tickets. [Inspect both sides of the missing reply and the XML.](docs/public/evidence/network-second-order-11/)
