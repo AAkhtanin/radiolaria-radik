@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<report id="NETWORK-14R-MERCHANT-HANDOFF" language="en" date="2026-11-28" environment="one-Mac training game" outcome="PASS_LIVE_GREEN_TO_SIGNED_REVISION_2">
+  <finding>One live Green task produced menu edits. The merchant confirmed the exact preview. An independent customer discovered the pizzeria through DRS, fetched signed menu revision 2 and verified the same body digest recorded by the publisher.</finding>
+  <green taskSubmissions="1" liveAttempts="3" dispatches="3" terminalResponses="3" httpRetries="0" unknownDeliveries="0" sourceSha256="505e1f2727cdb7273386a7c84e8674c299b7be5d9c4f97e578db2fa3b75ad106" resultSha256="02f563548d330df33c349b2ba88bbfe0dec5d6622dd00b27ae4faad728b437e7">
+    <role name="orchestrator" status="COMPLETED" />
+    <role name="architect" status="COMPLETED" />
+    <role name="critic" status="COMPLETED" />
+  </green>
+  <nativeWork green="1" menu="2" />
+  <handoff signedProposalTransfers="1" acceptedConfirmationIntents="1" previewSha256="a60dcc9dada78ffde44c83050a4cd53c2ff02af24f2a20f5d7e36cd9456e5b5a" confirmationSha256="0d252e6d4b9a764788de124f82662e4a9c68d7b609eeff1f3a566e9f1a0b9f47">
+    <authority originalGrantSeconds="300" secondsRemainingAtPreview="68" secondsRemainingAtConfirmation="16" extended="false" confirmationUtcEpochSeconds="1795895773" customerReadUtcEpochSeconds="1795895774" />
+  </handoff>
+  <publication baselineRevision="1" confirmedNewRevisions="1" revision="2" currency="GAME_EUR" minorUnitsPerUnit="100" bodySha256="428ed27cbbfaaee8a76a10a838cb932a86bac362010eaff406ea5313bbb03219" publicationReceiptSha256="f63815775952c1d44b7237e2e96f10e9e48a57b0ebc8f8c3d1bf92fcb7590c4a">
+    <item id="pepperoni" available="false" unitPriceMinorUnits="1350" />
+    <item id="mushroom" available="true" unitPriceMinorUnits="1425" />
+  </publication>
+  <independentCustomer discovery="DRS" signedReadsIncludingBaseline="2" lastRevision="2" bodySha256="428ed27cbbfaaee8a76a10a838cb932a86bac362010eaff406ea5313bbb03219" customerReceiptSha256="e872b3070f92f6450bbfe85d84547c6fea8429b613def2d09458ab8ab3d99035" />
+  <effects orders="0" debits="0" kitchenTickets="0" cookingEvents="0" />
+  <closure greenDisposition="EXITED" passiveReadback="true" replayedOperations="0" allGameProcessesClosed="true" />
+  <priorRuns relationship="separate games">
+    <earlierLive result="grant expired" customerRevision="1" />
+    <controlledPositive externalModelCalls="0" customerRevision="2" />
+  </priorRuns>
+  <verification>The independent review checked source and retained records. The application verified signatures during the original run. This evidence covers one local live training case.</verification>
+  <source archive="RADIK_NETWORK_14R_MERCHANT_HANDOFF_20261128T200039Z.tar.gz" sha256="601af35390fac87f3f3927a478cb8c10ce973e433ba6f8d69d32b475a842eebd">
+    <record name="EVIDENCE/FINAL_REPORT.json" sha256="a5f3cc024d43b82700472462e2f87ca8c5935f5323826fa760598fcbe131e5e4" />
+    <record name="EVIDENCE/MERCHANT_PREVIEW_NOTICE.json" sha256="28f68d95e9e2e329089ed4dc6402760be75c17f9a68fc8a71ab72b13ec2c81ab" />
+    <record name="EVIDENCE/OPERATIONAL_OUTCOME.json" sha256="53b707bd552ebe0f7d2664db01f1bd98a60588e938ee13013d1214c7f41fc42c" />
+    <record name="EVIDENCE/CUSTOMER_FETCH_OBSERVED.json" sha256="c70e7179c22e648df1bf05ec8d3678f9d3786394473d773b869aed8f688d708e" />
+    <record name="reviewer/live_acceptance_outcome.json" sha256="49af110826fd555588fb31d581789b343903192301cb36ef30c4b3419ba9434b" />
+  </source>
+</report>

@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**A customer verified the new menu from a live Green proposal, 28 November 2026.** The merchant approved mushroom pizza at 14.25 GAME_EUR and removed pepperoni from sale. One second after confirmation, the independent customer recorded signed revision 2 with the same menu digest as the pizzeria. [Read both sides of the exchange and download the XML.](docs/public/evidence/network-14r-merchant-handoff/)
+
 **Live merchant preview, 28 November 2026.** Green completed three role calls and the pizzeria received the exact proposed edits. The preview was ready with 228 seconds left on the merchant grant. The grant expired without a recorded confirmation and the customer verified signed revision 1. [Read the evidence and download the XML.](docs/public/evidence/network-14r-live-acceptance/)
 
 **The menu game stayed open through the Green queue, 28 November 2026.** With local role responses, the controller observed a saved queued task, waited for completion and carried its result through merchant confirmation to the customer's signed revision 2. A separate refused task left revision 1 in place. [Inspect both runs and the XML.](docs/public/evidence/network-14r-connected-wait-offline/)
