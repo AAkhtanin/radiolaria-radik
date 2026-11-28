@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**Two purchases and a missing kitchen reply, 28 November 2026.** Green showed the second order as unconfirmed by the kitchen even though the ticket already existed. After a kitchen restart, the customer recovered that same ticket. The game ended with two debits totaling 34.75 GAME_EUR and two tickets. [Inspect both sides of the missing reply and the XML.](docs/public/evidence/network-second-order-11/)
+
 **The menu changed after checkout, 28 November 2026.** A pepperoni ticket kept its original price of 13.50 GAME_EUR through two menu updates. The customer declined a new 39.25 draft. The bank and kitchen still recorded one debit and one ticket. [Inspect the three menu revisions, historical readback and XML.](docs/public/evidence/network-pizzeria-menu-10/)
 
 **Two live answers to one customer question, 28 November 2026.** Green explained the same recorded order before and after the customer received the kitchen acknowledgement. Its first answer left kitchen acceptance unknown. Its second confirmed receipt. [Read the two findings, timings and XML.](docs/public/evidence/network-customer-live-09/)
