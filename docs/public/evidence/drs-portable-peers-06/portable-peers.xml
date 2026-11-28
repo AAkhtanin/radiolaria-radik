@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<portablePeersEvidence version="1" date="2026-11-28" currency="GAME_EUR" minorUnitsPerUnit="100">
+  <scope physicalHosts="1" installationDirectories="3" operatingSystemUsers="1" interfaceScope="loopback" trust="owner-pinned test identities" sourceBuildSha256="20827682d32825c82b186d0c0b73a5de25c9a77e12f9bf93ead874a658e01965"/>
+  <route discovery="signed menu reference" publisher="direct offer fetch" customer="local draft calculation" identityExchange="public peer records"/>
+  <finalGreenRun observation="normal HTTP handler" servedHtml="true" visualChromeVerified="false">
+    <draft revision="1" quantity="2" unitPriceMinor="1200" amountMinor="2400" savedDraftCount="1"/>
+    <draft revision="2" quantity="2" unitPriceMinor="1500" amountMinor="3000" savedDraftCount="2"/>
+    <tls protocol="TLSv1.3" cipher="TLS_AES_256_GCM_SHA384" mutualAuthentication="true" negotiatedConnections="8" directionalObservations="16"/>
+    <nativeWork total="4" discovery="0" pizzeria="2" customer="2"/>
+    <localHttpAccess refused="3" status="403" causes="incorrect token, origin or host" additionalDrafts="0"/>
+    <closure order="customer, discovery, pizzeria" normalExits="3" publisherAliveAfterDiscoveryStop="true"/>
+  </finalGreenRun>
+  <otherRuns>
+    <controlled connectionCount="8" directionalObservations="16" nativeWork="4"/>
+    <chromeAttempt status="observation unavailable" connectionCount="1" nativeWork="1" customerFetches="0" drafts="0" normalExits="3"/>
+  </otherRuns>
+  <controls>
+    <unapprovedCertificate scope="earlier candidate, reviewed dependencies unchanged" destinationAllowed="true" acceptedOffers="0" newDrafts="0" newWork="0"/>
+    <passiveRead additionalWork="0" newEffects="0" liveAuthorityRestored="false"/>
+    <rejectedReadback case="missing witness"/>
+    <rejectedReadback case="changed TLS identity in canonical record"/>
+    <rejectedReadback case="changed fetch body in canonical record"/>
+  </controls>
+  <effects realProviderCalls="0" modelCalls="0" orders="0" payments="0" bankEffects="0" kitchenEffects="0"/>
+  <limits>Cross-host traffic and visual Chrome operation on this build remain unverified. Each new demo uses fresh participant state and public peer records. Isolation was exercised under one operating-system user.</limits>
+</portablePeersEvidence>

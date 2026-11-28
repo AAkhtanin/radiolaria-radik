@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**Three independent installations over mutual TLS, 28 November 2026.** Green found a pizzeria through DRS and fetched two menu revisions directly from the publisher. Two pizzas produced drafts for 24 and 30 GAME_EUR on one Mac. [Inspect the TLS observations, draft records and test limits.](docs/public/evidence/drs-portable-peers-06/)
+
 **What Green could tell the customer, 28 November 2026.** A game payment had cleared, but the customer had not received a kitchen ticket. After reconciliation, the customer could confirm kitchen acceptance. An offline receiver recorded all 12 role requests across those two points and two private configurations. [Inspect the checkout privacy results and XML.](docs/public/evidence/checkout-privacy/)
 
 **One receipt for one order, 28 November 2026.** Two game orders had the same price and items. The kitchen verified the bank's signed statement, refused it for the other order, and issued one ticket for the paid order. After the bank and kitchen restarted, the customer recovered the original confirmations. [Read the checkout evidence and XML.](docs/public/evidence/checkout-privacy-hop1/)
