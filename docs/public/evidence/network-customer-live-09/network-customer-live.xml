@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<evidenceSummary experiment="NETWORK-09" language="en" performedOn="2026-11-28">
+  <title>Live customer explanations before and after a kitchen acceptance status</title>
+  <provenance>
+    <sourceBuild algorithm="SHA-256">8cf460d74bb0f96e47a21c795d862ca5c2046ce4b48260fc36a3c8867ca540a0</sourceBuild>
+    <privateDelivery algorithm="SHA-256">d2e0e1d1398c2385540c3e2f34bf5585927dbdae447a1e94c837c21d081ec6bb</privateDelivery>
+    <sourceRecords>OBSERVATION_VERIFICATION.json INPUT_BINDINGS.json EARLY_ACCEPTED.json LATE_ACCEPTED.json LIVE_INSPECTION.json READBACK_AFTER.json CLOSURE.json FINAL_RECEIPT.json</sourceRecords>
+    <upstream>Recorded customer-visible observations from the NETWORK-08 training checkout. Each task received one observation. The early answer was accepted before import of the late observation.</upstream>
+  </provenance>
+  <question>Has the kitchen received my order?</question>
+  <answers textTreatment="editorial-paraphrase" durationScope="rounded Green UI submit-to-finish per task">
+    <answer cutoff="2" kitchenReceipt="UNKNOWN" elapsedSeconds="52">
+      <finding>Payment is confirmed. The customer has insufficient evidence to determine whether the kitchen received the order.</finding>
+      <unknown>Cooking and delivery.</unknown>
+    </answer>
+    <answer cutoff="3" kitchenReceipt="ACCEPTED" elapsedSeconds="72">
+      <finding>The kitchen acceptance status received by the customer supports an affirmative answer.</finding>
+      <unknown>Cooking and delivery.</unknown>
+    </answer>
+  </answers>
+  <execution domain="customer" tasks="2">
+    <internalRoles perTask="3">Orchestrator, Architect, Critic</internalRoles>
+    <roleAttempts real="6" completed="6" failedOrUnknown="0" automaticRetries="0"/>
+    <nativeWork totalExecutions="2" executionsPerTask="1" providerCalls="0"/>
+    <branching admittedChildBranches="0">Both proposals selected the short path.</branching>
+    <servedModel ledgerStatus="UNKNOWN"/>
+    <businessEffects new="0"/>
+  </execution>
+  <history method="Task history / Read saved answer" process="same" answersRead="2" attemptsBefore="6" attemptsAfter="6" additionalDispatches="0" additionalWork="0" additionalBusinessEffects="0"/>
+  <closure disposition="EXITED"/>
+  <scope>Only the customer used live model roles in this run. The underlying business exchange occurred in NETWORK-08. This run did not exercise fresh-process history recovery, recursive expansion, physical fulfillment, live model roles for other domains or a fresh network payment.</scope>
+</evidenceSummary>
