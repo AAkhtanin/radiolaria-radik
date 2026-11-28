@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report id="NETWORK-14R-LIVE-ACCEPTANCE" language="en" classification="live" scope="private-training-scene">
+  <finding outcome="PUBLICATION_GRANT_EXPIRED_BEFORE_OBSERVED_CONFIRMATION" endToEndLiveAcceptance="open">The live proposal reached the exact merchant preview. The independent customer verified signed menu revision 1.</finding>
+  <green taskSubmissions="1" roleAttemptLimit="3" attempts="3" dispatches="3" terminalCompletions="3" modelHttpRetries="0" unknownDeliveries="0">
+    <observedStates>QUEUED RUNNING COMPLETED</observedStates>
+    <role name="Orchestrator" outcome="COMPLETED"/>
+    <role name="Architect" outcome="COMPLETED"/>
+    <role name="Critic" outcome="COMPLETED"/>
+    <savedResult sha256="af014830e9b2cdda992d67a78adc34ba0b6d04a7f01bf77100bf3c6aa6b83fc2"/>
+  </green>
+  <nativeWork green="1" menu="1"/>
+  <merchant sameSceneSignedProposalTransfers="1" acceptedConfirmations="0">
+    <preview predecessorRevision="1" currency="GAME_EUR" sha256="1c1c9e48f314cc7a679bf37a330a6489140cce3f596e11a01c7fa7f5e2051c3a">
+      <change item="pepperoni" operation="set-unavailable" priceMinorUnits="1350"/>
+      <change item="mushroom" operation="add-available" priceMinorUnits="1425"/>
+    </preview>
+    <publicationGrant durationSeconds="300" remainingSecondsAtPreviewReadyNotice="228" extended="false"/>
+    <humanObservation status="unknown">The notice records preview readiness. The historical records do not establish whether the merchant saw it or attempted to click.</humanObservation>
+  </merchant>
+  <outcome baselinePublications="1" confirmedNewPublications="0" latestSourceRevision="1" customerSignedReads="1" latestCustomerRevision="1" customerRevision2ReceiptPresent="false"/>
+  <effects newOrders="0" newGameDebits="0" newKitchenTickets="0" newCookingEvents="0"/>
+  <closure greenDisposition="EXITED" gameProcessesReaped="true" passiveReadback="true" operationsReplayed="0"/>
+  <controls>
+    <preflight externalCalls="0"/>
+    <priorConnectedOffline externalModelCalls="0" classification="controlled" acceptedCustomerRevision="2" http422CustomerRevision="1"/>
+  </controls>
+  <verification mode="independent-readback-of-source-and-saved-records" liveReexecutionByReviewer="false"/>
+  <openCriterion>Within one live scene, record merchant confirmation of the exact preview under current authority, new signed source revision 2, and an independent verified customer read of that revision.</openCriterion>
+  <source archive="RADIK_NETWORK_14R_LIVE_ACCEPTANCE_20261128T192609Z.tar.gz" sha256="1b0e35adfb58f865932b5230ea983d843d166f3757936bc41dbeb4f93cbcf8ad">
+    <record>EVIDENCE/FINAL_REPORT.json</record>
+    <record>EVIDENCE/PREVIEW.json</record>
+    <record>EVIDENCE/OWNER_PREVIEW_NOTICE.json</record>
+    <record>EVIDENCE/OPERATIONAL_OUTCOME.json</record>
+    <record>reviewer/live_acceptance_outcome.json</record>
+  </source>
+</report>
