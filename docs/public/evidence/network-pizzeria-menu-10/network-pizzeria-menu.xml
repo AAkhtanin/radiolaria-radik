@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<evidenceSummary experiment="NETWORK-10" language="en" performedOn="2026-11-28">
+  <title>Changing a signed menu while preserving an earlier kitchen ticket</title>
+  <provenance>
+    <upstream experiment="NETWORK-08" buildSha256="8cf460d74bb0f96e47a21c795d862ca5c2046ce4b48260fc36a3c8867ca540a0"/>
+    <liveScene buildSha256="bacf66ec3a761f53ca70a9e64b4d414bbafaf9118b0e4d3360d5a798cfaccd9c"/>
+    <repairedHistoryReader buildSha256="53b9c75e36bd4abc3e1d748a1eb831bd978dd4a88fc54d7e43a497c12d80eee5"/>
+    <privateDelivery algorithm="SHA-256">11d9d5a504a361eb7c5f5085ea3cfcbde483e33e5f4689a7ec49f4545f400f55</privateDelivery>
+    <records>EVIDENCE/OUTCOME.json EVIDENCE/CONTROL_04_COUNTS.json EVIDENCE/CONTROL_04_REFUSALS.json EVIDENCE/ORIGINAL_HISTORY_READER_FAILURE.json EVIDENCE/HISTORY.json reviewer/final_acceptance.json</records>
+  </provenance>
+  <scene currency="GAME_EUR" minorUnitsPerUnit="100" scope="one fresh menu-change game">
+    <signedMenu revision="1">
+      <item name="pepperoni" available="true" unitPriceMinor="1350"/>
+    </signedMenu>
+    <confirmedPurchase revision="1" item="pepperoni" quantity="1" amountMinor="1350" originalTicketPreserved="true"/>
+    <signedMenu revision="2" drinksAvailable="false">
+      <item name="pepperoni" available="false" unitPriceMinor="1350"/>
+      <item name="mushroom" available="true" unitPriceMinor="1425"/>
+    </signedMenu>
+    <signedMenu revision="3">
+      <item name="pepperoni" available="false" unitPriceMinor="1350"/>
+      <item name="mushroom" available="true" unitPriceMinor="1475"/>
+      <item name="lemonade" available="true" unitPriceMinor="325"/>
+    </signedMenu>
+    <draft revision="3" totalMinor="3925" disposition="DECLINED_NO_EFFECT" paymentRequested="false" orderSubmitted="false">
+      <line item="mushroom" quantity="2" unitPriceMinor="1475" amountMinor="2950"/>
+      <line item="lemonade" quantity="3" unitPriceMinor="325" amountMinor="975"/>
+    </draft>
+    <effects stage="before-purchase" debits="0" tickets="0"/>
+    <effects stage="after-purchase" debits="1" tickets="1"/>
+    <effects stage="before-decline" debits="1" tickets="1"/>
+    <effects stage="after-decline" debits="1" tickets="1"/>
+    <execution localNativeMenuWork="7" bankExecutorStarts="1" kitchenExecutorStarts="1" savedCatalogueDrafts="3" declinedDrafts="1" externalModelCalls="0" realPayments="0"/>
+  </scene>
+  <observations>
+    <transport physicalMacs="1" roleStores="5" sharedCodeKits="1" tlsVersion="1.3" authenticatedLoopbackConnections="23">Customer discovers the pizzeria through DRS and fetches the signed menu directly from the pizzeria.</transport>
+    <interface>Isolated headless Chrome, actual owner and customer form interactions, and separate normal HTTP controls.</interface>
+    <refusals unauthorizedEditStatus="403" otherStatuses="409">Stale publication, mismatched confirmation, superseded draft offer and unavailable item.</refusals>
+  </observations>
+  <history originalFailure="json_depth" freshProcess="true" unchangedCustomerRecords="158" additionalWork="0" newBusinessEffects="0" realModelCalls="0" authorityRestored="false">The repaired reader reopened the original ticket and declined draft. The live checkout ran once on the producer build.</history>
+  <review disposition="ACCEPTED_COMPOSITE">The independent review distinguished the recorded checkout, the repaired reader, and the separate single-item regression. Scene counts exclude that regression and the three earlier setup runs.</review>
+  <scope>Training checkout and historical readback on one Mac. A second purchase, cooking, delivery, separate physical hosts and live domain models were outside the run.</scope>
+</evidenceSummary>

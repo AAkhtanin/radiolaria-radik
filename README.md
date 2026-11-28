@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**The menu changed after checkout, 28 November 2026.** A pepperoni ticket kept its original price of 13.50 GAME_EUR through two menu updates. The customer declined a new 39.25 draft. The bank and kitchen still recorded one debit and one ticket. [Inspect the three menu revisions, historical readback and XML.](docs/public/evidence/network-pizzeria-menu-10/)
+
 **Two live answers to one customer question, 28 November 2026.** Green explained the same recorded order before and after the customer received the kitchen acknowledgement. Its first answer left kitchen acceptance unknown. Its second confirmed receipt. [Read the two findings, timings and XML.](docs/public/evidence/network-customer-live-09/)
 
 **When the customer learned the kitchen had accepted the order, 28 November 2026.** The kitchen committed one ticket before its reply was lost. Green showed confirmed payment and unknown kitchen acceptance until it recovered the original signed receipt. [Follow the customer observations and inspect the XML.](docs/public/evidence/drs-network-kitchen-08/)
