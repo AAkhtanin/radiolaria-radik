@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**When the customer learned the kitchen had accepted the order, 28 November 2026.** The kitchen committed one ticket before its reply was lost. Green showed confirmed payment and unknown kitchen acceptance until it recovered the original signed receipt. [Follow the customer observations and inspect the XML.](docs/public/evidence/drs-network-kitchen-08/)
+
 **Recovering a network bank payment, 28 November 2026.** A customer confirmed a 24 GAME_EUR order in Green. The bank committed one debit and lost the reply. After a bank restart, two read requests returned the same original signed statement. [Follow the order, the two bank identities and the recorded effect counts.](docs/public/evidence/drs-network-bank-07/)
 
 **Three independent installations over mutual TLS, 28 November 2026.** Green found a pizzeria through DRS and fetched two menu revisions directly from the publisher. Two pizzas produced drafts for 24 and 30 GAME_EUR on one Mac. [Inspect the TLS observations, draft records and test limits.](docs/public/evidence/drs-portable-peers-06/)

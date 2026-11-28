@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<networkKitchenEvidence version="1" date="2026-11-28" currency="GAME_EUR" minorUnitsPerUnit="100">
+  <source buildManifestSha256="8cf460d74bb0f96e47a21c795d862ca5c2046ce4b48260fc36a3c8867ca540a0" previousBuild="NETWORK-07"/>
+  <scope physicalHosts="1" installationDirectories="5" interfaceScope="loopback" logicalRootSharedBy="pizzeria kitchen" separateServiceIdentities="true"/>
+  <chronology>
+    <step number="1" action="discover and confirm" venue="Chrome" quantity="2" item="margherita pizza" amountMinor="2400" purchaseConfirmations="1" nativeMenuWork="2"/>
+    <step number="2" action="bank commit and lost reply" bankPostRequests="1" executorStarts="1" committedGameDebits="1" bankDelivery="unknown" customerPayment="unconfirmed" customerKitchen="not sent"/>
+    <step number="3" action="bank restart and reconcile" recoveryAuthority="read only" reads="2" receivedResponses="2" originalMerchantStatementBytesMatch="true" additionalDebits="0"/>
+    <step number="4" action="check applicability" venue="ordinary kitchen receiver control" order="O2" statementIssuedFor="O1" independentIntent="true" termsMatch="true" currentIssueEligible="true" signatureValid="true" applicable="false" reservations="0" executorStarts="0" tickets="0"/>
+    <step number="5" action="kitchen commit and lost reply" order="O1" executorStarts="1" committedTickets="1" customerPayment="confirmed" customerKitchen="unknown" ticketInCustomerEvidence="false" localKitchenTickets="1"/>
+    <step number="6" action="kitchen restart and reconcile" recoveryAuthority="read only" reads="2" receivedTicketConfirmations="2" originalKitchenReceiptBytesMatch="true" additionalTickets="0" customerPayment="confirmed" customerKitchen="accepted"/>
+  </chronology>
+  <accounting scope="one connected run">
+    <bank postRequests="1" readRequests="2" receivedResponses="2" processInstances="2" executorStarts="1" debits="1"/>
+    <kitchen acceptRequests="2" applicabilityRefusals="1" readRequests="2" receivedResponses="3" receivedTicketConfirmations="2" processInstances="2" executorStarts="1" tickets="1"/>
+    <transport protocol="TLSv1.3" mutualAuthentication="true" cipher="TLS_AES_256_GCM_SHA384" connections="13" directionalRecords="26"/>
+  </accounting>
+  <evidence browser="Chrome" archivedBrowserEvidence="recorded observations" screenshotsIncluded="false" savedHistoryReader="CLI" privateAccounting="locally independently checked" privateBankLedgerExported="false"/>
+  <passiveControl intact="accepted" changedOrIncompleteCopiesRefused="7" newAuthority="0" newWork="0" newDebits="0" newTickets="0"/>
+  <delivery cleanUnpack="verified" ordinaryPassiveReader="passed" archiveSha256="d07bbfb9e10a141ca875d72832dbfc3ba62cc70a98246f48d799a50ff430e005"/>
+  <effects externalModelCalls="0" realPayments="0" cooking="0" handover="0" delivery="0"/>
+  <limits>One physical Mac, one purchase and owner-controlled service restarts after lost replies. Separate physical hosts, customer crash recovery, additional customers and cooking remain untested.</limits>
+</networkKitchenEvidence>
