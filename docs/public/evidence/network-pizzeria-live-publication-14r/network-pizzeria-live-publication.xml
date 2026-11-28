@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<evidenceSummary experiment="NETWORK-14R" language="en" performedOn="2026-11-28" status="LOCAL_PASS_LIVE_PUBLICATION_INCOMPLETE">
+  <title>A completed Green task outlived its menu game</title>
+  <provenance>
+    <predecessor experiment="NETWORK-14" buildSha256="1e9852c087178f963979d77d9b5ca7d75c7087d784c3fe61dfbbcc4ac7be6cdd" archiveSha256="df4bf6fbcf59e10d43b1b164027036c2e29ddfaaad5530584fa9c1354656ad29"/>
+    <executedBuild sha256="f80d052abd87f6e10f7e3c533c130d28b051251928b2fc175eb42a598f1259a4" installedBridgeSha256="5008c1d34e32e06ac8015b999dff359f95d43277b04ebddbf9b7746c522465c0"/>
+    <privateDelivery algorithm="SHA-256">d0e4d7a7058977470d02c45aca386298471913989517778c5e6ca0dec33e4ccb</privateDelivery>
+    <records>PATCH_READBACK.json SEAM_OBSERVATION.json EVIDENCE/LOCAL_SEAM_01/RESULT.json EVIDENCE/LIVE_01/PUBLIC_PROPOSAL.json EVIDENCE/LIVE_01/FIRST_FAILURE.json EVIDENCE/LIVE_01/GREEN_TASK_READBACK.json EVIDENCE/LIVE_01/GREEN_CLOSURE.json EVIDENCE/LIVE_01/RUN_OUTCOME.json EVIDENCE/LIVE_01/PASSIVE_PROPOSAL.json WAIT_TRANSITION_FOLLOWUP.patch WAIT_TRANSITION_RESULT.json reviewer/final_outcome_review_01.json</records>
+  </provenance>
+  <localControl proposalOrigin="controlled" mushroomUnitPriceMinor="1425" currency="GAME_EUR" minorUnitsPerUnit="100" newModelDispatches="0" nativeMenuWork="2" baselinePublications="1" confirmedNewPublications="1" signedCustomerReads="2" finalCustomerRevision="2" elapsedNanoseconds="26436085084">
+    The ordinary bridge signed the transfer, the merchant confirmed the preview, and the customer fetched the signed publication after DRS discovery.
+  </localControl>
+  <live approvedRoleAttempts="3" modelDispatches="3" terminalCompletions="3" httpRetries="0" nativeGreenWork="1" nativeMenuWork="1" greenClose="EXITED" greenChildSessionElapsedNanoseconds="225021243333">
+    <roles>Orchestrator, Architect, Critic</roles>
+    <acceptedStatement format="JSON" textTreatment="verbatim">{"currency":"GAME_EUR","edits":[{"item":"pepperoni","available":false,"unit_price_minor":1350},{"item":"mushroom","available":true,"unit_price_minor":1425}]}</acceptedStatement>
+    <game baselinePublications="1" operationalBridgeInvocations="0" transferSignatures="0" previews="0" merchantConfirmations="0" confirmedNewPublications="0" signedCustomerReads="1" finalCustomerRevision="1" newOrders="0" newDebits="0" newTickets="0" newPreparationEvents="0"/>
+    <firstFailure type="AssertionError" location="run_live14r.py:76" exactPollState="UNRECORDED">The wait guard excluded two documented transitional states. Cleanup closed the game after Send. Green completed separately.</firstFailure>
+    <timing>The recorded duration covers the entire Green child session. Model-only execution time and billing were outside this measurement.</timing>
+  </live>
+  <passiveBridgeReadback subject="this run's saved live task" retainedRecordsUnchanged="true" newModelDispatches="0" transferSignatures="0" newPublications="0" newAuthority="false"/>
+  <controllerPatch file="WAIT_TRANSITION_FOLLOWUP.patch" sha256="c8c2c1ef43709b8550c25ad1d881e66a718a02828091e8a365bc62d257f554ea" coverage="isolated wait-logic fixture" appliedToExecutedLiveController="false" connectedApplicationTested="false">
+    <waited>CLARIFICATION_REQUIRED QUEUED</waited>
+    <refused>CANCELLED FAILED FAILED_AFTER_ACCEPTANCE INTERRUPTED UNEXPECTED</refused>
+  </controllerPatch>
+  <openCriterion>Exercise the corrected controller through a connected isolated run, then follow a fresh live proposal through signing, merchant confirmation, revision 2 publication and independent customer retrieval under current authority.</openCriterion>
+</evidenceSummary>
