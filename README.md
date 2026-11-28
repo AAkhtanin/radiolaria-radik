@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**The menu game stayed open through the Green queue, 28 November 2026.** With local role responses, the controller observed a saved queued task, waited for completion and carried its result through merchant confirmation to the customer's signed revision 2. A separate refused task left revision 1 in place. [Inspect both runs and the XML.](docs/public/evidence/network-14r-connected-wait-offline/)
+
 **Green finished after the menu game had closed, 28 November 2026.** The pizzeria task returned the correct menu edit after three live role calls. The controller stopped waiting before it could deliver the proposal for merchant review. The independent customer saw revision 1. [Inspect the wait failure, the separate local publication and the XML.](docs/public/evidence/network-pizzeria-live-publication-14r/)
 
 **A live menu proposal stopped before publication, 28 November 2026.** Green proposed the mushroom replacement at 14.25 GAME_EUR. Two controlled games delivered revised signed menus to the customer. In the live game a receipt-format mismatch stopped the proposal before merchant preview, leaving revision 1 in place. [Inspect the three outcomes, repair evidence and XML.](docs/public/evidence/network-pizzeria-live-proposal-14/)

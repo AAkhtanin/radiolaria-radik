@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<evidenceSummary experiment="NETWORK-14R-CONNECTED-WAIT-OFFLINE" language="en" performedOn="2026-11-28" status="CONNECTED_OFFLINE_PASS">
+  <title>Connected Green task wait and independent signed menu retrieval</title>
+  <provenance>
+    <predecessor experiment="NETWORK-14R" archiveSha256="d0e4d7a7058977470d02c45aca386298471913989517778c5e6ca0dec33e4ccb"/>
+    <applicationBuild sha256="f80d052abd87f6e10f7e3c533c130d28b051251928b2fc175eb42a598f1259a4"/>
+    <sharedController path="run_connected14r.py" sha256="305e212b31926c70e1be241841c898fa2d4fc8d222f0468a5928cbf7de8c04f6"/>
+    <privateDelivery algorithm="SHA-256">b8c391b31626dbe72238725753e4f947ca01b79b2f6e66e2a14853e16293b20a</privateDelivery>
+    <records>EVIDENCE/RESULT.json EVIDENCE/POSITIVE/QUEUE_BOUNDARY.json EVIDENCE/POSITIVE/QUEUE_READ_BY_WAITER.json EVIDENCE/POSITIVE/CONTROLLED_RESULT_LINK.json EVIDENCE/POSITIVE/RESULT.json EVIDENCE/REFUSAL/QUEUE_READ_BY_WAITER.json EVIDENCE/REFUSAL/FIRST_FAILURE.json EVIDENCE/REFUSAL/RESULT.json reviewer/connected_outcome.json</records>
+  </provenance>
+  <positive source="local controlled role transport" externalModelCalls="0" localRoleAttempts="3" completedRoleReturns="3" nativeGreenWork="1" nativeMenuWork="2">
+    <observedWaitStates>QUEUED RUNNING COMPLETED</observedWaitStates>
+    <transfer provenance="CONTROLLED" statementTakenFromDurableGreenResult="true" merchantConfirmed="true"/>
+    <publication baselineRevisions="1" newConfirmedRevisions="1" finalRevision="2" repeatConfirmationAddedRevisions="0"/>
+    <customer signedReads="2" revisions="1 2" discovery="DRS" retrieval="direct mTLS 1.3">
+      <item name="pepperoni" available="false"/>
+      <item name="mushroom" available="true" unitPriceMinor="1425" currency="GAME_EUR" minorUnitsPerUnit="100"/>
+    </customer>
+  </positive>
+  <refusal source="separate local controlled role transport" httpStatus="422" role="Orchestrator" localRoleAttempts="1" completedRoleReturns="0" nativeGreenWork="0" nativeMenuWork="1">
+    <observedWaitStates>QUEUED RUNNING FAILED</observedWaitStates>
+    <outcome transferSigned="false" previewCreated="false" newConfirmedRevisions="0" signedCustomerReads="1" finalCustomerRevision="1"/>
+  </refusal>
+  <totals localRoleAttempts="4" localCompletedReturns="3" localFailedReturns="1" externalModelCalls="0" liveAttempts="0" nativeGreenWork="1" nativeMenuWork="3" newConfirmedRevisions="1" signedCustomerReads="3" orders="0" debits="0" tickets="0"/>
+  <queueObservation mechanism="test coordination after genuine durable QUEUED write" clarificationRequiredSampled="false">The controller read the same task-store bytes saved at the queue boundary in both games. The exact state sampled by the earlier live failure remains unknown.</queueObservation>
+  <reporting firstPositiveDriverExit="1" failedAfterCustomerReceivedRevision="2" pythonVersion="3.9" error="TypeError in zip(strict=True)" positiveEvidenceRecovery="read-only" positiveReplayed="false"/>
+  <scope livePublication="unverified">The application, task lifecycle, native Work, local signing and independent loopback retrieval ran. Role responses and merchant approval were controlled. The archived live launcher had no new connected acceptance. A live adapter bound to the shared controller and a newly authorized run remain necessary.</scope>
+</evidenceSummary>
