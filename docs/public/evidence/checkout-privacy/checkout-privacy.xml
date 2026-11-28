@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkoutPrivacyEvidence version="1" date="2026-11-28" hostCount="1" currency="GAME_EUR">
+  <source buildManifestSha256="b160fa7d616aae27acf2b4c668c25f05f54e2899126ae64af7ec5bea549bd66d"/>
+  <control number="1" result="pass" evidence="Hop 1 component credit and current purchase route">
+    <input bankOnly="true" incorrectChallengeDebits="0"/>
+  </control>
+  <control number="2" result="pass" evidence="both final worlds">
+    <merchantStatement separatePurpose="true" boundToOrder="true" detailedReceiptRecipients="bank and customer"/>
+  </control>
+  <control number="3" result="pass" evidence="kitchen receiver">
+    <order alias="O2" independentIntent="true" termsMatchO1="true" statementSignatureValid="true" applicable="false" executorStarts="0" tickets="0" additionalDebits="0"/>
+  </control>
+  <control number="4" result="pass" evidence="per final world">
+    <order alias="O1" amount="24" quantity="2" committedGameDebits="1" tickets="1"/>
+    <recovery bankReplyLostAfterCommit="true" kitchenReplyLostAfterCommit="true" originalConfirmationsRecovered="true" repeatedEffects="0"/>
+    <order alias="O3" amount="30" merchantOutcome="generic decline" tickets="0"/>
+  </control>
+  <control number="5" result="pass" evidence="customer observation and ordinary Green status route">
+    <state order="1" payment="unconfirmed" kitchen="not sent" greenStatusTask="false"/>
+    <state order="2" payment="confirmed" kitchen="unknown" greenStatusTask="true"/>
+    <state order="3" payment="confirmed" kitchen="accepted" greenStatusTask="true"/>
+    <counts customerObservations="6" acceptedStatusResults="4" savedResultReads="4"/>
+  </control>
+  <control number="6" result="pass" evidence="offline receiver">
+    <requests roles="Orchestrator Architect Critic" statesPerConfiguration="2" configurations="2" completeBodies="12" externalSends="0"/>
+    <detected test="forbidden nested field"/>
+    <detected test="forbidden value in allowed string"/>
+    <detected test="test marker in key"/>
+  </control>
+  <control number="7" result="pass" evidence="bounded paired comparison">
+    <compared sameSource="true" samePublicPolicy="true" privateInputsVaried="true" normalizedRecipientFieldStructuresEqual="true" publicBusinessOutcomesEqual="true" publicDispositionObservable="true"/>
+  </control>
+  <control number="8" result="pass" evidence="closed history, new-profile bank and portable traces">
+    <passiveReads newAuthority="0" newWork="0" newDebits="0" newTickets="0"/>
+    <crossWorld profile="new checkout profile" from="A" recipient="bank B" outcome="refused"/>
+    <portableEvidence cleanTraceReadersPassed="2" modifiedCopyRejected="true" trustAnchor="independently supplied test issuer fingerprint"/>
+  </control>
+  <counts scope="accepted Hop 2 pair" checkoutWorlds="2" nativeCheckoutWork="8" simulatedBankDebits="2" kitchenTickets="2"/>
+  <counts scope="all Hop 2 checkout worlds, including earlier pair" checkoutWorlds="4" nativeCheckoutWork="14" simulatedBankDebits="4" kitchenTickets="3"/>
+  <preservedFailure>In the earlier B world, duplicate reporting during bank restart failed after the debit. That world had zero tickets.</preservedFailure>
+  <effects externalModelCalls="0" externalAuthCalls="0" realPayments="0"/>
+  <limits>Private financial counts were observed locally. The offline record covers the exercised requests, stores and test values. Live model behavior, cross-host checkout and TLS remain untested.</limits>
+</checkoutPrivacyEvidence>

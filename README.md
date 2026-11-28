@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**What Green could tell the customer, 28 November 2026.** A game payment had cleared, but the customer had not received a kitchen ticket. After reconciliation, the customer could confirm kitchen acceptance. An offline receiver recorded all 12 role requests across those two points and two private configurations. [Inspect the checkout privacy results and XML.](docs/public/evidence/checkout-privacy/)
+
 **One receipt for one order, 28 November 2026.** Two game orders had the same price and items. The kitchen verified the bank's signed statement, refused it for the other order, and issued one ticket for the paid order. After the bank and kitchen restarted, the customer recovered the original confirmations. [Read the checkout evidence and XML.](docs/public/evidence/checkout-privacy-hop1/)
 
 **Direct menu lookup over TCP on one Mac, 27 November 2026.** The customer found the pizzeria through DRS and fetched its menu directly. When the owner changed the unit price from 12 to 15 GAME_EUR, two pizzas produced a second draft for 30, alongside the original draft for 24. [Read the recorded exchange and its XML.](docs/public/evidence/drs-network-discovery-05/)
