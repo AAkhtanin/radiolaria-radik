@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**A live menu proposal stopped before publication, 28 November 2026.** Green proposed the mushroom replacement at 14.25 GAME_EUR. Two controlled games delivered revised signed menus to the customer. In the live game a receipt-format mismatch stopped the proposal before merchant preview, leaving revision 1 in place. [Inspect the three outcomes, repair evidence and XML.](docs/public/evidence/network-pizzeria-live-proposal-14/)
+
 **Two live answers about one kitchen ticket, 28 November 2026.** From its last update the customer could confirm only that preparation had started. The kitchen could confirm recorded readiness. Each Green task received one observation about the same order. [Read the answers and examine the scope of the six-request audit.](docs/public/evidence/network-live-order-readiness-13/)
 
 **Is the first order ready? 28 November 2026.** The kitchen had marked the order ready while the customer's last verified update still showed preparation in progress. A signed status read brought the two views into agreement. [Follow what each participant knew and download the XML.](docs/public/evidence/network-kitchen-progress-12/)

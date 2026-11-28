@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<evidenceSummary experiment="NETWORK-14" language="en" performedOn="2026-11-28" status="LOCAL_PASS_LIVE_PUBLICATION_INCOMPLETE">
+  <title>From a pizzeria proposal to a signed menu</title>
+  <provenance>
+    <upstreamGame experiment="NETWORK-12" buildSha256="f9d69925c9cee7a8b930a10e412f931b4d494f84d0578bf7de06f5e75230d8ad"/>
+    <executedBuild sha256="1e9852c087178f963979d77d9b5ca7d75c7087d784c3fe61dfbbcc4ac7be6cdd"/>
+    <prospectiveBridge sha256="5008c1d34e32e06ac8015b999dff359f95d43277b04ebddbf9b7746c522465c0" installedInExecutedBuild="false"/>
+    <privateDelivery algorithm="SHA-256">df4bf6fbcf59e10d43b1b164027036c2e29ddfaaad5530584fa9c1354656ad29</privateDelivery>
+    <records>EVIDENCE/LOCAL_DEFAULT_01/RESULT.json EVIDENCE/LOCAL_CHANGED_01/RESULT.json LIVE_DURABLE_PROPOSAL.json LIVE_ORIGINAL_OUTCOME.json LIVE_TIMING.json REPAIRED_BRIDGE_READBACK.json BRIDGE_BYTE_REPAIR.patch reviewer/bridge_readback_review_01.json reviewer/final_outcome_review_01.json</records>
+  </provenance>
+  <baseline revision="1" item="pepperoni" available="true" unitPriceMinor="1350" currency="GAME_EUR" minorUnitsPerUnit="100"/>
+  <localControls proposalOrigin="controlled" currency="GAME_EUR" minorUnitsPerUnit="100">
+    <run source="LOCAL_DEFAULT_01" observedMushroomPriceMinor="1425" modelDispatches="0" nativeMenuWork="2" baselinePublications="1" confirmedNewPublications="1" signedCustomerReads="2" customerFinalRevision="2"/>
+    <run source="LOCAL_CHANGED_01" observedMushroomPriceMinor="1460" modelDispatches="0" nativeMenuWork="2" baselinePublications="1" confirmedNewPublications="1" signedCustomerReads="2" customerFinalRevision="2"/>
+    <evidence>The customer used DRS discovery and direct signed menu retrieval. A rejected proposal, altered preview and stale predecessor could not publish. The changed-stock run also refused the prior price. A repeated confirmation returned the existing receipt.</evidence>
+  </localControls>
+  <live proposalOrigin="provider-backed Green" stageReached="accepted-durable-proposal" approvedRoleAttempts="3" modelDispatches="3" terminalCompletions="3" nativeGreenWork="1" nativeMenuWork="1" taskWallNanoseconds="63836922833">
+    <roles>Orchestrator, Architect, Critic</roles>
+    <acceptedStatement format="JSON" textTreatment="verbatim">{"currency":"GAME_EUR","edits":[{"item":"pepperoni","available":false,"unit_price_minor":1350},{"item":"mushroom","available":true,"unit_price_minor":1425}]}</acceptedStatement>
+    <game baselinePublications="1" confirmedNewPublications="0" customerSignedReads="1" customerFinalRevision="1" previewReached="false" newOrders="0" newDebits="0" newTickets="0" newPreparationEvents="0"/>
+    <firstFailure code="pilot_state_canonical_bytes">The transfer reader required different bytes from the public receipt writer's canonical representation with one terminal line feed.</firstFailure>
+  </live>
+  <repair mode="passive-readback-of-original-task" newModelDispatches="0" bridgeSigningCalls="0" newPublications="0" historyModified="false" publicationAuthorityRestored="false">The repaired reader verified the retained task. No owner preview, approval or revised customer observation followed from that check.</repair>
+  <scope>The two complete local chains exercised controlled proposals. The original live game closed after its baseline. The end-to-end live publication and customer retrieval criterion remains open. All games were local training scenes.</scope>
+</evidenceSummary>
