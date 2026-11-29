@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<greenQuoteGame mode="CONTROLLED" world="portable:6a76a90d0d4842609a403698eca66cd5" task="radik-task:e30ab2e80dfb447991aae51676de3da5" externalProviderCalls="0" observedOtlpSpans="20" sourceBuildSha256="5e2c31bcce2b742714883aafcfb4803d6acc082051b15e5e060bea09fd4b54bd">
+  <round id="task-round:75733f680ddc486eaea8272ddf8402e3" verdict="REVISE" rootReturn="file-return:63558adf1d2fabf8d2cdacaa7182ea8e7a542986af6c35248580e63e62ed9144" nativeCells="2" nativeWork="3" retainedCells="0">
+    <objection check="native_work_binding" />
+    <objection check="uncertainty" />
+    <role name="orchestrator" attempt="radik-call:9091bcf999036b795514d8f1f957c5e5" requestSha256="4e7209d7dead95b272f3a3a7f3faedf2d589bc988d6464417c05c97e4b4519df" />
+    <role name="architect" attempt="radik-call:d07adb18890ab832543432fc87f5f22e" requestSha256="1ed32f0e606a87217abd02eb06a4e86e4964a919ff3acc1f22a8ff00707ff35a" />
+    <role name="critic" attempt="radik-call:b9e85a286f8d5d5dd6496bdbc3da99fc" requestSha256="4c45f1a69da9f9ebc18c0536d30d5ac3ae80a0a03da244f4a7666da5737a7e23" />
+    <observedPricing scope="AS_OF_PRICING_ONLY" pricedAt="1795993095" validTo="1795993148" amountMinor="6700" />
+    <consumedChild child="file-cell:6a35bc334a1444f8fef8f4f949118f43fa071399c67eb26751d7e26e7bb4bafd" parent="file-cell:3d01184900517c97c33eb1e730a7d35225b753b9f255386ad0c0418de49a36d1" returned="file-return:cf4d5cfcfe148585c354b8e87bd4c27af1d8fb1718dfee78bdb90253c1b8ca9e" sha256="cf4d5cfcfe148585c354b8e87bd4c27af1d8fb1718dfee78bdb90253c1b8ca9e" portionsPerPizza="2" />
+  </round>
+  <round id="task-round:88bccb9aa48b4a46b75bd981d30e97aa" verdict="ACCEPT" rootReturn="file-return:dd99ba3d0036284151397579f3f0b3803cf75429c8d44080760539d412d3143f" nativeCells="2" nativeWork="3" retainedCells="0" predecessor="task-round:75733f680ddc486eaea8272ddf8402e3" correctedByArchitectWireSha256="f9639fba0ad243c9f6011300c86a69a41cad7163b2889057310a5a8c6147b3c5">
+    <observedKitchen kind="quote_stock" scope="AS_OF_STOCK_AND_RECIPE_ONLY" observedAt="1795993317" validTo="1795993617" evidenceSha256="7160fcde61992caae86991c911f081cdd475f296b5ed5f64e11f7af46ad8df81" />
+    <observedKitchen kind="quote_recipe" scope="AS_OF_STOCK_AND_RECIPE_ONLY" observedAt="1795993317" validTo="1795993617" evidenceSha256="ff83aead491e777d9e73cae57976102cee01080419d49bed8f8a6605869eba08" />
+    <role name="orchestrator" attempt="radik-call:97ce763f411e520d0082ffdbf8091db8" requestSha256="0604c1260e74ce2f38ea2436900a5d0db375e9b7b3ac63e2d1da0949c3639062" />
+    <role name="architect" attempt="radik-call:df52e1d63c7b770d6785dcbe31f11674" requestSha256="f9639fba0ad243c9f6011300c86a69a41cad7163b2889057310a5a8c6147b3c5" />
+    <role name="critic" attempt="radik-call:46701d640345e61419c3176a87d691e3" requestSha256="777f8b676d0a6f944517c99ae74034308e0f07df2c9d75f305c9ae98bce46e66" />
+    <observedPricing scope="AS_OF_PRICING_ONLY" pricedAt="1795993362" validTo="1795993376" amountMinor="6700" />
+    <consumedChild child="file-cell:fac370cb41b04dc2f6d08adbba7113bbd9fed48750027fb6e4549c030a128c3b" parent="file-cell:0c255e82f34d947a8ad8875f16fef8b94bfda743f25cd5a9930cc555a7625c6a" returned="file-return:e2ddfda96d1c5191fd4c26fca6c44a3172d68b3ca7e4b3b15a715e1b898ba11f" sha256="e2ddfda96d1c5191fd4c26fca6c44a3172d68b3ca7e4b3b15a715e1b898ba11f" portionsPerPizza="2" />
+  </round>
+  <actor name="bank" inertRoleAttempts="3" />
+  <actor name="customer" inertRoleAttempts="6" />
+  <actor name="kitchen" inertRoleAttempts="3" />
+  <actor name="pizzeria" inertRoleAttempts="3" />
+  <actor name="drs" inertRoleAttempts="0" />
+  <checkout order="gameorder:686c99fb2f0cddc3affa49a8d8aca89b42be721ac33c88be3d252383ba20a54b" debits="1" debitMinor="6700" openingMinor="8000" remainingMinor="1300" tickets="1" bankStatement="merchantstatement:709becb896ca5014a3b9c142d89b81a8ad17a3728e4484c6eec1704cc66b3dd7" kitchenTicket="kitchenreceipt:8c57c9d2d13e2a6968cc5895dc11a4e920d6c0fd87266af3c4e7d76751b58ded" />
+</greenQuoteGame>

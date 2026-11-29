@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<greenQuoteGame mode="LIVE" status="PASS" world="portable:c10de12ad2b446a985548f949515a7ed">
+  <actor name="pizzeria" reservations="3" may_have_dispatched="3" provider_terminals="3" completed="3" unknown="0" missing_terminal_records="0" />
+  <actor name="customer" reservations="3" may_have_dispatched="3" provider_terminals="3" completed="3" unknown="0" missing_terminal_records="0" />
+  <actor name="bank" reservations="3" may_have_dispatched="3" provider_terminals="3" completed="3" unknown="0" missing_terminal_records="0" />
+  <actor name="kitchen" reservations="3" may_have_dispatched="3" provider_terminals="3" completed="3" unknown="0" missing_terminal_records="0" />
+  <actor name="drs" reservations="0" may_have_dispatched="0" provider_terminals="0" completed="0" unknown="0" />
+  <physicalReadback balance_minor="1300" debits="1" debit_minor="6700" tickets="1" />
+  <checkout order="gameorder:1dde6ca8f97ef94ed43e99bdc9f368dfcd4e6d31970cee6505650bedd669be66" bankStatement="merchantstatement:74eb1ecb0bb77540ae949aa4fe469c90e6f181e29e4a4d6edd437a91976dec85" kitchenTicket="kitchenreceipt:1b2ae5da5dd1625c43035b93965c6f4758ffb07569e4cd2953327c20e8abac57" amountMinor="6700" />
+  <nativeQuote task="radik-task:02e42388385144109c69cee6acf74cdd" verdict="ACCEPT" returned="file-return:726d925e28c0af3bffe3a4d0b6576764ac304a7c0ad1c44309a676153d08590d" nativeWork="3" nativeCells="2">
+    <consumedChild child="file-cell:e5e88615de0f0e6384967a616671c485d5e560b291e72215b81b1f58c728a41b" parent="file-cell:c976250e3063ca03ec0714a5d2d2dac6844ccf61c670a83b9e3fd066c45c2d36" returned="file-return:fb7abac7012e5bba96a14f3287d1f19c0b91022b8fc026c47f3e620f0ee85aa1" sha256="fb7abac7012e5bba96a14f3287d1f19c0b91022b8fc026c47f3e620f0ee85aa1" />
+  </nativeQuote>
+</greenQuoteGame>

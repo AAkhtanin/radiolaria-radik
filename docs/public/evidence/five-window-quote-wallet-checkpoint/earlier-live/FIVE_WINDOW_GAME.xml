@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<fiveWindowTrainingGame mode="LIVE" status="FAILED_OR_PARTIAL_NO_RETRY" world="portable:1cfe0b166da84d899fc7af14557c4f1b" actualProviderCalls="6">
+  <actor name="bank" completed_terminals="0" dispatch_may_have_started="0" reserved="0" result_records="0" />
+  <actor name="customer" completed_terminals="3" dispatch_may_have_started="3" reserved="3" result_records="3" />
+  <actor name="kitchen" completed_terminals="0" dispatch_may_have_started="0" reserved="0" result_records="0" />
+  <actor name="pizzeria" completed_terminals="3" dispatch_may_have_started="3" reserved="3" result_records="3" />
+  <actor name="drs" reserved="0" completed_terminals="0" />
+  <firstFailure phase="CUSTOMER_QUOTE" code="five_live_quote_not_accepted" />
+  <physicalReadback debits="0" remaining_minor="8000" tickets="0" />
+  <quoteReview verdict="REVISE" candidateMinor="6700" nativeCells="2" nativeWork="3" nativeProviderCalls="0">
+    <criticReason>Arithmetic and cited records agree, but supplied work reports pricing revalidation at 1795989225, valid to 1795989281 for pricing only. Revise the stale 1795989212 cutoff while retaining observation-based stock and no-reservation caveats.</criticReason>
+    <consumedChild parent="file-cell:2875690d103747d3bee30e205c9c1de65127a05866123a66983d2ff0159495b2" child="file-cell:0940794e465c79905af3c05617b058b442814188fbe8f49f01ca96b5bfd79342" terminalReturn="file-return:08a1235930b403a1c3fde405ebe41d5bc8d3aeb4b48fa95db9e2010822178eff" sha256="08a1235930b403a1c3fde405ebe41d5bc8d3aeb4b48fa95db9e2010822178eff" recipeId="training:mushroom_pizza:v1" portionsPerPizza="2" />
+  </quoteReview>
+</fiveWindowTrainingGame>
