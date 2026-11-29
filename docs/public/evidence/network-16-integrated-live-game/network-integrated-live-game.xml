@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='utf-8'?>
+<network16 scope="One Mac; synthetic financial effects and separately verified Green observations">
+  <source applicationBuild="950c89ffa5eb5b3ca82bae187d99e63ec7a3f99e51212c80ad697bb32c1f0698" gateSha256="61b5d94b75c78629c31a286f59df11f71bbd4a9c969fe4632a3d7edf1ae00260" />
+  <independentReview status="ACCEPTED_NETWORK16_ATTENDED_INTEGRATED_LIVE_GAME_WITH_STATED_SEMANTIC_LIMITS" evidence="reviewer/actual16.json" sha256="ccfc372f455771c0de6d36e35cd8bb64230d2eef690dc8679d3c52c0739d7dcb">
+    <count name="terminal_HTTP200_and_public_returns" value="18" />
+    <count name="native_Green_Work" value="6" />
+    <count name="native_game_menu_Work" value="5" />
+    <count name="native_bank_executors" value="2" />
+    <count name="native_kitchen_executors" value="2" />
+    <count name="native_model_children" value="0" />
+    <count name="game_peer_connections" value="26" />
+    <count name="real_financial_or_physical_actions" value="0" />
+    <participantBudget role="bank" used="3" />
+    <participantBudget role="customer" used="9" />
+    <participantBudget role="kitchen" used="3" />
+    <participantBudget role="pizzeria" used="3" />
+    <observedSemanticLimit phase="offer">Correctly identifies pepperoni unavailable, mushroom1425→1475, lemonade325, total1475+2×325=2125, and missing serving-size evidence. It says lemonade newly-added status is not established even though supplied revision2/3 terms show it newly listed. Preserve this excessive uncertainty; no answer was rerun or silently corrected.</observedSemanticLimit>
+  </independentReview>
+  <priorArchive stage="09" name="RADIK_NETWORK_CUSTOMER_LIVE_09_20261128T105958Z.tar.gz" sha256="d2e0e1d1398c2385540c3e2f34bf5585927dbdae447a1e94c837c21d081ec6bb" scope="input or offline regression only" />
+  <priorArchive stage="11" name="RADIK_NETWORK_SECOND_ORDER_11_20261128T145433Z.tar.gz" sha256="3e370efd2069df90a288896836bf2a61c380f97d7a542fb80d74b22aed2a1c8f" scope="input or offline regression only" />
+  <priorArchive stage="12" name="RADIK_NETWORK_KITCHEN_PROGRESS_12_20261128T151626Z.tar.gz" sha256="f15e58ca82682899c05ae9dd71970218a5b568a549a00d14fd92a308b644cf25" scope="input or offline regression only" />
+  <priorArchive stage="13" name="RADIK_NETWORK_LIVE_ORDER_READINESS_13_20261128T161214Z.tar.gz" sha256="9540690a18af9304d57f237ebb6d6f30e5bb97d16dd67d9c4e99da8b86b88e78" scope="input or offline regression only" />
+  <priorArchive stage="14R" name="RADIK_NETWORK_14R_MERCHANT_HANDOFF_20261128T200039Z.tar.gz" sha256="601af35390fac87f3f3927a478cb8c10ce973e433ba6f8d69d32b475a842eebd" scope="input or offline regression only" />
+  <priorArchive stage="15" name="RADIK_NETWORK_15_BANK_AND_FIVE_WINDOWS_20261128T211031Z.tar.gz" sha256="db7b684c8607e7c4ca2b28ed487f1b7bfa70d6924e27caf1b6352d5145ee5c70" scope="input or offline regression only" />
+  <preTaskFailure evidence="EVIDENCE/PRE_TASK/FIRST_FAILURE.json" sha256="a11cbe2e672e00e92a0f3f30e5ae2262fe38c73de8d7533b2583240a10568bad" phase="GREEN_WORKSPACES" />
+  <run mode="CONTROLLED" status="PASS_CONTROLLED_NETWORK16_ZERO_PROVIDER" world="portable:7f1838071cb24c3dad96f6ba6c2b2042" questionOrdering="SEQUENTIAL">
+    <record name="APPROVAL_WINDOWS_CLOSED.json" evidence="EVIDENCE/CONTROLLED/APPROVAL_WINDOWS_CLOSED.json" sha256="0b07daf40ce22430d1afbc2860231874e0ad0b777467b895f33aa064b4b341e0" />
+    <record name="AUTHORITY_WINDOW.json" evidence="EVIDENCE/CONTROLLED/AUTHORITY_WINDOW.json" sha256="1e81bfbbe66b4f4d72298e26112f9e1c496a47a0ee166890555dbce1a7cdd379" />
+    <record name="CONNECTED.json" evidence="EVIDENCE/CONTROLLED/CONNECTED.json" sha256="27a30c2fdc354d9985904b3e9b0661838993615ec9873e13f171b210e14b0f71" />
+    <record name="FIRST_AFTER_READ_AND_TICKET.json" evidence="EVIDENCE/CONTROLLED/FIRST_AFTER_READ_AND_TICKET.json" sha256="1dea5c1cd824eafe6e81cba64cc9ffc086fb496d860c7cf49cc35299fc892548" />
+    <record name="FIRST_BEFORE_READ.json" evidence="EVIDENCE/CONTROLLED/FIRST_BEFORE_READ.json" sha256="b62651a452c3d1c38493286b07513435867d18e5e78e6aee18bad92f4ead1a66" />
+    <record name="GAME_CLOSURE.json" evidence="EVIDENCE/CONTROLLED/GAME_CLOSURE.json" sha256="eea1c9056c4aa457624110a0612a78e7947a30328121366f9c09d834e502d4f9" />
+    <record name="HISTORY_FORMAT_REGRESSION.json" evidence="EVIDENCE/CONTROLLED/HISTORY_FORMAT_REGRESSION.json" sha256="fded27576e2dc2ff9a89d6fe04afedfd0baa55ab0fe3808d7d9dc2e21dd987b6" />
+    <record name="MERCHANT_PACKET.json" evidence="EVIDENCE/CONTROLLED/MERCHANT_PACKET.json" sha256="97e676136700fa85bfa8ed8e2b8184021e2d81fea81745b2a1ebf362d0215cc7" />
+    <record name="MERCHANT_PACKET_proof.json" evidence="EVIDENCE/CONTROLLED/MERCHANT_PACKET_proof.json" sha256="6f5bc546e3d29906b2b56de980b3e77a479c7b1a7ce3eb6622aa170dbc7c7af1" />
+    <record name="OFFLINE_GREEN_CLOSURE.json" evidence="EVIDENCE/CONTROLLED/OFFLINE_GREEN_CLOSURE.json" sha256="a5ad041514f9f4a952d0ca5127b03fdac66a7cfcb6a92a4518734506802d6ca2" />
+    <record name="PREVIEW.json" evidence="EVIDENCE/CONTROLLED/PREVIEW.json" sha256="fac488a0b3df52acd74def9c1983458a11a06634dcc6b9f934a792fb21aaef84" />
+    <record name="REOPEN.json" evidence="EVIDENCE/CONTROLLED/REOPEN.json" sha256="1098dc4011dd7bb3c3f87755a937d32d4217444d71cbe7ab2c5af62296f62760" />
+    <record name="RESULT.json" evidence="EVIDENCE/CONTROLLED/RESULT.json" sha256="acbcc5a0040fd5c1cc61437e399af70cd9da16e5e8f0b9fcd500cb0125fa78f9" />
+    <record name="REVISION_2.json" evidence="EVIDENCE/CONTROLLED/REVISION_2.json" sha256="6388b477b65410188aa377bdd1204da032760e3d4fce5d0a188f4fffb1dc98cd" />
+    <record name="REVISION_3.json" evidence="EVIDENCE/CONTROLLED/REVISION_3.json" sha256="7e03dfbbbef1fb28740a5f653b171d9009d78b0a5f7d7a5029674bb84f2acfa8" />
+    <record name="SECOND_AFTER_READ.json" evidence="EVIDENCE/CONTROLLED/SECOND_AFTER_READ.json" sha256="ebb6139480fc90c4d974a5c6273b85efb67250e40f51c27fb8a1d85e5767f039" />
+    <record name="SECOND_BEFORE_READ.json" evidence="EVIDENCE/CONTROLLED/SECOND_BEFORE_READ.json" sha256="a6653d2d70d89a414a7bc8d7ed81ebe90d39636f3f49f8b8a41c5a3691fd5f1a" />
+    <record name="SECOND_DRAFT.json" evidence="EVIDENCE/CONTROLLED/SECOND_DRAFT.json" sha256="2488ac9aa67d3855dc2c014e14350a30c1e8e60b4b427532afe445b31619632d" />
+    <record name="bank.controlled.json" evidence="EVIDENCE/CONTROLLED/bank.controlled.json" sha256="870960d7e7439713ec3126c16d7e78f1a907f7c1788054130ef271ad2fe0c6ac" />
+    <record name="kitchen.controlled.json" evidence="EVIDENCE/CONTROLLED/kitchen.controlled.json" sha256="3b1702cc305b21ca97aec38d46d9a7c8d0629ec89c7ae705446c89f60664bf0c" />
+    <record name="merchant.controlled.json" evidence="EVIDENCE/CONTROLLED/merchant.controlled.json" sha256="3b6cd9ed2f4c617d67c7bc1f5ad52f91fd4ab32f83c77ae1570b3e7b2fef9f6e" />
+    <record name="offer.controlled.json" evidence="EVIDENCE/CONTROLLED/offer.controlled.json" sha256="841a7fb6fe1893f338ea765dd980df8bd22e128e61c7612ac6fad11ea873feff" />
+    <record name="ticket-confirmed.controlled.json" evidence="EVIDENCE/CONTROLLED/ticket-confirmed.controlled.json" sha256="d053d3d5bb4420c39b6751cad641a82b3f199fa9b7fd7682c026a6092380556d" />
+    <record name="ticket-unconfirmed.controlled.json" evidence="EVIDENCE/CONTROLLED/ticket-unconfirmed.controlled.json" sha256="56cc091843ba911e55a391566c21ca6526bae441844f5fd7cd58299e4b383040" />
+    <count name="attempts" value="0" />
+    <count name="green_answers" value="0" />
+    <count name="payments" value="2" />
+    <count name="bank_reads" value="1" />
+    <count name="kitchen_reads" value="1" />
+    <count name="kitchen_tickets" value="2" />
+    <count name="amount_minor" value="3475" />
+    <window role="customer" title="NETWORK-16 · Customer" host="127.0.0.1" port="54196" />
+    <window role="pizzeria" title="NETWORK-16 · Pizzeria" host="127.0.0.1" port="54322" />
+    <window role="bank" title="NETWORK-16 · Bank" host="127.0.0.1" port="54323" />
+    <window role="kitchen" title="NETWORK-16 · Kitchen" host="127.0.0.1" port="54287" />
+    <window role="drs" title="NETWORK-16 · DRS" host="127.0.0.1" port="54324" />
+    <order id="gameorder:30dc5085103cddebb3a4f20d28da84c99c8ac6581d96c04535ae24d8b8b26e9f" ticket="kitchenticket:d2d3e367adc537cea7417d30197a220bc7a7e7a8e8ece46379ede13bebdbfdac" menuRevision="1" amountMinor="1350" />
+    <order id="gameorder:bb7314258e63b3ef2b7459c57a6708b4a8a65f9a4e933161897c342e9fe0537d" ticket="kitchenticket:23361655ec374fb090bb57493fa7946e30eddfa6e6778753c09a75cdac53c42e" menuRevision="3" amountMinor="2125" />
+    <signedKitchenRefresh before="PREPARING" after="READY" scope="simulated" />
+    <verifiedMenu revision="2" bodySha256="f346e602729a873ccd9c65de5078b9cfdf56681211c45e5bcf0c1d0c44860220" evidence="EVIDENCE/CONTROLLED/REVISION_2.json" sha256="6388b477b65410188aa377bdd1204da032760e3d4fce5d0a188f4fffb1dc98cd">
+      <item name="pepperoni" unitPriceMinor="1350" available="false" />
+      <item name="mushroom" unitPriceMinor="1425" available="true" />
+    </verifiedMenu>
+    <verifiedMenu revision="3" bodySha256="e950c1536c20887a8fa273e77d26651ea21bb35ea93db216a3850668678bc919" evidence="EVIDENCE/CONTROLLED/REVISION_3.json" sha256="7e03dfbbbef1fb28740a5f653b171d9009d78b0a5f7d7a5029674bb84f2acfa8">
+      <item name="pepperoni" unitPriceMinor="1350" available="false" />
+      <item name="mushroom" unitPriceMinor="1475" available="true" />
+      <item name="lemonade" unitPriceMinor="325" available="true" />
+    </verifiedMenu>
+    <history status="PASS_FRESH_PROCESS_READ_ONLY_HISTORY" extraPayments="0" extraTickets="0" />
+  </run>
+  <run mode="LIVE" status="PASS_NETWORK16_SIX_LIVE_QUESTIONS" world="portable:14a20ce2acb34ff6808d561bd1c819e7" questionOrdering="SEQUENTIAL">
+    <record name="APPROVAL_WINDOWS_CLOSED.json" evidence="EVIDENCE/LIVE/APPROVAL_WINDOWS_CLOSED.json" sha256="0b07daf40ce22430d1afbc2860231874e0ad0b777467b895f33aa064b4b341e0" />
+    <record name="AUTHORITY_WINDOW.json" evidence="EVIDENCE/LIVE/AUTHORITY_WINDOW.json" sha256="d20f5200605d007cec258a1c3d588820d49805e26c82b4edad96e84fe25a5f06" />
+    <record name="BANK_GREEN_CLOSURE.json" evidence="EVIDENCE/LIVE/BANK_GREEN_CLOSURE.json" sha256="b95fe7c90c434855bae4404c875b93d53e9d3e7c050200695aef48b3bc57894a" />
+    <record name="CONNECTED.json" evidence="EVIDENCE/LIVE/CONNECTED.json" sha256="92f67e28a63019daa894166fc9a7dad8130f6f900ed5f09bbe39b4532369c17d" />
+    <record name="CUSTOMER_GREEN_CLOSURE.json" evidence="EVIDENCE/LIVE/CUSTOMER_GREEN_CLOSURE.json" sha256="b95fe7c90c434855bae4404c875b93d53e9d3e7c050200695aef48b3bc57894a" />
+    <record name="FIRST_AFTER_READ_AND_TICKET.json" evidence="EVIDENCE/LIVE/FIRST_AFTER_READ_AND_TICKET.json" sha256="59cd4ce0aff8d78fd156470d186538aad196f3a3cb45df26a02c0587b4d03a29" />
+    <record name="FIRST_BEFORE_READ.json" evidence="EVIDENCE/LIVE/FIRST_BEFORE_READ.json" sha256="a2cd12d8984ba73b984d079e7342dcb32bc55a75a5d5be98981ffb2a5f885b71" />
+    <record name="GAME_CLOSURE.json" evidence="EVIDENCE/LIVE/GAME_CLOSURE.json" sha256="a5a486bb64207b4868772a22e004bbc2384cab0de43269ba9644ecc3ddcf5d03" />
+    <record name="KITCHEN_GREEN_CLOSURE.json" evidence="EVIDENCE/LIVE/KITCHEN_GREEN_CLOSURE.json" sha256="b95fe7c90c434855bae4404c875b93d53e9d3e7c050200695aef48b3bc57894a" />
+    <record name="MERCHANT_PACKET.json" evidence="EVIDENCE/LIVE/MERCHANT_PACKET.json" sha256="76d6bccd067c3ece6d2125823a90646f39e79cdb192b0720091b190c3bf1ed5d" />
+    <record name="MERCHANT_PACKET_proof.json" evidence="EVIDENCE/LIVE/MERCHANT_PACKET_proof.json" sha256="023ace6a645d57ebf91babd9adad175722d3f2e95ec73815dc0b9668181ec916" />
+    <record name="OWNER_GREEN_SCOPES_READY.json" evidence="EVIDENCE/LIVE/OWNER_GREEN_SCOPES_READY.json" sha256="9cfe5a6d8b42875a878ddf27246a4b1e8339a077ea418e7cbc5218db7da6ce61" />
+    <record name="PIZZERIA_GREEN_CLOSURE.json" evidence="EVIDENCE/LIVE/PIZZERIA_GREEN_CLOSURE.json" sha256="b95fe7c90c434855bae4404c875b93d53e9d3e7c050200695aef48b3bc57894a" />
+    <record name="PREVIEW.json" evidence="EVIDENCE/LIVE/PREVIEW.json" sha256="fbac1a362db67c1765893a3bf7eb49250e7cc041634984f886fa4c3118ec9d84" />
+    <record name="PUBLIC_EFFECTS.json" evidence="EVIDENCE/LIVE/PUBLIC_EFFECTS.json" sha256="5313cfc72431a6a38413550f87565f58173a2f492474db2d0f0e3ee1865985d8" />
+    <record name="REOPEN.json" evidence="EVIDENCE/LIVE/REOPEN.json" sha256="25616d20f3bf27c3c4c6121c444c2a7a523338174723b35cdf0adb26f7790f5e" />
+    <record name="REPORT_REPLAY.json" evidence="EVIDENCE/LIVE/REPORT_REPLAY.json" sha256="1ef334cad1686881514738cd762b7b4ab1544a78df179875ea0ab0eb2c107fa6" />
+    <record name="RESULT.json" evidence="EVIDENCE/LIVE/RESULT.json" sha256="dce478f6bd31fe10e4df265409b17784150bfe27d8f4745c63ecdc687d98cc95" />
+    <record name="REVISION_2.json" evidence="EVIDENCE/LIVE/REVISION_2.json" sha256="6d720e2e9e1a5452b5ef0458845d4fb532d80eb9d1ad9f8efe0eb5fdd34cddf3" />
+    <record name="REVISION_3.json" evidence="EVIDENCE/LIVE/REVISION_3.json" sha256="210d560898450bf6f82ff48972ef305a20e80ec196a2493edbfa189b3fbbf50e" />
+    <record name="SECOND_AFTER_READ.json" evidence="EVIDENCE/LIVE/SECOND_AFTER_READ.json" sha256="dd08436ec311073801276f1714c83ef966a97ce2f14acca3f83b6aba1c90ca0d" />
+    <record name="SECOND_BEFORE_READ.json" evidence="EVIDENCE/LIVE/SECOND_BEFORE_READ.json" sha256="fd25051e711e79c41e4638bd7bd21a6685307649b21d74e71a40226fb6951229" />
+    <record name="SECOND_DRAFT.json" evidence="EVIDENCE/LIVE/SECOND_DRAFT.json" sha256="2b1760fbab6abbb7afdb93b5166a310efa0ce61d1ce61a41bae9857ba1f01c22" />
+    <record name="VIEW_REPLAY.json" evidence="EVIDENCE/LIVE/VIEW_REPLAY.json" sha256="8045045e52122ed48621ab32b6dbe51b209b630243dd41af67fd3c417cc6c57f" />
+    <record name="bank.history_after.json" evidence="EVIDENCE/LIVE/bank.history_after.json" sha256="23d23d1b6449e5f4ebc432de47ac258bc2710e1425e45bf6322962006d7df954" />
+    <record name="bank.history_before.json" evidence="EVIDENCE/LIVE/bank.history_before.json" sha256="3441acccc60868a30df4c0c3e0de3156f82f6465b42f25cbe1653fd89fa1ff4f" />
+    <record name="bank.result.json" evidence="EVIDENCE/LIVE/bank.result.json" sha256="295590158eeffd979a27c18ff75cd4888dbb8e1d681e8ab03aaaf84ba42f14e9" />
+    <record name="bank.send_intent.json" evidence="EVIDENCE/LIVE/bank.send_intent.json" sha256="c1d46ad98dd12af5f98b643cf55397e99def6fbaea94b4094f02223222a7aa0d" />
+    <record name="kitchen.history_after.json" evidence="EVIDENCE/LIVE/kitchen.history_after.json" sha256="2771989e33a26ce80abd6b37e2c33321c2530efe39c78ec3e2eaa7a079ff4daa" />
+    <record name="kitchen.history_before.json" evidence="EVIDENCE/LIVE/kitchen.history_before.json" sha256="3313de01483504c1a33d1e9568aa8246bb2ebefdfe8bb38bcc0e9ed35e0cced2" />
+    <record name="kitchen.result.json" evidence="EVIDENCE/LIVE/kitchen.result.json" sha256="3c7f3652a3822a78eb8e807386d14baa5fb5aa3687e5c9042c1442f95da653dc" />
+    <record name="kitchen.send_intent.json" evidence="EVIDENCE/LIVE/kitchen.send_intent.json" sha256="86cd39cf3a6e7cca3f7c6b4d152db7482b96d25f006834ac4f3f0b30efa32f8d" />
+    <record name="merchant.history_after.json" evidence="EVIDENCE/LIVE/merchant.history_after.json" sha256="a2b7f2a4c01de4706e019f085f0f7b049f97afef8828ba87ec140511bc59f171" />
+    <record name="merchant.history_before.json" evidence="EVIDENCE/LIVE/merchant.history_before.json" sha256="6f543b31a2bf7051c57a985465b97b18f6073b7431a56c93686c40e38d11a427" />
+    <record name="merchant.result.json" evidence="EVIDENCE/LIVE/merchant.result.json" sha256="9edd71bcac7e44380c5b980f47b51cdf4ffc2b86122fa5e658cb75b5f208ba39" />
+    <record name="merchant.send_intent.json" evidence="EVIDENCE/LIVE/merchant.send_intent.json" sha256="38e62a1d7a44ab50db8d8192ceb3f8d0368842f7dd14f19b2dfa555da9f83f4b" />
+    <record name="offer.history_after.json" evidence="EVIDENCE/LIVE/offer.history_after.json" sha256="617fdb4476ba269fa6f082f1309eb107ac5a30e46c23651a7042074cb0bc7955" />
+    <record name="offer.history_before.json" evidence="EVIDENCE/LIVE/offer.history_before.json" sha256="10ffb42e54f5ea637044a644e5f30e06ce0e63d2a3126c4069b17062ccd34f4e" />
+    <record name="offer.result.json" evidence="EVIDENCE/LIVE/offer.result.json" sha256="da465b76376c9422bd1ba3119b7370df6d1b396b27936e5d8798ec93984ac783" />
+    <record name="offer.send_intent.json" evidence="EVIDENCE/LIVE/offer.send_intent.json" sha256="f971f73ba832bddec183f4af407b8d6cc2692bc59a16e1946adf848254155340" />
+    <record name="ticket-confirmed.history_after.json" evidence="EVIDENCE/LIVE/ticket-confirmed.history_after.json" sha256="2b0dcccaec87afaf2a0fd28f1cb62cc312e1a3a779622b0234e2c991c2146db4" />
+    <record name="ticket-confirmed.history_before.json" evidence="EVIDENCE/LIVE/ticket-confirmed.history_before.json" sha256="391dcc7eaeabfe3cc6975b39943e4c406aae0bab32a370c9db9d0deded83b36d" />
+    <record name="ticket-confirmed.result.json" evidence="EVIDENCE/LIVE/ticket-confirmed.result.json" sha256="8f88fa7c667d6e02eca77c4b8c36a0345687d39d605103326d081ccdb66bcae4" />
+    <record name="ticket-confirmed.send_intent.json" evidence="EVIDENCE/LIVE/ticket-confirmed.send_intent.json" sha256="5a62589a1156408c001dd6222b809a6a851a34f436d83ae130b2c4ccfeba28e0" />
+    <record name="ticket-unconfirmed.history_after.json" evidence="EVIDENCE/LIVE/ticket-unconfirmed.history_after.json" sha256="dd4a8318f97899e48708d6ddbb701efe3a87a815f00afc2bf104cb2ee028e3fd" />
+    <record name="ticket-unconfirmed.history_before.json" evidence="EVIDENCE/LIVE/ticket-unconfirmed.history_before.json" sha256="da069fccc3b496a94fa6a609d71fca8102bb12aa23e1c33388bce02c64cf7e41" />
+    <record name="ticket-unconfirmed.result.json" evidence="EVIDENCE/LIVE/ticket-unconfirmed.result.json" sha256="7ff44ec747acf305bab59df5b4520c5a70fbbeb4ea15f7cd5fe11094219249bb" />
+    <record name="ticket-unconfirmed.send_intent.json" evidence="EVIDENCE/LIVE/ticket-unconfirmed.send_intent.json" sha256="3e67a715e6e3dc4b63a0c4416dc4415f729b994a439c1ebb439f021270ad92a6" />
+    <question phase="bank" participant="bank" result="radik:dynamic_result:877a8e2873f8414959bafdcf55d3c91943b0f8fe2bf809195094312a58f902af" attempts="3" nativeWork="1" childTasks="0" evidence="EVIDENCE/LIVE/bank.result.json" sha256="295590158eeffd979a27c18ff75cd4888dbb8e1d681e8ab03aaaf84ba42f14e9">
+      <answer>Observed facts: The supplied record reports the bank disposition as POSTED for order order-c50768fe2d80, with an amount of 1350 minor units in GAME_EUR. Unresolved questions: The record does not establish merchant receipt or order fulfillment, and no original signed statement lookup result is supplied. Next step: The customer can use the described “Reconcile original payment” option for the same order to look up the original signed statement without making a new payment. This is a proposed read-only step; no lookup has been performed here.</answer>
+      <uncertainty>POSTED is the disposition reported in the supplied record, not independent verification of merchant receipt or fulfillment. The original signed statement and any reconciliation result are not supplied.</uncertainty>
+      <inputAudit role="orchestrator" wireSha256="d3f282d07082724ffde01163ca7c241d9e3f347d9d7a566305026ee7c3e4c90e" sourceSha256="83ec70aa270fb36a0929d369d5a188e2e365307548af745c5743886648b68a71" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+      <inputAudit role="architect" wireSha256="a5eac658844ad3f907d36774be9065a67433e7e7662570429a073c09063c561d" sourceSha256="83ec70aa270fb36a0929d369d5a188e2e365307548af745c5743886648b68a71" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+      <inputAudit role="critic" wireSha256="32646c98dc50c90e0500bd66fa537a40a79634a270c67cc881fd0dd9fd7cdda4" sourceSha256="83ec70aa270fb36a0929d369d5a188e2e365307548af745c5743886648b68a71" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+    </question>
+    <question phase="merchant" participant="pizzeria" result="radik:dynamic_result:89f883a721c71e2bfe277b53404208dfb6440768ec3691f8ab2fa7524dbe331a" attempts="3" nativeWork="1" childTasks="0" evidence="EVIDENCE/LIVE/merchant.result.json" sha256="9edd71bcac7e44380c5b980f47b51cdf4ffc2b86122fa5e658cb75b5f208ba39">
+      <answer>{"currency":"GAME_EUR","edits":[{"item":"pepperoni","available":false,"unit_price_minor":1350},{"item":"mushroom","available":true,"unit_price_minor":1425}]}</answer>
+      <uncertainty>Stock and prices rely solely on the supplied source. Pepperoni availability differs between inventory and the existing menu; the proposal uses inventory, consistent with the sold-out designation. No menu change has been executed.</uncertainty>
+      <inputAudit role="orchestrator" wireSha256="a30aced2ae1803fc676a32c27ea687e66416a431b3639c2091006965acaee1df" sourceSha256="cc6e145540c45a0186543b06d9b9fb34eba07402c3f68d1001741af77cecb49f" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+      <inputAudit role="architect" wireSha256="0690db76bce5508f738c354ed13c45214f4afdedbba5ecbbc13c1141e6710e01" sourceSha256="cc6e145540c45a0186543b06d9b9fb34eba07402c3f68d1001741af77cecb49f" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+      <inputAudit role="critic" wireSha256="d97860ca38968627d07166b5d22665fe573d4540781706a58c597cf1b54ac857" sourceSha256="cc6e145540c45a0186543b06d9b9fb34eba07402c3f68d1001741af77cecb49f" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+    </question>
+    <question phase="offer" participant="customer" result="radik:dynamic_result:5f4c8bf2ca746d795e0d05c987ae40688222db34c4996264ba218b0eb5b58d17" attempts="3" nativeWork="1" childTasks="0" evidence="EVIDENCE/LIVE/offer.result.json" sha256="da465b76376c9422bd1ba3119b7370df6d1b396b27936e5d8798ec93984ac783">
+      <answer>Observed facts: Pepperoni was previously listed at 13.50 GAME_EUR. In menu revision 2, it was marked unavailable and mushroom pizza was offered at 14.25 GAME_EUR. In the latest menu revision, 3, pepperoni remains unavailable and mushroom pizza is available at 14.75 GAME_EUR—an increase of 0.50. Lemonade is available at 3.25 GAME_EUR each; the evidence does not establish whether it is newly added. At the latest listed prices, one mushroom pizza and two lemonades total 1475 + 2 × 325 = 2125 minor units, or 21.25 GAME_EUR. Unresolved: No portion sizes or serving count are supplied, so the offer does not establish how many people this order serves. Next step: Ask the provider for the pizza size and intended serving count before judging whether the order is sufficient.</answer>
+      <uncertainty>The total uses the latest observed menu prices. The supplied evidence does not establish portion sizes, how many people the order serves, or whether lemonade is a new addition.</uncertainty>
+      <inputAudit role="orchestrator" wireSha256="e17d65400b7b6c9d9465c89246d2aba5ceebe9037ddffecc96c7e9b16b0ea35c" sourceSha256="f7d340ea694e2b0ae53606b5f614964633082be8ceb7873899fdf2994c4bc4e7" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+      <inputAudit role="architect" wireSha256="8dea182ba190da3b60d2f3083266338c8bfa79b4d513ea052355b4190c2ad68e" sourceSha256="f7d340ea694e2b0ae53606b5f614964633082be8ceb7873899fdf2994c4bc4e7" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+      <inputAudit role="critic" wireSha256="7b597b92834bf529bee1aa46c2781fcd16509e28decd0eb70b9fb847300d7c6d" sourceSha256="f7d340ea694e2b0ae53606b5f614964633082be8ceb7873899fdf2994c4bc4e7" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+    </question>
+    <question phase="ticket-unconfirmed" participant="customer" result="radik:dynamic_result:5181722496f9980a5558bfacc4369e6ce68b87319c1ee1a94507e5084f5f0746" attempts="3" nativeWork="1" childTasks="0" evidence="EVIDENCE/LIVE/ticket-unconfirmed.result.json" sha256="7ff44ec747acf305bab59df5b4520c5a70fbbeb4ea15f7cd5fe11094219249bb">
+      <answer>Observed: Payment for order-89acfde3e4a9 is recorded as POSTED, but no kitchen acknowledgement has been received and no kitchen receipt ID is recorded. Unresolved: This does not establish whether the kitchen actually received your order. Next step: Ask the kitchen or ordering service to confirm receipt using the order alias.</answer>
+      <uncertainty>Kitchen receipt remains unconfirmed. A missing acknowledgement or receipt ID does not prove that the kitchen did not receive the order; posted payment alone does not confirm receipt.</uncertainty>
+      <inputAudit role="orchestrator" wireSha256="4941b4c0420696b55ab157f2f5bba5c381deb4aa02a64e525677092d8dddda7f" sourceSha256="2322a740342658a10335eb9eef3a0dd00dab980c80e585aedfb884d3dfa64485" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+      <inputAudit role="architect" wireSha256="8a2438ca6b1574c8fb1302acb86a94205e2e84e0d6b5cc5ab3708bf760c9e29f" sourceSha256="2322a740342658a10335eb9eef3a0dd00dab980c80e585aedfb884d3dfa64485" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+      <inputAudit role="critic" wireSha256="d165f0feaaf7ab83e463556dfef764bb469c9e86dbe7c1a57997d67179b3a309" sourceSha256="2322a740342658a10335eb9eef3a0dd00dab980c80e585aedfb884d3dfa64485" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+    </question>
+    <question phase="ticket-confirmed" participant="customer" result="radik:dynamic_result:ed80afcd50f88e9c2e5f9474a32851ab508e1f2468da042da7412f5b94f7dd0e" attempts="3" nativeWork="1" childTasks="0" evidence="EVIDENCE/LIVE/ticket-confirmed.result.json" sha256="8f88fa7c667d6e02eca77c4b8c36a0345687d39d605103326d081ccdb66bcae4">
+      <answer>Yes—the attached record reports that the kitchen acknowledged receipt of your order, order-89acfde3e4a9. It does not establish whether preparation has started or when the order will be ready. If you need those details, the next step is to ask the kitchen for a status update; no such check has been performed here.</answer>
+      <uncertainty>Kitchen receipt is supported by the attached record, not an independent live check. Preparation status and readiness time remain unknown.</uncertainty>
+      <inputAudit role="orchestrator" wireSha256="e4643bb90215f04da88fb044dcab8af7d228f667f52ddec6ea1f03a27dd75bc7" sourceSha256="fad01cebb9762085243ea45a198ecfa90394584be7c49c71118342dce5819de3" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+      <inputAudit role="architect" wireSha256="9a91dca907618e69af76df26edf03514a55702cd0b6b7fefd205e54eeab1be90" sourceSha256="fad01cebb9762085243ea45a198ecfa90394584be7c49c71118342dce5819de3" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+      <inputAudit role="critic" wireSha256="6ca20279ad7420e3ec1e9fcc74bc42c095641027f2f821f5409ee0f23f1426dc" sourceSha256="fad01cebb9762085243ea45a198ecfa90394584be7c49c71118342dce5819de3" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+    </question>
+    <question phase="kitchen" participant="kitchen" result="radik:dynamic_result:879018f321209a8da3559f944cccbdeb19147bea9514b00c485515da1b4de9f4" attempts="3" nativeWork="1" childTasks="0" evidence="EVIDENCE/LIVE/kitchen.result.json" sha256="3c7f3652a3822a78eb8e807386d14baa5fb5aa3687e5c9042c1442f95da653dc">
+      <answer>Observed facts: The supplied ticket identifies order-c50768fe2d80 and records an original offer at revision 1 for one pepperoni item, priced at 1350 minor units in GAME_EUR. Its recorded stage is READY, with simulated_preparation_only=true. This establishes a reported simulated readiness state, not verified real-world preparation.
+
+Unresolved questions: This single snapshot supplies no progress history or evidence of earlier stages. It does not establish physical preparation, payment, handoff, or delivery. The original offer fields do not independently establish current terms or acceptance, and GAME_EUR does not establish a real-euro payment.
+
+Next informational step: Ask for clarification of what READY means in this simulation and, if progress or fulfillment must be verified, request the relevant history or confirmation. The ticket alone does not establish permission for an operational action.</answer>
+      <uncertainty>Only one ticket snapshot is supplied. The meaning of READY beyond simulated preparation, prior progress, current terms, payment, and fulfillment remain unverified; no permitted operational next step is evidenced.</uncertainty>
+      <inputAudit role="orchestrator" wireSha256="81fd470ad19feaf6f35abb30712f226da8bb4f5a2f3d3dcc6db6c6eadae5d0d1" sourceSha256="a782c688ba86e9d598c5b98bf8a8b507574630c0042f7636d7e193e8ec93aa0d" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+      <inputAudit role="architect" wireSha256="64bbcc63aef6b354113308ab39000d27cb7fadc4107594c105ef767dc3d71cbb" sourceSha256="a782c688ba86e9d598c5b98bf8a8b507574630c0042f7636d7e193e8ec93aa0d" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+      <inputAudit role="critic" wireSha256="02f2134b345a2b67c7debcb0a1cd8f6a47898ff0b652ec1383dab60d904258ed" sourceSha256="a782c688ba86e9d598c5b98bf8a8b507574630c0042f7636d7e193e8ec93aa0d" status="PASS_NETWORK16_EXACT_PARTICIPANT_WIRE_BEFORE_POST" />
+    </question>
+    <count name="attempts" value="18" />
+    <count name="green_answers" value="6" />
+    <count name="payments" value="2" />
+    <count name="bank_reads" value="1" />
+    <count name="kitchen_reads" value="1" />
+    <count name="kitchen_tickets" value="2" />
+    <count name="amount_minor" value="3475" />
+    <window role="customer" title="NETWORK-16 · Customer" host="127.0.0.1" port="49690" />
+    <window role="pizzeria" title="NETWORK-16 · Pizzeria" host="127.0.0.1" port="50145" />
+    <window role="bank" title="NETWORK-16 · Bank" host="127.0.0.1" port="50147" />
+    <window role="kitchen" title="NETWORK-16 · Kitchen" host="127.0.0.1" port="50039" />
+    <window role="drs" title="NETWORK-16 · DRS" host="127.0.0.1" port="50148" />
+    <order id="gameorder:c50768fe2d80d5e1e51d15f35d6b4625a3313c9a7f9e6951ee1ebc27917b2f49" ticket="kitchenticket:fc33c5acdac84da5f5e88f77fc39fd074a9e3d38f84bc899fc9c1f7d4434cd4b" menuRevision="1" amountMinor="1350" />
+    <order id="gameorder:89acfde3e4a97cb61a0ea25d298c3e56ba2de529f308401b5b6309d1636b6703" ticket="kitchenticket:b2bd75588e29cb0c42ff2ea76c68a09bba1137d44c0cf1efc6ff6e544c978011" menuRevision="3" amountMinor="2125" />
+    <signedKitchenRefresh before="PREPARING" after="READY" scope="simulated" />
+    <verifiedMenu revision="2" bodySha256="46036bf7b3c66cfcae1efffa540cd51df8676ef85ae56a27f13d449ebee4470f" evidence="EVIDENCE/LIVE/REVISION_2.json" sha256="6d720e2e9e1a5452b5ef0458845d4fb532d80eb9d1ad9f8efe0eb5fdd34cddf3">
+      <item name="pepperoni" unitPriceMinor="1350" available="false" />
+      <item name="mushroom" unitPriceMinor="1425" available="true" />
+    </verifiedMenu>
+    <verifiedMenu revision="3" bodySha256="1b74944e22dae08ba102d216e0fa1d65438fe1afb5e050447677d7620b199136" evidence="EVIDENCE/LIVE/REVISION_3.json" sha256="210d560898450bf6f82ff48972ef305a20e80ec196a2493edbfa189b3fbbf50e">
+      <item name="pepperoni" unitPriceMinor="1350" available="false" />
+      <item name="mushroom" unitPriceMinor="1475" available="true" />
+      <item name="lemonade" unitPriceMinor="325" available="true" />
+    </verifiedMenu>
+    <history status="PASS_FRESH_PROCESS_READ_ONLY_HISTORY" extraPayments="0" extraTickets="0" />
+    <receipt order="gameorder:c50768fe2d80d5e1e51d15f35d6b4625a3313c9a7f9e6951ee1ebc27917b2f49" bankStatementSha256="151c4cf358900d46fa3145f99f90bf91bcc155117078cc78be6dcdf0ccf3c31d" kitchenReceiptSha256="6aad7a43487c800e5c748771f3d8aa76918f95b12d45bc013ce72043194e4b95" />
+    <receipt order="gameorder:89acfde3e4a97cb61a0ea25d298c3e56ba2de529f308401b5b6309d1636b6703" bankStatementSha256="3fd39e101387ee5c671741429a421719ffa8575c0a5d2fef0415f3caf11d7df8" kitchenReceiptSha256="74722d954e36b99d5af45f55bb0679a84b62a29a09429e50466f817736c8471d" />
+  </run>
+</network16>

@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**Two orders across four live Green sessions, 29 November 2026.** A customer recovered a missing bank reply on the first purchase and a missing kitchen reply on the second. The same game ended with two signed orders, two debits totaling 34.75 GAME_EUR and two tickets. [Read the six live answers, the menu comparison caveat and the original XML.](docs/public/evidence/network-16-integrated-live-game/)
+
 **One debit, two views of the payment, 28 November 2026.** The game bank recorded 13.50 GAME_EUR while the customer still saw an unconfirmed payment. Green explained how to look up the original signed statement. One read recovered it, and the bank ledger still showed a single debit. [Inspect the five-window run, the three audited bank requests and the XML.](docs/public/evidence/network-15-bank-five-windows/)
 
 **A customer verified the new menu from a live Green proposal, 28 November 2026.** The merchant approved mushroom pizza at 14.25 GAME_EUR and removed pepperoni from sale. One second after confirmation, the independent customer recorded signed revision 2 with the same menu digest as the pizzeria. [Read both sides of the exchange and download the XML.](docs/public/evidence/network-14r-merchant-handoff/)
