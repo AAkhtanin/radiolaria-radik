@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='utf-8'?>
+<radikCheckoutExhibit version="1" language="en" currency="GAME_EUR">
+  <scope>One recorded training game on one Mac. Four participants used live models. DRS provided service discovery. The case comparison uses three separate worlds.</scope>
+  <archivalRecord sha256="ae9345ce8cc65ed49358db3e71f00a5c2aef777b3dfb2220ddd1318b060b9ad5" path="live/FIVE_WINDOW_GAME.xml">
+    <greenQuoteGame mode="LIVE" status="PASS" world="portable:c10de12ad2b446a985548f949515a7ed">
+      <actor name="pizzeria" reservations="3" may_have_dispatched="3" provider_terminals="3" completed="3" unknown="0" missing_terminal_records="0" />
+      <actor name="customer" reservations="3" may_have_dispatched="3" provider_terminals="3" completed="3" unknown="0" missing_terminal_records="0" />
+      <actor name="bank" reservations="3" may_have_dispatched="3" provider_terminals="3" completed="3" unknown="0" missing_terminal_records="0" />
+      <actor name="kitchen" reservations="3" may_have_dispatched="3" provider_terminals="3" completed="3" unknown="0" missing_terminal_records="0" />
+      <actor name="drs" reservations="0" may_have_dispatched="0" provider_terminals="0" completed="0" unknown="0" />
+      <physicalReadback balance_minor="1300" debits="1" debit_minor="6700" tickets="1" />
+      <checkout order="gameorder:1dde6ca8f97ef94ed43e99bdc9f368dfcd4e6d31970cee6505650bedd669be66" bankStatement="merchantstatement:74eb1ecb0bb77540ae949aa4fe469c90e6f181e29e4a4d6edd437a91976dec85" kitchenTicket="kitchenreceipt:1b2ae5da5dd1625c43035b93965c6f4758ffb07569e4cd2953327c20e8abac57" amountMinor="6700" />
+      <nativeQuote task="radik-task:02e42388385144109c69cee6acf74cdd" verdict="ACCEPT" returned="file-return:726d925e28c0af3bffe3a4d0b6576764ac304a7c0ad1c44309a676153d08590d" nativeWork="3" nativeCells="2">
+        <consumedChild child="file-cell:e5e88615de0f0e6384967a616671c485d5e560b291e72215b81b1f58c728a41b" parent="file-cell:c976250e3063ca03ec0714a5d2d2dac6844ccf61c670a83b9e3fd066c45c2d36" returned="file-return:fb7abac7012e5bba96a14f3287d1f19c0b91022b8fc026c47f3e620f0ee85aa1" sha256="fb7abac7012e5bba96a14f3287d1f19c0b91022b8fc026c47f3e620f0ee85aa1" />
+      </nativeQuote>
+    </greenQuoteGame>
+  </archivalRecord>
+  <participants>
+    <participant id="customer" name="Customer">
+      <title>A quote for four people</title>
+      <question>There are four of us. I have 80 GAME_EUR and need to keep 10 for the ride home. I want a lemonade for each person. How many of us could each get a whole mushroom pizza right now, up to four? What would the group spend on those pizzas and the four drinks? Check both the menu and the kitchen's available stock. If either source is missing, tell me what you can establish. Just give me a quote.</question>
+      <answerLabel>Accepted native quote</answerLabel>
+      <fullAnswer>Confirmed in the 2026-11-29T23:24:09+00:00 observation: 4 whole mushroom pizzas and four lemonades for 67.00 GAME EUR. Remaining: 13.00 GAME EUR.</fullAnswer>
+      <sourceNote>Green rendered the accepted quote from the native calculation. The Architect’s own wording appears in the role responses.</sourceNote>
+      <modelResponse role="Orchestrator">Route
+decomposed
+
+File operation
+assess_quote
+
+Uncertainty
+At task creation, the menu, stock and recipe records support four whole mushroom pizzas and four lemonades for 67 GAME_EUR, within the 70 spendable. This is an informational snapshot, not a reservation or guarantee of continued availability.</modelResponse>
+      <modelResponse role="Architect">Statement
+Informational quote at the task's recorded time: all four people could each get a whole mushroom pizza and a lemonade. Your spendable budget is 80 − 10 = 70 GAME_EUR. The menu lists mushroom pizzas at 14.25 GAME_EUR each and lemonades at 2.50 each, with both marked available. Four drinks cost 10.00, leaving 60.00 for pizzas, enough for four. Independently, the kitchen reports 8 mushroom portions; the recipe requires 2 portions per whole pizza, supporting exactly 4 whole mushroom pizzas. The kitchen also reports 6 lemonades, enough for the requested 4. Four pizzas cost 57.00 and four drinks cost 10.00, for a group total of 67.00 GAME_EUR. You would retain 13.00 GAME_EUR, including the 10.00 reserved for the ride home. Both affordability and the recorded kitchen stock support four pizzas; this is not a reservation or order.
+
+Uncertainty
+The records were within their validity windows at task creation. The menu expires at 1795994638; stock and recipe expire at 1795994878. Continued availability after this snapshot is unconfirmed; nothing is reserved.</modelResponse>
+      <modelResponse role="Critic">Verdict
+ACCEPT
+
+Uncertainty
+The supplied records support four whole pizzas and four drinks for 67 GAME_EUR at task creation, consistent with the native-work figures. Later pricing confirmation does not reserve stock or guarantee continued availability.</modelResponse>
+    </participant>
+    <participant id="pizzeria" name="Pizzeria">
+      <title>The published menu</title>
+      <question>Explain what your currently published training menu offers.</question>
+      <answerLabel>Saved Green answer</answerLabel>
+      <fullAnswer>The selected published training-menu record lists mushroom pizza as available at 1,425 minor units and lemonade as available at 250 minor units. Pepperoni pizza is listed at 1,350 minor units but marked unavailable. The menu record identifies itself as revision 2 and does not specify a currency.
+
+Evidence and limits:
+radik:source:3188ff19b93f98b79aceecf1a03424dc [0:461] {"issuer":"root:radik:pizzeria","items":[{"available":false,"category":"pizza","item":"pepperoni","unit_price_minor":1350},{"available":true,"category":"pizza","item":"mushroom","unit_price_minor":1425},{"available":true,"category":"drink","item":"lemonade","unit_price_minor":250}],"kind":"CURRENT_TRAINING_MENU","offer_sha256":"64058f171cf78fa8c5ce6e6034721627259f1374625bd68325426bce81026ad8","revision":2,"world":"portable:c10de12ad2b446a985548f949515a7ed"}
+
+Uncertainty: These details describe only the selected record. Its label does not independently establish that it is still current or that the listed items are available in the real world; the currency is unspecified.
+Exact quotations and sources were checked. External truth and semantic entailment were not certified.
+</fullAnswer>
+      <sourceNote>Green saved the Architect’s statement with its evidence and limits after the Critic accepted it.</sourceNote>
+      <modelResponse role="Orchestrator">Route
+short
+
+Uncertainty
+The selected record lists menu items, availability, and prices in minor units, but does not specify currency. Its currentness and real-world availability cannot be independently established from this record alone.</modelResponse>
+      <modelResponse role="Architect">Statement
+The selected published training-menu record lists mushroom pizza as available at 1,425 minor units and lemonade as available at 250 minor units. Pepperoni pizza is listed at 1,350 minor units but marked unavailable. The menu record identifies itself as revision 2 and does not specify a currency.
+
+Uncertainty
+These details describe only the selected record. Its label does not independently establish that it is still current or that the listed items are available in the real world; the currency is unspecified.</modelResponse>
+      <modelResponse role="Critic">Verdict
+ACCEPT
+
+Uncertainty
+The explanation is supported by the supplied record and consistent with the supplied work projection. The record does not establish present-day currentness, real-world availability, or currency.</modelResponse>
+    </participant>
+    <participant id="bank" name="Bank">
+      <title>The recorded payment</title>
+      <question>Explain the exact recorded training payment outcome.</question>
+      <answerLabel>Saved Green answer</answerLabel>
+      <fullAnswer>The selected record reports a training payment of 6700 minor units in GAME_EUR, classified as POSTED_TRAINING_PAYMENT with state POSTED. It associates the payment with an order ID, a merchant statement reference, and a portable world identifier. This establishes the recorded training-payment outcome, not independently verified real-world settlement.
+
+Evidence and limits:
+radik:source:860cc5498b7f91e31ba5bad1559aa4f2 [0:334] {"amount_minor":6700,"currency":"GAME_EUR","kind":"POSTED_TRAINING_PAYMENT","order_id":"gameorder:1dde6ca8f97ef94ed43e99bdc9f368dfcd4e6d31970cee6505650bedd669be66","state":"POSTED","statement_ref":"merchantstatement:74eb1ecb0bb77540ae949aa4fe469c90e6f181e29e4a4d6edd437a91976dec85","world":"portable:c10de12ad2b446a985548f949515a7ed"}
+
+Uncertainty: The record does not independently establish recipient receipt, real-world settlement, or equivalence between GAME_EUR and actual euros. The referenced order and merchant statement contents are not supplied.
+Exact quotations and sources were checked. External truth and semantic entailment were not certified.
+</fullAnswer>
+      <sourceNote>Green saved the Architect’s statement with its evidence and limits after the Critic accepted it.</sourceNote>
+      <modelResponse role="Orchestrator">Route
+short
+
+Uncertainty
+The selected record reports a POSTED training payment in GAME_EUR. It does not independently establish real-world settlement or recipient receipt.</modelResponse>
+      <modelResponse role="Architect">Statement
+The selected record reports a training payment of 6700 minor units in GAME_EUR, classified as POSTED_TRAINING_PAYMENT with state POSTED. It associates the payment with an order ID, a merchant statement reference, and a portable world identifier. This establishes the recorded training-payment outcome, not independently verified real-world settlement.
+
+Uncertainty
+The record does not independently establish recipient receipt, real-world settlement, or equivalence between GAME_EUR and actual euros. The referenced order and merchant statement contents are not supplied.</modelResponse>
+      <modelResponse role="Critic">Verdict
+ACCEPT
+
+Uncertainty
+The supplied record supports the recorded POSTED training-payment outcome only. It does not independently establish recipient receipt, real-world settlement, or GAME_EUR equivalence to euros; referenced order and statement contents are unavailable.</modelResponse>
+    </participant>
+    <participant id="kitchen" name="Kitchen">
+      <title>The kitchen ticket</title>
+      <question>Explain whether the kitchen has already accepted this exact training cart.</question>
+      <answerLabel>Saved Green answer</answerLabel>
+      <fullAnswer>The selected record reports that the listed training order was accepted and a kitchen ticket was issued: it labels the event TRAINING_TICKET_ACCEPTED and acceptance TICKET_ISSUED, with an order ID and kitchen receipt reference. The listed order contains 4 lemonade at 250 minor units each and 4 mushroom at 1,425 minor units each. This supports acceptance of that recorded order, but no separate cart record is supplied to verify that it exactly matches the intended training cart. Cooking and readiness are not observed; ticket issuance does not establish either.
+
+Evidence and limits:
+radik:source:2e5153b0bcba97872aa5c489b0fdb00e [0:514] {"acceptance":"TICKET_ISSUED","cooking_observed":false,"kind":"TRAINING_TICKET_ACCEPTED","lines":[{"amount_minor":1000,"item":"lemonade","quantity":4,"unit_price_minor":250},{"amount_minor":5700,"item":"mushroom","quantity":4,"unit_price_minor":1425}],"order_id":"gameorder:1dde6ca8f97ef94ed43e99bdc9f368dfcd4e6d31970cee6505650bedd669be66","readiness_observed":false,"ticket_ref":"kitchenreceipt:1b2ae5da5dd1625c43035b93965c6f4758ffb07569e4cd2953327c20e8abac57","world":"portable:c10de12ad2b446a985548f949515a7ed"}
+
+Uncertainty: Acceptance and ticket issuance are reported by this record only. Exact correspondence to the intended cart cannot be independently confirmed without a cart record. Cooking and readiness remain unobserved, not disproven.
+Exact quotations and sources were checked. External truth and semantic entailment were not certified.
+</fullAnswer>
+      <sourceNote>Green saved the Architect’s statement with its evidence and limits after the Critic accepted it.</sourceNote>
+      <modelResponse role="Orchestrator">Route
+short
+
+Uncertainty
+The record reports acceptance and ticket issuance for the listed training order. Cooking and readiness are not observed; no separate cart record is supplied to independently confirm an exact match.</modelResponse>
+      <modelResponse role="Architect">Statement
+The selected record reports that the listed training order was accepted and a kitchen ticket was issued: it labels the event TRAINING_TICKET_ACCEPTED and acceptance TICKET_ISSUED, with an order ID and kitchen receipt reference. The listed order contains 4 lemonade at 250 minor units each and 4 mushroom at 1,425 minor units each. This supports acceptance of that recorded order, but no separate cart record is supplied to verify that it exactly matches the intended training cart. Cooking and readiness are not observed; ticket issuance does not establish either.
+
+Uncertainty
+Acceptance and ticket issuance are reported by this record only. Exact correspondence to the intended cart cannot be independently confirmed without a cart record. Cooking and readiness remain unobserved, not disproven.</modelResponse>
+      <modelResponse role="Critic">Verdict
+ACCEPT
+
+Uncertainty
+The supplied record reports acceptance and ticket issuance for the listed order. No separate cart record establishes an exact match to the intended cart. Cooking and readiness remain unobserved, not disproven.</modelResponse>
+    </participant>
+    <participant id="drs" name="DRS">
+      <title>Service discovery</title>
+      <sourceNote>The directory matched a service. It made zero model calls.</sourceNote>
+    </participant>
+  </participants>
+  <timeline source="observed OTLP" timeZone="UTC">
+    <event id="4d8a2d74b3aa73c2" parent="" phase="menu.published" actor="pizzeria" unixNs="1795994496467227000" title="Menu published">The pizzeria published revision 2 of its training menu. Mushroom pizza and lemonade were available. Pepperoni was listed as unavailable.</event>
+    <event id="1cadd10193231729" parent="4d8a2d74b3aa73c2" phase="discovery.matched" actor="drs" unixNs="1795994578039470000" title="Pizzeria located">The directory matched the menu pointer. The customer could use it to contact the pizzeria for the menu.</event>
+    <event id="0f4bcdcebd59f0ae" parent="1cadd10193231729" phase="menu.received" actor="customer" unixNs="1795994578243780000" title="Menu received">The customer received the published menu. The quote used 14.25 GAME_EUR for a mushroom pizza and 2.50 for a lemonade.</event>
+    <event id="3e6618df4fdcadec" parent="4d8a2d74b3aa73c2" phase="discovery.matched" actor="drs" unixNs="1795994646094660000" title="Menu located again">A second directory lookup matched the same published menu pointer during the price check.</event>
+    <event id="7f536fc676d24116" parent="0f4bcdcebd59f0ae" phase="quote.child.returned" actor="customer" unixNs="1795994653304926000" title="Recipe returned">The kitchen measured stock in mushroom portions. The native Recipe cell supplied the conversion of two portions per whole pizza.</event>
+    <event id="049c29b9f78f07af" parent="7f536fc676d24116" phase="quote.parent.consumed" actor="customer" unixNs="1795994653305336000" title="Four pizzas calculated">The parent used that exact child return. Eight portions made four whole pizzas. Four pizzas and four lemonades cost 67.00 GAME_EUR.</event>
+    <event id="2ec08f5c680c8b62" parent="049c29b9f78f07af" phase="quote.critic.accepted" actor="customer" unixNs="1795994684362134000" title="Quote accepted">The customer Critic accepted the calculation on its first review, with the price and kitchen evidence scoped to the observation.</event>
+    <event id="a9022351ae22f9b2" parent="2ec08f5c680c8b62" phase="quote.saved" actor="customer" unixNs="1795994687034021000" title="Quote recorded">Green saved the accepted answer. At the recorded prices the customer would retain 13.00 GAME_EUR, enough for the requested 10.00 travel reserve.</event>
+    <event id="ae1fe6909f542555" parent="a9022351ae22f9b2" phase="wallet.mandate.checked" actor="customer" unixNs="1795994696915791000" title="Permission checked">The wallet checked the one-use payment permission for the approved cart and merchant.</event>
+    <event id="80490b3e4ab082c9" parent="ae1fe6909f542555" phase="wallet.presentation.started" actor="customer" unixNs="1795994697501816000" title="Wallet handoff started">The native wallet began presenting the training payment instrument to the bank.</event>
+    <event id="cdcdc0ae8793e146" parent="80490b3e4ab082c9" phase="wallet.presented" actor="customer" unixNs="1795994697762682000" title="Instrument presented">The wallet recorded the presentation. The bank recorded the outcome of the debit separately.</event>
+    <event id="6da17a4c6110a7aa" parent="80490b3e4ab082c9" phase="bank.posted" actor="bank" unixNs="1795994698485404000" title="Bank posted 67.00">The bank recorded one debit of 67.00 GAME_EUR. Its ledger showed 13.00 remaining from an opening balance of 80.00.</event>
+    <event id="6286e4f08747107d" parent="6da17a4c6110a7aa" phase="kitchen.ticket" actor="kitchen" unixNs="1795994700107735000" title="Kitchen issued a ticket">The kitchen issued one signed ticket. It recorded acceptance of four mushroom pizzas and four lemonades.</event>
+    <event id="74f2465af5ae90c2" parent="6286e4f08747107d" phase="kitchen.received" actor="customer" unixNs="1795994700123303000" title="Customer received the ticket">The customer recorded the kitchen receipt for the same order. The recorded game ends at acceptance.</event>
+  </timeline>
+  <caseComparison>
+    <case id="earlier-live" title="The quote that stopped" mode="Earlier live game" verdict="REVISE" calls="6 live" debit="0.00" tickets="0">The calculation was correct. The Architect cited the old price deadline. The Critic requested a revision and the customer session closed. All 80.00 GAME_EUR remained.</case>
+    <case id="controlled" title="The correction round" mode="Controlled rehearsal" verdict="REVISE → ACCEPT" calls="0 live" debit="67.00" tickets="1">A second round of the same customer task addressed the pricing objection. The game reached checkout with 15 controlled role responses and zero external calls.</case>
+    <case id="live" title="The completed checkout" mode="Live game" verdict="ACCEPT" calls="12 live" debit="67.00" tickets="1">The Critic accepted on its first review. Four participants made three calls each and the same order reached the bank and kitchen.</case>
+  </caseComparison>
+</radikCheckoutExhibit>
