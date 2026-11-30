@@ -1,5 +1,7 @@
 # Radik — interactive application and Mac Pilot
 
+**A live-authored bank tariff settles one training sale, 30 November 2026.** The bank ran its previously authored WebAssembly module on a confirmed 67.00 GAME_EUR order. The merchant received a signed settlement for 66.50 after the 0.50 fee, and the kitchen issued one ticket. [Open the offline exhibits and verify three signatures on this order.](docs/public/evidence/bank-authored-tariff-settlement/README.md)
+
 **A recipe, a wallet and one signed kitchen ticket, 30 November 2026.** Four participants used 12 live model calls across five windows on one Mac. The customer bought four mushroom pizzas and four lemonades for 67.00 GAME_EUR. [Download the single-file cockpit with the saved answers](https://gitlab.com/radiolaria/radik/-/raw/evidence/external-drs-loopback-01/docs/public/evidence/five-window-quote-wallet-checkpoint/Radik_Green_Checkout.html?inline=false) or [compare the three recorded games](docs/public/evidence/five-window-quote-wallet-checkpoint/).
 
 **Two orders across four live Green sessions, 29 November 2026.** A customer recovered a missing bank reply on the first purchase and a missing kitchen reply on the second. The same game ended with two signed orders, two debits totaling 34.75 GAME_EUR and two tickets. [Read the six live answers, the menu comparison caveat and the original XML.](docs/public/evidence/network-16-integrated-live-game/)

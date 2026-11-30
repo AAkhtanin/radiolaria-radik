@@ -1,0 +1,544 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Bank settlement</title><style>body{font:16px system-ui;max-width:68rem;margin:3rem auto;padding:0 1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}li{margin:.5rem}</style><h1>Bank settlement · gameorder:a3f96c47a2222b13a6deab49a12bbfd36e7807d7bdfd8336a5cd54559b4e3d69</h1><p>4 mushroom pizzas and 4 lemonades. Customer 67.00 GAME EUR, merchant 66.50, bank fee 0.50. Remaining 13.00.</p><h2>Observed events</h2><ol><li>menu.published · pizzeria</li><li>discovery.matched · drs</li><li>menu.received · customer</li><li>discovery.matched · drs</li><li>quote.child.returned · customer</li><li>quote.parent.consumed · customer</li><li>quote.critic.accepted · customer</li><li>quote.saved · customer</li><li>wallet.mandate.checked · customer</li><li>wallet.presentation.started · customer</li><li>wallet.presented · customer</li><li>bank.posted · bank</li><li>kitchen.ticket · kitchen</li><li>kitchen.received · customer</li></ol><details><summary>Role answers, native returns and signed receipts</summary><pre>{
+  &quot;answers&quot;: {
+    &quot;bank&quot;: {
+      &quot;result_id&quot;: &quot;radik:dynamic_result:a405520efc0c393b79b0b842dce19baea6c6e9aa451a68314365117def823b7b&quot;,
+      &quot;statement&quot;: &quot;The selected record identifies a POSTED_TRAINING_PAYMENT with state POSTED in GAME_EUR. It records an amount and gross of 6,700 minor units, a merchant-funded fee of 50 minor units, and a merchant net of 6,650 minor units. These figures are consistent with the recorded applied terms: 200 basis points (2%) of 6,700 is 134, which exceeds the maximum fee of 50. The minimum fee of 10 and the gross cap do not further constrain that result; subtracting 50 from 6,700 yields 6,650. The gross is within the recorded domain of 1–8,000. INTEGER_HALF_UP rounding is specified, but the percentage calculation here is already an integer. This explains the recorded outcome rather than independently confirming execution.&quot;,
+      &quot;task_id&quot;: &quot;radik-task:39b9f72d20474db2a54116b16ae64b26&quot;,
+      &quot;uncertainty&quot;: &quot;The supplied record reports a posted training outcome. It does not independently establish code execution, ledger settlement, or any real-world transfer; no major-unit currency precision is specified.&quot;
+    },
+    &quot;customer&quot;: {
+      &quot;result_id&quot;: &quot;green-file-result:077787df43d9a3e8629177e9babfa6a34ab3df84d76135254740f11d97ae44d1&quot;,
+      &quot;task_id&quot;: &quot;radik-task:6193ef90d5814c7db580d8d7cc1f509a&quot;,
+      &quot;value&quot;: {
+        &quot;affordable_pizzas&quot;: 4,
+        &quot;as_of&quot;: 1796046479,
+        &quot;conditional_total_minor&quot;: 6700,
+        &quot;confirmed_drinks&quot;: 4,
+        &quot;confirmed_pizzas&quot;: 4,
+        &quot;currency&quot;: &quot;GAME_EUR&quot;,
+        &quot;food_budget_minor&quot;: 7000,
+        &quot;kitchen_pizza_capacity&quot;: 4,
+        &quot;menu_revision&quot;: 2,
+        &quot;missing&quot;: [],
+        &quot;party&quot;: 4,
+        &quot;recipe_return&quot;: &quot;file-return:d74730db288034b3d41ef23534f205fcb1457ce0f3b724c15da1f2c1cd0dcd89&quot;,
+        &quot;recipe_return_sha256&quot;: &quot;d74730db288034b3d41ef23534f205fcb1457ce0f3b724c15da1f2c1cd0dcd89&quot;,
+        &quot;remaining_minor&quot;: 1300,
+        &quot;ride_reserve_minor&quot;: 1000,
+        &quot;stock_unit&quot;: &quot;mushroom_portion&quot;,
+        &quot;total_minor&quot;: 6700
+      }
+    },
+    &quot;kitchen&quot;: {
+      &quot;result_id&quot;: &quot;radik:dynamic_result:67c86b6334ff66c3055ea890c39b977c07ae59c31270dd75d66d8b34d4c75ba8&quot;,
+      &quot;statement&quot;: &quot;The selected public record establishes acceptance at the training-ticket level: it reports TRAINING_TICKET_ACCEPTED and TICKET_ISSUED for order gameorder:a3f96c47a2222b13a6deab49a12bbfd36e7807d7bdfd8336a5cd54559b4e3d69, containing 4 lemonade and 4 mushroom items. If this is the training cart in question, its ticket has already been accepted. The record does not establish that cooking has begun or that the order is ready.&quot;,
+      &quot;task_id&quot;: &quot;radik-task:b4b68c360c204ccb8ca6e7b05ded566b&quot;,
+      &quot;uncertainty&quot;: &quot;The supplied record does not independently link this order to any cart outside the record. Cooking and readiness are marked as not observed; that does not prove they have not occurred.&quot;
+    },
+    &quot;pizzeria&quot;: {
+      &quot;result_id&quot;: &quot;radik:dynamic_result:56c8d5fcb06561883cb69a629b2eedfb43b7268a2ae221ec4da945944261c88c&quot;,
+      &quot;statement&quot;: &quot;The published training menu (menu revision 2) lists mushroom pizza as available at 1,425 GAME_EUR minor units and lemonade as available at 250 GAME_EUR minor units. Pepperoni pizza is priced at 1,350 GAME_EUR minor units but marked unavailable.&quot;,
+      &quot;task_id&quot;: &quot;radik-task:78565974140e4b9da8bee664f9de8ab2&quot;,
+      &quot;uncertainty&quot;: &quot;These are the availability flags and prices in the supplied published record, not independently verified live availability. The record does not establish any real-currency value or conversion for GAME_EUR.&quot;
+    }
+  },
+  &quot;balance_minor&quot;: 1300,
+  &quot;classification&quot;: &quot;LIVE_TRAINING_SALE&quot;,
+  &quot;counts&quot;: {
+    &quot;effects&quot;: 0,
+    &quot;executed_cells&quot;: 2,
+    &quot;max_depth&quot;: 1,
+    &quot;max_simultaneous_work&quot;: 1,
+    &quot;provider_calls&quot;: 0,
+    &quot;retained_cells&quot;: 0,
+    &quot;work_invocations&quot;: 3
+  },
+  &quot;debits&quot;: 1,
+  &quot;external_role_attempts&quot;: 12,
+  &quot;kitchen_ticket&quot;: {
+    &quot;commitment&quot;: {
+      &quot;artifact_hash&quot;: &quot;f9cf40f01651fd90044d4defacf49de92270747e6749406cfabd686083922fe4&quot;,
+      &quot;commitment_id&quot;: &quot;g5commit:e5d8ba9fcd1298dc0d89cad159c5f1c1503f8322d32892392e5a8a9e47be48f7&quot;,
+      &quot;commitment_scope&quot;: &quot;gate5:CHECKOUT_KITCHEN_RECEIPT:v01&quot;,
+      &quot;commitment_version&quot;: &quot;v0.1&quot;,
+      &quot;key_id&quot;: &quot;ab50f03b094dffa76b0839e0ba656b572f4074c0aad15f8e030ef3ac1aa98bba&quot;,
+      &quot;manifest_hash&quot;: &quot;bed3e1ffa6e3941b57b5e89030a1f594813a1d4d3cf19b64ce6e31b2a3a607fc&quot;,
+      &quot;owner_root_id&quot;: &quot;root:radik:pizzeria&quot;,
+      &quot;transaction_id&quot;: &quot;transaction:gate5:reference&quot;
+    },
+    &quot;signature&quot;: {
+      &quot;algorithm&quot;: &quot;Ed25519&quot;,
+      &quot;commitment_hash&quot;: &quot;2f5378b96492158b619834e64034cf93e39c9a6cf8a4299d5c7fa614cd23889a&quot;,
+      &quot;commitment_id&quot;: &quot;g5commit:e5d8ba9fcd1298dc0d89cad159c5f1c1503f8322d32892392e5a8a9e47be48f7&quot;,
+      &quot;key_id&quot;: &quot;ab50f03b094dffa76b0839e0ba656b572f4074c0aad15f8e030ef3ac1aa98bba&quot;,
+      &quot;owner_root_id&quot;: &quot;root:radik:pizzeria&quot;,
+      &quot;signature_hex&quot;: &quot;75cc8ea1f2d3895b9807b89391c23ad99a7cf737bd7efa6b10d3d693651e08dbf169fc0ef9ee0a8fe395d9dd4fdb5593286374795c26e75b9cfdbcf0a01bcf0c&quot;,
+      &quot;signature_version&quot;: &quot;v0.1&quot;,
+      &quot;transaction_id&quot;: &quot;transaction:gate5:reference&quot;
+    },
+    &quot;value&quot;: {
+      &quot;amount_minor&quot;: 6700,
+      &quot;audience&quot;: &quot;root:radik:customer&quot;,
+      &quot;bank_receipt_ref&quot;: &quot;merchantstatement:a749446f57ce6986d6507c5128c2be1bd50305e63087c8447045c28e4296bc1d&quot;,
+      &quot;bank_receipt_sha256&quot;: &quot;11222f1b9fe29cd3ebf777ec547aec5064dc666abc9173d3d62eb33ff88c66da&quot;,
+      &quot;cart_sha256&quot;: &quot;b06364fe917386939d647d18e8d707f0389755b6281a3b0e5a08c79ace639e1a&quot;,
+      &quot;cooking&quot;: false,
+      &quot;currency&quot;: &quot;GAME_EUR&quot;,
+      &quot;delivery&quot;: false,
+      &quot;draft_sha256&quot;: &quot;21f4db5e977d42429130f98e830318910bf86200e016f206c40d1263578eccb3&quot;,
+      &quot;effect_core_sha256&quot;: &quot;1586013e585890c4fb8f0a269cf40d76cdb53d9abf789e124dc6a38ca42104ac&quot;,
+      &quot;handover&quot;: false,
+      &quot;lines&quot;: [
+        {
+          &quot;amount_minor&quot;: 1000,
+          &quot;item&quot;: &quot;lemonade&quot;,
+          &quot;quantity&quot;: 4,
+          &quot;unit_price_minor&quot;: 250
+        },
+        {
+          &quot;amount_minor&quot;: 5700,
+          &quot;item&quot;: &quot;mushroom&quot;,
+          &quot;quantity&quot;: 4,
+          &quot;unit_price_minor&quot;: 1425
+        }
+      ],
+      &quot;native_proof_sha256&quot;: &quot;88dce35ec214b7b6542332449d3473e6ad14247a13f469032e348714dcad104f&quot;,
+      &quot;native_receipt_ref&quot;: &quot;effect_receipt_v01:fe485ddf8b63b3b830f005cb31f04998e6acdcc2d56ec1ad0815fc95523b1e11&quot;,
+      &quot;order_id&quot;: &quot;gameorder:a3f96c47a2222b13a6deab49a12bbfd36e7807d7bdfd8336a5cd54559b4e3d69&quot;,
+      &quot;order_sha256&quot;: &quot;bed3e1ffa6e3941b57b5e89030a1f594813a1d4d3cf19b64ce6e31b2a3a607fc&quot;,
+      &quot;packet_ref&quot;: &quot;acp_v02:88194c2d57cd6512c02395dbc90dec0bef67ac950216beb4d73b0f41449d6bc6&quot;,
+      &quot;payee&quot;: &quot;root:radik:pizzeria&quot;,
+      &quot;payer&quot;: &quot;root:radik:customer&quot;,
+      &quot;receipt_id&quot;: &quot;kitchenreceipt:b327d71171e20473b55cea4c4a5811c2cc76aaab66dd3bcb93bd5a417272151c&quot;,
+      &quot;root_decision_ref&quot;: &quot;6df058fa41966f205410fa5cf825fb37c8653657d445b7837bdf3fd4c718b073&quot;,
+      &quot;simulated&quot;: true,
+      &quot;source_revision&quot;: 2,
+      &quot;state&quot;: &quot;TICKET_ISSUED&quot;,
+      &quot;ticket_id&quot;: &quot;kitchenticket:ebc46c27207fa074debba97c1b7291a31536e33b822e18cf6c0134f83c769fa5&quot;,
+      &quot;version&quot;: &quot;green.checkout_kitchen_cart_receipt.v02&quot;
+    }
+  },
+  &quot;observed_events&quot;: [
+    {
+      &quot;cause&quot;: null,
+      &quot;phase&quot;: &quot;menu.published&quot;,
+      &quot;receipt&quot;: null,
+      &quot;service&quot;: &quot;pizzeria&quot;,
+      &quot;subject&quot;: &quot;g5pointer:6f831392859b91aa3ee48bb7af8d786ace8c7177f0415d5cedf5bab461626da8&quot;,
+      &quot;unix_ns&quot;: 1796046311788188000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    },
+    {
+      &quot;cause&quot;: null,
+      &quot;phase&quot;: &quot;discovery.matched&quot;,
+      &quot;receipt&quot;: null,
+      &quot;service&quot;: &quot;drs&quot;,
+      &quot;subject&quot;: &quot;g5pointer:6f831392859b91aa3ee48bb7af8d786ace8c7177f0415d5cedf5bab461626da8&quot;,
+      &quot;unix_ns&quot;: 1796046405927683000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    },
+    {
+      &quot;cause&quot;: null,
+      &quot;phase&quot;: &quot;menu.received&quot;,
+      &quot;receipt&quot;: null,
+      &quot;service&quot;: &quot;customer&quot;,
+      &quot;subject&quot;: &quot;g5pointer:6f831392859b91aa3ee48bb7af8d786ace8c7177f0415d5cedf5bab461626da8&quot;,
+      &quot;unix_ns&quot;: 1796046406130047000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    },
+    {
+      &quot;cause&quot;: null,
+      &quot;phase&quot;: &quot;discovery.matched&quot;,
+      &quot;receipt&quot;: null,
+      &quot;service&quot;: &quot;drs&quot;,
+      &quot;subject&quot;: &quot;g5pointer:6f831392859b91aa3ee48bb7af8d786ace8c7177f0415d5cedf5bab461626da8&quot;,
+      &quot;unix_ns&quot;: 1796046475200830000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    },
+    {
+      &quot;cause&quot;: null,
+      &quot;phase&quot;: &quot;quote.child.returned&quot;,
+      &quot;receipt&quot;: &quot;file-cell:abc80e42966f6511bf3d4220b17487565ea73c6417716f8430d4c321291af244&quot;,
+      &quot;service&quot;: &quot;customer&quot;,
+      &quot;subject&quot;: &quot;file-return:d74730db288034b3d41ef23534f205fcb1457ce0f3b724c15da1f2c1cd0dcd89&quot;,
+      &quot;unix_ns&quot;: 1796046482460937000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    },
+    {
+      &quot;cause&quot;: null,
+      &quot;phase&quot;: &quot;quote.parent.consumed&quot;,
+      &quot;receipt&quot;: &quot;file-cell:2066bd0b5cd0b81ae0af2ff267eb1cd22de28186ecc26c6c13d0cd7db74a07e4&quot;,
+      &quot;service&quot;: &quot;customer&quot;,
+      &quot;subject&quot;: &quot;file-return:d74730db288034b3d41ef23534f205fcb1457ce0f3b724c15da1f2c1cd0dcd89&quot;,
+      &quot;unix_ns&quot;: 1796046482461274000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    },
+    {
+      &quot;cause&quot;: null,
+      &quot;phase&quot;: &quot;quote.critic.accepted&quot;,
+      &quot;receipt&quot;: null,
+      &quot;service&quot;: &quot;customer&quot;,
+      &quot;subject&quot;: &quot;radik-task:6193ef90d5814c7db580d8d7cc1f509a&quot;,
+      &quot;unix_ns&quot;: 1796046515199913000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    },
+    {
+      &quot;cause&quot;: null,
+      &quot;phase&quot;: &quot;quote.saved&quot;,
+      &quot;receipt&quot;: &quot;radik-task:6193ef90d5814c7db580d8d7cc1f509a&quot;,
+      &quot;service&quot;: &quot;customer&quot;,
+      &quot;subject&quot;: &quot;green-file-result:077787df43d9a3e8629177e9babfa6a34ab3df84d76135254740f11d97ae44d1&quot;,
+      &quot;unix_ns&quot;: 1796046517826883000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    },
+    {
+      &quot;cause&quot;: &quot;green-file-result:077787df43d9a3e8629177e9babfa6a34ab3df84d76135254740f11d97ae44d1&quot;,
+      &quot;phase&quot;: &quot;wallet.mandate.checked&quot;,
+      &quot;receipt&quot;: &quot;mandate:3b0fcf8bb53fc7004da655431280516b552da7ad8551f9bb489c857beafaf291&quot;,
+      &quot;service&quot;: &quot;customer&quot;,
+      &quot;subject&quot;: &quot;gameorder:a3f96c47a2222b13a6deab49a12bbfd36e7807d7bdfd8336a5cd54559b4e3d69&quot;,
+      &quot;unix_ns&quot;: 1796046527678439000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    },
+    {
+      &quot;cause&quot;: null,
+      &quot;phase&quot;: &quot;wallet.presentation.started&quot;,
+      &quot;receipt&quot;: null,
+      &quot;service&quot;: &quot;customer&quot;,
+      &quot;subject&quot;: &quot;gameorder:a3f96c47a2222b13a6deab49a12bbfd36e7807d7bdfd8336a5cd54559b4e3d69&quot;,
+      &quot;unix_ns&quot;: 1796046528258427000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    },
+    {
+      &quot;cause&quot;: null,
+      &quot;phase&quot;: &quot;wallet.presented&quot;,
+      &quot;receipt&quot;: null,
+      &quot;service&quot;: &quot;customer&quot;,
+      &quot;subject&quot;: &quot;gameorder:a3f96c47a2222b13a6deab49a12bbfd36e7807d7bdfd8336a5cd54559b4e3d69&quot;,
+      &quot;unix_ns&quot;: 1796046528515046000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    },
+    {
+      &quot;cause&quot;: null,
+      &quot;phase&quot;: &quot;bank.posted&quot;,
+      &quot;receipt&quot;: &quot;merchantstatement:a749446f57ce6986d6507c5128c2be1bd50305e63087c8447045c28e4296bc1d&quot;,
+      &quot;service&quot;: &quot;bank&quot;,
+      &quot;subject&quot;: &quot;gameorder:a3f96c47a2222b13a6deab49a12bbfd36e7807d7bdfd8336a5cd54559b4e3d69&quot;,
+      &quot;unix_ns&quot;: 1796046530551856000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    },
+    {
+      &quot;cause&quot;: &quot;merchantstatement:a749446f57ce6986d6507c5128c2be1bd50305e63087c8447045c28e4296bc1d&quot;,
+      &quot;phase&quot;: &quot;kitchen.ticket&quot;,
+      &quot;receipt&quot;: &quot;kitchenreceipt:b327d71171e20473b55cea4c4a5811c2cc76aaab66dd3bcb93bd5a417272151c&quot;,
+      &quot;service&quot;: &quot;kitchen&quot;,
+      &quot;subject&quot;: &quot;gameorder:a3f96c47a2222b13a6deab49a12bbfd36e7807d7bdfd8336a5cd54559b4e3d69&quot;,
+      &quot;unix_ns&quot;: 1796046533379204000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    },
+    {
+      &quot;cause&quot;: null,
+      &quot;phase&quot;: &quot;kitchen.received&quot;,
+      &quot;receipt&quot;: &quot;kitchenreceipt:b327d71171e20473b55cea4c4a5811c2cc76aaab66dd3bcb93bd5a417272151c&quot;,
+      &quot;service&quot;: &quot;customer&quot;,
+      &quot;subject&quot;: &quot;gameorder:a3f96c47a2222b13a6deab49a12bbfd36e7807d7bdfd8336a5cd54559b4e3d69&quot;,
+      &quot;unix_ns&quot;: 1796046533393955000,
+      &quot;version&quot;: &quot;green.game_trace_event.v01&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    }
+  ],
+  &quot;order&quot;: {
+    &quot;amount_minor&quot;: 6700,
+    &quot;bank&quot;: &quot;root:radik:game_bank&quot;,
+    &quot;cart_sha256&quot;: &quot;b06364fe917386939d647d18e8d707f0389755b6281a3b0e5a08c79ace639e1a&quot;,
+    &quot;confirmed_at&quot;: 1796046527,
+    &quot;consumed_work_ref&quot;: &quot;capability_result:281a266af5dc23f67748f17956d77d69b700a5e6790c502309a74428b755418f&quot;,
+    &quot;currency&quot;: &quot;GAME_EUR&quot;,
+    &quot;draft_id&quot;: &quot;draft:6f58225969140a95408d563cbe2a5f1d2d227ff0313736dce95f485bdb3acb24&quot;,
+    &quot;draft_sha256&quot;: &quot;21f4db5e977d42429130f98e830318910bf86200e016f206c40d1263578eccb3&quot;,
+    &quot;intent_id&quot;: &quot;gameintent:a135cabb6b5c91ca0745004874dd90ed&quot;,
+    &quot;lines&quot;: [
+      {
+        &quot;amount_minor&quot;: 1000,
+        &quot;item&quot;: &quot;lemonade&quot;,
+        &quot;quantity&quot;: 4,
+        &quot;unit_price_minor&quot;: 250
+      },
+      {
+        &quot;amount_minor&quot;: 5700,
+        &quot;item&quot;: &quot;mushroom&quot;,
+        &quot;quantity&quot;: 4,
+        &quot;unit_price_minor&quot;: 1425
+      }
+    ],
+    &quot;offer_body_sha256&quot;: &quot;f3b4bc811b9b691061e15134e91c15a3c8566ce8d48b056942fccc1516bdde35&quot;,
+    &quot;offer_pointer_ref&quot;: &quot;g5pointer:6f831392859b91aa3ee48bb7af8d786ace8c7177f0415d5cedf5bab461626da8&quot;,
+    &quot;order_id&quot;: &quot;gameorder:a3f96c47a2222b13a6deab49a12bbfd36e7807d7bdfd8336a5cd54559b4e3d69&quot;,
+    &quot;payee&quot;: &quot;root:radik:pizzeria&quot;,
+    &quot;payer&quot;: &quot;root:radik:customer&quot;,
+    &quot;run_id&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;,
+    &quot;source_revision&quot;: 2,
+    &quot;valid_until&quot;: 1796046587,
+    &quot;version&quot;: &quot;green.checkout_quote_cart_order.v03&quot;
+  },
+  &quot;paid_statement&quot;: {
+    &quot;commitment&quot;: {
+      &quot;artifact_hash&quot;: &quot;e5581e20922e9276d60b4fc4f37dabb85533b910080aa6f8ee11f648583cc39d&quot;,
+      &quot;commitment_id&quot;: &quot;g5commit:fbe4302d33b65acee7034c31d3b6436b64c7a013ba64c04254fb9ca955ed39b3&quot;,
+      &quot;commitment_scope&quot;: &quot;gate5:CHECKOUT_MERCHANT_STATEMENT:v01&quot;,
+      &quot;commitment_version&quot;: &quot;v0.1&quot;,
+      &quot;key_id&quot;: &quot;d29c0a12af55054d67d860ebd323a17575561b52a85e0f793d5d931334886dcc&quot;,
+      &quot;manifest_hash&quot;: &quot;8999d1bd5544d02f8c1a9d4b0cdcbe99dd3717b516fb635757c4815f5aa85ca1&quot;,
+      &quot;owner_root_id&quot;: &quot;root:radik:game_bank&quot;,
+      &quot;transaction_id&quot;: &quot;transaction:gate5:reference&quot;
+    },
+    &quot;signature&quot;: {
+      &quot;algorithm&quot;: &quot;Ed25519&quot;,
+      &quot;commitment_hash&quot;: &quot;f9e8b3a4770bd6c7cee579de84cbe3934a0e57990cc4b1c1e8a7db36a18438b1&quot;,
+      &quot;commitment_id&quot;: &quot;g5commit:fbe4302d33b65acee7034c31d3b6436b64c7a013ba64c04254fb9ca955ed39b3&quot;,
+      &quot;key_id&quot;: &quot;d29c0a12af55054d67d860ebd323a17575561b52a85e0f793d5d931334886dcc&quot;,
+      &quot;owner_root_id&quot;: &quot;root:radik:game_bank&quot;,
+      &quot;signature_hex&quot;: &quot;5353326298032f0fa5a0b772f2d8c5a87f21285cd43a5f5c5b2bc015c7fa84a4d06277c27ce4b20bdbbcdc7ddc532df5cfbc3742823698530e509f05b00daf0d&quot;,
+      &quot;signature_version&quot;: &quot;v0.1&quot;,
+      &quot;transaction_id&quot;: &quot;transaction:gate5:reference&quot;
+    },
+    &quot;value&quot;: {
+      &quot;amount_minor&quot;: 6700,
+      &quot;audience&quot;: &quot;root:radik:pizzeria&quot;,
+      &quot;currency&quot;: &quot;GAME_EUR&quot;,
+      &quot;issuer&quot;: &quot;root:radik:game_bank&quot;,
+      &quot;offer_body_sha256&quot;: &quot;f3b4bc811b9b691061e15134e91c15a3c8566ce8d48b056942fccc1516bdde35&quot;,
+      &quot;offer_pointer_ref&quot;: &quot;g5pointer:6f831392859b91aa3ee48bb7af8d786ace8c7177f0415d5cedf5bab461626da8&quot;,
+      &quot;opaque_reference&quot;: &quot;checkoutref:22fb028a7a525ae4e356c75cb71563c19f741f6ac36cfe8d5155a90663020528&quot;,
+      &quot;order_id&quot;: &quot;gameorder:a3f96c47a2222b13a6deab49a12bbfd36e7807d7bdfd8336a5cd54559b4e3d69&quot;,
+      &quot;order_sha256&quot;: &quot;bed3e1ffa6e3941b57b5e89030a1f594813a1d4d3cf19b64ce6e31b2a3a607fc&quot;,
+      &quot;payee&quot;: &quot;root:radik:pizzeria&quot;,
+      &quot;payer&quot;: &quot;root:radik:customer&quot;,
+      &quot;purpose&quot;: &quot;MERCHANT_PAYMENT_DISPOSITION&quot;,
+      &quot;receipt_id&quot;: &quot;merchantstatement:a749446f57ce6986d6507c5128c2be1bd50305e63087c8447045c28e4296bc1d&quot;,
+      &quot;run_id&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;,
+      &quot;source_revision&quot;: 2,
+      &quot;state&quot;: &quot;POSTED&quot;,
+      &quot;version&quot;: &quot;green.checkout_merchant_statement.v01&quot;
+    }
+  },
+  &quot;peer_requests&quot;: {
+    &quot;bank&quot;: {
+      &quot;debits&quot;: 1,
+      &quot;issuer_refusals&quot;: 0,
+      &quot;post_headers&quot;: 1,
+      &quot;private_inputs&quot;: 1,
+      &quot;reconciliation_reads&quot;: 0,
+      &quot;status&quot;: &quot;CLOSED_BY_BANK_OWNER&quot;
+    },
+    &quot;discovery_ledger_events&quot;: 4,
+    &quot;kitchen_requests&quot;: 1,
+    &quot;merchant_service_events&quot;: [
+      {
+        &quot;allowed&quot;: true,
+        &quot;operation&quot;: &quot;RESERVE_ATTEMPT&quot;
+      },
+      {
+        &quot;allowed&quot;: true,
+        &quot;operation&quot;: &quot;RESERVE_ATTEMPT&quot;
+      },
+      {
+        &quot;bytes&quot;: 1567,
+        &quot;operation&quot;: &quot;RESERVE_DISCLOSURE&quot;
+      },
+      {
+        &quot;allowed&quot;: true,
+        &quot;operation&quot;: &quot;RESERVE_ATTEMPT&quot;
+      },
+      {
+        &quot;allowed&quot;: true,
+        &quot;operation&quot;: &quot;RESERVE_ATTEMPT&quot;
+      },
+      {
+        &quot;bytes&quot;: 1567,
+        &quot;operation&quot;: &quot;RESERVE_DISCLOSURE&quot;
+      },
+      {
+        &quot;allowed&quot;: true,
+        &quot;operation&quot;: &quot;RESERVE_ATTEMPT&quot;
+      },
+      {
+        &quot;allowed&quot;: true,
+        &quot;operation&quot;: &quot;RESERVE_ATTEMPT&quot;
+      },
+      {
+        &quot;bytes&quot;: 1567,
+        &quot;operation&quot;: &quot;RESERVE_DISCLOSURE&quot;
+      }
+    ]
+  },
+  &quot;postings&quot;: {
+    &quot;bank_fee_revenue&quot;: 50,
+    &quot;customer&quot;: -6700,
+    &quot;merchant_payable&quot;: 6650
+  },
+  &quot;privacy&quot;: {
+    &quot;checked_exact_bodies&quot;: 26,
+    &quot;matched_private_markers&quot;: 0,
+    &quot;trace_envelopes_and_complete_role_requests&quot;: true
+  },
+  &quot;quote_edge&quot;: {
+    &quot;cell&quot;: &quot;file-cell:2066bd0b5cd0b81ae0af2ff267eb1cd22de28186ecc26c6c13d0cd7db74a07e4&quot;,
+    &quot;child&quot;: &quot;file-cell:abc80e42966f6511bf3d4220b17487565ea73c6417716f8430d4c321291af244&quot;,
+    &quot;consumed_sha256&quot;: &quot;d74730db288034b3d41ef23534f205fcb1457ce0f3b724c15da1f2c1cd0dcd89&quot;,
+    &quot;kind&quot;: &quot;PARENT_CONSUMED&quot;,
+    &quot;return_id&quot;: &quot;file-return:d74730db288034b3d41ef23534f205fcb1457ce0f3b724c15da1f2c1cd0dcd89&quot;,
+    &quot;sequence&quot;: 11
+  },
+  &quot;receipt_public_keys&quot;: {
+    &quot;bank&quot;: {
+      &quot;algorithm&quot;: &quot;Ed25519&quot;,
+      &quot;key_ids&quot;: [
+        &quot;d29c0a12af55054d67d860ebd323a17575561b52a85e0f793d5d931334886dcc&quot;
+      ],
+      &quot;key_set_id&quot;: &quot;64f44afcba770454e069792e0b2783859acbb8e78abfdfa95ef87dd1ce333f31&quot;,
+      &quot;key_set_version&quot;: &quot;v0.1&quot;,
+      &quot;public_key_hexes&quot;: [
+        &quot;92f07a277c56bbcd9e2be6a85efc4ebb608220958cca8ad9e38035389aef51b3&quot;
+      ],
+      &quot;root_ids&quot;: [
+        &quot;root:radik:game_bank&quot;
+      ]
+    },
+    &quot;kitchen&quot;: {
+      &quot;algorithm&quot;: &quot;Ed25519&quot;,
+      &quot;key_ids&quot;: [
+        &quot;ab50f03b094dffa76b0839e0ba656b572f4074c0aad15f8e030ef3ac1aa98bba&quot;
+      ],
+      &quot;key_set_id&quot;: &quot;725e4a0ac5fc55e8508db701b339a08367db600e5b1fb39a665ca7ac8b5d0a13&quot;,
+      &quot;key_set_version&quot;: &quot;v0.1&quot;,
+      &quot;public_key_hexes&quot;: [
+        &quot;baa04857840acd335a5ad0450f76a941cb7fc14aa181bdad8c83194ceed0dc20&quot;
+      ],
+      &quot;root_ids&quot;: [
+        &quot;root:radik:pizzeria&quot;
+      ]
+    }
+  },
+  &quot;recipe_return&quot;: {
+    &quot;cell&quot;: &quot;file-cell:abc80e42966f6511bf3d4220b17487565ea73c6417716f8430d4c321291af244&quot;,
+    &quot;children&quot;: [],
+    &quot;parent&quot;: &quot;file-cell:2066bd0b5cd0b81ae0af2ff267eb1cd22de28186ecc26c6c13d0cd7db74a07e4&quot;,
+    &quot;value&quot;: {
+      &quot;current&quot;: true,
+      &quot;record&quot;: {
+        &quot;captured_at&quot;: 1796046406,
+        &quot;evidence_sha256&quot;: &quot;891ed995d2c9acb1f1b45546ea8205c4853ac4a5b0b65f84a67c289c3018ead7&quot;,
+        &quot;input_unit&quot;: &quot;mushroom_portion&quot;,
+        &quot;issuer&quot;: &quot;kitchen&quot;,
+        &quot;observed_at&quot;: 1796046406,
+        &quot;output_unit&quot;: &quot;whole_pizza&quot;,
+        &quot;portions_per_pizza&quot;: 2,
+        &quot;recipe_id&quot;: &quot;training:mushroom_pizza:v1&quot;,
+        &quot;type&quot;: &quot;quote_recipe&quot;,
+        &quot;valid_to&quot;: 1796046706,
+        &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+      },
+      &quot;source&quot;: &quot;fragment:88ed14d483f5b77de67cf27462393e6ff56e920d929fad76cc784ffc4eb8bdcd&quot;
+    },
+    &quot;work&quot;: [
+      &quot;capability_result:5b4e9148a2f26b7a6df4ed71c7cfbe4780171a3393ed658426096ca72fe5ffef&quot;
+    ]
+  },
+  &quot;role_counts&quot;: {
+    &quot;bank&quot;: 3,
+    &quot;customer&quot;: 3,
+    &quot;drs&quot;: 0,
+    &quot;kitchen&quot;: 3,
+    &quot;pizzeria&quot;: 3
+  },
+  &quot;settlement&quot;: {
+    &quot;commitment&quot;: {
+      &quot;artifact_hash&quot;: &quot;1d0cd75055c303be82857ea581c7f4b1b367b8cc7b0d23a3d11b4ab694327ca9&quot;,
+      &quot;commitment_id&quot;: &quot;g5commit:79a2458e3e0482cc9b3ec7f8f86e51569e411db96faf87a4231d020c611424d1&quot;,
+      &quot;commitment_scope&quot;: &quot;gate5:MERCHANT_TARIFF_SETTLEMENT:v01&quot;,
+      &quot;commitment_version&quot;: &quot;v0.1&quot;,
+      &quot;key_id&quot;: &quot;d29c0a12af55054d67d860ebd323a17575561b52a85e0f793d5d931334886dcc&quot;,
+      &quot;manifest_hash&quot;: &quot;0f0ca7a9c152e56e07443c45c647252e7769535f51cdd8917b90f84cd88be054&quot;,
+      &quot;owner_root_id&quot;: &quot;root:radik:game_bank&quot;,
+      &quot;transaction_id&quot;: &quot;transaction:gate5:reference&quot;
+    },
+    &quot;signature&quot;: {
+      &quot;algorithm&quot;: &quot;Ed25519&quot;,
+      &quot;commitment_hash&quot;: &quot;4a5b6d307231e5d819f1df6317c627024dee04230d70e3ff53f393bc08c5b070&quot;,
+      &quot;commitment_id&quot;: &quot;g5commit:79a2458e3e0482cc9b3ec7f8f86e51569e411db96faf87a4231d020c611424d1&quot;,
+      &quot;key_id&quot;: &quot;d29c0a12af55054d67d860ebd323a17575561b52a85e0f793d5d931334886dcc&quot;,
+      &quot;owner_root_id&quot;: &quot;root:radik:game_bank&quot;,
+      &quot;signature_hex&quot;: &quot;a451fec4ef98e683c035404c337f64ba691341d4f24edef95aa92aace3c5fc2d575920ffcdc396f0d0fe5697d003b8055f9c96a1f836a9377d6dbfa88a0c1d05&quot;,
+      &quot;signature_version&quot;: &quot;v0.1&quot;,
+      &quot;transaction_id&quot;: &quot;transaction:gate5:reference&quot;
+    },
+    &quot;value&quot;: {
+      &quot;applied&quot;: {
+        &quot;acceptance_sha256&quot;: &quot;9064642e4ce6093e9adb4d93fd05519ea233e5c86a5d47028cf842e960439e7d&quot;,
+        &quot;activation_sha256&quot;: &quot;14b4b050c12cf9930328a299cfeba0d35f042e60ee4199a57dac807b46f94d31&quot;,
+        &quot;offer&quot;: {
+          &quot;bank&quot;: &quot;root:radik:game_bank&quot;,
+          &quot;build&quot;: &quot;1f6afd468a5278bf83eef74ee6c75dffa836e743f853d378e2cc88743c1907cc&quot;,
+          &quot;issued_at&quot;: 1796046320,
+          &quot;merchant&quot;: &quot;root:radik:pizzeria&quot;,
+          &quot;terms&quot;: {
+            &quot;capped_at_gross&quot;: true,
+            &quot;currency&quot;: &quot;GAME_EUR&quot;,
+            &quot;domain&quot;: [
+              1,
+              8000
+            ],
+            &quot;funding&quot;: &quot;MERCHANT&quot;,
+            &quot;maximum_minor&quot;: 50,
+            &quot;minimum_minor&quot;: 10,
+            &quot;rate_bps&quot;: 200,
+            &quot;rounding&quot;: &quot;INTEGER_HALF_UP&quot;,
+            &quot;wasm_sha256&quot;: &quot;b20c985ea8ba555537a2e24b1e31b849b68e58b6563932e2b9a6f414b72e96ea&quot;
+          },
+          &quot;valid_until&quot;: 1796049020,
+          &quot;version&quot;: &quot;green.bank.merchant_tariff.v03&quot;,
+          &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+        }
+      },
+      &quot;currency&quot;: &quot;GAME_EUR&quot;,
+      &quot;fee&quot;: 50,
+      &quot;gross&quot;: 6700,
+      &quot;native&quot;: {
+        &quot;admission&quot;: &quot;capability_admission:da36977a292ebb36f9b4a7a4e7841a64a784c91c85643835524078e273996fef&quot;,
+        &quot;fee&quot;: 50,
+        &quot;gross&quot;: 6700,
+        &quot;guest&quot;: &quot;capability_result:17f8b13247d885e4387ca07548f433913253058f1bbd18b1356a8bcd73a77a0e&quot;,
+        &quot;module_sha256&quot;: &quot;b20c985ea8ba555537a2e24b1e31b849b68e58b6563932e2b9a6f414b72e96ea&quot;,
+        &quot;net&quot;: 6650,
+        &quot;order_sha256&quot;: &quot;bed3e1ffa6e3941b57b5e89030a1f594813a1d4d3cf19b64ce6e31b2a3a607fc&quot;,
+        &quot;parent&quot;: &quot;capability_result:87bc9d8a19c8a5bb15f22727341e59b7f890d2ab73b1ce7c588d901efbb165fa&quot;,
+        &quot;qualification&quot;: &quot;221ca1717f83d2068b1ea7cf053814399897aa5c0d57e254b64270632b71fa81&quot;,
+        &quot;revision&quot;: &quot;work_revision:d883e3698b4fb70ca40e071f881428b519b615603a363ea74d813146f8d66a20&quot;,
+        &quot;task&quot;: &quot;task:bank:settlement:9ef220394f3f4a479a2582dd5903cc36&quot;
+      },
+      &quot;net&quot;: 6650,
+      &quot;order_id&quot;: &quot;gameorder:a3f96c47a2222b13a6deab49a12bbfd36e7807d7bdfd8336a5cd54559b4e3d69&quot;,
+      &quot;order_sha256&quot;: &quot;bed3e1ffa6e3941b57b5e89030a1f594813a1d4d3cf19b64ce6e31b2a3a607fc&quot;,
+      &quot;paid_statement_sha256&quot;: &quot;11222f1b9fe29cd3ebf777ec547aec5064dc666abc9173d3d62eb33ff88c66da&quot;,
+      &quot;payee&quot;: &quot;root:radik:pizzeria&quot;,
+      &quot;version&quot;: &quot;green.bank.merchant_tariff.v03&quot;,
+      &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+    }
+  },
+  &quot;tickets&quot;: 1,
+  &quot;world&quot;: &quot;portable:9ef220394f3f4a479a2582dd5903cc36&quot;
+}</pre></details></html>
