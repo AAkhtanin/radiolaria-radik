@@ -8,6 +8,14 @@
 
 Extract the complete archive and open `Radik Green Station/OPEN_RADIK.command`. CPython 3.14.5 and the required dependencies are included. Green opens first; **Liquid Transfer Station** opens the station, and **Open Green cockpit** returns to the same draft.
 
+## Understand the architecture
+
+Follow one task through useful computation, independent owner decisions and retained evidence. The illustrated note connects the architecture to a recorded bank settlement and a proposed enterprise reporting application.
+
+[![One task across independent owners, with bounded work and retained evidence.](docs/public/architecture/enterprise-2026-12-01/architecture.png)](docs/public/architecture/enterprise-2026-12-01/README.md)
+
+[Read the architecture](docs/public/architecture/enterprise-2026-12-01/README.md) · [Open the illustrated PDF](docs/public/architecture/enterprise-2026-12-01/ARCHITECTURE.pdf) · [Inspect the recorded bank example](https://gitlab.com/radiolaria/radik/-/blob/c575eed0095cbaf72bee5914a492c1429df4d010/docs/public/evidence/bank-authored-tariff-settlement/README.md)
+
 ## See why the history matters
 
 - **A source changes.** An inventory total starts at 28 pieces. The amended source reports boxes; a child branch returns the packing conversion and the total becomes 36. [Explore the controlled file exercise](https://gitlab.com/radiolaria/radik/-/wikis/green-file-task).
