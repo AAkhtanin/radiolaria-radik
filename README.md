@@ -1,5 +1,7 @@
 # Radik — give it a task, follow the work
 
+**[Three-player Online Pizzeria for Apple Silicon](https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.1-field.2/downloads/Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz)** · [First run and field sheet](docs/public/online-pizzeria-field/README.md) · [Verified rehearsal](docs/public/online-pizzeria-field/REPORT.xml)
+
 **Radik is an interactive application built on the Radiolaria reference kernel.** Bring a question and the files it depends on. Follow the model contributions, local work and decisions behind the saved outcome.
 
 **Green** is the browser workspace. **Liquid Transfer Station** is a domain application with synthetic instrument readings, investigation cases and inspectable work. Both are included in the current Mac preview.

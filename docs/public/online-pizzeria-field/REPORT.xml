@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<FieldRelease version="21.1-field.2" status="ONE_MAC_VPS_REHEARSAL_PASSED" physicalFieldTest="PENDING">
+  <Distribution filename="Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz" sha256="76cc9a7162ef3d43f51c79b4e5c46c1235fb73db62268de33b8e2846db8d88cf" bytes="38073174" baseCommit="7f93756b129e97df4a9affeef870e7aac095239a" />
+  <Bench physicalMacs="1" chip="Apple M3 Pro" system="macOS 26.5.2" architecture="arm64" separatePlayerInstallations="3" browser="Chrome" directory="Linux arm64 VPS" externalRoleAttempts="0" />
+  <Round id="A" worldCommitment="c1162cb71bf91bb75f109eaf1af29c1d9533bb1e8de2828bc84953a2908df34d" pizzeria="A" bank="B" customer="C">
+    <Ledger currency="GAME_EUR" units="minor" debits="2" orders="2" tickets="2" gross="4385" fee="94" net="4291" />
+    <VerifiedOrder ordinal="1" orderCommitment="37bce0840478344531d652456c3ad3688ba5c12ac240c7f08194222efca38208" ticketCommitment="dcd176d46077a98fc794d7d40b50e5c784260254aaf332e8555c6acb108abba5" grossMinor="2175" feeMinor="44" netMinor="2131" menuRevision="2" initialBankReply="BANK_DELIVERY_UNKNOWN" />
+    <VerifiedOrder ordinal="2" orderCommitment="0f5793eacf4ed4d3b17f31bf4e08c7ce3ae12abebc3cc0c3518160e78c00b6fd" ticketCommitment="9a4a8e1d87d19607a1bfaa303e2d53a689222b0069b4cda7ef0dad8ee132dec2" grossMinor="2210" feeMinor="50" netMinor="2160" menuRevision="3" initialBankReply="PAYMENT_CONFIRMED" />
+    <Isolation profile="matches the hash recorded at genuine child launch" probe="separate process under that exact policy" foreignBankSocket="refused" foreignInstallationFile="refused" />
+    <Transport authenticatedOuterRoutes="true" signedMembership="verified" mtls="TLSv1.3" exactLocalForwardPorts="verified" recoveredOriginalBankOutcomes="1" />
+  </Round>
+  <Round id="B" worldCommitment="478eefa89b6fb8bf57e1515b50764de7b133c44c016328ab0353ae4dfc6d0598" pizzeria="B" bank="C" customer="A">
+    <Ledger currency="GAME_EUR" units="minor" debits="1" orders="1" tickets="1" gross="2175" fee="44" net="2131" />
+    <VerifiedOrder ordinal="1" orderCommitment="c744a2b4cd24bdf9bace980ec34dcceafb7de84a2a279923ad61656c12b583c2" ticketCommitment="7865e9b03980d36a0c2f47f8777296af5d0ad0c71e26753b97b70719e674114a" grossMinor="2175" feeMinor="44" netMinor="2131" menuRevision="2" initialBankReply="BANK_DELIVERY_UNKNOWN" />
+    <Isolation profile="matches the hash recorded at genuine child launch" probe="separate process under that exact policy" foreignBankSocket="refused" foreignInstallationFile="refused" />
+    <Transport authenticatedOuterRoutes="true" signedMembership="verified" mtls="TLSv1.3" exactLocalForwardPorts="verified" recoveredOriginalBankOutcomes="1" />
+  </Round>
+  <Verification distinctVerifiedEd25519Signatures="30" coldRestartHistory="original order and ticket IDs, unchanged ledger" oldAuthority="rejected" publicArchiveScan="passed" />
+  <ObservedCheck name="FOREIGN_PROPOSAL_REFUSED" />
+  <ObservedCheck name="LOCAL_DOMAINS" />
+  <ObservedCheck name="OCCUPIED_FORWARD_REFUSED" />
+  <ObservedCheck name="OIL_STATION_CASE" />
+  <ObservedCheck name="ORGANIZER_BANK_AND_REVOCATION" />
+  <ObservedCheck name="RECONNECTED" />
+  <ObservedCheck name="SEAT_OS_REFUSAL" />
+  <HomeEntry name="Customer">Read signed menu, declined, confirmed, recovered payment and requested ticket.</HomeEntry>
+  <HomeEntry name="Bank">Activated and revised training fee; original signed bank records verified.</HomeEntry>
+  <HomeEntry name="Pizzeria and Kitchen">Published revision, accepted fee and issued kitchen tickets.</HomeEntry>
+  <HomeEntry name="New task with files">Ordinary editor opened with no model dispatch.</HomeEntry>
+  <HomeEntry name="Oil Station">Local workspace, synthetic pump condition, selected case, local training note, receiver readback and acknowledgement.</HomeEntry>
+  <HomeEntry name="Warehouse">Historical 27 and 19; ordinary editable draft held three exact source records.</HomeEntry>
+  <Pending>Three physical Macs, separate visitor networks, downloaded first launch with Gatekeeper, and owner-authorized live price advice. Rehearsal used controlled cart proposals. The field release contains no shared model account.</Pending>
+  <SupplementalDeparture scope="Separate fresh training room on the sealed archive" customerDisposition="BANK_DELIVERY_UNKNOWN" orderCommitment="7b2f01876e99b87f5c34c97ef7f535366edf6c638f654f0c3d16154bb66976fc" unconfirmedDeparture="refused" explicitDeparture="closed room" bankDebits="1" kitchenTickets="0" reconciledByCustomer="false" trainingBalanceMinor="5825" />
+</FieldRelease>
