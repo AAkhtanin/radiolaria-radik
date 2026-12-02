@@ -1,0 +1,1443 @@
+{
+  "schema": "radik.network19.recorded_predecessor_source.v1",
+  "build_json_sha256": "9f39831cde7d6f992b4bbf9028fc12eac728fda4425043b86f698937fb13af19",
+  "application_prefix": "source/network-19/application",
+  "file_count": 287,
+  "files": [
+    {
+      "path": "app/__init__.py",
+      "sha256": "82c5060447b21d1a62b62d82e98655ffdc4963c700eca249a758a6b6c9b68e76",
+      "bytes": 85
+    },
+    {
+      "path": "app/bank_native_preview.py",
+      "sha256": "23ebcb90dd9d87e9f47ac8d4710206bb418a8c1c2ce50f31b299da094ec33d3c",
+      "bytes": 15447
+    },
+    {
+      "path": "app/bank_tariff_case.py",
+      "sha256": "02a4c21dd8e43819f7c7d0d8cc2c6fa1f9a0504393acacfe30c0b56f32f9d220",
+      "bytes": 12229
+    },
+    {
+      "path": "app/bank_tariff_exam.py",
+      "sha256": "f493768bc71a3d622df49420c3e32a564f4010fc840f95e62c6bbec26072c3b5",
+      "bytes": 6184
+    },
+    {
+      "path": "app/bank_tariff_work.py",
+      "sha256": "a460d768af2d4ecf1b63b6bc8fb86fb5a5a5d5e277d21a1d92035dcb861e736c",
+      "bytes": 18361
+    },
+    {
+      "path": "app/bsep_station.py",
+      "sha256": "341d572c05d06308a2163dce4158541861049eb584159542b3226513f700549a",
+      "bytes": 15207
+    },
+    {
+      "path": "app/budget.py",
+      "sha256": "4490b580f0d0559cad0260ed5b0601de729f914e2b425cfd035581db0e105bb5",
+      "bytes": 71462
+    },
+    {
+      "path": "app/checkout_bank_ledger.py",
+      "sha256": "b5451541221283df7c9bb0962d63bdb376454e724f6131b7c9f55fb2b0afd79d",
+      "bytes": 8498
+    },
+    {
+      "path": "app/checkout_bank_service.py",
+      "sha256": "76d3bddbd5e05e67c141fedfe864fe418568b9e04e987ad8218e84f503b706cf",
+      "bytes": 17134
+    },
+    {
+      "path": "app/checkout_input.py",
+      "sha256": "86efd0f9423b259479f6a0c5db1aad9d1b41348b57838031749bf640ec52e33e",
+      "bytes": 2818
+    },
+    {
+      "path": "app/checkout_menu.py",
+      "sha256": "90783de8006bdbd9fd3ea86aeebea45f1394102467bfcba9563bc8d193dcee4a",
+      "bytes": 6880
+    },
+    {
+      "path": "app/checkout_protocol.py",
+      "sha256": "7a5cb3f72e1951e7c35125fc4909e9a461b53563b6d4ac4bdee29a52dff2db98",
+      "bytes": 7726
+    },
+    {
+      "path": "app/checkout_statement.py",
+      "sha256": "b9789536cd89fcc7bef36dcfc5a53ec7b8688df02bdad6493f7d1e5d3b218f10",
+      "bytes": 2672
+    },
+    {
+      "path": "app/codex_transport.py",
+      "sha256": "4c0cca49296dfe85605ab85d2c3eaa0faf7990ac895a84329df23764ddf292c6",
+      "bytes": 40498
+    },
+    {
+      "path": "app/console_continuation.py",
+      "sha256": "23a3897060d5438cb3a92c4df100e550b42fa71a017d8ab0e41486d63619785e",
+      "bytes": 193893
+    },
+    {
+      "path": "app/contracts.py",
+      "sha256": "7c4d3ec9f4762fe01bebcc398b728a674afe8084e585b59f884e7c1b1906c33b",
+      "bytes": 34050
+    },
+    {
+      "path": "app/controller.py",
+      "sha256": "179e3eed8f3c85535b62ee621710ed13c04da50cf785e3239cef09d0e863111a",
+      "bytes": 25498
+    },
+    {
+      "path": "app/document_integration.py",
+      "sha256": "bde090a05c9d81b1ff00a1fe511249102f4485afa5c77fb1e8bd0bc2d6668075",
+      "bytes": 3897
+    },
+    {
+      "path": "app/document_temporal.py",
+      "sha256": "0a488f7d62349d1b7ed935d01d2661cba209934e2d4744924203e3208ea68382",
+      "bytes": 2220
+    },
+    {
+      "path": "app/dynamic_control.py",
+      "sha256": "060fa8e3ce01d6a0d52d58abab06a20c5955cef082a217d055f31e9dba05c627",
+      "bytes": 8290
+    },
+    {
+      "path": "app/dynamic_delta.py",
+      "sha256": "17b5d0c804d35eada65d7cf07e9a09bdefa9a9f4e112c89b859e98f28fcf1c64",
+      "bytes": 28801
+    },
+    {
+      "path": "app/dynamic_delta_graph.py",
+      "sha256": "4594f00e07a160e734a9abf63f727d3eb516c70ef4dfc769319c91130f160da8",
+      "bytes": 4740
+    },
+    {
+      "path": "app/dynamic_delta_source.py",
+      "sha256": "c23d5913198b209fed8decec5bec87a2a77c40b802b9b196a69121362b46e94c",
+      "bytes": 10498
+    },
+    {
+      "path": "app/dynamic_delta_work.py",
+      "sha256": "d51cdfdc56a3d8d80830177a66a19e91f9f7a36315ce10231fa583b6e16e7dd0",
+      "bytes": 2938
+    },
+    {
+      "path": "app/dynamic_native.py",
+      "sha256": "280873c43ef7683fc38eff0ea983981da85251bc5e98587d896d48f46d384338",
+      "bytes": 73507
+    },
+    {
+      "path": "app/dynamic_roles.py",
+      "sha256": "f8b41e37850d9da7a917bfeff87acb55124c16be709d7185d8a41fb4eca0a8f2",
+      "bytes": 64074
+    },
+    {
+      "path": "app/dynamic_semantics.py",
+      "sha256": "f3bba8c254c8bcf5b4e5c76e94fd3f724de870ca9422471ddcdce2fda7c4ca90",
+      "bytes": 18173
+    },
+    {
+      "path": "app/dynamic_temporal.py",
+      "sha256": "c4e76baf9aced7e8393dde30134a79d45ea2b3f00801b7b4ed732cb4de046cac",
+      "bytes": 1898
+    },
+    {
+      "path": "app/dynamic_work.py",
+      "sha256": "92028aefffada0314ea6b6c90183ad850cc3fdaa7952a70012b0d96207a3fb7c",
+      "bytes": 20387
+    },
+    {
+      "path": "app/evidence.py",
+      "sha256": "a4f2e44891b3c876b4b79534a9b0a8d4c8853089fe66bcbf665175c4a2489a6d",
+      "bytes": 1812
+    },
+    {
+      "path": "app/exhibition_action.py",
+      "sha256": "17f9c73887aaef4c4ec1025506043c5fe7a26606ac87593b26c81ec0e769a922",
+      "bytes": 11450
+    },
+    {
+      "path": "app/exhibition_cells.py",
+      "sha256": "860eb71c6055c402ae4e12143fce8afdd81f58aa0787c3eece12e0b04a6132f5",
+      "bytes": 16600
+    },
+    {
+      "path": "app/exhibition_domain.py",
+      "sha256": "09ed55f55a7f5a5bc7873c23fb703eef2695cdaeebced95f914f2dc298d411c4",
+      "bytes": 4707
+    },
+    {
+      "path": "app/exhibition_export.py",
+      "sha256": "6dc1bcdc18c766d856beee529ea9d47555789fea39b5957ef1800f38a80445af",
+      "bytes": 15114
+    },
+    {
+      "path": "app/exhibition_followup.py",
+      "sha256": "db2d5c37e68652650b56f013ebb4dd2dd037990304f611a7aea56f5844a837b2",
+      "bytes": 16774
+    },
+    {
+      "path": "app/exhibition_plant.py",
+      "sha256": "b1b961fadbc75fbd6d5abe1d31837306c6fb526fdf353650248a84c48c8939aa",
+      "bytes": 3644
+    },
+    {
+      "path": "app/exhibition_replay.py",
+      "sha256": "fc9bafe3e7ec27af56a8187ae9104aa1d9dee6dc16423c454e6412e3b60a54c0",
+      "bytes": 15936
+    },
+    {
+      "path": "app/exhibition_schedule.py",
+      "sha256": "1154dc6f3e79ba8211690ca247770d39e7a30cb6d69f381e3ec317765e6938e1",
+      "bytes": 1802
+    },
+    {
+      "path": "app/exhibition_service.py",
+      "sha256": "faff3dee05765204b1aa80be629d684d69bcca44ab84d150b2b5e9bd9098f07e",
+      "bytes": 20758
+    },
+    {
+      "path": "app/exhibition_trace.py",
+      "sha256": "43d1076d686183ba020106c13c988b69c4445b2b700b9de638568ede4538575a",
+      "bytes": 4400
+    },
+    {
+      "path": "app/external_drs.py",
+      "sha256": "054a4354a222a4e773871bd44e0ca278f7155b4f4102533c6c8ea0f574b1ee08",
+      "bytes": 41993
+    },
+    {
+      "path": "app/external_drs_work.py",
+      "sha256": "fd6bf83fe85aa5db223ffb26865362399eb5b14b0b692965b8fb8260434c8b1b",
+      "bytes": 17821
+    },
+    {
+      "path": "app/free_play_quote.py",
+      "sha256": "1b80b45d5c2036ae1c20aedf35d03a2a400f6cd40b45625eafc967a47379f471",
+      "bytes": 3347
+    },
+    {
+      "path": "app/fulfillment_customer.py",
+      "sha256": "113e2eb46d38c26c161aa4f2e8dedc3afe2e06447066bea9243fdb3a51d0f780",
+      "bytes": 7113
+    },
+    {
+      "path": "app/fulfillment_supervisor.py",
+      "sha256": "c21466ef39aecdf1e9e47f53b7f0304cb407df521e34da64be81d105b2f36803",
+      "bytes": 12742
+    },
+    {
+      "path": "app/game_bank_action.py",
+      "sha256": "1b4e7f4f65859e6d5e48457a3ad7c02b7f7c017b270f67a4004c3f040cb312cd",
+      "bytes": 28289
+    },
+    {
+      "path": "app/game_bank_ledger.py",
+      "sha256": "6646a596bfea106c1c268f636a2d53297b814d63a6587f1f0d648d1d41d55b59",
+      "bytes": 7828
+    },
+    {
+      "path": "app/game_bank_service.py",
+      "sha256": "d49032e29ed9f9bc3444a669da656952515ef55a8220cb4cb78c70b67e842d1b",
+      "bytes": 13970
+    },
+    {
+      "path": "app/game_discovery.py",
+      "sha256": "7aa29a97ff65be55ec06c0711d4e0c6708a5f08d4c2b74b4d37acfb36b8cda96",
+      "bytes": 7419
+    },
+    {
+      "path": "app/game_history.py",
+      "sha256": "f4c145951ed4673466cca273c97202723da421d8f1f06972d9ce7d93433ab94a",
+      "bytes": 16362
+    },
+    {
+      "path": "app/game_menu.py",
+      "sha256": "3a0234d573805a30ac51d6bc9385b06afe1c39cbdb0ebf93d9994274d2b449da",
+      "bytes": 31584
+    },
+    {
+      "path": "app/game_menu_work.py",
+      "sha256": "ae41258f2454c737e788486569318efaaba413018a19ac44a6f2b5ef95e8a547",
+      "bytes": 19515
+    },
+    {
+      "path": "app/game_protocol.py",
+      "sha256": "cf1893acf5806bb270bfa41781082e1d3cdd5b42fd7003d872ccd7b9fc794115",
+      "bytes": 5282
+    },
+    {
+      "path": "app/game_role_budget.py",
+      "sha256": "6d8797d58e6859a6de1227b61bf0410dbf560ad3b76e86fb0e3e6507172750dd",
+      "bytes": 15963
+    },
+    {
+      "path": "app/game_roles.py",
+      "sha256": "4d1ecedfa40f9603c60cd57bba658f062e33aa2f7d924715d8186b857c9afd16",
+      "bytes": 17014
+    },
+    {
+      "path": "app/game_supervisor.py",
+      "sha256": "8f4bede98e4daefe2e19b2e6408510a614158593992fb0230a257e1c7c1684f1",
+      "bytes": 10149
+    },
+    {
+      "path": "app/game_trace.py",
+      "sha256": "5e2951d033ed67110655631179815a9d1d6d8fa37d3f37d14552da6dd3746143",
+      "bytes": 4679
+    },
+    {
+      "path": "app/green_file_case.py",
+      "sha256": "8e4dffda65dc64300dd8e0ecc66ec561419c1448fec12d0fe89a2ab3412644be",
+      "bytes": 14273
+    },
+    {
+      "path": "app/green_file_material.py",
+      "sha256": "318c3f18a00a92966a468b2740bf7c870740afbd283689e8396ae1bf5f0a452c",
+      "bytes": 7517
+    },
+    {
+      "path": "app/green_file_revision.py",
+      "sha256": "94708d0536b6125d1d15c1109c3e32d38b8b977733c4373f6dec981a86c867ac",
+      "bytes": 7234
+    },
+    {
+      "path": "app/green_file_work.py",
+      "sha256": "6b3dad50af19a47c6c527817a61b55fded4ee5e114694b3120ff751cea81d328",
+      "bytes": 22846
+    },
+    {
+      "path": "app/green_quote.py",
+      "sha256": "4e4dadc243bfa483114a7aa55a6864ce221a0ae4b1444ed7ebf1e50804cbbb50",
+      "bytes": 11028
+    },
+    {
+      "path": "app/green_quote_correction.py",
+      "sha256": "b456ad344ba8395986a59f23809f53bbc1d6535958e64432976e3287125b8a67",
+      "bytes": 12315
+    },
+    {
+      "path": "app/green_quote_peer.py",
+      "sha256": "83a239a0b3b0e7bd409ae91cbef5a3203c03e0abf40cb959bcf82347d85ca85a",
+      "bytes": 10058
+    },
+    {
+      "path": "app/green_quote_review.py",
+      "sha256": "a55053d4d4522aa7868aafbed51b239ce1e328909edad4cb670cd53303ed3fcf",
+      "bytes": 7359
+    },
+    {
+      "path": "app/green_quote_work.py",
+      "sha256": "f08002be668870090fb3af40bcf4473f9d108f9ca63d6675acfb7d9e14ee72c5",
+      "bytes": 18293
+    },
+    {
+      "path": "app/hosted_drs.py",
+      "sha256": "fd2ce815415e99148d47cbcd16169649be581e149a56f380d6d549ef9e31f2cf",
+      "bytes": 2988
+    },
+    {
+      "path": "app/informational_control.py",
+      "sha256": "8cf81c4c4309d6bdbc6e9220f1d161aebdcb184f706af6ad8d050629c476963d",
+      "bytes": 20911
+    },
+    {
+      "path": "app/informational_core.py",
+      "sha256": "47b0b750b4908460c768b8ba716644ec4fc8da868f40dda2b60506e819554a12",
+      "bytes": 21710
+    },
+    {
+      "path": "app/informational_document.py",
+      "sha256": "7127025cfa903da696ec772ca835b454cf3571d809e51d3a0be63bce902728f0",
+      "bytes": 927
+    },
+    {
+      "path": "app/informational_material.py",
+      "sha256": "eb08587d9070e40e354827ddad57e13cf7d0a08b90be14b055c6ae80497edccb",
+      "bytes": 5177
+    },
+    {
+      "path": "app/intake.py",
+      "sha256": "f41e0eb8e70e4ed053f16c163d5dcdfa8208654cb09565a2b771c32363ab7687",
+      "bytes": 4560
+    },
+    {
+      "path": "app/kitchen_action.py",
+      "sha256": "ea7e564f1996c6400ae7a0cb881e529a8159cbab0870619bc3ec6929dddb919e",
+      "bytes": 27870
+    },
+    {
+      "path": "app/kitchen_ledger.py",
+      "sha256": "45397eb8404db68efd4408b4434d85ebdc367b2fd66313b403bd4d9613c69b2a",
+      "bytes": 6844
+    },
+    {
+      "path": "app/kitchen_protocol.py",
+      "sha256": "ff53b8e4815e5789a493533107b07ecf5271d9ac8099e3b4dba97bcc8702dbcd",
+      "bytes": 5743
+    },
+    {
+      "path": "app/kitchen_service.py",
+      "sha256": "c1f56d9d828490dd7b390e99b3b50ce733a1705da438d7e21f1b2d4d03d0ca19",
+      "bytes": 8488
+    },
+    {
+      "path": "app/local_interactive_preview.py",
+      "sha256": "78cdbe52bcb8381d4bfddb890b1da4d774bb0aff244b62c952484db454b5dee1",
+      "bytes": 59868
+    },
+    {
+      "path": "app/memory.py",
+      "sha256": "163126dcb8f1eb39845bb04427b60df85dc2b21941d4d0ae3ad68552582ccf43",
+      "bytes": 43331
+    },
+    {
+      "path": "app/menu_discovery.py",
+      "sha256": "194e08b008690fb5f5db7703d8890f9728a346e2c7ff44954de5994eace556a1",
+      "bytes": 7396
+    },
+    {
+      "path": "app/menu_exchange.py",
+      "sha256": "bf02a7815316e25361b84a1c4f47141fdfee7215f994e7251604b76068a67c52",
+      "bytes": 35362
+    },
+    {
+      "path": "app/menu_supervisor.py",
+      "sha256": "46c8947c71121f315785b527f176f36d88df7da6ebf4a38c8c873efd98e9f76c",
+      "bytes": 7394
+    },
+    {
+      "path": "app/menu_work.py",
+      "sha256": "839326a6669407aec7216d4b7ba9e307f4a775b088b5299fb6be0b8172b3778e",
+      "bytes": 16665
+    },
+    {
+      "path": "app/native_authority.py",
+      "sha256": "68a4d1a7d6a719766565f62251eb19ce9a52163a19bb24e83f3f0ad546788bb1",
+      "bytes": 42896
+    },
+    {
+      "path": "app/native_consumer.py",
+      "sha256": "3310b8dc9d5fffda07cb06cdd2f93c61516e2a893a624b3557c7386c636d031d",
+      "bytes": 4484
+    },
+    {
+      "path": "app/native_document.py",
+      "sha256": "94efa9d25b7dd5f2f550b39da20286de64bcb4bf206a19f708e68a209934a9a5",
+      "bytes": 107470
+    },
+    {
+      "path": "app/native_report_observer.py",
+      "sha256": "5c7810edb7bab7a5a670c5bea5b14837b28e61110dff64fa2d95bf88cd028266",
+      "bytes": 43379
+    },
+    {
+      "path": "app/network08_bank_channel.py",
+      "sha256": "fe43768c786c6d3e29b8692bf76bdc70e7c570e199e308b5212436a9f8687413",
+      "bytes": 6928
+    },
+    {
+      "path": "app/network08_bank_service.py",
+      "sha256": "f251afb9e2cd2628f3d323ca474a78eac2584eb0c03dad163534861cd5309fd3",
+      "bytes": 3184
+    },
+    {
+      "path": "app/network08_boundary.py",
+      "sha256": "d7e504b90d74a66635828f369bafb8910e019a3c4b829e7897dc85d4d4f0c85b",
+      "bytes": 1963
+    },
+    {
+      "path": "app/network08_customer.py",
+      "sha256": "54e116cf60295977f9e274bf3571daa98bfbf5a986104667b7d5bc588dce03fe",
+      "bytes": 20232
+    },
+    {
+      "path": "app/network08_discovery.py",
+      "sha256": "1dfd7f280eb83b7d231e83662ede262891df61d56a8cb78cea082b2bf582c828",
+      "bytes": 6732
+    },
+    {
+      "path": "app/network08_history.py",
+      "sha256": "601da3006fa8b8000f6a99c192c1630ac67b72c71d7faaa60dfd5b20b88c53ad",
+      "bytes": 18408
+    },
+    {
+      "path": "app/network08_identity.py",
+      "sha256": "7c8404fa83c5ef0273ed84a05e7af4e13af6c3e6d7b5af4a8fe7f0ce6bc04efd",
+      "bytes": 12477
+    },
+    {
+      "path": "app/network08_kitchen_channel.py",
+      "sha256": "b13913372bfc0c40b6b76bab36e19e02ff4cb5ab50b2b30cf7c64bd98df710dc",
+      "bytes": 7544
+    },
+    {
+      "path": "app/network08_kitchen_ledger.py",
+      "sha256": "e7f8061150e4e044fa49e8b2bda73dd5d1002d1deafa11a6e992d00c1d1b7cbe",
+      "bytes": 6976
+    },
+    {
+      "path": "app/network08_kitchen_protocol.py",
+      "sha256": "3ad0925c3dbfebdc045f5838b06163b33aa99b119da8987f2ac2572aa78e0802",
+      "bytes": 7506
+    },
+    {
+      "path": "app/network08_kitchen_service.py",
+      "sha256": "f7c656e93aae368ad52fa4286d46b6376d6586ce05989584ff97eaa507b1d43d",
+      "bytes": 11665
+    },
+    {
+      "path": "app/network08_kitchen_view.py",
+      "sha256": "741fa55fd373888c220e6093cab9b16c1815e145ee30e7085ed3ce0da9d3abc8",
+      "bytes": 6002
+    },
+    {
+      "path": "app/network08_menu.py",
+      "sha256": "bc89708c9eed1fa2f27b80f5148d526f88ae2637dcffaf346e43140e92dce3e0",
+      "bytes": 35701
+    },
+    {
+      "path": "app/network08_status.py",
+      "sha256": "2e5a8e9247cf96639b772c906959e2f26b60169316e1b0d1848fea26d4c338fa",
+      "bytes": 2120
+    },
+    {
+      "path": "app/network08_transport.py",
+      "sha256": "f580db395eac7ed1bebed8e3756e28ebf97a9952ffe9ecb0a93bc5f4f22bf9c9",
+      "bytes": 18849
+    },
+    {
+      "path": "app/network10_history.py",
+      "sha256": "6c187a95b3d243f5fdddee63293b5734bf25b265a47bb21ef95b3bb93a08f491",
+      "bytes": 10349
+    },
+    {
+      "path": "app/network10_scene.py",
+      "sha256": "b0815c2556ad7575c0d86b9f5cfe8793dee0758ce23ac1b9ed954343d08bf9cf",
+      "bytes": 13405
+    },
+    {
+      "path": "app/network10_view.py",
+      "sha256": "1f077916f27b257e17550032b4452c1f958aac05a60fd37f113f7c8b13b777ce",
+      "bytes": 1368
+    },
+    {
+      "path": "app/network11_cart.py",
+      "sha256": "8a555a0ee6c97bdb3a26ac39692c208495c4e0d6c84ac96085c4c2696df35ff7",
+      "bytes": 2637
+    },
+    {
+      "path": "app/network11_scene.py",
+      "sha256": "8f3d09c35206651a184fa206ef338dcd00c9199b902d8f9f8f952fed2636c675",
+      "bytes": 11466
+    },
+    {
+      "path": "app/network12_kitchen.py",
+      "sha256": "a69a5cb637200bf0a9c401a04a022ac9767f6403bb331ec9a6796273caedd783",
+      "bytes": 6263
+    },
+    {
+      "path": "app/network12_progress.py",
+      "sha256": "ccb838b7a95b036169345fe277dd6b0f99de29d28940024266eca0d3782c9cf0",
+      "bytes": 4648
+    },
+    {
+      "path": "app/network12_scene.py",
+      "sha256": "21367c40a04bb483c19218353699105c89a676f2fd1753047d3dad9e06edfcc7",
+      "bytes": 6531
+    },
+    {
+      "path": "app/network14_contract.py",
+      "sha256": "3d75c66524ed670789fe123e70b50c2c0cfb1210e23ee77fd4526fc2db79109b",
+      "bytes": 7915
+    },
+    {
+      "path": "app/network14_scene.py",
+      "sha256": "7604b55ab6f240c5a4080bf8fdbe79dac61b0cbc1d50b203cfc9ead917969ed8",
+      "bytes": 12486
+    },
+    {
+      "path": "app/network15_bank_context.py",
+      "sha256": "fd438347e93d39c1ec72559e9c6c9d5e41e2455c8f0fba2686dbed9884028c80",
+      "bytes": 7668
+    },
+    {
+      "path": "app/network15_scene.py",
+      "sha256": "04c7c4a7f51e46f31cdd2943eb7634780b3b91f4cc27f73415b626b0f851a752",
+      "bytes": 4315
+    },
+    {
+      "path": "app/network16_context.py",
+      "sha256": "9b330e39c9608442c18c5edb0c0a47e70fbb5e6772955e797ec329e52ead4b1d",
+      "bytes": 6552
+    },
+    {
+      "path": "app/network16_scene.py",
+      "sha256": "fc8ad299843d96b4ca8d818340ac2556e71c56f5d9c296cec75f59e2be790fa8",
+      "bytes": 7579
+    },
+    {
+      "path": "app/network_bank_channel.py",
+      "sha256": "20c5f966badc4314c8279d5fecbba6d414be77d6280d6c11368ebe663b70a1f5",
+      "bytes": 6826
+    },
+    {
+      "path": "app/network_bank_service.py",
+      "sha256": "78e3001480ddefda262874f92d147d9992b0126fd36534d3dc522cf503a885ec",
+      "bytes": 1897
+    },
+    {
+      "path": "app/network_game_boundary.py",
+      "sha256": "7b15be72c2886cb0f4fd101409436cc03688abbfb256b441bb89662efa591824",
+      "bytes": 1094
+    },
+    {
+      "path": "app/network_game_customer.py",
+      "sha256": "3aa9f753e7ed44516870fd058ebad71b7f432b3a967e40bf2f899d6273f8b6f3",
+      "bytes": 13377
+    },
+    {
+      "path": "app/network_game_discovery.py",
+      "sha256": "b64219f1aa445d2c469e252d7cda09679ea846c1fe2b6a26c584b66416e4dd3b",
+      "bytes": 6098
+    },
+    {
+      "path": "app/network_game_history.py",
+      "sha256": "f43fdb5ae7db4b131a5193e2af571158cf8f4f2b32f476c0cbaa272fd0911765",
+      "bytes": 11034
+    },
+    {
+      "path": "app/network_game_identity.py",
+      "sha256": "82bda6abd0b36c5f7c03df4691eff60aa8bcd910f4be2c1a15ca83639779b7f2",
+      "bytes": 11506
+    },
+    {
+      "path": "app/network_game_menu.py",
+      "sha256": "283a76559dc36f45113b9046eb4091ab4a645e6a12d3e40b7cc41b9f4930a9ab",
+      "bytes": 32207
+    },
+    {
+      "path": "app/network_game_transport.py",
+      "sha256": "8e827fe68a3b5922adf74411d34c5d4b8eefa017a8d53f5185ccfdf0f46eb1ec",
+      "bytes": 16621
+    },
+    {
+      "path": "app/normal_profile.py",
+      "sha256": "358fad7d72f4ae77513016862d13caecd10a0ca24242c5a77b37bd590b9529c5",
+      "bytes": 9513
+    },
+    {
+      "path": "app/normal_session.py",
+      "sha256": "a3e653c19e2cd2502f422b80f1c6a5002441a60c1e0c10929aed25d73230b52c",
+      "bytes": 110896
+    },
+    {
+      "path": "app/openai_plan_transport.py",
+      "sha256": "3e460c686483f6ec0e7ef30e2a26fd91ca88c4283df5866840d6389ecaf147ee",
+      "bytes": 168378
+    },
+    {
+      "path": "app/ordinary_entry.py",
+      "sha256": "6bffbbf45301b3285fab5f52e5d2e925904bce52dedef13a1f58b2bd50ae9c5b",
+      "bytes": 29725
+    },
+    {
+      "path": "app/ordinary_rehearsal.py",
+      "sha256": "d6c83ecdc51cf15911624476ebf5bff7083826101ba6311754ea00fa66ed9b61",
+      "bytes": 11552
+    },
+    {
+      "path": "app/owner_scenario.py",
+      "sha256": "e1ba4da9d820b74011f24b44c9f2d31ae69fc4653f6f3a3dfb80c798708ac914",
+      "bytes": 30193
+    },
+    {
+      "path": "app/pilot_airfare_example.py",
+      "sha256": "85a32c253e3d030eb526c9dfdf06f0ea5ef81c2919a195ae65c19a877bdc9f8b",
+      "bytes": 2758
+    },
+    {
+      "path": "app/pilot_browser.py",
+      "sha256": "2557a941e394aa2dfb2d5f25b429e9690feb334431799cd4349149971c15256a",
+      "bytes": 62272
+    },
+    {
+      "path": "app/pilot_cockpit_recording.py",
+      "sha256": "a160c0344c6b403585e362a59dc03a4d3b3d5be827bfbd7570eb7f26f0288ce6",
+      "bytes": 24700
+    },
+    {
+      "path": "app/pilot_cockpit_terminal.py",
+      "sha256": "4703c0a4e1a8a4a7a0b91bc6a6f20a2ab010edea6b4f315f46a9399519fb02d7",
+      "bytes": 33461
+    },
+    {
+      "path": "app/pilot_cockpit_view.py",
+      "sha256": "d08004f07694431011cce98c417cfed44593e9744692ad4945702b1f570826f5",
+      "bytes": 8154
+    },
+    {
+      "path": "app/pilot_entry.py",
+      "sha256": "d59cf73d83d6f05e00fe9db261ad1614dad4f460adf266d33f893728acfeca31",
+      "bytes": 11473
+    },
+    {
+      "path": "app/pilot_growth.py",
+      "sha256": "fd6a993b87589a7d6897612b85bc9adf4037ff2b3bae6779ff90cca1a94f805b",
+      "bytes": 19589
+    },
+    {
+      "path": "app/pilot_growth_evidence.py",
+      "sha256": "c5fdb476708af7ae51e7f7a052f06cf28a302011aea4812e2e24d249ffa48045",
+      "bytes": 12722
+    },
+    {
+      "path": "app/pilot_growth_worker.py",
+      "sha256": "9ed998be0a50b34e4367b55f2ea8c0373a4ad898c3ee5abf3eb965cae1271929",
+      "bytes": 3228
+    },
+    {
+      "path": "app/pilot_ledger.py",
+      "sha256": "6682a3c31cc96ca6f5074f6fc8e2dcd997409c26b186135e3ea3b812cbd087dc",
+      "bytes": 10149
+    },
+    {
+      "path": "app/pilot_observation.py",
+      "sha256": "04eecf0812d3f7e1db7d44c3ebc7d293c585fb4c077c83328aaf97b84adfe614",
+      "bytes": 16048
+    },
+    {
+      "path": "app/pilot_sessions.py",
+      "sha256": "f63aea96d719938ec093d30cc9db5fead94eda646b69ff429c4e092eea3e4518",
+      "bytes": 29939
+    },
+    {
+      "path": "app/pilot_state.py",
+      "sha256": "9017ac63d03e16a3f59a128e1beb6c5d4161e352456be7eba35179b563bfade1",
+      "bytes": 44817
+    },
+    {
+      "path": "app/pilot_station.py",
+      "sha256": "dad83d3cb3721b97e8d5f9042a109ea7209f2d6afc8abfb3db1671d0ad59a0e6",
+      "bytes": 11387
+    },
+    {
+      "path": "app/pilot_station_evidence.py",
+      "sha256": "7deef30ab84324bd658b0709f149d4977a135ea2bf8b0ba901017427b6ec42b8",
+      "bytes": 16593
+    },
+    {
+      "path": "app/pilot_station_queue.py",
+      "sha256": "9c2d46193d58e28825092d09e9b8e51a1f0f6f3b36e4b5d116d680a4c8e00bdb",
+      "bytes": 34438
+    },
+    {
+      "path": "app/pilot_terminal_view.py",
+      "sha256": "5b9d1656a8444a7da28b770a0f43903904489efba2f561464ddaeaaab0000329",
+      "bytes": 13806
+    },
+    {
+      "path": "app/plan_auth.py",
+      "sha256": "804e7b7bf7b6d9dc8631d3d4dfe52430e5913c2edcc6383934b088e6b917936c",
+      "bytes": 75263
+    },
+    {
+      "path": "app/portable_boundary.py",
+      "sha256": "04de0e2ad3e59a13c05ffadc621cd6dafdccd6c35e45f3f88b515aab622d5500",
+      "bytes": 5897
+    },
+    {
+      "path": "app/portable_identity.py",
+      "sha256": "0aa7391eb9428f26861f5e55d3fab2b344c0b9f064e59a9e7ece69d384267157",
+      "bytes": 11447
+    },
+    {
+      "path": "app/portable_menu.py",
+      "sha256": "95aad3d128b290e5ca517a36c43da0422497f1bf31baaee9a22f751dd5dd6312",
+      "bytes": 32175
+    },
+    {
+      "path": "app/portable_readback.py",
+      "sha256": "294b62b9a0fe34b62001920f2a4a6f5bfb757874eb099a370158fc9d98676be7",
+      "bytes": 8600
+    },
+    {
+      "path": "app/portable_services.py",
+      "sha256": "0bd9c8f8b8af1e156ed6a485bd572f5bd1c984dcf1a034b0a58d4402bd94108e",
+      "bytes": 9347
+    },
+    {
+      "path": "app/portable_transport.py",
+      "sha256": "a8fefa1e7365252820134e3a192fd487935772564c0b9f31fb6793106c4553ce",
+      "bytes": 16474
+    },
+    {
+      "path": "app/prepared_dispatch.py",
+      "sha256": "158968e51a5dce62525f532c7a06e1e52dcbe2b18d338578aa5e26dc2e7a7fd2",
+      "bytes": 32950
+    },
+    {
+      "path": "app/proposal.py",
+      "sha256": "07f50480f658f7679a8204d54e1531fc6d649f8674493f9ca913704b1f5f8b1f",
+      "bytes": 753
+    },
+    {
+      "path": "app/pure_capability_work.py",
+      "sha256": "c87477150445e82481443fe70258bf512c5ddd1e7f96632ec45b93be52fa6f8f",
+      "bytes": 24129
+    },
+    {
+      "path": "app/qualified_experience.py",
+      "sha256": "394d4ab78893d2eea20fec3e15327dc45f553ae2aaa8c4e4bead3124ab9aacc1",
+      "bytes": 56127
+    },
+    {
+      "path": "app/qualified_experience_scenario.py",
+      "sha256": "4b45793c8e491f3bbf4bf92c4e910ac5658b60bd6c48425c13af07be6cbb1500",
+      "bytes": 24990
+    },
+    {
+      "path": "app/qualified_experience_work.py",
+      "sha256": "ef418576e5d8afbe4a6a35bf57f1e41de11f142f9ef76b261561bc997ee5763e",
+      "bytes": 4819
+    },
+    {
+      "path": "app/qualified_strategy.py",
+      "sha256": "c1daaae54eda1fc6dbcd7edb3af5766ce7ce63996d9054bc2879bb573b38a9ac",
+      "bytes": 36122
+    },
+    {
+      "path": "app/runtime.py",
+      "sha256": "bc66630ad10aac0b54f01b7e62c6e125d86534a321b86242d019cbfdd18ef1ab",
+      "bytes": 63661
+    },
+    {
+      "path": "app/save_quota.py",
+      "sha256": "9054abb89c7dff722a8bc8e62beaa46b3dd8284e6b9acfe5ae9af6514c239730",
+      "bytes": 15121
+    },
+    {
+      "path": "app/semantic_membrane.py",
+      "sha256": "4c584fcd6021dba6401230412977925c494bf56b03d12fb423e43a34d1a64c99",
+      "bytes": 8173
+    },
+    {
+      "path": "app/settlement_ledger.py",
+      "sha256": "d501a0ae317a4fa9806df6c52d4f77d1bfdef8bfbc040f800e6d0b48dc3288fb",
+      "bytes": 2485
+    },
+    {
+      "path": "app/settlement_native.py",
+      "sha256": "87171950e1653f8cee19cc93b6b8d4c0fc6a448f6625c27c440b225afda5c573",
+      "bytes": 8035
+    },
+    {
+      "path": "app/settlement_tariff.py",
+      "sha256": "443e4f733aabe2e12e3186feaf3ea23fd98d50012d5e6b179377c4893269cf55",
+      "bytes": 9449
+    },
+    {
+      "path": "app/shared_cart.py",
+      "sha256": "66e38df0ee4a620685b799ba4ae41bbe0863358a9ce467021352f046d9fe37ef",
+      "bytes": 13545
+    },
+    {
+      "path": "app/shared_cart_author.py",
+      "sha256": "0cf315537892009e65bd1cfec65ff4461d3d1efd98bf17e97abda06b4ae4f482",
+      "bytes": 3169
+    },
+    {
+      "path": "app/shared_cart_correction.py",
+      "sha256": "aa07860053aaa64c84bc732aa1e3c9a1f9a045b0d7bb85265115ca70de905092",
+      "bytes": 9340
+    },
+    {
+      "path": "app/shared_wallet.py",
+      "sha256": "e4d078db0aded0766242d819ad0da10934d20911fe8df871a83177c47f8e9783",
+      "bytes": 5165
+    },
+    {
+      "path": "app/source_admission.py",
+      "sha256": "e2edaf81547ce2f3133d80393c3728a51547e898f77353e9d3b60d7497703ccc",
+      "bytes": 14062
+    },
+    {
+      "path": "app/source_successor.py",
+      "sha256": "0082c1c54c7b51f5727501e76c69f6264e3b060db2ab781d6313463a0c6e5303",
+      "bytes": 10775
+    },
+    {
+      "path": "app/stage04_diagnostics.py",
+      "sha256": "f1264aeedbdbb24c3be903b46e34f3a43abfa4f033b482c4a7a828970b58303a",
+      "bytes": 135137
+    },
+    {
+      "path": "app/stage04_native_scenario.py",
+      "sha256": "c23c722d00094ba4a44beb872ef522e8811263472a644ef70fc8d6151d07ab83",
+      "bytes": 15712
+    },
+    {
+      "path": "app/stage05_disposition.py",
+      "sha256": "e239addae53cfa08e17be60f073760f057e2f77a64bbcac0fbd72b89b2694ba8",
+      "bytes": 24148
+    },
+    {
+      "path": "app/stage05_disposition_successor.py",
+      "sha256": "c32f54476de55416178beb12d452abc51b22627c4df59cadbaf5f6341c71487b",
+      "bytes": 25162
+    },
+    {
+      "path": "app/stage08_composition.py",
+      "sha256": "bc27c243562e9516ef25315df29e876af77cc03a859d8b4803b8da1996faf258",
+      "bytes": 13916
+    },
+    {
+      "path": "app/stage08_effect.py",
+      "sha256": "bf9040d59d0df527a9510cbd6f58a61a62165763fb23357d604ea6905f4f8136",
+      "bytes": 29755
+    },
+    {
+      "path": "app/stage08_entry.py",
+      "sha256": "d80089f853a1802e27d1894bc0aec6837fcd50b259338c9663e2f8659895cec9",
+      "bytes": 16168
+    },
+    {
+      "path": "app/stage08_peer.py",
+      "sha256": "aee539d46e56b32965b0f58e047fb1c42de1baf060f0de18612ba1405cfc40da",
+      "bytes": 38735
+    },
+    {
+      "path": "app/stage08_replay.py",
+      "sha256": "402e63fa55d66d7b66083458926de1ce8f48826b782f20efcd329d048c285b35",
+      "bytes": 10583
+    },
+    {
+      "path": "app/stage08_replay_contract.py",
+      "sha256": "e789155b28981136ac366c5757a96068f67405209f80186da0efa9bdfee8cee9",
+      "bytes": 126177
+    },
+    {
+      "path": "app/stage08_save_preparation.py",
+      "sha256": "58ad9055e84732154e8a0cf106869aa43097b45c256ee1379bd5501ec41dbe88",
+      "bytes": 62478
+    },
+    {
+      "path": "app/stage08_session.py",
+      "sha256": "3c314cc345ef9570158b90a47865beaa0237a10b2fd5457a50a4440876c3076f",
+      "bytes": 38150
+    },
+    {
+      "path": "app/stage08_worker_route.py",
+      "sha256": "4453e0c8661a856b243b48ac17033310710226231164ccac4db1f66e212f3c7e",
+      "bytes": 13838
+    },
+    {
+      "path": "app/station_evidence_coverage.py",
+      "sha256": "a7523f1cdecfb660f10a72a519be0a694b2450cb1b012c7a49521679d0b99b74",
+      "bytes": 3879
+    },
+    {
+      "path": "app/station_history_dispatch.py",
+      "sha256": "043d550cf96a925a0152e2a4134bad8dc27024b25ddfaf1a0ba396629cfd5351",
+      "bytes": 12340
+    },
+    {
+      "path": "app/station_shift_case.py",
+      "sha256": "c0456a09fdbe59ac800d0a612e2482621e8ea5d71271c71deaa6aec0b3750ec8",
+      "bytes": 29975
+    },
+    {
+      "path": "app/station_shift_cells.py",
+      "sha256": "c7112f724cec9d2619f45de625bb0c7192a69f5d40cb9137785b5551138617e3",
+      "bytes": 16674
+    },
+    {
+      "path": "app/station_shift_checkpoint.py",
+      "sha256": "0ccd6faef958b13e7f4a06642af5489ef5ed49958bbdc5609e34487dc21b0a4e",
+      "bytes": 12390
+    },
+    {
+      "path": "app/station_shift_domain.py",
+      "sha256": "78b9573d20e92ceffa197af4e20300431ac7e11196b47cf73cbd0b1b3788d7ca",
+      "bytes": 3494
+    },
+    {
+      "path": "app/station_shift_grant.py",
+      "sha256": "60215ff63be2699dfa7cf7e49a2eea4d01c7cf2819d3077aff81df1592b17762",
+      "bytes": 10574
+    },
+    {
+      "path": "app/station_shift_memory.py",
+      "sha256": "11dc91f976ffbbfcd6b900903f5226b22f80894c8450814cc3e9e2d6d0adc0ae",
+      "bytes": 6205
+    },
+    {
+      "path": "app/station_shift_refresh.py",
+      "sha256": "054c72a5ef7bf93bee8025346c1c7dcb6520545c641ffec74636a83fe37a6c78",
+      "bytes": 8157
+    },
+    {
+      "path": "app/station_shift_trace.py",
+      "sha256": "7c94e4bc5b5b76902731dccfaad35e1316431ba98d37309128ec921357510950",
+      "bytes": 4250
+    },
+    {
+      "path": "app/station_unknown.py",
+      "sha256": "3c9f0927fd074aa3a45d880bb0ad732faa71254b9fff579c7a04c2bb131b0fbd",
+      "bytes": 12345
+    },
+    {
+      "path": "app/stream_observation.py",
+      "sha256": "39094d3e503001d934bd60986505fc2237a0f0b74537e246053392dbf6f0a809",
+      "bytes": 25964
+    },
+    {
+      "path": "app/task_budget.py",
+      "sha256": "06a11d07caf06ae87a37cf5db3d17158f8c3b8d2068bfe369e5eaee9ac134257",
+      "bytes": 25209
+    },
+    {
+      "path": "app/task_spec.py",
+      "sha256": "96ed40da0213d23ddcd80dd323ed44f5350cc6eb7487be049e7e9fc9694596ad",
+      "bytes": 8175
+    },
+    {
+      "path": "app/task_store.py",
+      "sha256": "612fcbae8f31353971d8d39a637db24c1dc8237767e2b8f9f5419642becc0074",
+      "bytes": 41314
+    },
+    {
+      "path": "app/tcp_boundary.py",
+      "sha256": "5b3bdfecdcd10435cfa614bd7e3b2c05a264cb4c6cc3c0c1b4e4c55cb65bcfc1",
+      "bytes": 4071
+    },
+    {
+      "path": "app/tcp_menu.py",
+      "sha256": "a8bddf206263e0b46bd8c899cc03ff0abe33c420a4945787535c3ffe6b5cd3c3",
+      "bytes": 31608
+    },
+    {
+      "path": "app/tcp_readback.py",
+      "sha256": "c31a69a545201baf7922f90af0250f7a8f2e8d485966c764dd759d2702bfc12e",
+      "bytes": 6040
+    },
+    {
+      "path": "app/tcp_services.py",
+      "sha256": "cbcb185ac5bcda63647463292ba07d576ba3ef0d7f9f4212612c1797627f6b52",
+      "bytes": 8226
+    },
+    {
+      "path": "app/tcp_supervisor.py",
+      "sha256": "3693f96a279ba8e4beaa8f2105eabd30b1517f797906ab7c480dffc988776ae4",
+      "bytes": 5152
+    },
+    {
+      "path": "app/tcp_transport.py",
+      "sha256": "ae82de09c2bbba0dce8f0f339d4b053dafccba87967913b68c01a1cabb015600",
+      "bytes": 9325
+    },
+    {
+      "path": "app/wallet_action.py",
+      "sha256": "85a684707640c33f0e96a3819ba234b95f452aee8b82089d2587740a37cea371",
+      "bytes": 7678
+    },
+    {
+      "path": "app/wallet_bank.py",
+      "sha256": "946cd7a027b673d1d3e63356da70b603684e61a76e5f90b26cc5a16cfb039477",
+      "bytes": 13778
+    },
+    {
+      "path": "app/wallet_contract.py",
+      "sha256": "80bad9cd409054fe39fcdc1f8441c908ad43570629ce76a13a7158be4f4b6cb9",
+      "bytes": 8144
+    },
+    {
+      "path": "app/wallet_local.py",
+      "sha256": "dc01bbf992668b008999937716427249f6337ef074d86b64eac6096f8038c1cb",
+      "bytes": 8404
+    },
+    {
+      "path": "app/wallet_model.py",
+      "sha256": "542559f1111e15810f9a25cfc40119d41c78dd1fecc5ce90ff4a66d2a7783b6a",
+      "bytes": 6810
+    },
+    {
+      "path": "app/wallet_quote_contract.py",
+      "sha256": "22d02980c14241bc0c9dd137828ac0571bbd9253a8829976f0270ad3f0c7fefc",
+      "bytes": 7237
+    },
+    {
+      "path": "app/wallet_quote_scene.py",
+      "sha256": "f3883fdae155a296fb04d56a5b5e68f3028d51297d2bbe75e2471f27d207f59b",
+      "bytes": 11490
+    },
+    {
+      "path": "app/wallet_scene.py",
+      "sha256": "be1f2cf1349e3a5dcae50e8016fc0d49688bb4f149ee392d298da9ec61a9fc21",
+      "bytes": 17182
+    },
+    {
+      "path": "app/wallet_transport.py",
+      "sha256": "1f93ac2e47d4675decaadb24e9bd504ab4c8d312ff1639aab86134c99ca3b1b7",
+      "bytes": 1691
+    },
+    {
+      "path": "app/witness_graph.py",
+      "sha256": "dbc7b367c4f12bb65d7abbced57b1f4bb1fed3b94b64fa61ae7452c33f0d93cb",
+      "bytes": 26478
+    },
+    {
+      "path": "app/world_service.py",
+      "sha256": "6d3f2f0ed20970470a31c7f374c470c508b1eeb09b261f4df842774d01e1abe7",
+      "bytes": 12964
+    },
+    {
+      "path": "config/application_profile_gate.py",
+      "sha256": "ba5f1ddaab65d80d3946481a4f9d6b4056f4c18a3a366d45f30d19a2b0b53b85",
+      "bytes": 19303
+    },
+    {
+      "path": "config/bank_tariff_control_child.py",
+      "sha256": "29cc55a32f1002b33e6b430b5a501ed31d1b81a1f5357807c584b51259b3da8f",
+      "bytes": 8045
+    },
+    {
+      "path": "config/console_model_policy.json",
+      "sha256": "ca76784381e49627a85db0027a3c211d87c417f30a59838eb65ca307257e2e31",
+      "bytes": 789
+    },
+    {
+      "path": "config/document_profile.json",
+      "sha256": "ca4301f053b64ad427aec3f10ea97dc14b66b65fa9c8c7c3bb0a1a528b2b9ff3",
+      "bytes": 2594
+    },
+    {
+      "path": "config/fulfillment_cli.py",
+      "sha256": "193cc7e2c77c32d89b808f59cd2bb24e3a7d06639ba311ab17a853f0c6f9e711",
+      "bytes": 10312
+    },
+    {
+      "path": "config/game_allowance_cli.py",
+      "sha256": "f43438a0dcc85936f9d894e0d2d820d6113b70c192943f5b171bf577fdb35991",
+      "bytes": 5293
+    },
+    {
+      "path": "config/game_cli.py",
+      "sha256": "1996bc153b4b9f797a05110b957566992c11a60551b825df49a46c12956cd689",
+      "bytes": 8269
+    },
+    {
+      "path": "config/green_quote_verify.py",
+      "sha256": "7788602bf29112f429f9621a75d71b51be971cfac655baee0e6af5f003bbe1a7",
+      "bytes": 10688
+    },
+    {
+      "path": "config/menu_cli.py",
+      "sha256": "6e2ed18795ad7405b755f583250855ae63e502bacf3712165bcb5218c73f980a",
+      "bytes": 9721
+    },
+    {
+      "path": "config/native_profile_loader.py",
+      "sha256": "8db8587895d726f2890a3c5ddd40452385f7e3b4054f224b48e6a19e672df953",
+      "bytes": 11846
+    },
+    {
+      "path": "config/network08_cli.py",
+      "sha256": "e859239c2128388a88b8aa4f6f76323c21735f0db4cdfece459bee07ad3f2bdf",
+      "bytes": 34983
+    },
+    {
+      "path": "config/network14_bridge.py",
+      "sha256": "71639e5ec7e5a5f98eeb0e8295f6ae7ddac58b1073c2655dde9030ef7f9423e3",
+      "bytes": 22008
+    },
+    {
+      "path": "config/network15_read.py",
+      "sha256": "7488bd17066ccc8d77ca82f1573f3ca17d3c4c4a12f1d1c0328766e10d6a1987",
+      "bytes": 3831
+    },
+    {
+      "path": "config/network_game_cli.py",
+      "sha256": "b2552721fb86117e37db860c14064cf4a472f02cf80d2833b7fc1c8effd0c4a7",
+      "bytes": 15245
+    },
+    {
+      "path": "config/normal_session_policy.json",
+      "sha256": "4adebadc7930c74c87b6c7ca6664077950b48b9405a73989c588d400e45a71de",
+      "bytes": 524
+    },
+    {
+      "path": "config/pilot_cli.py",
+      "sha256": "4be76c99aec78d2eafa7e31b7e1cf9af6aefb9d1f69ca27d79d4686c3b4f3f2e",
+      "bytes": 26917
+    },
+    {
+      "path": "config/pilot_dependencies.py",
+      "sha256": "5ebc64f4357eb6b5f59cb81753cec2d30df70a6416b90effb8b3b04cf56ed551",
+      "bytes": 15106
+    },
+    {
+      "path": "config/pilot_diagnostics.py",
+      "sha256": "d35d412a4bdef29b5f5b0fea2ae1ee4d4470f847fc99324d5a9587911f079b9e",
+      "bytes": 9809
+    },
+    {
+      "path": "config/pilot_genesis.py",
+      "sha256": "9ac86843a1ae7f5d2adf47b5f88d5b45460eed51dd7ed34a9eb103e2e3dff73d",
+      "bytes": 22715
+    },
+    {
+      "path": "config/pilot_installation.py",
+      "sha256": "47218abbc84ffaf2e35a76a9771154d391948f0713c3fe217b7abcde317c55be",
+      "bytes": 19924
+    },
+    {
+      "path": "config/pilot_layout.py",
+      "sha256": "df250d3718a783b614991c208f6959b936ec6a6f28c523e0305b7d282e8eb4e6",
+      "bytes": 8274
+    },
+    {
+      "path": "config/pilot_parent.py",
+      "sha256": "11234e4ead80dd1405e2f4779cb1f1bbb4250a329cab809bfdc9380214308358",
+      "bytes": 19770
+    },
+    {
+      "path": "config/pilot_profile.py",
+      "sha256": "0c4b10106d9b7240daaf1ac8e91365ac07ff4b87617789ed332821da72351b64",
+      "bytes": 11672
+    },
+    {
+      "path": "config/pilot_reconciliation.py",
+      "sha256": "1964faa037a384bb066927032c337737041ad810d736576a0cfc0b730c512bf9",
+      "bytes": 37413
+    },
+    {
+      "path": "config/pilot_stopped_shift.py",
+      "sha256": "5cb4769b1a6c56a1bbe981abb91a74bf37b4dbf382ef40cf42cba10f80ca27da",
+      "bytes": 12552
+    },
+    {
+      "path": "config/portable_cli.py",
+      "sha256": "ccd608d6bbb77775448b13ac01cecd6e591ca65db62948ad4b7404c5c1ac4dcd",
+      "bytes": 9335
+    },
+    {
+      "path": "config/portable_pizzeria.py",
+      "sha256": "a562aabb3f79e41640242c9e7d67e00b9f7a63ae263d5ac0c4f47f1f46de56fa",
+      "bytes": 14827
+    },
+    {
+      "path": "config/preflight.py",
+      "sha256": "d743c12e2f0966e6e69154063e34d57db60e2d2938f3aa3a80692ef16d8ec991",
+      "bytes": 3400
+    },
+    {
+      "path": "config/private_menu_control.py",
+      "sha256": "1ad311689a0b2feca9fd2bab5cbfe5a033706c5892a4694276a9d31f07257a45",
+      "bytes": 4975
+    },
+    {
+      "path": "config/private_menu_peer.py",
+      "sha256": "5fa00537ffc394f56c3023709c536c12194f1f87e96e7a95964f297db7c2ade9",
+      "bytes": 14192
+    },
+    {
+      "path": "config/requirements-plan-auth.txt",
+      "sha256": "ec54f0f0c92ca38c765d549cf18ff66290ab1c97126a2028657928c14b34af31",
+      "bytes": 546
+    },
+    {
+      "path": "config/requirements-plan-base.txt",
+      "sha256": "ed980ab39e698253b5c38d488a81ec5d9a046d6d1ef5ae1896c9bd9eaf3d9e97",
+      "bytes": 988
+    },
+    {
+      "path": "config/requirements-probes.txt",
+      "sha256": "8aa149128fee45eaec6596431eba85e712e5059d4a96387f467464a1a0f550f9",
+      "bytes": 1461
+    },
+    {
+      "path": "config/roles.json",
+      "sha256": "d92e2f4d0c2a820eafd78a75649c24c130bcb88e1d38f1da343817d6b81c0d0d",
+      "bytes": 5117
+    },
+    {
+      "path": "config/shared_world_control.py",
+      "sha256": "e3f252b9ce74af92782cf9dd56e1cfcce3168312b322f36481b982b86f5ab120",
+      "bytes": 6956
+    },
+    {
+      "path": "config/shared_world_peer.py",
+      "sha256": "01b70b17121dfd727a388cbad6eb5d43d1c1d726b9fe86cc981cd4bc37e596ab",
+      "bytes": 23768
+    },
+    {
+      "path": "config/stage07_io.py",
+      "sha256": "90d4cd4e262b0f8f35a60e254dfdb6efebb60d68ee5d4ac63e90fff659b25880",
+      "bytes": 5648
+    },
+    {
+      "path": "config/stage08_commands.py",
+      "sha256": "dad3844c1c89b1c2c57375656f272c2496404ada5c66a3d7d4d752ac25d55886",
+      "bytes": 4271
+    },
+    {
+      "path": "config/stage08_profile.py",
+      "sha256": "f8cebbbc0cb95530533e9162e44f86ac05f2cfea451ce09e8f2117d5b92b7a73",
+      "bytes": 68200
+    },
+    {
+      "path": "config/stage08_refresh.py",
+      "sha256": "375d6e6b4b7d82c542fd529e2f623c45151ee6294bc8c21b02d594a240e4e0ef",
+      "bytes": 54116
+    },
+    {
+      "path": "config/stage08_regular.py",
+      "sha256": "013c0e01a207170774383d414f346f301348dbcde68a35dec694ae17e0c41d16",
+      "bytes": 25318
+    },
+    {
+      "path": "config/tariff_history_read.py",
+      "sha256": "4a53097647aa406742b2bd78a68878c2d3458416a057693dd643aac78b8c24b0",
+      "bytes": 5312
+    },
+    {
+      "path": "config/task_model_policy.json",
+      "sha256": "996fcbdfa1770b4b4d8758e281c6c71ff07e32d8c630ac7f428c653082937e53",
+      "bytes": 1281
+    },
+    {
+      "path": "config/tcp_cli.py",
+      "sha256": "aa21f78b6cbc9985b8d606f4ab658b3ded476f3ef859bdf32aa4cf246ec6df20",
+      "bytes": 11489
+    },
+    {
+      "path": "config/wallet_green_bridge.py",
+      "sha256": "22ef8a49c8e1eb01c2e08383de9a4ff35444ed709f652be3aac139642be8f824",
+      "bytes": 5288
+    },
+    {
+      "path": "config/wallet_offline_probe.py",
+      "sha256": "fa9caa8d47fbefa66ee934c2a3f12f082ff6e6a84e71dbfd180937ba5cc9fdcd",
+      "bytes": 16354
+    },
+    {
+      "path": "config/wallet_quote_owner.py",
+      "sha256": "fb8aca249422bd806a0d205815f4e2fcf26e21ff06ab91e537d923a8b5a8927d",
+      "bytes": 10895
+    },
+    {
+      "path": "config/worker_bootstrap/sitecustomize.py",
+      "sha256": "eef1ef16d989ade3aa19d8c44fd1320cfa1a7328cd9a0dc810ce16c050458b02",
+      "bytes": 9494
+    },
+    {
+      "path": "config/world_cli.py",
+      "sha256": "a643e988391fbbf38f471ffd2db882721ff37f4ec3fd2f7b1f4960cf510dff49",
+      "bytes": 13725
+    },
+    {
+      "path": "support/browser/cockpit.css",
+      "sha256": "03905d1c46a23a630e3ff486fedcda01ebb642130bc452e7c6258cbd6efc8d1f",
+      "bytes": 14417
+    },
+    {
+      "path": "support/browser/cockpit.js",
+      "sha256": "66ab46d9d77c502c8bdc5a5208dc2cfc77e4f6e9ea87b2968af06cd47ef0495c",
+      "bytes": 52890
+    },
+    {
+      "path": "support/browser/exhibition_view.js",
+      "sha256": "875b889e95743357874ea11fb108e0c9f7ee1e218c83a7d5cf76c05396461054",
+      "bytes": 6837
+    },
+    {
+      "path": "support/browser/index.html",
+      "sha256": "803db6552681553882d5c2de8b6766dce63e2377503f8af5a25e2583799c7324",
+      "bytes": 25328
+    },
+    {
+      "path": "support/browser/network10.css",
+      "sha256": "8b4c428530472342bcbf722e4598f6d34a8b47b5057f7a44820301022a01ae53",
+      "bytes": 1182
+    },
+    {
+      "path": "support/browser/network10.html",
+      "sha256": "a5003adb4cfbe09b77ffe4cb3b81f9f5baab1589ea2d9f055056787b42e7b8f7",
+      "bytes": 2071
+    },
+    {
+      "path": "support/browser/network10.js",
+      "sha256": "dee38d4b7fe442afc790582d5ae5ef8bf62be825a65875eb639a9badcacdd42d",
+      "bytes": 14705
+    },
+    {
+      "path": "support/browser/station_capture.js",
+      "sha256": "dc1e2d9fe75e449706a429ec0720fe4885274809bdedc91ab908fa322f78d1dd",
+      "bytes": 12929
+    },
+    {
+      "path": "support/browser/station_desk.js",
+      "sha256": "cf55bf5b61ccd94c68861c3112be030700f06c2e60419efd52eab4d9be716ff3",
+      "bytes": 4577
+    },
+    {
+      "path": "support/browser/station_overview.js",
+      "sha256": "975ae95f12540c2109901df53e80616c27cacd986bbd86e963d840f905fe853e",
+      "bytes": 32142
+    },
+    {
+      "path": "support/browser/station_plant.js",
+      "sha256": "4bac3b9ba3bc242bce8f6f0ac382a88cdf109def2081273cb338c7f0c453bdb7",
+      "bytes": 31664
+    },
+    {
+      "path": "support/pizzeria/acceptance_boundary.py",
+      "sha256": "f5bca95cc9e7081e761d78c6f244b2e998ff95242240110f49eae87043d603da",
+      "bytes": 2228
+    },
+    {
+      "path": "support/pizzeria/controlled_transport_base.py",
+      "sha256": "5bfd877c1c9def5711db3f7d58923690503add6ff960c5bcb1f46dec325fabf2",
+      "bytes": 31748
+    },
+    {
+      "path": "support/pizzeria/green_session.py",
+      "sha256": "a19ac0678a14a9b82d02ca407f66aa644497aa46cf409be9de9a198a288797e7",
+      "bytes": 6639
+    },
+    {
+      "path": "support/pizzeria/local_peers.py",
+      "sha256": "daf61ae5f269b5c26eb88bf5dc36e10f72e0c35b698f01800fcddf504a7dcb92",
+      "bytes": 3471
+    },
+    {
+      "path": "support/pizzeria/loopback_only.sb",
+      "sha256": "339423f809b977e1c1a1b0ca1d88035fc03f56227d8ae69e844d983b61bc484f",
+      "bytes": 190
+    },
+    {
+      "path": "support/pizzeria/offline_quote_green.py",
+      "sha256": "45ca1e6221eb56a591d77a476654f709930b453c0d6399223fe95e38b803a29e",
+      "bytes": 12286
+    },
+    {
+      "path": "support/pizzeria/quote_session.py",
+      "sha256": "83e539ff410bc685fcc11fba65e9eabc6e996ffe8828db8c27676e852e29b6e2",
+      "bytes": 13192
+    },
+    {
+      "path": "support/pizzeria/settlement_room.py",
+      "sha256": "c85432c6d05909b96f389b5cc88c875c9ba1ee6b32df185efa2d1986d90fdf20",
+      "bytes": 10800
+    },
+    {
+      "path": "support/pizzeria/wallet_room.py",
+      "sha256": "73f854e766bd0e6543ce0c92fba4c00be2289cd8e1f11bceb281caa7d79bba66",
+      "bytes": 5086
+    }
+  ]
+}
