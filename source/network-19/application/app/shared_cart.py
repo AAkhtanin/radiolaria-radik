@@ -4,7 +4,7 @@ from . import network08_menu as m, network11_cart, shared_wallet as w
 from . import network10_scene, wallet_scene, wallet_local, wallet_contract
 from . import checkout_statement, game_bank_action as action, network08_identity as identity
 from . import settlement_tariff as tariff
-from . import network14_contract as bridge, shared_cart_author as authoring
+from . import typed_cart, network14_contract as bridge, shared_cart_author as authoring
 
 c,p=w.c,w.p
 class Customer(wallet_scene.Customer):
@@ -46,7 +46,7 @@ class Customer(wallet_scene.Customer):
         path=self.folder/('cart_case_'+bridge.digest(case))
         identity.save(path.with_suffix('.json'),case)
         identity.save(path.with_suffix('.txt'),authoring.document(case),raw=True)
-        self.show(live_case=dict(case=case,criterion=authoring.CRITERION,
+        self.show(live_case=dict(case=case,criterion=typed_cart.CRITERION,
                   document=authoring.document(case).decode()),stage='AUTHOR_INPUT_READY')
 
     def import_live(self,packet):
@@ -69,11 +69,7 @@ class Customer(wallet_scene.Customer):
         m.exchange.Budget(self.folder/'budgets'/(request['task_ref']+'.json'),
                           request['task_ref']).received_body(len(c.canonical(record['bundle']['body'])))
         self.record = record
-        quantities = authoring.quantities(product['statement'], self.live_case)
-        items = {item['item']: item for item in self.live_case['items']}
-        c.require(quantities == {'mushroom': 1, 'lemonade': 3}
-                  and items['mushroom']['unit_price_minor'] == 1460
-                  and items['lemonade']['unit_price_minor'] == 250, 'shared_live_cart_outside_decision')
+        c.require(product['version']==typed_cart.PACKET,'shared_live_typed_product_required')
         self.accept_author(packet,self.live_case,'LIVE',self.live_author['public_key'])
 
     def propose_cart(self,question):
@@ -95,8 +91,22 @@ class Customer(wallet_scene.Customer):
         c.require(product['case_id']=='shared-cart-case:'+bridge.digest(case)
                   and product['input_sha256']==bridge.sha(authoring.document(case))
                   and product['runtime_build']==self.context.config['source_build'],'shared_author_exact_case')
+        if mode=='LIVE':
+            c.require(product['version']==typed_cart.PACKET,'shared_live_typed_product_required')
+            held=product['checked_cart']
+            c.require((held['world'],held['menu_revision'],held['menu_sha256'])==
+                      (case['world'],case['revision'],case['body_sha256']), 'cart_transfer_menu')
+            quantities=typed_cart.quantities(held['selection'],case)
+            if quantities is None:
+                c.require(held['draft'] is None, 'cart_clarification_has_draft')
+                identity.save(self.folder/('clarification_'+bridge.digest(packet)+'.json'),packet)
+                self.live_case=None
+                self.show(stage='CLARIFICATION',live_case=None,proposal=None,clarification=held['selection']['clarification'])
+                return
+        else:
+            quantities=authoring.quantities(product['statement'],case)
         author=dict(author=authoring.LABEL if mode=='CONTROLLED' else 'VERIFIED_GREEN_PUBLIC_PROPOSAL',
-                    quantities=authoring.quantities(product['statement'],case),
+                    quantities=quantities,
                     task_id=product['task_id'],result_id=product['result_id'],
                     proof_sha256=product['proof_sha256'],packet_sha256=bridge.digest(packet))
         material=dict(offer=body['offer'],quantities=author['quantities'],body_sha256=c.sha(body))
@@ -111,6 +121,10 @@ class Customer(wallet_scene.Customer):
         work=m._work(p.CUSTOMER,f'task:shared_cart:proposal:{self.proposal_number}','catalogue_draft',
                      material,current,path,None)
         cart=work['output']
+        if mode=='LIVE':
+            c.require(cart==held['draft'],'cart_transfer_native_total_changed')
+            author.update(green_work_ref=product['work_ref'],green_work_sha256=product['work_sha256'],
+                          selected_product_sha256=product['architect_product_sha256'])
         c.require(cart['total_minor']<=p.QUOTE_CART_POLICY['max_order_amount_minor'],'shared_cart_over_world_cap')
         proposal=dict(version='green.shared_cart_proposal.v01',world=self.context.config['run_id'],
                       question_sha256=c.sha(question),author=author,cart=cart,body_sha256=c.sha(body),
@@ -136,6 +150,8 @@ class Customer(wallet_scene.Customer):
         c.require(not (self.folder/'wallet_revoked.json').exists(),'shared_wallet_revoked')
         selected=self.selected_cart
         c.require(selected is not None and selected['proposal_sha256']==pin and not self.attempted,'shared_confirm_exact')
+        if selected['author']['author']=='VERIFIED_GREEN_PUBLIC_PROPOSAL':
+            typed_cart.require_spend(selected['cart'])
         applied=tariff.agreement(self.folder,self.context.config,int(time.time()))
         order_cart=selected['cart']
         context=self.context;now=int(time.time())

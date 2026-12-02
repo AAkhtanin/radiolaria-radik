@@ -9,6 +9,7 @@ import re
 
 from .contracts import canonical, digest, require
 from .proposal import ProposalObservation
+from . import typed_cart
 from .task_spec import TaskSpec, require_route
 
 CONTEXT_VERSION = 'radik.dynamic.role_context.v01'
@@ -163,7 +164,7 @@ def _context(value, role):
         if role=='architect':extra.add('admitted_fragments')
         if version==FILE_ARCHITECT_CORRECTION_CONTEXT:extra.add('correction')
     if version == CART_ARCHITECT_CONTEXT:
-        require(role == 'architect' and value.get('topic') == 'local_informational', 'cart_correction_role_scope')
+        require(role == 'architect' and value.get('topic') in ('local_informational', typed_cart.TOPIC), 'cart_correction_role_scope')
         extra.add('correction')
     if version in STATION_ARCHITECT_CONTEXTS:
         require(role == 'architect' and value.get('topic') == 'station_shift_investigation_v02',
@@ -180,6 +181,8 @@ def _context(value, role):
         and value['source_scope_sha256'] == digest(source_scope(value['sources'])),
         'dynamic_role_context_binding')
     limits = {} if version in STATION_EVIDENCE_CONTEXTS else STATION_CRITIC_LIMITS if version == STATION_CRITIC_V2 else PRODUCT_LIMITS
+    if spec.topic == typed_cart.TOPIC and version in HOST_CONTEXT_VERSIONS:
+        limits = {k:v for k,v in PRODUCT_LIMITS.items() if k!='instruction'}
     require(value['span_unit'] == 'UTF8_BYTE_OFFSETS' and value['available_exact_spans']
         == available_exact_spans(value['sources']) and value['product_limits'] == limits,
         'dynamic_role_available_spans')
@@ -250,6 +253,8 @@ def closed_role_schema(role, context):
     if material['version'] in STATION_EVIDENCE_CONTEXTS:
         from . import bsep_station
         return bsep_station.schema(role, material, spec)
+    if spec.topic == typed_cart.TOPIC and material['version'] in HOST_CONTEXT_VERSIONS:
+        return typed_cart.schema(role,material,CRITIC_CHECKS,CLAIM_KINDS)
     critic_v2 = material['version'] in CRITIC_CONTEXT_VERSIONS
     common = {'version': {'const': CRITIC_PROPOSAL_VERSION if critic_v2 else ROLE_VERSIONS[role]}, 'task_id': {'const': spec.task_id},
         'profile': {'const': spec.profile}, 'criterion': {'const': spec.criterion}}
@@ -429,6 +434,16 @@ def _semantic_product(role, value, material, spec):
     require(type(value) is dict and len(canonical(value)) <= MAX_PRODUCT_BYTES
         and not list(Draft202012Validator(closed_role_schema(role, material)).iter_errors(value)),
         'dynamic_role_semantic_body_schema')
+    if spec.topic == typed_cart.TOPIC:
+        projected = typed_cart.project(role, value, material, CRITIC_CHECKS)
+        selected = projected.pop('cart', None)
+        product.update(projected)
+        legacy = _legacy_material(role, material)
+        legacy['product_limits'] = PRODUCT_LIMITS
+        product = validate_product(role, product, legacy)
+        if role == 'architect':
+            product['cart'] = selected
+        return product
     product.update(_copy(value))
     if material['version'] == STATION_CRITIC_V2:
         require(bool(value['uncertainty'].strip()) and '\x00' not in value['uncertainty'],
@@ -700,6 +715,8 @@ class DynamicRoleRun:
             if context['version'] not in (*STATION_CRITIC_CONTEXTS, FILE_CRITIC_CONTEXT):
                 context['version'] = HOST_CRITIC_CONTEXT_VERSION if host_context else CRITIC_CONTEXT_VERSIONS[0]
             context['subject'] = critic_subject(self.spec, self.candidate, json.loads(self._work_plain), self.sources)
+        if self.spec.topic == typed_cart.TOPIC:
+            context['product_limits'] = {k:v for k,v in PRODUCT_LIMITS.items() if k!='instruction'}
         if context['version'] not in STATION_EVIDENCE_CONTEXTS:
             require(len(canonical(context)) <= 131072, 'dynamic_role_context_budget')
         return canonical(context).decode('utf-8'), closed_role_schema(role, context)

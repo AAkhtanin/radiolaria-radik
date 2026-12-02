@@ -12,7 +12,9 @@ from .contracts import canonical, digest, require
 from config import pilot_genesis as g, pilot_layout
 
 SCHEMA = 'green.game_shared_role_allowance.v01'
-CART_SCHEMA = 'green.shared_cart_role_allowance.v02'
+from . import typed_cart
+
+CART_SCHEMA = 'green.shared_cart_role_allowance.v03'
 SEATS = ('customer', 'pizzeria', 'bank', 'kitchen')
 SCOPE = 'state/game_role_scope.json'
 ROLES = ('orchestrator', 'architect', 'critic')
@@ -31,6 +33,7 @@ def cart_terms(case, expires, ceiling, installation, build):
     from . import shared_cart_author as author
 
     author.document(case)
+    require(case['version'] in typed_cart.VERSIONS, 'cart_version_required')
     held = {item['item']: item for item in case['items']}
     items = [['mushroom', 1, 1460], ['lemonade', 3, 250]]
     require(re.fullmatch('portable:[a-f0-9]{32}', case['world'])
@@ -40,7 +43,7 @@ def cart_terms(case, expires, ceiling, installation, build):
         and all(held[name]['available'] is True and held[name]['unit_price_minor'] == unit
                 for name, _, unit in items), 'cart_allowance_case_terms')
     return dict(schema=CART_SCHEMA, world=case['world'], expires_at=expires, role_ceiling=ceiling,
-        installation=installation, build=build, case=case, use='CUSTOMER_EXPLAIN_ONLY',
+        installation=installation, build=build, case=case, use=typed_cart.PRODUCT,
         role_seats=dict(customer=ceiling, pizzeria=0, bank=0, kitchen=0, drs=0),
         approved_cart=dict(items=items, currency='GAME_EUR', minor=sum(q * u for _, q, u in items),
                            payee='root:radik:pizzeria', grants_payment=False))
@@ -50,7 +53,7 @@ def _cart_table(db):
     return db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='cart_terms'").fetchone() is not None
 
 
-def _approved_cart(db, marker):
+def _approved_cart(db, marker, *, current=False):
     require(_cart_table(db) == (marker is not None), 'cart_allowance_profile_mismatch')
     if marker is None:
         return None
@@ -65,6 +68,7 @@ def _approved_cart(db, marker):
         and all(marker[k] == value[k] for k in ('schema', 'world', 'installation', 'build'))
         and value == cart_terms(value['case'], value['expires_at'], value['role_ceiling'],
                                 value['installation'], value['build']), 'cart_allowance_approval_changed')
+    require(not current or value['case']['version']==typed_cart.VERSION, 'cart_version_required')
     return value
 
 
@@ -97,6 +101,7 @@ def book(root):
 def initialize(root, approved, *, decision, now=None):
     now = int(time.time()) if now is None else now
     cart = approved.get('schema') == CART_SCHEMA
+    require(not cart or approved['case']['version']==typed_cart.VERSION, 'cart_version_required')
     expected = (cart_terms(approved['case'], approved['expires_at'], approved['role_ceiling'],
                            approved['installation'], approved['build']) if cart else
                 terms(approved['world'], approved['expires_at'], approved['role_ceiling']))
@@ -159,7 +164,7 @@ def claim(root, world, actor, installation, operation, round_id, role, context, 
             'game_claim_identity')
     identity = 'radik-call:' + digest([world,actor,installation,operation,round_id,role,context])[:32]
     with book(root) as db:
-        approved = _approved_cart(db, cart_marker)
+        approved = _approved_cart(db, cart_marker, current=True)
         if approved is not None:
             require(actor == 'customer' and installation == approved['installation'],
                     'cart_allowance_only_admitted_customer')
@@ -178,7 +183,7 @@ def claim(root, world, actor, installation, operation, round_id, role, context, 
 def mark_dispatch(root, world, actor, identity, *, now=None, cart_marker=None):
     now = int(time.time()) if now is None else now
     with book(root) as db:
-        approved = _approved_cart(db, cart_marker)
+        approved = _approved_cart(db, cart_marker, current=True)
         if approved is not None:
             require(actor == 'customer' and db.execute('SELECT installation FROM claims WHERE id=? AND actor=?',
                 (identity, actor)).fetchone() == (approved['installation'],), 'cart_allowance_dispatch_identity')
@@ -257,7 +262,7 @@ def cart_approval(project, *, current=True):
     if _cart_marker(marker) is None:
         return None
     with book(root) as db:
-        value = _approved_cart(db, marker)
+        value = _approved_cart(db, marker,current=current)
         if current:
             _current(db, marker['world'], int(time.time()))
         return value
@@ -266,14 +271,14 @@ def cart_approval(project, *, current=True):
 def cart_input(project, goal, profile, criterion, documents, *, current=True):
     from . import shared_cart_author as author
 
-    marked = any(b'"version":"green.shared_cart_author.v01"' in raw for raw in documents)
+    marked = any(f'"version":"{version}"'.encode() in raw for raw in documents for version in typed_cart.VERSIONS)
     approval = cart_approval(project, current=current)
     if approval is None and not marked:
         return None
     require(approval is not None, 'cart_allowance_required')
     case = approval['case']
     require(documents == [author.document(case)] and
-            (goal, profile, criterion) == (case['question'], 'explain', author.CRITERION),
+            approval['use'] == typed_cart.PRODUCT and (goal, profile) == (case['question'], 'explain'),
             'cart_allowance_input_binding')
     return approval
 
@@ -284,7 +289,7 @@ def check_remaining(project, required_attempts, *, required=False):
     if joined is not None:
         root, marker = joined
         with book(root) as db:
-            _approved_cart(db, _cart_marker(marker))
+            _approved_cart(db, _cart_marker(marker),current=True)
             _current(db, marker['world'], int(time.time()))
             require(remaining(db)>=required_attempts, 'game_allowance_waiting_for_top_up')
 

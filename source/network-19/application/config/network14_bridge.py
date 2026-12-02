@@ -69,7 +69,7 @@ def public_role_return(project, ref, expected_path):
 
 def verify_green_result(build, project, goal, criterion, document, *, held_admin_lock=None, wallet_scope=None, cart_case=None):
     from config import pilot_layout, pilot_installation
-    from app import pilot_state, dynamic_roles, network14_contract as c
+    from app import pilot_state, dynamic_roles, typed_cart, network14_contract as c
     from app.contracts import canonical, digest
     acquired = pilot_installation.administrative_lock(project) if held_admin_lock is None else nullcontext(held_admin_lock)
     with acquired as descriptor:
@@ -79,7 +79,7 @@ def verify_green_result(build, project, goal, criterion, document, *, held_admin
                 and len(store['tasks'])==1, 'network14_one_independent_green_task')
             task_id, row = next(iter(store['tasks'].items()))
             spec = row['spec']
-            c.require(row['status']=='COMPLETED' and spec['topic']=='local_informational' and spec['profile']=='explain'
+            c.require(row['status']=='COMPLETED' and spec['topic']==(typed_cart.TOPIC if cart_case is not None else 'local_informational') and spec['profile']=='explain'
                 and spec['predecessor_task_id'] is None and spec['supplied_candidate'] is None
                 and spec['goal']==goal and spec['criterion']==criterion
                 and len(spec['source_ids'])==1 and spec['source_ids']==spec['resource_scope'], 'network14_green_task_source')
@@ -164,8 +164,14 @@ def verify_green_result(build, project, goal, criterion, document, *, held_admin
                 wire = transport['request_body']
                 user, = wire['input']
                 text, = user['content']
+                fields={'input','model','reasoning','service_tier','store','stream','tool_choice','tools'}
+                if cart_case is not None:
+                    schema=dynamic_roles.closed_role_schema(role,context)
+                    c.require(wire.get('text')==typed_cart.format_for(role,schema)
+                              and request['schema_sha256']==digest(schema), 'cart_bridge_wire_schema')
+                fields.add('text' if cart_case is not None else 'instructions')
                 c.require(wire.get('tools')==[] and wire.get('store') is False and wire.get('tool_choice')=='none'
-                    and set(wire)=={'input','instructions','model','reasoning','service_tier','store','stream','tool_choice','tools'}
+                    and set(wire)==fields
                     and user['role']=='user' and text['text']==request['context'] and digest(canonical(wire))==request['body_sha256']
                     and transport['context_sha256']==attempt['context_sha256']==origin['context_sha256']
                     and transport['wire']['body_sha256']==request['body_sha256'] and transport['reservation_id']==attempt['attempt_id']
@@ -197,8 +203,13 @@ def verify_green_result(build, project, goal, criterion, document, *, held_admin
                 materialized = dict(version=product['version'],task_id=task_id,profile='explain',criterion=spec['criterion'])
                 if role!='critic':materialized['source_scope_sha256']=context['source_scope_sha256']
                 literal = c.decode(returned['text'])
-                c.require(set(literal).isdisjoint(materialized) and dict(materialized,**literal)==product,
-                    'network14_literal_return_product_binding')
+                if cart_case is not None:
+                    c.require(canonical(literal)==canonical(binding['observation']['value'])
+                              and dynamic_roles.validate_product(role,literal,context)==product,
+                              'cart_exact_literal_role_projection')
+                else:
+                    c.require(set(literal).isdisjoint(materialized) and dict(materialized,**literal)==product,
+                        'network14_literal_return_product_binding')
                 products[role], contexts[role] = product, context
                 hashes.append(dict(role=role,dispatch=True,terminal=True,http_status=200,retries=0,
                     carrier_sha256=c.sha(transport_raw),body_sha256=request['body_sha256'],
@@ -228,6 +239,13 @@ def verify_green_result(build, project, goal, criterion, document, *, held_admin
                 program=result['proposal']['program'],terminal='EXITED',beginning_source_sha256=c.sha(document),
                 provider_internals='Unobserved')
             if cart_case is not None:
+                bound=typed_cart.checked_product(spec,products['architect'],third['sources'])
+                c.require(bound==result['business']['checked_cart']==third['work']['business']['checked_cart']
+                          and bound['selection']==products['architect']['cart'], 'cart_checked_work_join')
+                finish.update(checked_cart=bound,cart_work_ref=result['work']['result_artifact_ref'],
+                              cart_work_sha256=result['work']['result_artifact_sha256'],
+                              architect_wire_sha256=hashes[1]['body_sha256'],
+                              architect_product_sha256=hashes[1]['product_sha256'])
                 finish.update(cart_approval_sha256=digest(approval), case_sha256=digest(cart_case),
                     accepted_round=final_attempts[0]['round_binding']['round_id'], predecessor=predecessor,
                     model_dispatches=len(attempt_rows), model_completions=len(attempt_rows))
@@ -271,8 +289,7 @@ def main():
         case=c.decode(raw);doc=shared_cart_author.document(case)
         case_id='shared-cart-case:'+c.digest(case)
         statement,outcome=verify_green_result(build,args.green_data.absolute(),case['question'],
-                                              shared_cart_author.CRITERION,doc,cart_case=case)
-        shared_cart_author.quantities(statement,case)
+                                              shared_cart_author.typed_cart.CRITERION,doc,cart_case=case)
         mode='LIVE'
     else:
         case_id,case,doc=read_case(args.case.absolute())

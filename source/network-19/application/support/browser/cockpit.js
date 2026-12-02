@@ -874,7 +874,7 @@ function renderSharedWorld() {
   show('shared-revoke',buyer&&live&&!s.revoked);
   put('shared-menu',s.menu?`Menu revision ${s.menu.revision} · ${s.menu.items.filter(x=>x.available).map(x=>x.item+' '+money(x.unit_price_minor)).join(' · ')}${s.menu.body_sha256?' · verified at '+s.menu.publisher+' · '+s.menu.body_sha256:''}`:'');
   const p=s.proposal;
-  put('shared-proposal',p?`${p.author.author==='VERIFIED_GREEN_PUBLIC_PROPOSAL'?'Verified Green proposal':'Controlled author · zero provider calls'} · menu revision ${p.cart.source_revision} · ${p.cart.lines.map(x=>x.quantity+' × '+x.item+' at '+money(x.unit_price_minor)).join(' · ')} · Total ${money(p.cart.total_minor)}`:'');
+  put('shared-proposal',stage==='CLARIFICATION'?s.clarification:p?`${p.author.author==='VERIFIED_GREEN_PUBLIC_PROPOSAL'?'Verified Green proposal':'Controlled author · zero provider calls'} · menu revision ${p.cart.source_revision} · ${p.cart.lines.map(x=>x.quantity+' × '+x.item+' at '+money(x.unit_price_minor)).join(' · ')} · Total ${money(p.cart.total_minor)}`:'');
   const parts=[];
   if(s.offer&&stage==='TARIFF_REVIEW') {
     const t=s.offer.terms;parts.push(`Merchant-funded tariff · ${t.rate_bps/100}% · minimum ${money(t.minimum_minor)} · maximum ${money(t.maximum_minor)}`);

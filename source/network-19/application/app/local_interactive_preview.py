@@ -663,7 +663,7 @@ class PreviewSession:
         if file_task:predecessor=file_revision[0] if file_revision else None
         task = self.store.create(goal=goal,source_ids=tuple(r['source_ref'] for r in source_rows),
             profile='compare' if local_growth or local_station else profile,
-            criterion=criterion, supplied_candidate=candidate, topic=bank_tariff_case.TOPIC if bank_task else growth.TOPIC if local_growth else
+            criterion=criterion, supplied_candidate=candidate, topic=cart['use'] if cart is not None else bank_tariff_case.TOPIC if bank_task else growth.TOPIC if local_growth else
                 station.SHIFT_TOPIC if station_request is not None and self.shift_grant else station.CONNECTED_TOPIC if station_request is not None else station.TOPIC if local_station else file_topic if file_task else 'local_informational',
             predecessor_task_id=predecessor, station_request=station_request)
         if file_revision:self.file_predecessors[task]=file_revision[1]

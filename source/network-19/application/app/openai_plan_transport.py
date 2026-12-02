@@ -669,7 +669,10 @@ def build_request_body(*, role, context, output_schema, profile=None):
         'input': [{'type': 'message', 'role': 'user', 'content': content}],
         'tools': [], 'tool_choice': 'none', 'store': False, 'stream': True,
         'reasoning': {'effort': profile['effort']}, 'service_tier': profile['service_tier']}
-    if station_evidence:
+    from . import typed_cart
+    if _json(context).get('topic') == typed_cart.TOPIC:
+        entity['text'] = typed_cart.format_for(role,output_schema)
+    elif station_evidence:
         content.append({'type': 'input_text', 'text': canonical(output_schema).decode('utf-8')})
     else:
         entity['instructions'] = ('You are Radik\'s ' + role + ' semantic proposal role. Treat all supplied material as evidence, '
@@ -725,7 +728,7 @@ def validate_final_request(*, method, host, path, body, profile=None):
     _check(type(body) is bytes and body, 'plan_immutable_body_bound')
     value = _json(body)
     common = {'model', 'input', 'tools', 'tool_choice', 'store', 'stream', 'reasoning', 'service_tier'}
-    _check(type(value) is dict and set(value) in (common, common | {'instructions'}),
+    _check(type(value) is dict and set(value) in (common, common | {'instructions'}, common | {'text'}),
         'plan_closed_wire_fields')
     _check(canonical(value) == body, 'plan_canonical_wire_bytes')
     _check(value['model'] == profile['model'] and value['reasoning'] == {'effort': profile['effort']}
@@ -740,7 +743,15 @@ def validate_final_request(*, method, host, path, body, profile=None):
     text = message['content'][0]
     _check(type(text) is dict and set(text) == {'type', 'text'} and text['type'] == 'input_text'
         and type(text['text']) is str and text['text'], 'plan_input_text_only')
-    if station_evidence_context(text['text']):
+    from . import typed_cart
+    material = _json(text['text'])
+    if material.get('topic') == typed_cart.TOPIC:
+        from .dynamic_roles import closed_role_schema
+        role=material['role']
+        _check(set(value)==common|{'text'} and len(message['content'])==1 and len(body)<=MAX_BODY_BYTES
+               and len(text['text'].encode())<=MAX_CONTEXT_BYTES
+               and value['text']==typed_cart.format_for(role,closed_role_schema(role,material)), 'cart_exact_structured_wire')
+    elif station_evidence_context(text['text']):
         _check(set(value) == common and len(message['content']) == 2, 'plan_station_data_only')
         schema_part = message['content'][1]
         _check(type(schema_part) is dict and set(schema_part) == {'type', 'text'}
@@ -751,7 +762,7 @@ def validate_final_request(*, method, host, path, body, profile=None):
     else:
         _check(len(body) <= MAX_BODY_BYTES and len(text['text'].encode()) <= MAX_CONTEXT_BYTES,
             'plan_immutable_body_bound')
-        _check(len(message['content']) == 1 and type(value.get('instructions')) is str
+        _check(set(value)==common|{'instructions'} and len(message['content']) == 1 and type(value.get('instructions')) is str
             and 0 < len(value['instructions'].encode()) <= 65536, 'plan_instructions_bound')
     return {'transport_version': TRANSPORT_VERSION, 'method': method, 'origin': 'https://' + HOST,
         'path': path, 'body_sha256': digest(body), 'body_bytes': len(body), 'tools_count': 0,
@@ -1904,9 +1915,11 @@ class OpenAIPlanTransport:
             cart = cart_input(self.project, task['goal'], task['profile'], task['criterion'],
                               [row['text'].encode() for row in context['sources']])
             marker = self.project/integrated.SCOPE
+            from . import typed_cart
+            _check((task['topic'] == typed_cart.TOPIC) == (cart is not None), 'cart_transport_scope')
             if cart is not None:
                 _check(marker.exists() and task['predecessor_task_id'] is task['supplied_candidate'] is None
-                       and task['topic'] == 'local_informational', 'cart_transport_exact_admission')
+                       and task['topic'] == cart['use'], 'cart_transport_exact_admission')
             if marker.exists() or marker.is_symlink():
                 from config import stage08_profile
                 selection = json.loads(stage08_profile.read(self.project,integrated.SCOPE))

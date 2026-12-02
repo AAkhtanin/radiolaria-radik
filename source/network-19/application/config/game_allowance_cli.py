@@ -48,7 +48,7 @@ def main():
                 value = dict(schema=ledger.CART_SCHEMA,actor='customer',world=args.world,
                     installation=local['installation_id'],build=build.identity,approval_sha256=g.digest(terms))
                 guard = dict(schema=network16_context.SCHEMA,participant='customer',world=args.world,
-                    goal=case['question'],criterion=author.CRITERION,source=doc.decode(),source_sha256=g.digest(doc))
+                    goal=case['question'],criterion=author.typed_cart.CRITERION,source=doc.decode(),source_sha256=g.digest(doc))
                 g.exclusive(project,network16_context.SCOPE,g.canonical(guard))
                 g.exclusive(project,ledger.SCOPE,g.canonical(value))
     elif args.action in ('initialize','top-up'):

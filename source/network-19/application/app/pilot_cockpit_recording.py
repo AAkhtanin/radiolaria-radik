@@ -356,7 +356,9 @@ def role_record(role, descriptor, reader, observed):
             value = json.loads(public)
             readable = ('Verdict: '+str(value['verdict']) if 'verdict' in value
                 else value.get('statement') or 'Proposed route: '+str(value.get('route','not recorded')))
-            if 'checks' in value:
+            if context.get('topic')=='green.customer.cart_selection.v01' and role=='critic':
+                readable += '\nModel-reported checks: '+', '.join(k+'='+str(v) for k,v in value['checks'].items())
+            elif 'checks' in value:
                 readable += '\nModel-reported checks: '+', '.join(x['name']+'='+str(x['passed']) for x in value['checks'])
         task = context.get('task') or {}
         received = str(context.get('goal') or task.get('goal') or 'Task context')

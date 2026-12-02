@@ -330,7 +330,7 @@ def main(*, client, save_target=None, interactive=True, stage04_acceptance=False
         if approved_cart is not None:
             row = store.state['tasks'][task_id]
             require(condition is None and not require_memory and not source_update and not prepare_continuation
-                    and spec.topic == 'local_informational' and spec.predecessor_task_id is spec.supplied_candidate is None,
+                    and spec.topic == approved_cart['use'] and spec.predecessor_task_id is spec.supplied_candidate is None,
                     'cart_ordinary_explain_only')
             if cart_correction is None:
                 require(not cart.starts(row), 'cart_correction_explicit_continuation_required')

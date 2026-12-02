@@ -96,7 +96,7 @@ def derive(project, row, binding, ledger, record):
     sources = cc['sources']
     approval = cart_input(project, spec.goal, spec.profile, spec.criterion,
                           [v['text'].encode() for v in sources], current=False)
-    require(approval is not None and spec.topic == 'local_informational'
+    require(approval is not None and spec.topic == approval['use']
         and spec.predecessor_task_id is spec.supplied_candidate is None and len(sources) == 1
         and oc['sources'] == ac['sources'] == sources
         and dynamic_roles.source_scope(sources) == row['origin_dependencies']['sources']

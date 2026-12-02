@@ -316,6 +316,12 @@ class DynamicDocumentController:
         from . import dynamic_delta_work as full_delta
         self.capabilities['source_delta']=admit(prefix+'source_delta.v27',('material','previous'),(('result','TEXT'),),
             full_delta.execute,host_ref,callbacks=(full_delta.validate_inputs,full_delta.validate_outputs,full_delta.execute),version='v27')
+        from . import typed_cart
+        if self.spec.topic == typed_cart.TOPIC:
+            from . import typed_cart_work as cart
+            require(self.candidate['program']['route']=='short','cart_native_route')
+            self.capabilities['short']=admit(cart.OPERATION,('material',),(('result','TEXT'),),cart.execute,host_ref,
+                callbacks=(cart.validate_inputs,cart.validate_outputs,cart.execute))
         catalogue=tuple(self.capabilities.values())
         self.capabilities['aggregate']=self.capabilities['aggregate_audit' if audit_enabled else 'aggregate_plain']
         return catalogue
@@ -915,6 +921,11 @@ def _historical_work(value, spec, candidate, sources):
     definition_data = snapshot_data['definition']
     operation = 'radik.dynamic.' + spec.profile + '.' + mode + ('.v27' if mode=='source_delta' else '.v01')
     version='v27' if mode=='source_delta' else 'v01'
+    from . import typed_cart
+    if spec.topic == typed_cart.TOPIC:
+        from . import typed_cart_work as cart
+        require(mode=='short', 'cart_historical_mode')
+        operation=cart.OPERATION
     require(definition_data['operation_id'] == operation and definition_data['version'] == version
         and definition_data['effect_kind'] == 'PURE' and definition_data['business_semantics'] is None,
         'dynamic_saved_capability_profile')
@@ -932,6 +943,9 @@ def _historical_work(value, spec, candidate, sources):
     from . import dynamic_delta_work as full_delta
     callbacks=(full_delta.validate_inputs,full_delta.validate_outputs,full_delta.execute) if mode=='source_delta' else (validate_inputs,validate_outputs,execute_business)
     compute=(lambda _operation,data:full_delta.compute(data)) if mode=='source_delta' else _compute
+    if spec.topic == typed_cart.TOPIC:
+        callbacks=(cart.validate_inputs,cart.validate_outputs,cart.execute)
+        compute=cart.compute
     codes = tuple(hosts.observe_local_capability_code_v01(callback) for callback in callbacks)
     require(tuple(sorted((code.public_symbol, code.source_sha256) for code in codes)) == definition.code_sha256s,
         'dynamic_saved_reviewed_callback_identity')
@@ -1013,6 +1027,9 @@ def validate_persisted_dynamic_result(value, sources, now=None):
     branches = [extract(dict(source=source, claims=[claim for claim in candidate['claims']
         if claim['source_ref'] == source['source_ref']])) for source in sources]
     result = business_result(spec, candidate, branches)
+    from . import typed_cart
+    if spec.topic == typed_cart.TOPIC:
+        result['checked_cart']=typed_cart.checked_product(spec.plain(),candidate,sources)
     stored = value['business']
     if 'revision_focus' in stored:
         require(value['work']['native_revision'] > 0 and all(stored[key] == expected for key, expected in result.items()),
@@ -1074,7 +1091,7 @@ def validate_persisted_dynamic_result(value, sources, now=None):
             # the live Critic subject and preserves the original Root material.
             validate_critic_assessment(critic, spec, candidate, dict(projection, business=stored),
                 sources, pipeline['provenance']['critic'])
-            semantic = critic['observation']['value']
+            semantic = bound['critic'] if critic['version']==HOST_CRITIC_ASSESSMENT_VERSION else critic['observation']['value']
             require(semantic['verdict'] == 'ACCEPT' and all(row['passed'] for row in semantic['checks']),
                 'dynamic_saved_critic_refused')
         else:

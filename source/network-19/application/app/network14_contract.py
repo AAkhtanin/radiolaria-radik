@@ -127,15 +127,35 @@ def sign_packet(signer, mode, case_id, document_bytes, build, statement, outcome
     body=dict(version=BRIDGE_VERSION,mode=mode,case_id=case_id,input_sha256=sha(document_bytes),
         runtime_build=build,task_id=outcome['task_id'],result_id=outcome['result_id'],
         result_sha256=outcome['result_sha256'],statement=statement,proof_sha256=digest(outcome))
+    if 'checked_cart' in outcome:
+        from . import typed_cart
+        require(mode=='LIVE' and case_id.startswith('shared-cart-case:'),'cart_transfer_origin')
+        body.update(version=typed_cart.PACKET,checked_cart=outcome['checked_cart'],
+                    work_ref=outcome['cart_work_ref'],work_sha256=outcome['cart_work_sha256'],
+                    architect_product_sha256=outcome['architect_product_sha256'],
+                    architect_wire_sha256=outcome['architect_wire_sha256'])
     return dict(body=body,signature_hex=signer.sign(encode(body)).hex())
 
 
 def verified_packet(envelope, public_key, mode, *, case_domain='menu-case'):
     shape(envelope, 'body signature_hex', 'network14_bridge_envelope')
     body = envelope['body']
-    shape(body, 'version mode case_id input_sha256 runtime_build task_id result_id result_sha256 statement proof_sha256',
-        'network14_bridge_body')
-    require(body['version'] == BRIDGE_VERSION and body['mode'] == mode and mode in ('CONTROLLED', 'LIVE'),
+    from . import typed_cart
+    fields='version mode case_id input_sha256 runtime_build task_id result_id result_sha256 statement proof_sha256'
+    typed = body.get('version') == typed_cart.PACKET
+    if typed:
+        require(mode=='LIVE' and case_domain=='shared-cart-case','cart_transfer_profile')
+        fields+=' checked_cart work_ref work_sha256 architect_product_sha256 architect_wire_sha256'
+    shape(body, fields, 'network14_bridge_body')
+    if typed:
+        proof=body['checked_cart']
+        shape(proof, 'version task_id world case_sha256 source_sha256 menu_sha256 menu_revision selection draft',
+              'cart_transfer_product')
+        require(proof['version']==typed_cart.PRODUCT and proof['task_id']==body['task_id']
+                and body['case_id']=='shared-cart-case:'+proof['case_sha256'] and proof['source_sha256']==body['input_sha256']
+                and type(body['work_ref']) is str and body['work_ref'] and all(hash_value(body[k]) for k in
+                    ('architect_product_sha256','architect_wire_sha256','work_sha256')), 'cart_transfer_join')
+    require((typed or body['version'] == BRIDGE_VERSION) and body['mode'] == mode and mode in ('CONTROLLED', 'LIVE'),
         'network14_bridge_profile')
     require(isinstance(body['case_id'], str) and case_domain in ('menu-case','shared-cart-case') and body['case_id'].startswith(case_domain+':')
         and hash_value(body['case_id'].split(':',1)[1]) and all(hash_value(body[k]) for k in
