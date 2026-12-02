@@ -1,0 +1,15 @@
+Independent offline review
+Reviewed input archive SHA-256: baab4c4afa0c46f27c27275085350fd385a6f02407904346f42328e4673da3cd
+The reviewer received only the review archive, instructions, its authenticated digest and the operator-supplied enrollment digest. The following is the reviewer's conclusion.
+
+No. In evidence/first_receipt.json, the station signed CASE_QUESTION. The workshop’s signed reply binds that exact request ID and digest, sets offer.value.document.status to WORKSHOP_OWNER_REQUIRED, and names the workshop Root in next_decision_owner. The station signed its receipt of that disposition. evidence/FIRST_DECISION.json identifies the same signed offer and records zero station, workshop and author attempts, zero installations and zero bookings.
+
+Authority came from the workshop. owner_decision.json records the local choice ALLOW_ONE_WORKSHOP_U3. Its terms digest, 6adb6df2…7c3414, matches the payload of the workshop-signed author-grant.json and the candidate accepted in author-root.json. The grant binds the first request and offer and allows one orchestrator, one architect and zero retries or bookings. Both recorded calls started after the owner decision and completed before the final offer.
+
+I authenticated the archive and enrollment against the supplied fingerprints, reviewed the verifier and Wasm before execution, and ran node verify.mjs successfully in a fresh unpacking. I also independently verified all 11 Ed25519 envelopes with OpenSSL. Both authentic cross-request offer swaps failed at offer_request_binding. Green and the addressed workshop recorded distinct admissions, e3376fe0…00c4b and 9c766ac4…011a2, for identical Wasm bytes. Offline execution reproduced all 8,000 saved trial outputs for each Host. Both use records show 843 → 4. Each immediate parent marked its own guest’s /value as USED and returned [95, 130), the earliest 35-minute overlap in the two saved calendars.
+
+The evidence reader opened directly in headless Chrome, and all 30 links resolved. One source annotation is ambiguous. experiment.xml names the workshop in StationConsumption/@signer. The signed final receipt distinguishes the workshop’s offer signature from the station’s consumption signature.
+
+These findings apply to the three locally enrolled identities and this planning case. I verified retained records and executed the pure Wasm offline. The historical owner click, live model calls and native Host executions are evidenced by the archive. I did not witness those events or independently obtain the original archive.
+
+Delivery note from the packager: the original XML is byte-identical. The signature disclosure in index.html now explains the distinction. The mobile layout and delivery notes were finalized after the independent review. The original evidence, verifier and its inputs are identical to the reviewed ones.

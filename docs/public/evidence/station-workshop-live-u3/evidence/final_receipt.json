@@ -1,0 +1,184 @@
+{
+  "consumption": {
+    "commitment": {
+      "artifact_hash": "7c571df29068bf79e000bed35daaae31fc76aca6cedb546e5c70f3b34af95124",
+      "commitment_id": "g5commit:fe03fe822be4de41093d7a1e6f255d42c037d486925436a52a644fc59b795690",
+      "commitment_scope": "gate5:CASE_CONSUMED:v01",
+      "commitment_version": "v0.1",
+      "key_id": "1a79fc702057b9265a44efcc14b8311e6bb326735c14675af1effff190e8ac90",
+      "manifest_hash": "6f41780bff79039b7e58d8996cd56b98ccc42712115feb964e2ef36c998cf4b4",
+      "owner_root_id": "root:green:station:19d6b181e4a946079a3761402e403a42",
+      "transaction_id": "transaction:gate5:reference"
+    },
+    "signature": {
+      "algorithm": "Ed25519",
+      "commitment_hash": "c15fd2daef3659abbf203075588d6bdedb7f0dd3bd20ad4459c7da26b762d6bc",
+      "commitment_id": "g5commit:fe03fe822be4de41093d7a1e6f255d42c037d486925436a52a644fc59b795690",
+      "key_id": "1a79fc702057b9265a44efcc14b8311e6bb326735c14675af1effff190e8ac90",
+      "owner_root_id": "root:green:station:19d6b181e4a946079a3761402e403a42",
+      "signature_hex": "c7e6e8397bd3fcc98197d0e633a1e02d5808f3eb06a1e83005a93a81b2f3a3041d3cfcb37013edfcc23fdf64f38f46f7f3e3d6a6d502bffb88be50753a62f601",
+      "signature_version": "v0.1",
+      "transaction_id": "transaction:gate5:reference"
+    },
+    "value": {
+      "case": "dfdc9ac9faa077d783161668d0e5f0efb67c2719d969bd830cc28823899a949a",
+      "decision": "f92d39ebff07639d40dc64a4330262b4ae1c77c17ae25d4e725ed07c84a9bc73",
+      "discovery": "0f9f69f3fac759137aa732659005b2c66b5a478411e40f05994301eb739d153e",
+      "document": "08bf13cc74167fd6a89e78c04db2cf410e079d53990b6d9775b2d2e712d9d898",
+      "offer": "5cc01915c722de8b9608b08559babaeb5879c0b3bd60534d7168c3549dad996c",
+      "request": "0ed3573e8ea64c678409641001f49f83"
+    }
+  },
+  "decision": "f92d39ebff07639d40dc64a4330262b4ae1c77c17ae25d4e725ed07c84a9bc73",
+  "discovery": {
+    "commitment": {
+      "artifact_hash": "f2e44f06dddfeb02d504eecd11938adc6b95039b217f3eedfe8b815670cad5c8",
+      "commitment_id": "g5commit:10724d568af17ab88872c4a778d26df58d90a00545689dab8cd739da4ae13cc4",
+      "commitment_scope": "gate5:DISCOVERED:v01",
+      "commitment_version": "v0.1",
+      "key_id": "85f106f36795cc0c94578af689d3b11c9ca04ae60f734759793c244a2cc62f62",
+      "manifest_hash": "6f41780bff79039b7e58d8996cd56b98ccc42712115feb964e2ef36c998cf4b4",
+      "owner_root_id": "root:green:directory:52a6a04f72f24c1fa7e8917d8a5cbb42",
+      "transaction_id": "transaction:gate5:reference"
+    },
+    "signature": {
+      "algorithm": "Ed25519",
+      "commitment_hash": "58e0f35cec2a285e66f63ddb169b6c7c6b21c18decdf3987b7af9accbc358b7e",
+      "commitment_id": "g5commit:10724d568af17ab88872c4a778d26df58d90a00545689dab8cd739da4ae13cc4",
+      "key_id": "85f106f36795cc0c94578af689d3b11c9ca04ae60f734759793c244a2cc62f62",
+      "owner_root_id": "root:green:directory:52a6a04f72f24c1fa7e8917d8a5cbb42",
+      "signature_hex": "95a69c821e75170a664a17dabd462f3f2398aa18c798c956c84537a2d3171fcd1ec19285476a39447e688430b9c064a44ff0fdc5dd93ccb8c0457803bf00c304",
+      "signature_version": "v0.1",
+      "transaction_id": "transaction:gate5:reference"
+    },
+    "value": {
+      "decision": "f31bf20bdb368ac492f84a6a5633da54c2449c45bafc67823b50d6651b13da2c",
+      "locator": {
+        "commitment": {
+          "artifact_hash": "0bd5e1341ca521ca439921c700a490c6b85bac44dcbedeff701ea44f9c3a59e9",
+          "commitment_id": "g5commit:c0bdbc3e4e593aa1338a9c0b736858f01a33b67e8f7fb6fafc3300cce08aaa62",
+          "commitment_scope": "gate5:CASE_LOCATOR:v01",
+          "commitment_version": "v0.1",
+          "key_id": "b102e70ba7b95e60851dadd8dd0fee89ee92424a8b138405bef158e069bc1539",
+          "manifest_hash": "6f41780bff79039b7e58d8996cd56b98ccc42712115feb964e2ef36c998cf4b4",
+          "owner_root_id": "root:green:provider:0dd25d9ba68e410bbe23eb8cbcb9ed61",
+          "transaction_id": "transaction:gate5:reference"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "commitment_hash": "01ca123b3dff38dc11c6aaecb45f3f4fa7b8a79f34ead7a594f315c2eefe4964",
+          "commitment_id": "g5commit:c0bdbc3e4e593aa1338a9c0b736858f01a33b67e8f7fb6fafc3300cce08aaa62",
+          "key_id": "b102e70ba7b95e60851dadd8dd0fee89ee92424a8b138405bef158e069bc1539",
+          "owner_root_id": "root:green:provider:0dd25d9ba68e410bbe23eb8cbcb9ed61",
+          "signature_hex": "7f70d9eb2fa4e66adee59f925611451296abc72d8f05c24a0fce1811afba75231ef2e8842cdec7e08af16393bfb581257f968ca40c380a3b227d8954d47a6e07",
+          "signature_version": "v0.1",
+          "transaction_id": "transaction:gate5:reference"
+        },
+        "value": {
+          "contract": "workshop_authored_availability_v1",
+          "package": "4dd2f8cec68d98be1d190f158d58261ed679b425f9f18c7a0553b8b1eb550af1",
+          "port": 55660,
+          "root": "root:green:provider:0dd25d9ba68e410bbe23eb8cbcb9ed61",
+          "until": 1796260176
+        }
+      },
+      "query": {
+        "contract": "workshop_authored_availability_v1",
+        "id": "0ed3573e8ea64c678409641001f49f83"
+      },
+      "record": "locator:cb0ec17a716af1b690e2b907e20cff4907694f861bdf3e2e914693d8fd5d7074"
+    }
+  },
+  "offer": {
+    "commitment": {
+      "artifact_hash": "947e7d04877ea340bc9a57a0205605c796a6e03d13ab4fabec11621944af0797",
+      "commitment_id": "g5commit:788de857274c3856cc234ae695ec87b6bbb255006e8fb8191d24625b5a851b4b",
+      "commitment_scope": "gate5:CASE_DOCUMENT:v01",
+      "commitment_version": "v0.1",
+      "key_id": "b102e70ba7b95e60851dadd8dd0fee89ee92424a8b138405bef158e069bc1539",
+      "manifest_hash": "6f41780bff79039b7e58d8996cd56b98ccc42712115feb964e2ef36c998cf4b4",
+      "owner_root_id": "root:green:provider:0dd25d9ba68e410bbe23eb8cbcb9ed61",
+      "transaction_id": "transaction:gate5:reference"
+    },
+    "signature": {
+      "algorithm": "Ed25519",
+      "commitment_hash": "6c8b3ed16fe795733f528a885584cf3b1fc7fa3d67ff662f8b53115170685486",
+      "commitment_id": "g5commit:788de857274c3856cc234ae695ec87b6bbb255006e8fb8191d24625b5a851b4b",
+      "key_id": "b102e70ba7b95e60851dadd8dd0fee89ee92424a8b138405bef158e069bc1539",
+      "owner_root_id": "root:green:provider:0dd25d9ba68e410bbe23eb8cbcb9ed61",
+      "signature_hex": "178f206ce9b10405c026e4c586625a36b6469d1e18ac1704d28e36b7155d61a3269372bad38c983d32d6b6340899c40f11045fbe7ec7601af9ef2869d887c405",
+      "signature_version": "v0.1",
+      "transaction_id": "transaction:gate5:reference"
+    },
+    "value": {
+      "case": "dfdc9ac9faa077d783161668d0e5f0efb67c2719d969bd830cc28823899a949a",
+      "document": {
+        "basis": [
+          {
+            "name": "technician.json",
+            "sha256": "eac308fc9befbf35c97969828d74600fbdb3192ecbf05f3a092199ef4e2541b0"
+          },
+          {
+            "name": "test-stand.json",
+            "sha256": "d87bf52ed9a5345cb02a07f60bbc52e22bcc940061aac1ab7914366c29650ccb"
+          }
+        ],
+        "green_parent": "capability_result:2085f44e7000dca932daabeebf1ef1dd0d76dfd899ffbd14f9b104a8e990e255",
+        "interval": [
+          95,
+          130
+        ],
+        "native_module": "7dd5248b416fc6158d748c0d37b9a8e40781c5d50aca540dc5911dfa1face8f7",
+        "native_parent": "capability_result:37c5c15c3aa08fa62bb64aec1fd4e2a8393cd5be4887d11d43474eb6c2d044b2",
+        "original_offer_sha256": "7faeddb810fe0cee438b5d0d63e6e47794ab2e5c0dffef6c09436d69db48a4f3",
+        "original_request": "9ee57974738c4fa98aaf4bae3277f0a6",
+        "status": "PROPOSAL",
+        "task": "radik-task:341e78f815f346408415395169ffe5ec",
+        "text": "Earliest common interval: [95, 130) minutes.",
+        "title": "Workshop planning decision",
+        "workshop_result": "selection-result:23c3b949a0c98dfe7a5e6830ae85a8acb21b5618d8bbd53ca05a48ef91c9b532"
+      },
+      "document_sha256": "08bf13cc74167fd6a89e78c04db2cf410e079d53990b6d9775b2d2e712d9d898",
+      "issued": 1796231718,
+      "request_digest": "6a22df2efdcce35815e66b24a9ef4eb4862f64e744ec819fa224e005bd4104e1",
+      "request_id": "0ed3573e8ea64c678409641001f49f83",
+      "until": 1796260176
+    }
+  },
+  "request": {
+    "commitment": {
+      "artifact_hash": "22030c8d89b8f83babbc31f4718c855295aff1df000d5b57eaba6529c314ea44",
+      "commitment_id": "g5commit:ab989c4afff69664adde0417daf360560f264222affdafae60ada981277f6790",
+      "commitment_scope": "gate5:CASE_QUESTION:v01",
+      "commitment_version": "v0.1",
+      "key_id": "1a79fc702057b9265a44efcc14b8311e6bb326735c14675af1effff190e8ac90",
+      "manifest_hash": "6f41780bff79039b7e58d8996cd56b98ccc42712115feb964e2ef36c998cf4b4",
+      "owner_root_id": "root:green:station:19d6b181e4a946079a3761402e403a42",
+      "transaction_id": "transaction:gate5:reference"
+    },
+    "signature": {
+      "algorithm": "Ed25519",
+      "commitment_hash": "337575645ca601b19191e2a57ac7dda7bc77418744ca4113eac93cf9f2f51c4d",
+      "commitment_id": "g5commit:ab989c4afff69664adde0417daf360560f264222affdafae60ada981277f6790",
+      "key_id": "1a79fc702057b9265a44efcc14b8311e6bb326735c14675af1effff190e8ac90",
+      "owner_root_id": "root:green:station:19d6b181e4a946079a3761402e403a42",
+      "signature_hex": "d4a7c73cc0f249dcc88110ce937fe30e404d4257feb86255eca6817dd5f9608b7710850d25e7e436e281d8e05440cc5ee293e4c79521b5d1423eb2d895a11702",
+      "signature_version": "v0.1",
+      "transaction_id": "transaction:gate5:reference"
+    },
+    "value": {
+      "capture": "b55b755c59920d22fede304abc01708ad1d9d532c4567654d60b0c4dd1f05979",
+      "case": "dfdc9ac9faa077d783161668d0e5f0efb67c2719d969bd830cc28823899a949a",
+      "contract": "workshop_authored_availability_v1",
+      "id": "0ed3573e8ea64c678409641001f49f83",
+      "quantity": 35,
+      "question_sha256": "bd983814e48f5ee2e0f4e7399b4907fb26131dbdbebb509b1968e6331e4c51c8",
+      "revision": 1,
+      "shift": "3f34b008-9e52-4f6f-8eb4-0f067b5b7a18",
+      "source": "root:green:station:19d6b181e4a946079a3761402e403a42",
+      "target": "root:green:provider:0dd25d9ba68e410bbe23eb8cbcb9ed61",
+      "until": 1796260176,
+      "window": "W3"
+    }
+  }
+}

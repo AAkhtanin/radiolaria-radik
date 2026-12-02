@@ -1,0 +1,70 @@
+{
+  "peers": {
+    "station": {
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIDGTCCAgGgAwIBAgIUX+xItMwFO32Y2lw7LzIPXa0yJkUwDQYJKoZIhvcNAQEL\nBQAwKzEpMCcGA1UEAwwgMTlkNmIxODFlNGE5NDYwNzlhMzc2MTQwMmU0MDNhNDIw\nHhcNMjYxMjAyMTcwODQwWhcNMjYxMjAzMTcwOTQwWjArMSkwJwYDVQQDDCAxOWQ2\nYjE4MWU0YTk0NjA3OWEzNzYxNDAyZTQwM2E0MjCCASIwDQYJKoZIhvcNAQEBBQAD\nggEPADCCAQoCggEBAM6/WXW/LfKrWorKP3j/UEeCpueqeuOAxrAl5JARu7zbZo1k\nuyjJb0mECWsA8esTOs3KysSmirB2/L4Xc1eZ9hSqDpOE4/v+pBIgpxpBsFNifghK\n1AgaIotGpoRl1+jfcf9b4/KahDhexYyJCyZlLPkFqmGCQLIWDc95EJq/FQmGYoxu\nkd9/a+RyqOk6Dz/o2SFzzCpVss5tuJcYSWImXxRh9nzxznJqtc6qFtn2RGcZHItn\nqHEsvVXM/lf7iXi8kpFCsBmCKAWTjIirupySa0VUG6pSiRPxhGlRHitFIjiCZeZP\nMBhP7+H5EEkdOJqsn80AghqTFApdI02FWtJ1hMkCAwEAAaM1MDMwEgYDVR0TAQH/\nBAgwBgEB/wIBADAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwEwDQYJKoZI\nhvcNAQELBQADggEBALDrhxiNaAtylopsFf5aWd1nBCSxactNdDJ3laduKYS00FRR\nXvClv5qiQdUXwgn5Ej3L6ET4eqO/anUxfI1w6c1bTrPs6jEoQtXwA3Pi4axuvQ4Z\nbiyND8tAFcQEiR5OX/5fXK9pGwJmEzOoZMHs7HB7fBqNaZ6NaowiB9Rnbsk1eHZM\nF1FYRz9yC+SnhkBF8rjsna2hCgEWr3BPWzIrantBihf6md5c++magxZoiWC9MaWk\nKZq3nYU0ltCn3bgJY6S3tJsUvefjbk+Yb7Ks3f23L7Je5+hG1QSJp3iB3LXD0iRv\nr9nqhsLFcSE+2iuEh7X1/RXvG7dzE9NUw9RJYLE=\n-----END CERTIFICATE-----\n",
+      "installation": "00f44c38-1b0e-412d-b876-a614d2719004",
+      "keys": {
+        "algorithm": "Ed25519",
+        "key_ids": [
+          "1a79fc702057b9265a44efcc14b8311e6bb326735c14675af1effff190e8ac90"
+        ],
+        "key_set_id": "51a40244aafbc388dc740e8a71d857731a249a73de6f25ac91d5768fd8830870",
+        "key_set_version": "v0.1",
+        "public_key_hexes": [
+          "9cabf681c14c1bef42f1c0e7434587a501619fcd3a53db70c99d2c0e012b8d1e"
+        ],
+        "root_ids": [
+          "root:green:station:19d6b181e4a946079a3761402e403a42"
+        ]
+      },
+      "port": 55662,
+      "root": "root:green:station:19d6b181e4a946079a3761402e403a42",
+      "tls_sha256": "83179669d9794f5f29852d820e15dbc6d8c63f8d5ba674575613c6369ff6305c"
+    },
+    "provider": {
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIDGTCCAgGgAwIBAgIUDRxBjFx0nJ1jK3hs62nf6bAuLO0wDQYJKoZIhvcNAQEL\nBQAwKzEpMCcGA1UEAwwgMGRkMjVkOWJhNjhlNDEwYmJlMjNlYjhjYmNiOWVkNjEw\nHhcNMjYxMjAyMTcwODQwWhcNMjYxMjAzMTcwOTQwWjArMSkwJwYDVQQDDCAwZGQy\nNWQ5YmE2OGU0MTBiYmUyM2ViOGNiY2I5ZWQ2MTCCASIwDQYJKoZIhvcNAQEBBQAD\nggEPADCCAQoCggEBANZI9kW+9Y2dnlWwHDWyQTvlQsHSMbcubiZ6+qGnu1R5yMyR\ninGkCwWZ+LZO02LDjopb4z/gGSkBji634tE6yXm3CaYvj32usqw6DDSZ2IdY86ns\nk4UFiK4eJ7y/bLK0SKLLpcOBs0WvEzcIqKP53eNcD9iyuTI078jFD1bFHlH76Dbt\n0hJZ3J2NjNkwl9KetyvhSVuY95NPrhm2YK0IeiLwNN987g4awzEpRUTRJBt+fkka\nQWL8QGSuf4xudToGXklGxzdOcVsNri49ItFwU/Bk8EghzFq66lC9RSm8qbwbG5BA\nxXvUS8LCuvv99VrVE1If0oA/bTLw5F+Qh0BXt50CAwEAAaM1MDMwEgYDVR0TAQH/\nBAgwBgEB/wIBADAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwEwDQYJKoZI\nhvcNAQELBQADggEBAFwxh3+57q6psOxfP5RQiV2mAhnCqfBIc2fzK6gHOT4MSQ2D\nafPk2anFt+M6HedH7D8bqQoHgaXk1gxOe8Ll8OqCflM+AwGtqrq9xvmKA5ZLNX1d\nkHAv7ba3i66DGv+BUY+SytRlBHOFj1Pz3f86vEqit+hehrZ8L3rXbavbKNfllNpG\nNMslk4XIJrJB5ij7fzObwTrrEA/imPakDRZsm9OAnztZBhaGtSquL5O1kz8WFPWl\noNMwNC2a43P7yX4zY8rOg/RXxhC1zixih/LKMEGfv59sDWTwcQ2qHDvVm2lU/bQx\nCB9k8kc9eQzcPFFvxCbavn70Wz2YSeXrLTbaFAE=\n-----END CERTIFICATE-----\n",
+      "installation": "524a7df5-9e0e-4fd3-bcbb-699e98265ad3",
+      "keys": {
+        "algorithm": "Ed25519",
+        "key_ids": [
+          "b102e70ba7b95e60851dadd8dd0fee89ee92424a8b138405bef158e069bc1539"
+        ],
+        "key_set_id": "264684946373bb27c4e2e009909df21af289f8eb17896e85176ad545cfe8232d",
+        "key_set_version": "v0.1",
+        "public_key_hexes": [
+          "6176d43c33752e57f7bcbb6150254c75a42379aa10180ccce99e533fb36a8c21"
+        ],
+        "root_ids": [
+          "root:green:provider:0dd25d9ba68e410bbe23eb8cbcb9ed61"
+        ]
+      },
+      "port": 55660,
+      "root": "root:green:provider:0dd25d9ba68e410bbe23eb8cbcb9ed61",
+      "tls_sha256": "372bf3e60b392a4f1fe60c20740087533e55cd37c4e669af7e3e1ac69dc99be7"
+    },
+    "directory": {
+      "certificate": "-----BEGIN CERTIFICATE-----\nMIIDGTCCAgGgAwIBAgIUKx5gfvTg99odCuRotyg0RDsql9wwDQYJKoZIhvcNAQEL\nBQAwKzEpMCcGA1UEAwwgNTJhNmEwNGY3MmYyNGMxZmE3ZTg5MTdkOGE1Y2JiNDIw\nHhcNMjYxMjAyMTcwODQwWhcNMjYxMjAzMTcwOTQwWjArMSkwJwYDVQQDDCA1MmE2\nYTA0ZjcyZjI0YzFmYTdlODkxN2Q4YTVjYmI0MjCCASIwDQYJKoZIhvcNAQEBBQAD\nggEPADCCAQoCggEBAKwy1meiHcDgbXLlRGK1hUTmt0YGEqbKdRFEvsPrUM4AVoUF\nW5AbRmDDZNOsg0lgn65v+foBIjzFfevTjQmidmJ4MTlTJ7EUE4SoCQFt62itqqyZ\nLl4qZcJ0IoctNCDyvpbegRY2Xjkyv42Awj+Wc+9Uo/YYUGaywIg5RI9ZiKVp373V\nuCpvXir3F/ke1+dGC3Y4iS41/kQQZJYbwo9WwonB+uBz6cQvxrnwtWRn0b/2IX8G\nopjtHLjlXureVZinHL7h7sMp1Lmw/iIuzqHyekj5Rq2zLdatq2SWlxjX8cVaeV/3\ndHm2m0JlQUZNE68OmC12Qp6Ju025HCvSOjCljCMCAwEAAaM1MDMwEgYDVR0TAQH/\nBAgwBgEB/wIBADAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwEwDQYJKoZI\nhvcNAQELBQADggEBADuxgrO6HksLvtXNWjGWpCNk3yXnHH94iJ59RpkMknPErWmi\nGGb+HikPDE8Gw7Xr7yugyNjYStHZGTpOF3GtHZAfLCw+FVqkqOpAW8czZe3gxDwH\n3R5XLbYBeD+Ba5SpQXqMNuN3zo4uMqo0A3h/y27/uAShSdk+n4BZXEB6auF376au\nm9WXHuEZOUbOh+2b2TSMn0BuWMpNKnTFfNMGJi02XNEnnvg7oVdU0czOOpXl3PF4\nK4+vK9Rn9SlQ+cSxpIVgznhnGLP+tMIfzaT9fvENzelCpHoS0qT7uq7qyZzsdJBS\nMx9mvb28x6XqpQNHD4EgoBrY0jfc929AqDjFdj8=\n-----END CERTIFICATE-----\n",
+      "installation": "52a6a04f72f24c1fa7e8917d8a5cbb42",
+      "keys": {
+        "algorithm": "Ed25519",
+        "key_ids": [
+          "85f106f36795cc0c94578af689d3b11c9ca04ae60f734759793c244a2cc62f62"
+        ],
+        "key_set_id": "a2cb4c701c6d089eddf665201a0063fe61f44b33cec1a80af83d358607ba5059",
+        "key_set_version": "v0.1",
+        "public_key_hexes": [
+          "a18fe1ace6ace782c86d23e06e67dec86140b84fd498990c121f60f82a705729"
+        ],
+        "root_ids": [
+          "root:green:directory:52a6a04f72f24c1fa7e8917d8a5cbb42"
+        ]
+      },
+      "port": 55661,
+      "root": "root:green:directory:52a6a04f72f24c1fa7e8917d8a5cbb42",
+      "tls_sha256": "d2cd9945dfd0a902877047d2990d3adade676c61a66f0e66479d54b5ca2b1bbf"
+    }
+  },
+  "contract": "workshop_authored_availability_v1",
+  "package": "4dd2f8cec68d98be1d190f158d58261ed679b425f9f18c7a0553b8b1eb550af1",
+  "until": 1796260176
+}

@@ -8,6 +8,12 @@
 
 Extract the complete archive and open `Radik Green Station/OPEN_RADIK.command`. CPython 3.14.5 and the required dependencies are included. Green opens first; **Liquid Transfer Station** opens the station, and **Open Green cockpit** returns to the same draft.
 
+## Follow a request across independent station and workshop owners
+
+A station asked for 35 minutes with a technician and a test stand. The workshop returned a signed request for its own owner’s approval. After that approval, a live author supplied a missing operation. Two local Hosts admitted the same Wasm and each parent used its child’s return. The station accepted the workshop’s signed offer for minutes 95–130 of the shift.
+
+[Read the checkpoint](docs/public/evidence/station-workshop-live-u3/README.md) · [Download the offline evidence reader and verifier](docs/public/downloads/RADIK_STATION_WORKSHOP_PUBLIC_20261202.tar.gz)
+
 ## Follow a live task that needed new code
 
 A workshop scheduling task requested a missing operation. A live author supplied its code, the local Root admitted the examined module, and the parent used its output. A later revision found the same source through LocalDRS and obtained a fresh admission.
