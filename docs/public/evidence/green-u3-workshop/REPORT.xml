@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GreenU3Evidence language="en" disposition="live_original_and_revision_verified">
+  <RequestedEntry>Ordinary Green / New task</RequestedEntry>
+  <ObservedEntry>Ordinary Green / New task, followed by a revision of its saved result. The live and controlled runs have separate receipts.</ObservedEntry>
+  <RoleTransport attempts="0" scope="offline control only">No provider was contacted. The WAT is the controlled source, not a live author response.</RoleTransport>
+  <Sources>Two calendars with half-open minute intervals and one duration document.</Sources>
+  <OrdinaryBuild>25ff6d63a8c6f0fa42202b1e50394d08bc244dc096365d9dfe9afaf0fd78dd1a</OrdinaryBuild>
+  <NativeDonor>da43318efbc5b552777deba63226b083ca2a98b4f5381eabbda09ffc326f79cd</NativeDonor>
+  <CapabilityScope>Existing affine transformation and unit aggregation do not perform first common position over independently computed feasibility masks. No evidence establishes that a general model could not reason about the calendars directly.</CapabilityScope>
+  <AuthorInput scope="offline control only">Exact WHAT and HOW are included. The controlled source received no live author provenance.</AuthorInput>
+  <Module source_sha256="093cda57930128da1c8c120a48fc8d1a7655b5b316a7b121f58c6c8ab2587bfe" independent_domain_trials="8000" trial_digest="a6351086d7187253edc631ee99cf99a96f71175568622f63e63e12e25e4aff25" scope="controlled evidence">59a76f900f1b3f74f9310118efc4fa368c93a83859af2ea7048c0445b9446495</Module>
+  <ExamCase case="original" scope="controlled evidence">[95, 130]</ExamCase>
+  <ExamCase case="revision" scope="controlled evidence">null</ExamCase>
+  <ExamCase case="exact" scope="controlled evidence">[10, 45]</ExamCase>
+  <ExamCase case="touch" scope="controlled evidence">null</ExamCase>
+  <ExamCase case="adjacent" scope="controlled evidence">[0, 35]</ExamCase>
+  <Run case="original" task="selection:original:8765468178178006a96fb41eb840e31258967674bdfebda02b43337ea2423916" scope="controlled evidence">
+    <initial>work_revision:b342d03c5ecb06bd674875ee2e5646a74ecdd4be4eac289470e7ac5413b6f10b</initial>
+    <continued>work_revision:9248e15865de7db72bfaa46c7aa915df516cbb07ab285a06e61001843c3f14b4</continued>
+    <need>pure_need:7a784993994b3f1576ef836a9b40197be0da2b585d5f6816cc86b9d80011fc06</need>
+    <module>59a76f900f1b3f74f9310118efc4fa368c93a83859af2ea7048c0445b9446495</module>
+    <GuestReturn id="capability_result:d1db56485a47690110f37ea3f3f395816cb8b1495dce809ac72beadf79e12bf9">[{"parameter_name": "value", "value_type": "INTEGER", "value": 4}]</GuestReturn>
+    <ParentReturn id="capability_result:9140b0d3df4dc783f984b12b884ca2d12f73d95fe7373e09751f16a2a556b9f1">[95, 130]</ParentReturn>
+    <ConsumedField>{"consumer_component": "work_composition", "decision_effect": "bind_input", "disposition": "USED", "downstream_artifact_id": "work_instance:0927e7ea68dce5d6c98408f496d2c81fa13b9c655e13a93f068dfc516335fe11", "output_field": "/value", "producer_actor_id": "select", "reason_code": "used:actual_output_field", "source_artifact_id": "capability_result:d1db56485a47690110f37ea3f3f395816cb8b1495dce809ac72beadf79e12bf9", "trace_refs": ["selection:original:8765468178178006a96fb41eb840e31258967674bdfebda02b43337ea2423916", "work_revision:9248e15865de7db72bfaa46c7aa915df516cbb07ab285a06e61001843c3f14b4", "capability_invocation:8a0aa90e032a2de0c8da7713e0facbf959e2cba81365fe6b4ad0a751a3e2edf4", "consume"]}</ConsumedField>
+    <OwningRoot decision_id="cdf39d854f974a3a40c45aeca40137fa5f5b0cd83c100124114db23622cd7bad">ACCEPT</OwningRoot>
+    <OwningRoot decision_id="3c55f82a99f1a285023e404d285e58d02763e5123279a6bc51eb8e24c8f25f87">ACCEPT</OwningRoot>
+    <OwningRoot decision_id="fbb0cae1a5c3fc22f46ce66300a12e41ac64f397bcce8153f53a0f40892f9024">ACCEPT</OwningRoot>
+    <NativeAccounting>{"admission_attempts": 1, "drs_bytes": 0, "generation_attempts": 1, "guest_calls": 1, "measured_drs_bytes": 0, "measured_fuel": 107253, "measured_guest_fuel": 21, "reserved_fuel": 8192000, "reserved_guest_fuel": 1024, "reserved_trials": 8000}</NativeAccounting>
+  </Run>
+  <Run case="revision" task="selection:revision:320c4fc65cdf8f09acd2b86076e9ba4872727cdaf16128cd01c242ecbbc7b97f" scope="controlled evidence">
+    <initial>work_revision:6ebfdc53a402581a211f7b750cf241721e3639344ee741554c4a4a055e3274f6</initial>
+    <continued>work_revision:44f1fd7544eae061eaae70592c102fc34e2a94eb377d239853f88f1f85527fbf</continued>
+    <need>pure_need:ccf418fcb3264041eee8eeeb3547c1abd7833ce47b5cc2f05319d556b2ae421b</need>
+    <module>59a76f900f1b3f74f9310118efc4fa368c93a83859af2ea7048c0445b9446495</module>
+    <GuestReturn id="capability_result:bee7d79664a57a745964340d406578827da070f98d8f5dadb7e0534c56996add">[{"parameter_name": "value", "value_type": "INTEGER", "value": 0}]</GuestReturn>
+    <ParentReturn id="capability_result:bb7d47d328a0c98b39c10e829c4887dec5f945eeee063d1301a9ca7bc09c09c7">[]</ParentReturn>
+    <ConsumedField>{"consumer_component": "work_composition", "decision_effect": "bind_input", "disposition": "USED", "downstream_artifact_id": "work_instance:bd38df22942c14a61603b75d8349f8b5ffa0a992c35e8903c05253aa9402e743", "output_field": "/value", "producer_actor_id": "select", "reason_code": "used:actual_output_field", "source_artifact_id": "capability_result:bee7d79664a57a745964340d406578827da070f98d8f5dadb7e0534c56996add", "trace_refs": ["selection:revision:320c4fc65cdf8f09acd2b86076e9ba4872727cdaf16128cd01c242ecbbc7b97f", "work_revision:44f1fd7544eae061eaae70592c102fc34e2a94eb377d239853f88f1f85527fbf", "capability_invocation:d9223f57a67962f89500ae5e75f10cb052d4740a63f242859fd2f2bbb1d055d2", "consume"]}</ConsumedField>
+    <OwningRoot decision_id="4406e8f489e3453942fb5e7d6ce8cdcd398857391ed332bd24138f32f1261a1e">ACCEPT</OwningRoot>
+    <OwningRoot decision_id="ca9ae708c4827bac6c6112b7d97f652cd17f325e878076e7a55af4623664d60d">ACCEPT</OwningRoot>
+    <OwningRoot decision_id="3803f23d13d7466343c5c399a1696927371370d1005effc631adca64825e0e24">ACCEPT</OwningRoot>
+    <NativeAccounting>{"admission_attempts": 1, "drs_bytes": 0, "generation_attempts": 0, "guest_calls": 1, "measured_drs_bytes": 0, "measured_fuel": 107253, "measured_guest_fuel": 18, "reserved_fuel": 8192000, "reserved_guest_fuel": 1024, "reserved_trials": 8000}</NativeAccounting>
+    <Resolver record_id="e7e28b95368a7e6f162fd8afeda744796efa0a0e4211b4a78741a84464d49f9c" earlier_result="capability_result:9140b0d3df4dc783f984b12b884ca2d12f73d95fe7373e09751f16a2a556b9f1">{"bytes": 2122, "lookups": 1}</Resolver>
+  </Run>
+  <Authority scope="offline component only">Engineering parent selected one historical LocalDRS record under a distinct positive byte allowance. Child DRS budget was zero; the new child independently examined and installed the same source. This grants no ordinary or live access.</Authority>
+  <OrdinaryGreen source_manifest_sha256="d2b3ff23f48a5aa925b780fd0118be030c49aeead4a5d66c4e23a612bfb4b25e" role_transport="controlled" external_attempts="0" completed_synthetic_roles="3" operation_disposition="EXITED" scope="controlled evidence">
+    <Case name="original" task_id="radik-task:825c420525214083bc8de62740ebf421" result_id="selection-result:f5a5c4bab9e873a7c7494e6ea54d3e7591dbb83951692d8625258f1c9d42868e">
+      <original_work>work_revision:c54b0f347a8818c67fd9907576c523a2e21922932511b18770d97fa2a1e89aa6</original_work>
+      <continued_work>work_revision:e4d14ea9c323fa28edb364232e77bcc3b7474f4ed4bec8f0fb9bfebc9012fbd8</continued_work>
+      <module>59a76f900f1b3f74f9310118efc4fa368c93a83859af2ea7048c0445b9446495</module>
+      <guest_return>capability_result:3d80acabb494e6037e492c6ab4f9b52472e1d134d3594360c144a9ac2112badc</guest_return>
+      <parent_return>capability_result:80f3fc5c0ee64a13ab6b546dc906f7c9709a1fb7025bacf441feba27642345c0</parent_return>
+      <Answer>[95, 130]</Answer>
+      <AuthorCalls transport="controlled">1</AuthorCalls>
+      <OwnerDocuments>
+        <Document filename="job.txt" sha256="7642fd685f1736b38a99f6b40d6b0978dda25925c56f3371032f6084db738ccc">{"type": "duration", "minutes": 35}
+</Document>
+        <Document filename="technician.txt" sha256="eac308fc9befbf35c97969828d74600fbdb3192ecbf05f3a092199ef4e2541b0">{"type": "availability", "resource": "technician", "free": [[25, 80], [95, 150]]}
+</Document>
+        <Document filename="test-stand.txt" sha256="d87bf52ed9a5345cb02a07f60bbc52e22bcc940061aac1ab7914366c29650ccb">{"type": "availability", "resource": "test stand", "free": [[0, 50], [70, 135]]}
+</Document>
+      </OwnerDocuments>
+    </Case>
+    <Case name="revision" task_id="radik-task:ef97be6cca104685a5d75210326143e4" result_id="selection-result:b36e2f55cbaa764fe23e0d40cd638eaf1fcc0377049319fa48f23b6e78ab9113">
+      <original_work>work_revision:44bbe08ed7e60652ab82a76b0c64f314aa1c8e0fadb04d85b7d2a7cf6eca9ec1</original_work>
+      <continued_work>work_revision:fb87d509b4692dd56c4eb26c641c185c49f018a4b5d5ca6b244e9497ffa4f8b2</continued_work>
+      <module>59a76f900f1b3f74f9310118efc4fa368c93a83859af2ea7048c0445b9446495</module>
+      <guest_return>capability_result:0195af484588a3df7510ab824334f447369fe13f6815c888af6d7d30d47ec24c</guest_return>
+      <parent_return>capability_result:04e16749e56067f54e365c7e54eac2279b8d103c429d69615c61b629f8701c0e</parent_return>
+      <Answer>[]</Answer>
+      <AuthorCalls transport="controlled">0</AuthorCalls>
+      <OwnerDocuments>
+        <Document filename="job.txt" sha256="7642fd685f1736b38a99f6b40d6b0978dda25925c56f3371032f6084db738ccc">{"type": "duration", "minutes": 35}
+</Document>
+        <Document filename="technician.txt" sha256="ad7a4a1ff77a35445380aaba04058bd6e8cf50908840df3ef287c3a26e22be55">{"type": "availability", "resource": "technician", "free": [[25, 80], [105, 150]]}
+</Document>
+        <Document filename="test-stand.txt" sha256="d87bf52ed9a5345cb02a07f60bbc52e22bcc940061aac1ab7914366c29650ccb">{"type": "availability", "resource": "test stand", "free": [[0, 50], [70, 135]]}
+</Document>
+      </OwnerDocuments>
+      <HistoryRead prior_result="selection-result:f5a5c4bab9e873a7c7494e6ea54d3e7591dbb83951692d8625258f1c9d42868e" record="e0f7af07587afdd2fd24b91ddc0895289680ee4c36d6622b51eb51cd4b84c9c0">2122</HistoryRead>
+    </Case>
+  </OrdinaryGreen>
+  <LiveNewTask build="d2b3ff23f48a5aa925b780fd0118be030c49aeead4a5d66c4e23a612bfb4b25e" operation_disposition="EXITED" provider_attempts="3" retries="0" bookings="0">
+    <OwnerDecision>The human authorized the specific original and amendment, one source proposal, exhaustive local examinations and bounded PURE execution. The owning Root subsequently admitted the exact examined module.</OwnerDecision>
+    <Accounting>Three completed provider reservations. The two sandboxed examinations and the two guest invocations each had zero provider calls.</Accounting>
+    <Case name="original" task="radik-task:6ed5b2ba6aac429298be44c8d5c6799a" operation="1f40dd00-3214-434e-a90b-5ee80c7e1d3d" saved_result="selection-result:a41842a07a48b63434e1422d2b9352c7760566cb497c6c33753840eecc97d502">
+      <original_work>work_revision:b404023739530428ba47ed142f2fa22ba4115104ad1d8a42cb8ca48fa65bc1cb</original_work>
+      <continued_work>work_revision:33fb087a0fe18cad2043123d476f9b25e90ccb621f40cfd2df95648a9933c0b6</continued_work>
+      <guest_return>capability_result:e77e84efea02322639c1106a93318212448c352ff591167a44c46ff51c9ff9a1</guest_return>
+      <parent_return>capability_result:5678be5a684e361c652018b45f4efecea4b07d9c507a379eb8cd98f8ce1810de</parent_return>
+      <Need>pure_need:26bec0e4c6945288b25ae8d5349094456c349424e0b635c54fb037de8a50be39</Need>
+      <Exam source_sha256="a6b1425b543eb964caa31ac1476b53a06adf53a4b327094ccf5bef1d557401ae" module_sha256="8b2d9b4cd7567734239771a87c446e7b6a8799bd22a1cf75f8bc08d2c3d1e5ba" receipt_sha256="915c4b1de654b6e21e305a2d13233ba2cf2c6d74843ef06f34b52666ac64f967">All 8000 ABI inputs agreed with the independent reference.</Exam>
+      <Admission>{"admission_id": "capability_admission:c4ae3d9d5b89a52733ad9f0ef841d9adfb0a945615d8abefe9620f6b391c9543", "definition_id": "capability_definition:fdc6d5f6c40511e4a4e32f7589a81901ae436f871185aca9e891420e49fe05f4", "membership_epoch": 1, "need": {"input_value": 843, "need_id": "pure_need:26bec0e4c6945288b25ae8d5349094456c349424e0b635c54fb037de8a50be39", "observation_id": "pure_missing_observation:b9f23c4599b3c1a1fb12f336959b92fe65d8a9bb4f816b0770be330c5efdd8d7", "permission": {"contract_version": "bounded-integer-table-v02", "initial_revision_id": "work_revision:b404023739530428ba47ed142f2fa22ba4115104ad1d8a42cb8ca48fa65bc1cb", "max_admissions": 2, "max_drs_bytes": 0, "max_generation_attempts": 2, "memory_scope": "memory:radik-task:6ed5b2ba6aac429298be44c8d5c6799a", "oracle_sha256": "3749595442a58a8458f9767fe7e45bfc740fc3532cfd0d9e29f9c68d1a877fdc", "owning_root_id": "root:radik:dynamic:d84539e8:1ac57aab:cd95073f", "profile_version": "pure-i32-bounded-8000-v02", "source_ref": "work_task_source:91998b21873104be438294e972bb585dd8d905059c43dd1bc7f188e3b7b105c1", "task_id": "radik-task:6ed5b2ba6aac429298be44c8d5c6799a", "terms_sha256": "60661653fd93dbed774c1f42b9ac0a2be6a3c34e45504dd9d3b91846077d54aa", "work_id": "select"}, "revision_id": "work_revision:b404023739530428ba47ed142f2fa22ba4115104ad1d8a42cb8ca48fa65bc1cb", "topology_id": "work_topology:4cbef4f2ba3e6cb9a10161b6fd6302abf401df0447a39629bcd7da62a8c4a12b"}, "package_id": "pure_package:c6573645422334a3ff4ecc6262cbdc89d34f815d32517b739ce15ab2041edfcb", "resolution_id": "pure_resolution:c1066aeba53fedb03fd9ccd9dab424f8f40ad18b2e2e6fc3898e1b7ff55d7044"}</Admission>
+      <Root id="c04dcddd0446ff0b73d922720bc83a638936c2757256b7d22bc6544760e8cf5c">ACCEPT</Root>
+      <Root id="5cfc9a60ea18aa5e28878dd3e7d6559828ed1216281d1ac328720afef3d4d5a0">ACCEPT</Root>
+      <Root id="1cc558fae3936401304ba089975ef92f7a0257dd480c959d0eb337bce717f24c">ACCEPT</Root>
+      <GuestOutput>[{"parameter_name": "value", "value": 4, "value_type": "INTEGER"}]</GuestOutput>
+      <ParentConsumedField>{"consumer_component": "work_composition", "decision_effect": "bind_input", "disposition": "USED", "downstream_artifact_id": "work_instance:14ca1099c744e55de5f7efd50f2a88d7d3255b61c3b458e5c4d155e1d1fb27d7", "output_field": "/value", "producer_actor_id": "select", "reason_code": "used:actual_output_field", "source_artifact_id": "capability_result:e77e84efea02322639c1106a93318212448c352ff591167a44c46ff51c9ff9a1", "trace_refs": ["radik-task:6ed5b2ba6aac429298be44c8d5c6799a", "work_revision:33fb087a0fe18cad2043123d476f9b25e90ccb621f40cfd2df95648a9933c0b6", "capability_invocation:1d14d2d758ade6f7a196915ed8edb97d3b240e1bfdfe9f01bb1db938af38d3d4", "consume"]}</ParentConsumedField>
+      <SavedAnswer>Earliest common interval: [95, 130) minutes.</SavedAnswer>
+      <ModuleSource sha256="a6b1425b543eb964caa31ac1476b53a06adf53a4b327094ccf5bef1d557401ae" new_author_calls="1">RECEIPTED_ROLE_PRODUCT</ModuleSource>
+      <Role role="orchestrator" reservation="radik-call:730e2ab9d8814825bcf9177d9770bb4c" model="UNKNOWN" output_sha256="b9710ff60fc3aaf99eaad21a01292e46613338286849fb6f6c6ee1f9a473a4d5">COMPLETED</Role>
+      <Role role="architect" reservation="radik-call:46a202b1c32d4722a11551f54010882a" model="UNKNOWN" output_sha256="48bc8d57a5edf2e9d2a007208c97b4556312209d0ead83e6c83602b56fbe8197">COMPLETED</Role>
+      <WHAT>Given two independent eligibility sets over at most six ordered alternatives, return the one-based position of the earliest alternative present in both sets. Return zero if no alternative is shared. The caller owns the mapping from positions to actual alternatives. This operation is informational.
+</WHAT>
+      <HOW>Submit one complete ASCII WAT module exporting only transform(i32)-&gt;i32. Its input is 1 + lower_mask + 64 * upper_mask; both masks have six bits, least significant first. For reserved inputs 4097 through 8000 return zero. No imports, memory, tables, other exports, named labels or host calls. Return only the public module source. The examiner checks the independently compiled bytes on every input from 1 through 8000.
+</HOW>
+    </Case>
+    <Case name="revision" task="radik-task:8975314b8ac6448f944384233118fa8e" operation="1f40dd00-3214-434e-a90b-5ee80c7e1d3d" saved_result="selection-result:f30f1df0fd5bd8131f64be4cae2e7780cbadbd01ebaa2e553d5fa2a1399c80f2">
+      <original_work>work_revision:4dd8972f5b0cbf15c17b57a3a9d90782f9fdbdaaf656e9dabca8da9e0e187e38</original_work>
+      <continued_work>work_revision:9546e51f7bdf317bd087458409970699f1c44c4445236ac91c68b43e3ea15f6c</continued_work>
+      <guest_return>capability_result:f189d9941790921faaa3635f1c206d6be5e17bd2ca6dffd5c7d32a88e96b0c09</guest_return>
+      <parent_return>capability_result:369aeaaaef78ec76e4fa5866cdb4b915a12dbd785963a3b736eaa78d062b5476</parent_return>
+      <Need>pure_need:02526f673b27a63195c4a6390d4aaf77c88ab57d58d2a7cdd3291c1afe4580d1</Need>
+      <Exam source_sha256="a6b1425b543eb964caa31ac1476b53a06adf53a4b327094ccf5bef1d557401ae" module_sha256="8b2d9b4cd7567734239771a87c446e7b6a8799bd22a1cf75f8bc08d2c3d1e5ba" receipt_sha256="9643b6311ad3c6d37ece11b222125e13a3dcb9e8915177b6d7f8b738045d1ad9">All 8000 ABI inputs agreed with the independent reference.</Exam>
+      <Admission>{"admission_id": "capability_admission:16bfb7bfd0a47cac31a6a099153ceb7cc3b1264d51c30e65e900caa52411dd24", "definition_id": "capability_definition:9ed59d1ac3a1665d023b4d26f05ea89732f518c6331d2a03762cf823550d3781", "membership_epoch": 1, "need": {"input_value": 331, "need_id": "pure_need:02526f673b27a63195c4a6390d4aaf77c88ab57d58d2a7cdd3291c1afe4580d1", "observation_id": "pure_missing_observation:909f289af80527cdd7e73af69b5c909e8c4d2fb16a69544d5de94a75f31cdd1c", "permission": {"contract_version": "bounded-integer-table-v02", "initial_revision_id": "work_revision:4dd8972f5b0cbf15c17b57a3a9d90782f9fdbdaaf656e9dabca8da9e0e187e38", "max_admissions": 2, "max_drs_bytes": 0, "max_generation_attempts": 2, "memory_scope": "memory:radik-task:8975314b8ac6448f944384233118fa8e", "oracle_sha256": "3749595442a58a8458f9767fe7e45bfc740fc3532cfd0d9e29f9c68d1a877fdc", "owning_root_id": "root:radik:dynamic:9fe5f38a:ed693dba:0fdf2465", "profile_version": "pure-i32-bounded-8000-v02", "source_ref": "work_task_source:20f78af27c81a60bcef37934e734a2247af29fc4092e59771547833e11ccb500", "task_id": "radik-task:8975314b8ac6448f944384233118fa8e", "terms_sha256": "e97cf92671e078336cc5f93916d1e2bb8b302c6fb7c880e32745fd7af1b69bcb", "work_id": "select"}, "revision_id": "work_revision:4dd8972f5b0cbf15c17b57a3a9d90782f9fdbdaaf656e9dabca8da9e0e187e38", "topology_id": "work_topology:a6c47234e2f1e5609cbb37a57c83c40165467d8754164cfc4fe193e6fb68af68"}, "package_id": "pure_package:8a3e528658e2df0a0225ee1764f3f85544556df931f6b09cd43ddd9f2214ae3e", "resolution_id": "pure_resolution:050f0ce8b2de1fd0b7ec499639f0abf0c5b43f1eb6e093395f61fb47550f735d"}</Admission>
+      <Root id="d68af06318253e37cf69259ca177832c64475b755eabd644e8a236eb3b3d13b2">ACCEPT</Root>
+      <Root id="b91ef6981d034423e670d7a401c5f574a64ee662e365cbccb8d2fa2f83009f55">ACCEPT</Root>
+      <Root id="7e89bff17befc00889e81104ac8f00e67cda38a061ecc8233a8cea9ada6b75b3">ACCEPT</Root>
+      <GuestOutput>[{"parameter_name": "value", "value": 0, "value_type": "INTEGER"}]</GuestOutput>
+      <ParentConsumedField>{"consumer_component": "work_composition", "decision_effect": "bind_input", "disposition": "USED", "downstream_artifact_id": "work_instance:315c98e657e9ca326da24642f7b8f6389a17da9dd5457605a15efd2fa75a0427", "output_field": "/value", "producer_actor_id": "select", "reason_code": "used:actual_output_field", "source_artifact_id": "capability_result:f189d9941790921faaa3635f1c206d6be5e17bd2ca6dffd5c7d32a88e96b0c09", "trace_refs": ["radik-task:8975314b8ac6448f944384233118fa8e", "work_revision:9546e51f7bdf317bd087458409970699f1c44c4445236ac91c68b43e3ea15f6c", "capability_invocation:37ab01c075e62d3d9551eb06288e5b0dc26872fff0f006ff5a9b3808a2c3b474", "consume"]}</ParentConsumedField>
+      <SavedAnswer>No continuous common interval meets the requested duration.</SavedAnswer>
+      <ModuleSource sha256="a6b1425b543eb964caa31ac1476b53a06adf53a4b327094ccf5bef1d557401ae" new_author_calls="0">SELECTED_HISTORICAL_SOURCE</ModuleSource>
+      <SelectedHistory earlier_result="selection-result:a41842a07a48b63434e1422d2b9352c7760566cb497c6c33753840eecc97d502" record="77a940b27ae4ac270d0611e9614dfee6f84dc5fd0fc98b057f69a04e87128d68" bytes="2152">The single prior source record was selected through LocalDRS and the same source was independently examined and installed under current authority.</SelectedHistory>
+      <Role role="orchestrator" reservation="radik-call:db5cb98ffb2b4122ac5d29e0c512a064" model="UNKNOWN" output_sha256="30cb8f4688b1da5d909a793139425bb647a3986150c9c3eec1ef1abb30f62874">COMPLETED</Role>
+    </Case>
+    <Limit>One bounded six-position selection experiment. General scheduling, arbitrary WASM, and untested branch shapes remain outside this evidence.</Limit>
+  </LiveNewTask>
+</GreenU3Evidence>

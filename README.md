@@ -8,6 +8,12 @@
 
 Extract the complete archive and open `Radik Green Station/OPEN_RADIK.command`. CPython 3.14.5 and the required dependencies are included. Green opens first; **Liquid Transfer Station** opens the station, and **Open Green cockpit** returns to the same draft.
 
+## Follow a live task that needed new code
+
+A workshop scheduling task requested a missing operation. A live author supplied its code, the local Root admitted the examined module, and the parent used its output. A later revision found the same source through LocalDRS and obtained a fresh admission.
+
+[Read the Green U3 checkpoint and replay the module offline](docs/public/evidence/green-u3-workshop/README.md)
+
 ## Join a shared training world with Green 20.1
 
 Three Green installations completed a guest checkout through a relay on one Apple Silicon Mac. The operator supplies the guest kit. A second physical Mac and an independent network are the next trial.
