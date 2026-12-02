@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<RadikNetwork19 scope="local-training" language="en" build="e216f26a27e8310c1bfc2cdbc5f738c18969bd26b1c6c220d39ac5bb442309c7">
+  <Controlled mode="accept" externalProviderCalls="0" connectedPreview="true" attempts="3" menuBodySha256="42d74776ed12dbb82f954a71493701734e2fa03f4fbe23c4ce1ab009d23f5af7" />
+  <Controlled mode="revise" externalProviderCalls="0" connectedPreview="true" attempts="6" menuBodySha256="a547ce3303d789467463d6f8df978d7dbda870606abb621a9f1d424c18259ff0" />
+  <Controlled mode="alt" externalProviderCalls="0" connectedPreview="true" attempts="3" menuBodySha256="fccf7e48e61c1856d4c1fc9f6a3f389b1de221b99ecfb36dc97c55aa1c392e71" />
+  <Controlled mode="clarify" externalProviderCalls="0" connectedPreview="false" attempts="3" menuBodySha256="5844c26ab259c36b818a83c7f6177fca8a62fe6b5c9a3392e6fe30afa6df51b6" />
+  <HistoricalDisposition customerAttempts="3" roleReturns="3" orders="0" debits="0" tickets="0" balanceMinor="8000" product="Informational TEXT only" sourceBuild="9f39831cde7d6f992b4bbf9028fc12eac728fda4425043b86f698937fb13af19" />
+  <TypedWireHostRefusal customerAttempts="1" httpCompleted="1" orders="0" debits="0" tickets="0" balanceMinor="8000" reason="dynamic_role_product_schema: empty uncertainty" sourceBuild="5526b4efa902c3a410a40517f7cd46c4e1188cc29c982aa994cf52c205fad99c" />
+  <Privacy scope="actual-retained-customer-requests" checkedPublicWires="3" privateInputMarkers="0" otherRoleRequests="0" />
+  <LiveAccounting status="PASS" customer="3" pizzeria="0" bank="0" kitchen="0" drs="0" task="radik-task:30f433d230e84191ae0f7ca58e85a0e3" result="radik:dynamic_result:afc34146cdf87f1a5943b0c7c1a88e6407927eec003066b0fd4d4862d849ad55" menuBodySha256="6f1305b6cc5e3b28b8786cf17b5b3a04f4b2ca55a9f11e3b12886f26c00d5844" world="portable:921c96e8bcc842d2bde3831653ac3c73" order="gameorder:521ab521e4b1863b2e7e3c079089c62d4fbb80d359d7713e9c109568773a5f9a" ticket="kitchenticket:0992a5c0dfd677ebfd6d6b244e514a873b3715b9c3b67883c8b11be91bd9f3ac">
+    <AcceptedRole name="orchestrator" wireSha256="3bb1364684ae3099e80721b1203fe66bc10bc719a22c8a23ac97058dee616e98" contextSha256="f9503102b0ee435d2e2aa78709320967b862a7bfa1f7b9d9510fe82377ced0ff" actualDispatch="true" />
+    <AcceptedRole name="architect" wireSha256="a302f4bf586a8ca688ea7b8337d932ca4c61aebdc43c1e17750c7d8f32bc8dce" contextSha256="8678d176f64137db886b8b27d69e296d783f0daffd0a813ccb762b6872d674eb" actualDispatch="true" />
+    <AcceptedRole name="critic" wireSha256="5f71d03ab5489c632458465ed84473072598ef633946558454bb0fdbc794b436" contextSha256="6c844aa8ad9f1a165ec33abf518f1803c116d9e90d7949f9bb89b908255d5063" actualDispatch="true" />
+  </LiveAccounting>
+  <CombinedCustomerBudget priorSpent="4" currentAdmission="6" spent="7" />
+  <AcceptedTypedCart schema="green.customer.cart_selection.v01" task="radik-task:30f433d230e84191ae0f7ca58e85a0e3" workArtifact="work_results:26b02ec5eda568cbbf80acfa3b92ad57b0ed3ad56307e431e5a62c4cb6c94722" workSha256="ff8d6da9e45156331a851fe2732c1cbc293485856acfa27a7b3d05a82cc48224" architectProductSha256="92e1f4e28a1ec0f7903a295397c8930dc3133d314fa932e19481899ae9d301e2" menuRevision="3" minor="2210" providerFormat="Responses text.format json_schema strict" hostValidation="Closed role, case, source spans, availability, quantity and native Work">
+    <Line amount_minor="750" item="lemonade" quantity="3" unit_price_minor="250" />
+    <Line amount_minor="1460" item="mushroom" quantity="1" unit_price_minor="1460" />
+  </AcceptedTypedCart>
+  <DurablePurchase currency="GAME_EUR" balance="5790" debits="1" fee="44" gross="2210" net="2166" orders="1" tickets="1" />
+  <Disposition>Verified local simulated purchase. Original outcome was read after a withheld acknowledgement.</Disposition>
+</RadikNetwork19>

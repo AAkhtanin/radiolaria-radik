@@ -1,0 +1,103 @@
+{
+  "schema": "radik.network19.checkpoint_publication.v01",
+  "status": "PUBLISHED_CHECKPOINT",
+  "checkpoint": "NETWORK-19 typed cart",
+  "record_date": "2026-12-02",
+  "source": {
+    "repository": "https://gitlab.com/radiolaria/radik",
+    "base_git_commit": "a6f9948f53b6c93040d091ace77fc50316d8f0a6",
+    "accepted_code_git_commit": "9842ca5f930a864c8fdb49733fd389b9ced826e8",
+    "candidate_to_commit_mapping": "SOURCE_MAP.json",
+    "public_main_before_publication": "3b785edbe0150e39b31f47da25ca6a6507880d16",
+    "compare_url": "https://gitlab.com/radiolaria/radik/-/compare/a6f9948f53b6c93040d091ace77fc50316d8f0a6...9842ca5f930a864c8fdb49733fd389b9ced826e8",
+    "lineage": "Retrospective imports of the recorded predecessor and accepted application sources. The 289 selected accepted Git blobs match the sealed distribution. The 17-path transition reproduces APPLICATION.patch byte for byte. The original historical development directories had no Git commit IDs."
+  },
+  "release": {
+    "suggested_tag": "checkpoint/network-19-typed-cart-2026-12-02",
+    "published_tag": "checkpoint/network-19-typed-cart-2026-12-02",
+    "url": "https://gitlab.com/radiolaria/radik/-/releases/checkpoint/network-19-typed-cart-2026-12-02"
+  },
+  "accepted_build": {
+    "mac_BUILD_json_sha256": "e216f26a27e8310c1bfc2cdbc5f738c18969bd26b1c6c220d39ac5bb442309c7",
+    "linux_service_inventory_sha256": "d3dca69ffd98bd79cb54333baca3ccbbe6fb28ae9d1cdd11067543b8cecf2434",
+    "pilot_cli_bootstrap_sha256": "4be76c99aec78d2eafa7e31b7e1cf9af6aefb9d1f69ca27d79d4686c3b4f3f2e"
+  },
+  "distribution": {
+    "filename": "MAC_CLIENT_AND_LINUX_DRS.tar.gz",
+    "size_bytes": 38042367,
+    "sha256": "b9f7b9ff7f5b42525996ac04eb82d0bd1272d59acfad11530809b35e320719f2",
+    "public_url": "https://gitlab.com/api/v4/projects/88689830/packages/generic/release-assets/network-19-typed-cart-2026-12-02/MAC_CLIENT_AND_LINUX_DRS.tar.gz",
+    "distribution_review": "DISTRIBUTION_REVIEW.json"
+  },
+  "public_evidence_archive": {
+    "filename": "RADIK_NETWORK_19_PUBLIC_EVIDENCE_20261202.tar.gz",
+    "public_url": "https://gitlab.com/api/v4/projects/88689830/packages/generic/release-assets/network-19-typed-cart-2026-12-02/RADIK_NETWORK_19_PUBLIC_EVIDENCE_20261202.tar.gz",
+    "sha256": "18ee540494f97c599b7880516c487e20e8c7b754a49dda4d8f11c973cb26ecf2",
+    "size_bytes": 177452,
+    "selection_manifest": "SELECTION_MANIFEST.json",
+    "selection_manifest_sha256": "8689bd4b8c0b4ce8efb9eeeee613f1e463f3448eef7bc2fabadb8741ac68ad61",
+    "payload_entries": 66
+  },
+  "included_experiment_summary": {
+    "filename": "REPORT.xml",
+    "size_bytes": 3782,
+    "sha256": "3a9b6f0cdaa59a4104a1fa75ffd7def60ca2c7d9ef6dde730502573a23912476"
+  },
+  "run_identifiers": {
+    "task": "radik-task:30f433d230e84191ae0f7ca58e85a0e3",
+    "result": "radik:dynamic_result:afc34146cdf87f1a5943b0c7c1a88e6407927eec003066b0fd4d4862d849ad55",
+    "menuBodySha256": "6f1305b6cc5e3b28b8786cf17b5b3a04f4b2ca55a9f11e3b12886f26c00d5844",
+    "world": "portable:921c96e8bcc842d2bde3831653ac3c73",
+    "order": "gameorder:521ab521e4b1863b2e7e3c079089c62d4fbb80d359d7713e9c109568773a5f9a",
+    "ticket": "kitchenticket:0992a5c0dfd677ebfd6d6b244e514a873b3715b9c3b67883c8b11be91bd9f3ac"
+  },
+  "observed": {
+    "scope": "local-training",
+    "physical_macs": 1,
+    "participant_installations": 3,
+    "drs_placement": "Docker Desktop ARM64 Linux on the same Mac",
+    "peer_addresses": "loopback",
+    "current_customer_model_calls": 3,
+    "other_role_model_calls": 0,
+    "prior_customer_model_calls": 4,
+    "gross_minor": 2210,
+    "merchant_net_minor": 2166,
+    "bank_fee_minor": 44,
+    "customer_balance_minor": 5790,
+    "orders": 1,
+    "debits": 1,
+    "tickets": 1,
+    "recovery": "withheld bank acknowledgement resolved by READ of original signed record",
+    "reopened": "three participant UIs/history",
+    "bank_kitchen_full_service_restart": "not established by this run",
+    "independent_second_participant": "not run",
+    "public_vps_checkout": "not established by this run"
+  },
+  "entry_points": {
+    "recorded_evidence": "REPLAY.md",
+    "packaged_offline_training": "Open Green.command; separate controlled 67.00 GAME_EUR scenario",
+    "new_live_checkout": "not advertised as one-click reproduction; publisher must identify a supported current procedure separately"
+  },
+  "curator_verification": {
+    "outer_manifest_files": 108,
+    "outer_manifest_matches": 108,
+    "selected_root_signatures_verified": 7,
+    "signed_live_transfer_verified": true,
+    "named_partial_checks": 28,
+    "coordinated_signature_tamper_controls_rejected": 3,
+    "original_mac_verifier_executed_by_curator": false,
+    "new_model_calls": 0,
+    "new_purchases": 0
+  },
+  "publisher_delivery_verification": {
+    "anonymous_download_verified": true,
+    "public_bytes_sha256_verified": true,
+    "clean_mac_passive_result": "PASS_RECORDED_MENU_MANDATE_SETTLEMENT_TICKET",
+    "command_platform_exit_and_output_ref": "DELIVERY.json"
+  },
+  "notes": [
+    "This is publication metadata, not a live authority, SLSA attestation, or certification.",
+    "The source map covers application, configuration and UI files. Read the versioned distribution manifest for the full runtime and Linux service.",
+    "The GitLab release records the exact documentation commit."
+  ]
+}

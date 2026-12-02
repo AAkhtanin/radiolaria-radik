@@ -1,0 +1,69 @@
+{
+  "purpose": "Public NETWORK-19 asset delivery and passive Mac replay",
+  "platform": {
+    "system": "Darwin",
+    "macos": "26.5.2",
+    "machine": "arm64"
+  },
+  "assets": {
+    "distribution": {
+      "http_status": 200,
+      "credentials_sent": false,
+      "size_bytes": 38042367,
+      "sha256": "b9f7b9ff7f5b42525996ac04eb82d0bd1272d59acfad11530809b35e320719f2",
+      "url": "https://gitlab.com/api/v4/projects/88689830/packages/generic/release-assets/network-19-typed-cart-2026-12-02/MAC_CLIENT_AND_LINUX_DRS.tar.gz"
+    },
+    "evidence": {
+      "http_status": 200,
+      "credentials_sent": false,
+      "size_bytes": 177452,
+      "sha256": "18ee540494f97c599b7880516c487e20e8c7b754a49dda4d8f11c973cb26ecf2",
+      "url": "https://gitlab.com/api/v4/projects/88689830/packages/generic/release-assets/network-19-typed-cart-2026-12-02/RADIK_NETWORK_19_PUBLIC_EVIDENCE_20261202.tar.gz"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)",
+        "Mac_client/candidate/support/cpython/bin/python3.14",
+        "-I",
+        "-S",
+        "-B",
+        "Mac_client/candidate/config/pilot_cli.py",
+        "--prepare-browser"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-write*)",
+        "Mac_client/candidate/.venv-pilot/bin/python",
+        "-I",
+        "-S",
+        "-B",
+        "verify_recorded.py",
+        "4be76c99aec78d2eafa7e31b7e1cf9af6aefb9d1f69ca27d79d4686c3b4f3f2e"
+      ],
+      "exit": 0
+    }
+  ],
+  "live_model_calls": 0,
+  "new_purchases": 0,
+  "reader_result": {
+    "build": "e216f26a27e8310c1bfc2cdbc5f738c18969bd26b1c6c220d39ac5bb442309c7",
+    "fee": 44,
+    "gross": 2210,
+    "menu": "6f1305b6cc5e3b28b8786cf17b5b3a04f4b2ca55a9f11e3b12886f26c00d5844",
+    "net": 2166,
+    "order": "gameorder:521ab521e4b1863b2e7e3c079089c62d4fbb80d359d7713e9c109568773a5f9a",
+    "proof_is_live_authority": false,
+    "status": "PASS_RECORDED_MENU_MANDATE_SETTLEMENT_TICKET",
+    "ticket": "kitchenticket:0992a5c0dfd677ebfd6d6b244e514a873b3715b9c3b67883c8b11be91bd9f3ac"
+  },
+  "status": "PASS_ANONYMOUS_ASSETS_AND_CLEAN_PASSIVE_MAC_REPLAY",
+  "utc": "2026-12-02T11:22:38.262220+00:00"
+}

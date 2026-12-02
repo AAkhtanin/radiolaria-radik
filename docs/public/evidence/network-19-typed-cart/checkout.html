@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NETWORK-19 | A live customer order</title><style>*{box-sizing:border-box}body{margin:0;background:#f8faf7;color:#16281f;font:17px/1.55 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:32px 20px 56px}header{border-top:5px solid #23754a}h1{font-size:clamp(31px,5vw,47px);line-height:1.12;letter-spacing:-.03em;margin:.52em 0 .3em}h2{font-size:23px;margin-top:1.7em;line-height:1.2}header p{color:#354c40}details{border-bottom:1px solid #b9c9c0;padding:.7em .2em}summary{cursor:pointer;font-weight:650}summary:focus-visible{outline:3px solid #197d53}pre,code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{padding:12px;background:#eef2ec}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.45em;border-bottom:1px solid #cbd7cf}th:first-child,td:first-child{text-align:left}th{font-size:.9em}small{color:#354c40}</style><main><header><p>Radik · NETWORK-19 · 2 December 2026</p><h1>One live customer order</h1><p>Three Green installations shared one training world on one Apple Silicon Mac. The customer’s model selected the items. The bank and kitchen completed their parts through native services.</p></header><h2>The selected basket</h2><p>Three people shared one pizza and each wanted a lemonade. Their budget was 23.00 GAME EUR. Green checked the selected quantities against signed menu revision 3.</p><div class="scroll"><table><thead><tr><th>Item</th><th>Quantity</th><th>Unit price</th><th>Amount</th></tr></thead><tbody><tr><td>Lemonade</td><td>3</td><td>2.50</td><td>7.50</td></tr><tr><td>Mushroom</td><td>1</td><td>14.60</td><td>14.60</td></tr></tbody></table></div><p><strong>22.10 GAME EUR</strong> charged. The merchant received 21.66 and the bank earned a 0.44 fee.</p><h2>The three live customer responses</h2><p>Open a role to read its recorded response. All three issued requests used a strict JSON Schema. The Architect returned the selected items in a dedicated field alongside its explanation. The Critic accepted that proposal on the first round.</p><details><summary>Orchestrator · inspect the request</summary><pre>{
+  &quot;evidence_requests&quot;: [
+    0
+  ],
+  &quot;route&quot;: &quot;short&quot;,
+  &quot;uncertainty&quot;: &quot;The requested items are available. One mushroom pizza and three lemonades total 22.10 GAME EUR, leaving 0.90 GAME EUR from the 23 GAME EUR budget.&quot;
+}</pre></details><details><summary>Architect · select the items</summary><pre>{
+  &quot;cart&quot;: {
+    &quot;selection&quot;: [
+      {
+        &quot;item&quot;: &quot;mushroom&quot;,
+        &quot;quantity&quot;: 1
+      },
+      {
+        &quot;item&quot;: &quot;lemonade&quot;,
+        &quot;quantity&quot;: 3
+      }
+    ]
+  },
+  &quot;claims&quot;: [
+    {
+      &quot;kind&quot;: &quot;support&quot;,
+      &quot;span&quot;: 0
+    }
+  ],
+  &quot;program&quot;: {
+    &quot;optional_exceptions&quot;: false,
+    &quot;route&quot;: &quot;short&quot;
+  },
+  &quot;statement&quot;: &quot;Select one mushroom pizza to share (14.60 GAME EUR) and three lemonades (2.50 GAME EUR each). Both items are available. The total is 22.10 GAME EUR, leaving 0.90 GAME EUR from your 23.00 GAME EUR budget.&quot;,
+  &quot;uncertainty&quot;: &quot;Availability and prices are based on the supplied menu.&quot;
+}</pre></details><details><summary>Critic · accept the proposal</summary><pre>{
+  &quot;checks&quot;: {
+    &quot;candidate_binding&quot;: true,
+    &quot;native_work_binding&quot;: true,
+    &quot;profile_contract&quot;: true,
+    &quot;source_binding&quot;: true,
+    &quot;uncertainty&quot;: true
+  },
+  &quot;supporting_claims&quot;: [
+    0
+  ],
+  &quot;uncertainty&quot;: &quot;Availability and prices are supported by the supplied menu, not independently verified. The requested cart totals 22.10 GAME EUR, leaving 0.90 GAME EUR within budget.&quot;,
+  &quot;verdict&quot;: &quot;ACCEPT&quot;
+}</pre></details><h2>What survived a lost bank reply</h2><div class="scroll"><table><thead><tr><th>Observation</th><th>Orders</th><th>Debits</th><th>Tickets</th><th>Balance</th></tr></thead><tbody><tr><td>Opening balance</td><td>0</td><td>0</td><td>0</td><td>80.00</td></tr><tr><td>Controlled quote declined</td><td>0</td><td>0</td><td>0</td><td>80.00</td></tr><tr><td>Bank reply withheld</td><td>1</td><td>1</td><td>0</td><td>57.90</td></tr><tr><td>Receipt recovered and ticket issued</td><td>1</td><td>1</td><td>1</td><td>57.90</td></tr><tr><td>All three histories reopened</td><td>1</td><td>1</td><td>1</td><td>57.90</td></tr></tbody></table></div><p>The client retrieved the original signed bank receipt. Reopening the world preserved the order and ticket. The ticket records kitchen acceptance.</p><h2>What was exercised</h2><p>This successful order used three live customer calls and zero model calls from the merchant, bank, kitchen or directory. Across the earlier informational run, the schema refusal and this purchase the customer used seven calls. A Critic-requested revision was exercised in a separate offline control. The privacy audit found zero checked payment markers in the three retained outgoing customer requests.</p><details><summary>Receipt identifiers and offline verification</summary><p>Follow the Apple Silicon instructions in REPLAY_EN.txt from the evidence download for the recorded signatures, exact requests and passive verifier. This page presents selected public records. The hash below identifies the historical curator archive.</p><pre>Build  e216f26a27e8310c1bfc2cdbc5f738c18969bd26b1c6c220d39ac5bb442309c7
+Order  gameorder:521ab521e4b1863b2e7e3c079089c62d4fbb80d359d7713e9c109568773a5f9a
+Ticket kitchenticket:0992a5c0dfd677ebfd6d6b244e514a873b3715b9c3b67883c8b11be91bd9f3ac
+Archive SHA-256  49a8b56d71af4dc060aa05fa2ebbb7fafb05f3b932c31609a0763370f0cee25e</pre></details></main></html>

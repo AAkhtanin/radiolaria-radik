@@ -1,0 +1,114 @@
+{
+  "record": "network19.distribution.publication-check.v1",
+  "outcome": "PASS_EXACT_DISTRIBUTION_FOR_CHECKPOINT_PUBLICATION",
+  "distribution": {
+    "filename": "MAC_CLIENT_AND_LINUX_DRS.tar.gz",
+    "sha256": "b9f7b9ff7f5b42525996ac04eb82d0bd1272d59acfad11530809b35e320719f2",
+    "size_bytes": 38042367,
+    "immutable_original_nested_asset": true,
+    "manifest_entries_verified": 1122,
+    "archive_regular_files_including_manifest": 1123,
+    "symlink_or_device_entries": 0
+  },
+  "identities": {
+    "Mac_client/candidate/BUILD.json": "e216f26a27e8310c1bfc2cdbc5f738c18969bd26b1c6c220d39ac5bb442309c7",
+    "linux-drs/service-inventory.json": "d3dca69ffd98bd79cb54333baca3ccbbe6fb28ae9d1cdd11067543b8cecf2434",
+    "Mac_client/candidate/config/pilot_cli.py": "4be76c99aec78d2eafa7e31b7e1cf9af6aefb9d1f69ca27d79d4686c3b4f3f2e"
+  },
+  "licensing": {
+    "first_party": "GNU Affero General Public License, version 3 (as declared in shipped notices)",
+    "notices": [
+      "Mac_client/LICENSE",
+      "Mac_client/THIRD_PARTY_NOTICES.txt",
+      "Mac_client/candidate/LICENSE",
+      "Mac_client/candidate/THIRD_PARTY_NOTICES.txt",
+      "Mac_client/candidate/support/cpython/lib/python3.14/LICENSE.txt",
+      "Mac_client/candidate/support/cpython/licenses/",
+      "Mac_client/candidate/support/runtime-provenance.json"
+    ],
+    "bundled_licenses_preserved": true,
+    "mac_darwin_arm64_wheels": 12,
+    "linux_arm64_wheels": 9,
+    "wheel_packages": [
+      {
+        "name": "attrs",
+        "version": "26.1.0",
+        "license": "MIT"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1",
+        "license": "MIT-0"
+      },
+      {
+        "name": "cryptography",
+        "version": "48.0.0",
+        "license": "Apache-2.0 OR BSD-3-Clause"
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.26.0",
+        "license": "MIT"
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1",
+        "license": "MIT"
+      },
+      {
+        "name": "pip",
+        "version": "26.1.1",
+        "license": "MIT"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.1",
+        "license": "BSD-3-Clause"
+      },
+      {
+        "name": "PyJWT",
+        "version": "2.14.0",
+        "license": "MIT"
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0",
+        "license": "MIT"
+      },
+      {
+        "name": "rpds-py",
+        "version": "2026.9.1",
+        "license": "MIT"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0",
+        "license": "PSF-2.0"
+      },
+      {
+        "name": "wasmtime",
+        "version": "48.0.0",
+        "license": "Apache-2.0 WITH LLVM-exception"
+      }
+    ],
+    "wheel_files_with_upstream_license_text": 21,
+    "runtime_provenance": "Astral python-build-standalone 20260602, CPython 3.14.5, aarch64-apple-darwin; upstream URLs and digests in packaged provenance"
+  },
+  "inspection": {
+    "method": "Archive inventory and manifest equality; regular member path/ownership checks; byte-pattern inspection of components including unpacked wheel members and binary strings; contextual review of matches.",
+    "inspected_files_including_wheel_members": 2228,
+    "inspected_bytes_including_wheel_members": 122187522,
+    "material_private_signer_or_TLS_secret_detected": false,
+    "deployed_OAuth_or_provider_credential_detected": false,
+    "runtime_world_database_or_live_wallet_detected": false,
+    "first_party_absolute_owner_account_path_detected": false,
+    "published_asset_contains_review_metadata": "Mac_client/CONTROL_REVIEW.json and candidate/REVIEW.json are shipped build identity/admission data. Their historical controlled authorization is private-world scoped.",
+    "classified_matches": [
+      "Published synthetic training PAN fixture literals in first-party application and tests",
+      "Upstream CA trust bundle and parser key-type constants",
+      "Upstream PyJWT documentation example and urllib3 URL example",
+      "Build-runner paths and placeholders in upstream dependencies"
+    ]
+  },
+  "scope": "Apple Silicon macOS application plus Linux ARM64 directory components. Verify the recorded outcome by following the separate original passive verifier with the evidence asset."
+}

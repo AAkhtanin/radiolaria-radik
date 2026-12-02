@@ -8,6 +8,12 @@
 
 Extract the complete archive and open `Radik Green Station/OPEN_RADIK.command`. CPython 3.14.5 and the required dependencies are included. Green opens first; **Liquid Transfer Station** opens the station, and **Open Green cockpit** returns to the same draft.
 
+## Verify the NETWORK-19 checkout
+
+A live customer selected one mushroom pizza and three lemonades in a local three-participant world. One authorised 22.10 GAME_EUR purchase produced one bank debit and one kitchen ticket. After the bank reply was withheld, the customer recovered the original receipt. Browse the recorded answers or verify the signed outcome offline on Apple Silicon.
+
+[Read the checkpoint and its three entry points](docs/public/evidence/network-19-typed-cart/README.md) · [Explore the live responses](docs/public/evidence/network-19-typed-cart/checkout.html) · [Machine-readable report](docs/public/evidence/network-19-typed-cart/REPORT.xml)
+
 ## Understand the architecture
 
 Follow one task through useful computation, independent owner decisions and retained evidence. The illustrated note connects the architecture to a recorded bank settlement and a proposed enterprise reporting application.
