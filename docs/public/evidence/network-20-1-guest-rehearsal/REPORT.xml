@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<guestRehearsal version="20.1" date="2026-12-02" disposition="LOCAL_REHEARSAL_PASSED_INDEPENDENT_NETWORK_PENDING" kind="publicSummary">
+  <installation platform="Apple Silicon" os="macOS 26.5.2 (25F84)" browser="Chrome/158.0.8127.107" artifact="Radik_Guest_20_1.tar.gz" sha256="9087f804c533287f475a5ddde526ff14f7f527556c707b0c6aa11a20b4f8356f" bytes="38061543" payload_files="1128" />
+  <scope actual_macs="1" linux="Docker Desktop arm64" external_model_attempts="0" remote_vps_changes="0" guest_uses_docker="false" clean_Finder_launch="observed" wall_seconds="87.299" clock="automated clean setup, extraction, three Green apps, checkout, revocation, reopen and closure" green_installations="3" />
+  <checkout currency="GAME_EUR" menu_revision="3" debited_minor="2210" fee_minor="44" merchant_net_minor="2166" remaining_minor="5790" order_count="1" debit_count="1" ticket_count="1" decline_effects="0" lost_ack="READ_ORIGINAL" reopen_extra_debits="0" />
+  <route peer="bank" channel="dedicated-forward-over-pinned-OpenSSH" end_to_end="mutual TLS 1.3 plus native identity" customer_transport_receipts="2" />
+  <route peer="drs" channel="dedicated-forward-over-pinned-OpenSSH" end_to_end="mutual TLS 1.3 plus native identity" customer_transport_receipts="2" />
+  <route peer="kitchen" channel="dedicated-forward-over-pinned-OpenSSH" end_to_end="mutual TLS 1.3 plus native identity" customer_transport_receipts="1" />
+  <route peer="pizzeria" channel="dedicated-forward-over-pinned-OpenSSH" end_to_end="mutual TLS 1.3 plus native identity" customer_transport_receipts="6" />
+  <revocation scope="named guest on dedicated world relay" credential_removed="true" existing_channels_closed="true" attempted_new_action="signed directory lookup" refusal="hosted_discovery_unavailable" new_effects="0" />
+  <pending>First download and Gatekeeper on a second physical Mac, independent network access through the operator’s guest relay, and time to first connection.</pending>
+</guestRehearsal>

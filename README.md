@@ -8,6 +8,12 @@
 
 Extract the complete archive and open `Radik Green Station/OPEN_RADIK.command`. CPython 3.14.5 and the required dependencies are included. Green opens first; **Liquid Transfer Station** opens the station, and **Open Green cockpit** returns to the same draft.
 
+## Join a shared training world with Green 20.1
+
+Three Green installations completed a guest checkout through a relay on one Apple Silicon Mac. The operator supplies the guest kit. A second physical Mac and an independent network are the next trial.
+
+[Guest guide, checksum and local rehearsal](docs/public/evidence/network-20-1-guest-rehearsal/README.md) · [Inspect the source changes](source/network-20-1/README.md)
+
 ## Verify the NETWORK-19 checkout
 
 A live customer selected one mushroom pizza and three lemonades in a local three-participant world. One authorised 22.10 GAME_EUR purchase produced one bank debit and one kitchen ticket. After the bank reply was withheld, the customer recovered the original receipt. Browse the recorded answers or verify the signed outcome offline on Apple Silicon.

@@ -1,0 +1,173 @@
+{
+  "version": "20.1",
+  "base_checkpoint_commit": "9120bd9f11681d6d18b78dd8b9d956e894f6b8d1",
+  "base_distribution": "MAC_CLIENT_AND_LINUX_DRS.tar.gz",
+  "base_distribution_sha256": "b9f7b9ff7f5b42525996ac04eb82d0bd1272d59acfad11530809b35e320719f2",
+  "guest_filename": "Radik_Guest_20_1.tar.gz",
+  "guest_bytes": 38061543,
+  "guest_sha256": "9087f804c533287f475a5ddde526ff14f7f527556c707b0c6aa11a20b4f8356f",
+  "unchanged_members": 1109,
+  "removed_members": 0,
+  "changes": [
+    {
+      "path": "GUEST_RU.txt",
+      "previous_sha256": null,
+      "sha256": "ce224adb0775a9d6bfbc17d3245a61a749e1c79cc5fcdc5054e32d97e2718db0",
+      "bytes": 2606,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "Host/sshd_config",
+      "previous_sha256": null,
+      "sha256": "f859de81c6561df81038dc6eb1a0983fa7e0deabeb70cd2e42c834ac3b4e069e",
+      "bytes": 835,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "Host/world_host.py",
+      "previous_sha256": null,
+      "sha256": "a94d9ce000581b9de865de30f209740e563a6ba0a1b3470dfb2b6bace28f6a21",
+      "bytes": 10499,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "MANIFEST.json",
+      "previous_sha256": "6b7ae8ed65fc7be6ac9f3d8d9314b63f184cdb853740146048b13a53d16703b4",
+      "sha256": "0a6274b4fc4f2c9f1b84cdb493cf90b6f6ad01ea98df18b51acc3a50baf559a1",
+      "bytes": 200864,
+      "mode": "0644",
+      "published_source": false
+    },
+    {
+      "path": "Mac_client/CONTROL_REVIEW.json",
+      "previous_sha256": "dd995229ab6b1cf869d6d23a2f6780edb147d1ecd31e9489b246a65ce31f620a",
+      "sha256": "516a9285d5857e40d0df0add2db46f8e8a23fa8ad4203365850416461541dc92",
+      "bytes": 145779,
+      "mode": "0600",
+      "published_source": false
+    },
+    {
+      "path": "Mac_client/START_HERE.txt",
+      "previous_sha256": "341bcc4c77423636b512e7faee3fb480bf0b306d07156310268c58f06d7962db",
+      "sha256": "bce524304a8139cb9f4b456b73e324e0405c1aa187be9b980daa5521b2d030a2",
+      "bytes": 399,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "Mac_client/candidate/BUILD.json",
+      "previous_sha256": "e216f26a27e8310c1bfc2cdbc5f738c18969bd26b1c6c220d39ac5bb442309c7",
+      "sha256": "e0c844c7f6a325ef8207f42dcbd3ac23f026d6d409848f2262d4e20505f045bc",
+      "bytes": 52025,
+      "mode": "0644",
+      "published_source": false
+    },
+    {
+      "path": "Mac_client/candidate/REVIEW.json",
+      "previous_sha256": "e564735f0ce9e7f2d04ee3016f80cb894565e752e62c54c4591bac3d60694c52",
+      "sha256": "d3303af3b0dcea216b3a414491dc9674ef4db0aca12a0ac8dfff3b54ac118567",
+      "bytes": 203085,
+      "mode": "0644",
+      "published_source": false
+    },
+    {
+      "path": "Mac_client/candidate/app/guest_instrument.py",
+      "previous_sha256": null,
+      "sha256": "5269e5ed13f5dfff8c1f88c2d5944c5eabb022402fdce57030e48e7faae37493",
+      "bytes": 1998,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "Mac_client/candidate/app/network08_bank_channel.py",
+      "previous_sha256": "fe43768c786c6d3e29b8692bf76bdc70e7c570e199e308b5212436a9f8687413",
+      "sha256": "7528661a8180cfbe7f28dfeda71667c0ed9a1f8cc391508aefa8eb77b08d9cf9",
+      "bytes": 6975,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "Mac_client/candidate/app/network08_boundary.py",
+      "previous_sha256": "d7e504b90d74a66635828f369bafb8910e019a3c4b829e7897dc85d4d4f0c85b",
+      "sha256": "5f55396400b34b8b96672baffbfa4b11fa9a7e2818afa6acf75943248367e534",
+      "bytes": 2390,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "Mac_client/candidate/app/network08_kitchen_channel.py",
+      "previous_sha256": "b13913372bfc0c40b6b76bab36e19e02ff4cb5ab50b2b30cf7c64bd98df710dc",
+      "sha256": "c44daab35e8454773ab61ccaa453e3a5728caa30dbf056c1b5b0c0fb59db1f3a",
+      "bytes": 7591,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "Mac_client/candidate/app/network08_transport.py",
+      "previous_sha256": "f580db395eac7ed1bebed8e3756e28ebf97a9952ffe9ecb0a93bc5f4f22bf9c9",
+      "sha256": "967f3d6a781dff20f92c17426ae8acce194faaf1d903b44e985e6761b3ad95ad",
+      "bytes": 18928,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "Mac_client/candidate/app/wallet_scene.py",
+      "previous_sha256": "be1f2cf1349e3a5dcae50e8016fc0d49688bb4f149ee392d298da9ec61a9fc21",
+      "sha256": "73e797000a789001caf92d1cf4a0730c71315d74146c010e66b81a1a26bbb503",
+      "bytes": 17223,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "Mac_client/candidate/config/guest_link.py",
+      "previous_sha256": null,
+      "sha256": "e83aee6f030b55a85f4b540adbb119ed9d60737d2a26984f5f168d8df55ae07c",
+      "bytes": 4798,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "Mac_client/candidate/config/shared_world_control.py",
+      "previous_sha256": "e3f252b9ce74af92782cf9dd56e1cfcce3168312b322f36481b982b86f5ab120",
+      "sha256": "bdc1de96eb9bf17afe7f24a41df97033c4a9ee025e375567cfc04bb627714d16",
+      "bytes": 8941,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "Mac_client/candidate/config/shared_world_peer.py",
+      "previous_sha256": "01b70b17121dfd727a388cbad6eb5d43d1c1d726b9fe86cc981cd4bc37e596ab",
+      "sha256": "8f75e0ebeecc48d2b292a82c956e1339a96b55995c171a72c8ca5612a2b5414a",
+      "bytes": 24948,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "Mac_client/candidate/support/browser/cockpit.js",
+      "previous_sha256": "e0590b33be46c4b13bc50cd23acad56e8fb3de1e5de19b2db2ef061ee79956e9",
+      "sha256": "93f1b232b0d5c99ce7912a038da5a334a1d5108b1d04a06b18c5da4cf4059a95",
+      "bytes": 54109,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "Mac_client/candidate/support/browser/index.html",
+      "previous_sha256": "803db6552681553882d5c2de8b6766dce63e2377503f8af5a25e2583799c7324",
+      "sha256": "4e5fa2807277d3bc52a5d2e8a63b9853db5bf69dfc2103737fc31ce9282bbc10",
+      "bytes": 25914,
+      "mode": "0644",
+      "published_source": true
+    },
+    {
+      "path": "OWNER_RU.txt",
+      "previous_sha256": null,
+      "sha256": "484854358504df65631471191161ee5595358dc46078f512b67bc99eb5b24eaa",
+      "bytes": 7197,
+      "mode": "0644",
+      "published_source": true
+    }
+  ]
+}
