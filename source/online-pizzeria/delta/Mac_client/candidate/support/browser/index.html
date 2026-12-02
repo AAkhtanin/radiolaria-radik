@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radik · Cockpit</title>
+<link rel="stylesheet" href="/cockpit.css">
+<script src="/cockpit.js" defer></script>
+<script src="/station_plant.js" defer></script>
+<script src="/station_overview.js" defer></script>
+<script src="/station_capture.js" defer></script>
+<script src="/station_desk.js" defer></script>
+</head>
+<body>
+<main>
+<header class="mast">
+  <div class="wordmark"><span aria-hidden="true" class="sig">&gt;_</span> RADIK</div>
+  <button type="button" class="back" id="switch-view">Liquid Transfer Station</button>
+  <button type="button" class="back" id="open-pizzeria" hidden aria-expanded="false">Training Pizzeria</button>
+  <button type="button" class="back" id="open-shared-world" hidden>Online Pizzeria</button>
+  <button type="button" class="back" id="open-private-menu" hidden>Private menu world</button>
+  <div class="mast-actions">
+    <strong class="badge" id="mode">Workspace</strong>
+    <button type="button" class="back" id="new-task">New task</button>
+    <button type="button" class="back" id="read-history" disabled>Task history</button>
+    <label class="micro" for="recorded">Recorded / Examples</label>
+    <select id="recorded"><option value="0">Choose a view</option></select>
+  </div>
+</header>
+<section id="shared-world-panel" hidden class="top" aria-labelledby="shared-heading">
+  <h1 id="shared-heading">Online Pizzeria</h1>
+  <p id="shared-status" role="status"></p><p id="shared-identity"></p>
+  <div id="shared-chooser">
+    <fieldset>
+      <legend>Play in a shared training world</legend>
+      <label><input type="radio" name="online-entry" id="online-create"> Create a world as the pizzeria and kitchen</label>
+      <label><input type="radio" name="online-entry" id="online-join"> Join a host as a customer or bank</label>
+    </fieldset>
+    <p id="online-onboarding">Get a public host setup file or an offer from your game host. Each player runs the same Green download.</p>
+    <label for="guest-offer-file" id="online-file-label">Open host setup or offer</label>
+    <input id="guest-offer-file" type="file" accept=".json,application/json">
+    <p>Compare the file fingerprint with the host before continuing. A joining role sends its public invitation request to the host.</p><output id="guest-offer-fingerprint"></output>
+    <label for="shared-values">Public exchange JSON</label>
+    <textarea id="shared-values" rows="3" spellcheck="false" autocomplete="off"></textarea>
+    <label id="shared-port-label" for="shared-port">Local service port (pizzeria or bank)</label>
+    <input id="shared-port" type="number" min="1024" max="65535">
+    <label id="shared-kitchen-port-label" for="shared-kitchen-port">Kitchen port (pizzeria owner)</label>
+    <input id="shared-kitchen-port" type="number" min="1024" max="65535">
+    <button id="shared-pizzeria">Create as Pizzeria</button>
+    <button id="shared-customer">Join as Customer</button>
+    <button id="shared-bank">Join as Bank</button>
+  </div>
+  <label id="shared-exchange-label" for="shared-import">Public exchange JSON for the selected action</label>
+  <textarea id="shared-import" rows="3" spellcheck="false" autocomplete="off"></textarea>
+  <label id="guest-import-label" for="guest-import-file">Open invitation or signed agreement</label>
+  <input id="guest-import-file" type="file" accept=".json,application/json">
+  <button id="guest-wallet-export">Download sealed guest instrument</button>
+  <button id="shared-download">Download public exchange</button>
+  <button id="shared-roster">Download public directory roster</button>
+  <button id="shared-start-kitchen">Start my kitchen</button>
+  <button id="shared-issue">Issue world admission for these peers</button>
+  <button id="shared-redeem">Redeem world admission</button>
+  <button id="shared-redeem-kitchen">Admit my kitchen</button>
+  <button id="shared-activate">Publish after DRS enrollment</button>
+  <label id="shared-rate-label" for="shared-rate">Proposed merchant fee (%)</label>
+  <input id="shared-rate" type="number" min="0" max="10" step=".01">
+  <button id="shared-preview-tariff">Preview bank tariff</button>
+  <button id="shared-approve">Bank owner — Activate training tariff</button>
+  <button id="shared-accept">Pizzeria owner — Accept merchant fee</button>
+  <button id="shared-import-terms">Import signed tariff agreement</button>
+  <button id="shared-get-settlement">Import signed bank settlement</button>
+  <label id="shared-price-label" for="shared-price">New mushroom price (GAME EUR)</label>
+  <input id="shared-price" type="number" min="1" max="1000" step=".01">
+  <button id="shared-preview">Preview price</button>
+  <fieldset id="online-catalogue">
+    <legend>Edit the menu</legend>
+    <p>Prices are in GAME EUR. Uncheck Available to keep a sold-out item on the menu.</p>
+    <div id="online-menu-rows"></div>
+    <button id="online-menu-add">Add menu item</button>
+    <button id="online-menu-preview">Preview updated menu</button>
+  </fieldset>
+  <button id="shared-publish">Confirm and publish menu</button>
+  <p id="shared-preview-text"></p>
+  <button id="shared-discover">Read current menu</button>
+  <label id="shared-question-label" for="shared-question">What would you like to order?</label>
+  <textarea id="shared-question" rows="2" maxlength="500" placeholder="Write a request using menu item names and quantities."></textarea>
+  <button id="shared-propose">Prepare training proposal</button>
+  <button id="shared-prepare-live">Prepare case for ordinary Green</button>
+  <button id="shared-download-case">Download public case</button>
+  <button id="shared-download-document">Download Green attachment</button>
+  <button id="shared-import-live">Use verified Green proposal</button>
+  <p id="shared-live-criterion"></p>
+  <button id="shared-decline">Decline proposal</button>
+  <button id="shared-confirm">Confirm exact training cart</button>
+  <button id="shared-reconcile">Check original bank outcome</button>
+  <button id="shared-next-order">Start another order in this world</button>
+  <button id="shared-ticket">Request kitchen ticket</button>
+  <button id="shared-revoke">Revoke my wallet access</button>
+  <p id="shared-menu" style="overflow-wrap:anywhere"></p>
+  <p id="shared-proposal" style="overflow-wrap:anywhere"></p>
+  <p id="shared-result" style="overflow-wrap:anywhere"></p>
+  <ul id="shared-orders" aria-label="Orders in this world"></ul>
+  <fieldset id="online-advice">
+    <legend>Ask my Green</legend>
+    <label for="online-advice-question">What would you like your role to consider?</label>
+    <textarea id="online-advice-question" rows="2" maxlength="500" placeholder="Use a public question in English."></textarea>
+    <button id="online-advice-prepare">Prepare an ordinary Green task</button>
+    <p id="online-advice-help"></p>
+    <button id="online-advice-compose">Open the task in Green</button>
+    <button id="online-advice-read">Verify the completed Green answer</button>
+    <p id="online-advice-answer" style="white-space:pre-wrap"></p>
+    <label id="online-advice-choice-label" for="online-advice-choice">Value from the verified answer</label>
+    <select id="online-advice-choice"></select>
+    <label id="online-advice-item-label" for="online-advice-item">Menu item named in the answer (existing or new)</label>
+    <input id="online-advice-item" type="text" maxlength="32">
+    <label id="online-advice-category-label" for="online-advice-category">Item category</label>
+    <select id="online-advice-category"><option value="pizza">Pizza</option><option value="drink">Drink</option></select>
+    <button id="online-advice-preview">Review this value as a role owner</button>
+  </fieldset>
+  <div id="shared-history"></div>
+</section>
+<section id="private-menu-panel" hidden class="top" aria-labelledby="private-menu-heading">
+  <h1 id="private-menu-heading">Private menu world</h1>
+  <p id="private-menu-status" role="status"></p>
+  <p id="private-menu-identity"></p>
+  <div id="private-setup">
+    <label for="private-in">Public exchange file contents</label>
+    <textarea id="private-in" rows="3" spellcheck="false" autocomplete="off"></textarea>
+    <label for="private-bind">Merchant listen port</label><input id="private-bind" type="number" min="1024" max="65535">
+    <label for="private-route">Guest's merchant route port</label><input id="private-route" type="number" min="1024" max="65535">
+    <button id="private-host">Create merchant world</button>
+    <button id="private-guest">Prepare customer join</button>
+    <button id="private-issue">Issue customer invitation</button>
+    <button id="private-join">Redeem customer invitation</button>
+    <button id="private-activate">Start publishing after DRS enrollment</button>
+    <button id="private-copy">Download public exchange file</button>
+    <button id="private-enrollment">Download public directory roster</button>
+  </div>
+  <div id="private-merchant">
+    <label for="private-price">New mushroom price (GAME EUR)</label>
+    <input type="number" id="private-price" min="1" max="1000" step="0.01">
+    <button id="private-preview">Preview price</button>
+    <button id="private-publish">Confirm and publish signed menu</button>
+    <button id="private-revoke">Revoke customer and close merchant</button>
+    <p id="private-preview-text"></p>
+  </div>
+  <button id="private-discover">Read current menu</button>
+  <button id="private-close">Close private menu session</button>
+  <p id="private-lookup"></p><p id="private-verified" style="overflow-wrap:anywhere"></p>
+  <div id="private-history"></div>
+</section>
+<section id="tcp-panel" hidden class="top" aria-labelledby="tcp-heading">
+  <p class="micro">Private loopback TCP · independent participants · draft only</p>
+  <h1 id="tcp-heading">Discover → Publisher → Green draft</h1>
+  <p>Discovery returns a signed reference, not a price. Green contacts the owner-pinned publisher over TCP and consumes its addressed offer through native Work. No orders or payments.</p>
+  <button id="tcp-fetch" type="button">Discover current menu and calculate draft</button>
+  <p id="tcp-status" role="status"></p><div id="tcp-drafts" style="overflow-wrap:anywhere"></div>
+  <p>After the first draft, the pizzeria owner can publish revision 2 using the separate local publisher control. Then request the next reference. Quit closes only Green; separately launched services remain under their own owner.</p>
+  <details><summary>Exact TCP draft records</summary><pre id="tcp-json" style="max-height:24rem;overflow:auto"></pre></details>
+</section>
+<section id="world-panel" hidden class="top" aria-labelledby="world-heading">
+  <p class="micro">Private local worlds · recorded history is not current authority</p>
+  <h1 id="world-heading">Close, inspect, start fresh</h1>
+  <p id="world-current" role="status"></p>
+  <button type="button" id="world-new">Start a new game</button>
+  <button type="button" id="world-close">Close the finished game</button>
+  <label for="world-select">Closed game history</label>
+  <select id="world-select"></select>
+  <button type="button" id="world-read">Open selected history — read only</button>
+  <p id="world-history-status" role="status"></p>
+  <div id="world-history-summary" style="overflow-wrap:anywhere"></div>
+  <details><summary>Exact signed historical outcomes and readback</summary><pre id="world-history-json" style="max-height:24rem;overflow:auto;white-space:pre-wrap"></pre></details>
+  <p id="world-old-request" style="overflow-wrap:anywhere"></p>
+</section>
+<section id="game-bank-panel" hidden aria-labelledby="game-heading" class="top">
+  <p class="micro" id="game-mode">Private local game · simulated funds · zero model calls</p>
+  <h1 id="game-heading">Pizzeria → Customer → Game bank → Kitchen</h1>
+  <p id="game-intro">Discovery is a separate process. Preparing a draft does not authorize a debit. Confirm each displayed draft explicitly.</p>
+  <p id="pizzeria-roles" hidden><strong>Customer</strong> · <strong>Pizzeria</strong> · <strong>Bank</strong> · <strong>Kitchen</strong> · <strong>DRS</strong> (read-only menu discovery)</p>
+  <p id="pizzeria-discovery" hidden style="overflow-wrap:anywhere"></p>
+  <div id="pizzeria-settlement" role="status" class="notice" hidden style="overflow-wrap:anywhere"></div>
+  <button type="button" id="game-bank-start">Start game — no order yet</button>
+  <p id="game-bank-status" role="status">Not started</p>
+  <div id="game-bank-intent" style="overflow-wrap:anywhere"></div>
+  <button type="button" id="game-bank-confirm" hidden>Confirm this simulated game order</button>
+  <button type="button" id="game-bank-reconcile" hidden>Reconcile original order — no new intent</button>
+  <button type="button" id="game-bank-stop" hidden>Stop game safely</button>
+  <div id="game-bank-receipts" style="overflow-wrap:anywhere"></div>
+  <div id="game-kitchen-receipts" style="overflow-wrap:anywhere"></div>
+  <p>Local simulated funds and kitchen tickets only. A bank receipt is not merchant acceptance. A kitchen ticket means the kitchen received this exact order, not cooking, handover or delivery.</p>
+  <details><summary>Exact public events and receipts</summary><pre id="game-bank-trace" style="max-height:20rem;overflow:auto;white-space:pre-wrap"></pre></details>
+</section>
+<section id="menu-exchange-panel" hidden aria-labelledby="menu-heading" class="top">
+  <p class="micro">Private local exchange · zero model calls</p>
+  <h1 id="menu-heading">Pizzeria → DRS → Customer</h1>
+  <p>Discover a signed menu reference. Receive an addressed offer. Let the customer's Root accept a draft using that price.</p>
+  <button id="menu-exchange-start" type="button">Start local menu exchange</button>
+  <p id="menu-exchange-status" role="status">Not started. No order or payment will be submitted.</p>
+  <div id="menu-exchange-drafts" style="overflow-wrap:anywhere"></div>
+  <details><summary>Process and evidence trace</summary><pre id="menu-exchange-trace" style="max-height:20rem;overflow:auto;white-space:pre-wrap"></pre></details>
+</section>
+<div class="top">
+  <div class="micro" id="route-label">Informational cockpit</div>
+  <h1 id="task-title">New task</h1>
+  <p class="context status-line" id="status" aria-live="polite">Connecting to the local cockpit…</p>
+  <p class="context" id="session-measurement"></p>
+  <p class="notice" id="notice" role="status" hidden></p>
+</div>
+<section id="station" aria-labelledby="station-heading">
+  <div class="station-title"><div><p class="micro">Synthetic station signals</p><h1 id="station-heading">Liquid transfer station</h1></div><div class="sample-id"><b id="sample-mode">Live</b> <strong id="latest-window">—</strong><br><span id="station-time"></span></div></div>
+  <div class="floor-grid">
+    <div class="instruments">
+      <section aria-label="Station schematic"><div class="plantmap">
+          <div class="train-title"><b>P1</b> Transfer train</div>
+          <div class="lane">
+            <button class="module" data-inspect="suction"><span class="glyph inlet" aria-hidden="true"></span><span>Inlet</span><strong data-reading="suction">—</strong></button>
+            <button class="module" data-inspect="power"><span class="glyph pump" aria-hidden="true">P1</span><span>Pump</span><strong data-reading="power">—</strong></button>
+            <button class="module" data-inspect="endPressure"><span class="glyph section" aria-hidden="true"></span><span>Liquid section</span><strong data-reading="endPressure">—</strong></button>
+            <button class="module" data-inspect="flowOut"><span class="glyph outlet" aria-hidden="true"></span><span>Outlet</span><strong data-reading="flowOut">—</strong></button>
+          </div>
+          <div class="reference"><div><div class="train-title"><b>P2</b> Reference loop</div><small>Separate hydraulic circuit</small></div><button data-inspect="p2Flow">Flow <strong data-reading="p2Flow">—</strong></button><button data-inspect="p2Vib">Vibration <strong data-reading="p2Vib">—</strong></button></div>
+        </div>
+      </section>
+      <section class="floor-panel trend"><div class="cap"><div><h2>Instrument trend</h2><span id="trend-scope"></span></div><label>Signal <select id="trend-channel"></select></label></div>
+      <canvas id="trend-plot" height="140" role="img" aria-label="Instrument trend by station window"></canvas><p id="trend-note"></p></section>
+      <section class="floor-panel"><div class="cap"><h2>Instructor controls</h2><span id="applied-window" role="status"></span></div>
+      <div class="actions"><button id="armageddon">Armageddon · all five</button><button id="clear-all">Clear all</button>
+      <button id="sample-pause">Pause</button><button id="sample-step">Step</button><button id="slower" aria-label="Slower simulation">−</button><output id="sample-speed"></output><button id="faster" aria-label="Faster simulation">+</button></div>
+      <div id="station-interventions"></div>
+      <div class="knobs"><label for="pressure-target">Pressure offset <output id="pressure-value"></output></label><input type="range" id="pressure-target" min="-0.84" max="0.84" step="0.07" value="0">
+      <label for="temperature-target">Liquid temperature offset <output id="temperature-value"></output></label><input type="range" id="temperature-target" min="-5.6" max="5.6" step="0.4" value="0"></div>
+      <label>Apply adjustment <select id="transition"><option value="4">Ramp over 4 samples</option><option value="1">Step at next sample</option></select></label>
+      </section>
+    </div>
+    <section class="floor-panel case-panel" aria-labelledby="case-title"><div class="cap"><p class="micro" id="case-mode">Investigation</p><button id="follow-case">Follow latest case</button></div>
+      <h2 id="case-title">Waiting for observed change</h2><p id="case-window"></p>
+      <div id="case-lines"></div><p id="case-wait" role="status"></p>
+      <div class="actions"><button id="case-review" hidden>Review frozen input</button><button id="case-history" hidden>Read saved answer</button><button id="case-timeline">Show timeline</button></div>
+      <div id="station-inline-review"></div>
+      <ol id="case-events" hidden></ol><details id="amend-case" hidden><summary>Amend this window’s outlet calibration</summary><label>Measured correction (g/s) <input type="number" min="-500" max="500" value="100" id="calibration-offset"></label><button type="button" id="calibration-apply">Record a revision</button></details><section id="shift-tree" aria-label="Investigation branches" hidden></section>
+      <button id="export-case" hidden>Download case</button> <button id="export-shift" hidden>Download shift diagnostics</button>
+      <details id="case-exact"><summary>Public JSON and receipts</summary><button id="copy-evidence">Copy evidence</button><pre id="case-json" tabindex="0"></pre></details>
+      <p id="case-counts"></p>
+      <h3>Investigations</h3><div class="case-list" id="floor-cases"></div>
+      <details><summary>Shift counts and coverage</summary><p id="shift-counts"></p></details>
+    </section>
+  </div>
+  <section class="floor-panel"><div class="cap"><h2>Ask about the shift</h2><span id="floor-session"></span></div>
+    <label for="floor-question">Visitor question</label><input type="text" id="floor-question" maxlength="420">
+    <button id="station-question">Queue question on latest window</button>
+    <div id="prior-unknown" hidden>
+      <p id="prior-unknown-detail"></p>
+      <button id="prior-unknown-close" type="button">Keep this attempt charged and close the case without retry</button>
+    </div>
+    <div id="floor-session-controls"></div>
+    <fieldset id="shift-control"><legend>Unattended investigation shift</legend>
+      <label>Role attempts for this shift <input id="shift-cap" type="number" value="6" min="3" max="9"></label>
+      <button id="shift-start" type="button" disabled>Authorize and start shift</button>
+      <label id="mock-consent" hidden><input type="checkbox" id="mock-effects"> Permit local training actions, including pause of P1 transfer</label>
+      <label id="unknown-consent" hidden><input type="checkbox" id="continue-after-unknown"> If delivery is uncertain, close that case without retry and continue the shift with other cases</label>
+      <div id="station-access" hidden>
+        <p id="station-access-detail" aria-live="polite"></p>
+        <button id="station-login" type="button">Sign in and continue this role</button>
+        <button id="station-keep" type="button">Keep evidence and stop this case</button>
+      </div>
+      <span id="renewal-notice" hidden>An automatic shift can renew this workspace’s existing Codex access while it is active.</span>
+      <button id="shift-stop" type="button" disabled>Stop shift</button>
+      <output id="shift-state" aria-live="polite">Manual mode</output>
+    </fieldset><p id="floor-notice" role="status"></p><p id="station-status" role="status"></p>
+  </section>
+  <details><summary>Instrument register and shift history</summary><p>Sampling shift <span id="station-identity"></span></p><label>Investigation shift <select id="station-history-shift"><option value="">Current sampling shift</option></select></label><ul id="station-requests"></ul><button id="station-older">Previous page</button><button id="station-newer">Next page</button><dl id="station-readings"></dl>
+    <label>Example questions <select id="station-questions"><option>Choose a question</option></select></label><button id="station-attach">Attach latest window to cockpit draft</button></details>
+  <div id="station-trace" hidden></div>
+  <details id="station-desk">
+    <summary>Local training notification · operator action</summary>
+    <label for="station-note">Note to the training receiver</label>
+    <input id="station-note" type="text" maxlength="240">
+    <button type="button" id="station-proposal">Prepare note</button>
+    <button type="button" id="station-send">Authorize one local send</button>
+    <button type="button" id="station-look">Check receiver</button>
+    <button type="button" id="station-ack">Acknowledge receipt</button>
+    <p><output aria-live="polite"></output></p>
+  </details>
+</section>
+<div class="workspace">
+  <nav aria-labelledby="nav-heading">
+    <h2 id="nav-heading" class="micro">Task inspector</h2>
+    <div class="menu-group" role="group" aria-labelledby="group-execution">
+      <h3 class="group-title" id="group-execution">Execution</h3>
+      <div class="steps">
+        <button type="button" class="step" data-view="outcome" aria-current="true">Outcome</button>
+        <button type="button" class="step" data-view="orchestrator">Orchestrator<span class="mark model" aria-hidden="true"></span></button>
+        <button type="button" class="step" data-view="architect">Architect<span class="mark model" aria-hidden="true"></span></button>
+        <button type="button" class="step" data-view="work">Native Work<span class="mark" aria-hidden="true"></span></button>
+        <button type="button" class="step" data-view="critic">Critic<span class="mark model" aria-hidden="true"></span></button>
+        <button type="button" class="step" data-view="root">Local Root<span class="mark" aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <div class="menu-group" role="group" aria-labelledby="group-evidence">
+      <h3 class="group-title" id="group-evidence">Evidence &amp; boundaries</h3>
+      <div class="steps">
+        <button type="button" class="step" data-view="evidence">Evidence</button>
+        <button type="button" class="step" data-view="memory">Memory<span class="mark" aria-hidden="true"></span></button>
+        <button type="button" class="step" data-view="time">Time in the Loop</button>
+        <button type="button" class="step" data-view="effects">Effect Firewall</button>
+      </div>
+    </div>
+  </nav>
+  <div class="inspector" id="inspector">
+    <form class="pane" id="compose">
+      <div>
+        <label for="goal">What would you like Radik to do?</label>
+        <textarea id="goal" placeholder="Compare these quotes and explain which fits my needs." required></textarea>
+      </div>
+      <p id="revision-label" class="notice" hidden></p>
+      <div class="drop" id="drop">
+        <button type="button" class="jump" id="choose-files">Choose files</button>
+        <input type="file" id="files" multiple hidden>
+        <span class="drop-hint">or drop up to four UTF-8 text files here · 16 KiB each</span>
+      </div>
+      <ul class="files" id="file-list" aria-label="Selected files"></ul>
+      <div class="form-grid">
+        <div>
+          <label for="profile">Task profile</label>
+          <select id="profile">
+            <option value="compare">Compare</option>
+            <option value="explain">Explain</option>
+            <option value="verify">Verify</option>
+            <option value="station_balance">Local computation · station interval balance</option>
+            <option value="local_affine">Local computation · affine u8 and sum</option>
+          </select>
+        </div>
+        <div>
+          <label for="criterion">Answer criterion</label>
+          <textarea id="criterion" rows="2">Answer from the selected documents only; distinguish supported facts, differences, and unknown information.</textarea>
+        </div>
+      </div>
+      <div id="verify-input" hidden>
+        <label for="candidate">Statement to verify</label><textarea id="candidate"></textarea>
+      </div>
+      <div class="notice" id="conflict" hidden>
+        <p id="conflict-text"></p>
+        <div class="actions">
+          <button type="button" class="jump" id="accept-profile">Use detected profile</button>
+          <button type="button" class="back" id="edit-question">Edit question</button>
+        </div>
+      </div>
+      <div class="card" id="setup" hidden>
+        <h3>Local workspace</h3>
+        <p id="policy"></p>
+        <label><input type="checkbox" id="approval"> Approve the displayed owner policy</label>
+        <button type="button" class="jump" id="create">Create workspace</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="jump" id="start">Start live session</button>
+        <button type="button" class="primary" id="review">Review task and files</button>
+      </div>
+    </form>
+    <section class="pane" id="review-pane" aria-labelledby="review-title" hidden>
+      <div><p class="micro">Before sending</p><h2 id="review-title">Review the exact input</h2></div>
+      <p id="review-goal"></p>
+      <p class="muted" id="review-copy"></p>
+      <div class="pane" id="review-files"></div>
+      <div class="actions">
+        <button type="button" class="primary" id="send">Send</button>
+        <button type="button" class="back" id="back">Edit task</button>
+      </div>
+    </section>
+    <section class="pane" id="inspection" aria-labelledby="inspection-title" hidden>
+      <div><p class="micro" id="panel-role"></p><h2 id="inspection-title"></h2></div>
+      <p class="muted" id="pending-card" hidden></p>
+      <div class="answer-copy" id="answer" hidden></div>
+      <section id="file-work" class="card" aria-label="Verified native work" hidden></section>
+      <div class="limits" id="limits" hidden><h3>Uncertainty</h3><p id="uncertainty"></p></div>
+      <div id="answer-sources" hidden><h3>Sources</h3><ul class="source-list" id="source-links"></ul></div>
+      <div class="jumpbar" id="outcome-links" hidden>
+        <button type="button" class="jump" data-jump="evidence">Inspect sources →</button>
+        <button type="button" class="jump" data-jump="root">Local Root →</button>
+      </div>
+      <div id="cards"></div>
+    </section>
+  </div>
+</div>
+<section id="history-panel" class="task-panel" aria-label="Task history" hidden><h2>Task history</h2><ol id="history-list"></ol></section>
+<section class="task-panel" aria-labelledby="task-heading">
+  <h2 id="task-heading">Task</h2><p id="task-text"></p>
+</section>
+<footer>
+  <button type="button" class="back" id="follow" hidden>Follow latest</button>
+  <button type="button" class="jump" id="ready-result" hidden>Result ready — Open</button>
+  <button type="button" class="back btn-quiet" id="end" disabled>End live session</button>
+  <button type="button" class="back" id="quit" disabled>Quit cockpit</button>
+</footer>
+</main>
+</body>
+</html>

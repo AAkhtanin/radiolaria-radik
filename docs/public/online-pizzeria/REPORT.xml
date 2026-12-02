@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<onlinePizzeria version="21.0-preview.1" date="2026-12-02" status="PASS">
+  <download filename="Radik_Online_Pizzeria_21.0-preview.1_Mac_arm64.tar.gz" sha256="61d7c7f6c360168bc23338ecc8625b8a7c6b1af7b158ffc6e1076e276a3d528c" bytes="38081979" />
+  <scope physicalMacs="1" macOS="26.5.2" arch="arm64" browser="Chrome/158.0.8127.107" installations="3" directory="remote-linux-arm64-vps" relay="OpenSSH" currency="GAME_EUR" moneyUnit="minor" />
+  <modelCalls observed="0" roleAdvice="ordinary Green interface available; fresh provider session not exercised" />
+  <declined grossMinor="3100" debits="0" tickets="0" />
+  <orders world="portable:d410bc42b95048a4997d6fe31e398a11">
+    <order id="gameorder:b988e17d7fba1d46e032dae91c16c4d33282aaee986239f27996609f567a5817" ticket="kitchenticket:d92ea6c868af6690314583e108ffc8556fceae84c290ecf682abdb88fa327fbf" mushroomPizzas="1" lemonades="3" menuRevision="2" grossMinor="2175" feeMinor="44" merchantNetMinor="2131" initialBankOutcome="BANK_DELIVERY_UNKNOWN" />
+    <order id="gameorder:b02e7e5daa7d5c7e8a3342c07dbc0f7ddd59460e4e0a11fd5d5fcc4c94ad7382" ticket="kitchenticket:9120dba742045348d847ff0b4b372f4fefe17a5cf0bed29a832d6115bdb17cde" mushroomPizzas="1" lemonades="3" menuRevision="3" grossMinor="2210" feeMinor="50" merchantNetMinor="2160" initialBankOutcome="PAYMENT_CONFIRMED" />
+  </orders>
+  <afterRestart orders="2" debits="2" tickets="2" gross="4385" fee="94" net="4291" balance="3615" />
+  <independentReview signatures="16" tls13Sessions="15" originalBankOutcomesRecovered="1" historyRoles="bank,customer,kitchen,pizzeria" />
+  <pending>Second physical Mac, independent access networks, first downloaded launch under Gatekeeper and a fresh live Codex role session on this package.</pending>
+</onlinePizzeria>

@@ -8,6 +8,12 @@
 
 Extract the complete archive and open `Radik Green Station/OPEN_RADIK.command`. CPython 3.14.5 and the required dependencies are included. Green opens first; **Liquid Transfer Station** opens the station, and **Open Green cockpit** returns to the same draft.
 
+## Play Online Pizzeria
+
+Join an invited training world as a customer, bank or pizzeria with a kitchen. The host Mac runs the bank and pizzeria separately. A world operator provides the invitation. The guest connection from a second physical Mac awaits a field test.
+
+[Download the Apple Silicon preview](https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.0-preview.1/downloads/Radik_Online_Pizzeria_21.0-preview.1_Mac_arm64.tar.gz) · [First launch and roles](docs/public/online-pizzeria/README.md) · [Release and checksum](https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.0-preview.1)
+
 ## Follow a request across independent station and workshop owners
 
 A station asked for 35 minutes with a technician and a test stand. The workshop returned a signed request for its own owner’s approval. After that approval, a live author supplied a missing operation. Two local Hosts admitted the same Wasm and each parent used its child’s return. The station accepted the workshop’s signed offer for minutes 95–130 of the shift.
