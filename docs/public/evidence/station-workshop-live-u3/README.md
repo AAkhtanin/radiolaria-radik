@@ -4,6 +4,8 @@ On 2 December 2026 a station asked a workshop for the earliest 35 minutes when a
 
 After a separate local decision by the workshop owner, the workshop Root signed a grant for one orchestrator and one author. The author supplied the missing operation. Two local Hosts admitted the same Wasm independently. Each parent used the exact return of its own child. The station accepted the workshop’s signed offer for **[95, 130) minutes from shift start**. Bookings and station-control actions remained at zero.
 
+[Presentation (PDF)](presentation/PRESENTATION.pdf) · [Editable slides](presentation/PRESENTATION.pptx) · [Evidence map](presentation/EVIDENCE_MAP.md)
+
 ## Read the case
 
 1. Open [index.html](index.html) in a browser from the extracted folder. Expand the three decisions and the two native returns. It works offline.

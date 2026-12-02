@@ -14,6 +14,8 @@ A station asked for 35 minutes with a technician and a test stand. The workshop 
 
 [Read the checkpoint](docs/public/evidence/station-workshop-live-u3/README.md) · [Download the offline evidence reader and verifier](docs/public/downloads/RADIK_STATION_WORKSHOP_PUBLIC_20261202.tar.gz)
 
+[Presentation and evidence map](docs/public/evidence/station-workshop-live-u3/presentation/README.md)
+
 ## Follow a live task that needed new code
 
 A workshop scheduling task requested a missing operation. A live author supplied its code, the local Root admitted the examined module, and the parent used its output. A later revision found the same source through LocalDRS and obtained a fresh admission.
