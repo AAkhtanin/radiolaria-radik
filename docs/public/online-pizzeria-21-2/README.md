@@ -16,6 +16,8 @@ One person can create the room from any seat. Each of the other players joins us
 
 ## What was exercised
 
-The rehearsal Mac connected to the publicly addressed VPS. Three separate Apple Silicon installations on one physical Mac joined one room. The bank recorded one training debit for 21.75 GAME EUR. Merchant net was 21.31, fee 0.44, and buyer balance 58.25. The kitchen issued one ticket. The players reopened the same order after restart. Independent review compared the original signed bank and kitchen receipts. The ordinary game spent zero model attempts. The three-physical-Mac field trial, visitor-network access and the first macOS opening prompt on each visitor’s Mac remain separate checks.
+The rehearsal Mac connected to the publicly addressed VPS. Three separate Apple Silicon installations on one physical Mac joined one room. The bank recorded one training debit for 21.75 GAME EUR. Merchant net was 21.31, fee 0.44, and buyer balance 58.25. The kitchen issued one ticket. The players reopened the same order after restart. Independent review compared the original signed bank and kitchen receipts. The ordinary game spent zero model attempts.
+
+On 3 December 2026, three participants used three physical Macs to complete a separate field purchase for 21.75 GAME EUR. The customer, bank and kitchen records identify the same order. The [three-Mac field checkpoint](../evidence/green-21-2-field-drs/README.md) includes the signed discovery, payment and kitchen records. The field export does not document each guest’s first macOS launch prompt.
 
 Archive: 38,090,999 bytes. SHA-256: `3926c29836c64979ffee5e30cbb2f043d8563f8433f15c75956189101f9d3054`. [Source changes and reproducible file map](../../../source/online-pizzeria-21-2/README.md) · [Station–Workshop engineering checkpoint](../green-field-guide/checkpoints.md)

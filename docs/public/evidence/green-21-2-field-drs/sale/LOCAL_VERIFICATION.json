@@ -1,0 +1,30 @@
+{
+  "status": "VERIFIED_LOCAL_PIZZERIA_AND_KITCHEN_COPY",
+  "release": "21.2",
+  "world": "portable:7920706dbb884b4db8b8ec094fcfcdc9",
+  "order": "gameorder:13702497cbd6afd759c485fd2c7f173f0fdd5b007804505bb3c5df8cee52b714",
+  "ticket": "kitchenticket:fc06b3f1e15a86bdd36d6c136459059466217d221286cbf8ff1494dfa8256511",
+  "currency": "GAME_EUR",
+  "gross_minor": 2175,
+  "fee_minor": 44,
+  "net_minor": 2131,
+  "kitchen_order_count": 1,
+  "kitchen_ticket_count": 1,
+  "signature_count": 3,
+  "signing_algorithm": "Ed25519",
+  "order_sha256": "7a4dc4865c41e87e61951cebf754b61cc634625cc7c7e06e5bbc1601eb5de1ff",
+  "bank_payment_state": "POSTED",
+  "byte_digests": {
+    "bank-statement.json": "2940c4b65c76449f94fdb09b4a3bb0feb9abf608d5b7e6a94f2f2ee1988237f8",
+    "bank-settlement.json": "3b899c4a6e71ac668c335382a6e746591082999a0f728e0d15c7e548ccdce763",
+    "kitchen-receipt.json": "010d5daead20d07b535e8915e1573e92a55607bf1010a7790ba3c02da542c552",
+    "order.json": "7a4dc4865c41e87e61951cebf754b61cc634625cc7c7e06e5bbc1601eb5de1ff",
+    "signers.json": "7b3507f9dd8e2818925eeecabb2bd0d871a5883084ab95edc134975d77b9c11f"
+  },
+  "evidence_scope": "Local closed pizzeria and kitchen records; public verification keys taken from the matching enrollment rosters of these two local roles. Bank-signed settlement and POSTED merchant statement, plus kitchen-signed ticket for the same order. The bank statement and kitchen ticket are the exact bytes read from the kitchen journal. The settlement envelope and order are canonical copies of their fields in the merchant settlement record.",
+  "limits": [
+    "No independent external trust anchor.",
+    "These local files alone do not establish the bank ledger debit count, bank balance, recovery by the customer, number of computers, or first-launch outcomes.",
+    "No model output or evidence of cooking, handover or delivery is included."
+  ]
+}

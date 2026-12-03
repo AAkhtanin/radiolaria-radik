@@ -1,0 +1,31 @@
+{
+  "world": "portable:7920706dbb884b4db8b8ec094fcfcdc9",
+  "roster_sha256": "8a3b1e762d156f9fd34f348f7dfc9baf9c8dc21d46f6205f5aaf41ee968de17e",
+  "drs": {
+    "root": "root:green:portable_discovery",
+    "server_instance": "instance:41a58954069b42fdadf84fb9d5a5e3cf",
+    "ed25519_public_hex": "5db6e2289f10251bf9f08ba20fa74ae8ff14914d0e33df0a537fac805b3027b8"
+  },
+  "participants": {
+    "customer": {
+      "root": "root:radik:customer",
+      "key_id": "158403b2ae485ff9c6ddbb8583011d13d08c022694ff24ec91baf241c08b1ee9",
+      "ed25519_public_hex": "c4cb1de2426ec70ecc8aac178adcc3510b15076c00bd304086acd099d31013fe"
+    },
+    "bank": {
+      "root": "root:radik:game_bank",
+      "key_id": "ca06100b7355254b1b33dcee4d5f3bdb582d0daa12113ecc19f5715566245e7d",
+      "ed25519_public_hex": "4dc39b2b935c7d8176604b497420088c750e9c64fa5487e7a355ef81beda51b6"
+    },
+    "pizzeria": {
+      "root": "root:radik:pizzeria",
+      "key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+      "ed25519_public_hex": "bfb6568ce34f9a937a83ec6c80aa1f0608c9421e011a6e54c4c95934a45ed577"
+    },
+    "kitchen": {
+      "root": "root:radik:pizzeria",
+      "key_id": "f8d22bca1908b766856433abdf1b6bd4bf8795e92b388e526d2b5471b636e040",
+      "ed25519_public_hex": "47f57702b2194b1a12380d5fe8e597172bf9a9b208d55570c89a9c4625c93005"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "world": "portable:7920706dbb884b4db8b8ec094fcfcdc9",
+  "order": "gameorder:13702497cbd6afd759c485fd2c7f173f0fdd5b007804505bb3c5df8cee52b714",
+  "sources": "Active organizer installation, pizzeria and kitchen state only",
+  "key_origin": "Public verification keys of the organizer’s locally retained signed admission and roster. The service public key is checked against that roster, not an independent external trust anchor.",
+  "records": [
+    {
+      "file": "menu-r1-publish-ack.json",
+      "sha256": "c4fbfeb9e013424388c15c40d84b8ebf92886922f0f848abc5ee7cd2f0811792",
+      "request": "tcpdiscovery:650476f288274b8a809bd59ffbe9d265af0941719e31277bfc596439d5bdc175",
+      "menu_revision": 1,
+      "pointer": "g5pointer:7dfbd5b165d3bfa6771004c1847a3cb9097cd3f19ce1f018d8ae66f037f28f54",
+      "requester_issued_at_utc": "2026-12-03T12:04:59+00:00",
+      "matches_order_and_bank_statement": false
+    },
+    {
+      "file": "menu-r2-publish-ack.json",
+      "sha256": "aa8695cfeb7565ee5a2beeaa4af651294666e174ea26a404fb69bb65ebe64872",
+      "request": "tcpdiscovery:7be411981b814c51c158492771262a45f65b29e271e02d4954b713fb0f2a2f87",
+      "menu_revision": 2,
+      "pointer": "g5pointer:bef9628f2d7f954aed968ea2a02aba13275f786d82544643ca90449ac7ce4978",
+      "requester_issued_at_utc": "2026-12-03T12:05:00+00:00",
+      "matches_order_and_bank_statement": true
+    }
+  ],
+  "detached_public_verification_keys": {
+    "drs": {
+      "root": "root:green:portable_discovery",
+      "ed25519_public_hex": "5db6e2289f10251bf9f08ba20fa74ae8ff14914d0e33df0a537fac805b3027b8"
+    },
+    "pizzeria": {
+      "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539": {
+        "role": "pizzeria",
+        "root": "root:radik:pizzeria",
+        "ed25519_public_hex": "bfb6568ce34f9a937a83ec6c80aa1f0608c9421e011a6e54c4c95934a45ed577"
+      }
+    }
+  },
+  "verified_signatures_in_included_originals": {
+    "drs_ack": 2,
+    "seller_pointer": 2
+  },
+  "additional_local_signature_checks": {
+    "signed_room_admission": 1,
+    "bank_statement": 1,
+    "kitchen_receipt": 1
+  },
+  "directory_lookups_in_organizer_sale_seats": 0,
+  "local_kitchen_event": {
+    "source_sha256": "43bcb0fc3aa5fef9ccf6a67c7e2d1db5a0e2ad1e481fc8dfe36864f0155ae860",
+    "data": {
+      "cause": "merchantstatement:f0d54d9a8d0a2b66ae6ab1aa2d077c6cd8ae5a4c8be58bbfdd41d62c99038e9f",
+      "phase": "kitchen.ticket",
+      "receipt": "kitchenreceipt:f8c1fc66ba5f928bf7494c4126189a14e07161d7138586e706ee48eb75e16070",
+      "service": "kitchen",
+      "subject": "gameorder:13702497cbd6afd759c485fd2c7f173f0fdd5b007804505bb3c5df8cee52b714",
+      "unix_ns": 1796299738750367000,
+      "version": "green.game_trace_event.v01",
+      "world": "portable:7920706dbb884b4db8b8ec094fcfcdc9"
+    },
+    "scope": "Unsigned local trace marker; world, subject, cause and receipt match the independently checked bank statement and kitchen receipt. The timestamp is the local recorder clock."
+  },
+  "scope": "These are two application-level directory publication acknowledgments, not a capture of routed gameplay traffic or evidence of network providers. There is no original OTLP file or customer discovery reply in these two seat directories."
+}

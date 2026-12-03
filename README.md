@@ -16,7 +16,13 @@ Use the same Mac release for all three installations. One player opens **Create 
 
 [Pizzeria guide](docs/public/online-pizzeria-21-2/pizzeria.md) · [Bank guide](docs/public/online-pizzeria-21-2/bank.md) · [Customer guide](docs/public/online-pizzeria-21-2/customer.md)
 
-[Get Green 21.2 and join a room](docs/public/online-pizzeria-21-2/README.md) · [Current acceptance XML](docs/public/online-pizzeria-21-2/REPORT.xml) · [Earlier 21.1 field guide](docs/public/green-field-guide/README.md) · [Station–Workshop checkpoint](docs/public/green-field-guide/checkpoints.md)
+[Get Green 21.2 and join a room](docs/public/online-pizzeria-21-2/README.md) · [One-Mac rehearsal XML](docs/public/online-pizzeria-21-2/REPORT.xml) · [Earlier 21.1 field guide](docs/public/green-field-guide/README.md) · [Station–Workshop checkpoint](docs/public/green-field-guide/checkpoints.md)
+
+### Follow a field purchase from discovery to kitchen acceptance
+
+Green 21.2 connects a seller's published menu, the customer's selected offer, a **21.75 GAME_EUR** bank settlement, and the kitchen's separate acceptance. The saved field package contains **11 verifiable Ed25519 signatures** and matching bank records from different participants' copies.
+
+[Inspect the field checkpoint and run the offline verifier](docs/public/evidence/green-21-2-field-drs/README.md).
 
 ## Follow a request across independent station and workshop owners
 

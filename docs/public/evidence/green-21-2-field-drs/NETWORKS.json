@@ -1,0 +1,27 @@
+{
+  "agreement_by_label": true,
+  "captured_at_utc": "2026-12-03T12:44:43.483900+00:00",
+  "distinct_route_origin_as": 3,
+  "distinct_source_ipv4": 3,
+  "method": "Longest matching public IPv4 prefix per lobby registration in each complete routing table. All addresses matched a single unambiguous origin in each table. Cross-checked by registration.",
+  "scope": "Public BGP route origin for the observed connection; retail access provider and physical device identity are outside this measurement.",
+  "sources": [
+    {
+      "compressed_sha256": "3cba3615cc6e7fba54a9146a9dfae110e117c273c532ba5c4e1ac3c0dea63c1a",
+      "distinct_origin_as": 3,
+      "matched": 3,
+      "source": "RIPE",
+      "table_time_utc": "2026-12-03T12:39:21Z",
+      "url": "https://www.ris.ripe.net/dumps/riswhoisdump.IPv4.gz"
+    },
+    {
+      "compressed_sha256": "314acae91e767b9cf18b22e3b8059d51ac04544f57ba54120e945b2e9373001b",
+      "distinct_origin_as": 3,
+      "matched": 3,
+      "source": "CAIDA",
+      "table_time_utc": "2026-12-01T08:00:00Z",
+      "url": "https://publicdata.caida.org/datasets/routing/routeviews-prefix2as/2026/12/routeviews-rv2-20261201-0800.pfx2as.gz"
+    }
+  ],
+  "world": "portable:7920706dbb884b4db8b8ec094fcfcdc9"
+}

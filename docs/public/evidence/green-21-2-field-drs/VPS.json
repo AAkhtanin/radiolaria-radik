@@ -1,0 +1,452 @@
+{
+  "captured_at_utc": "2026-12-03T12:42:38.997992+00:00",
+  "directory_receipts": [
+    {
+      "request_sha256": "bd07587f62f3f31d2e5e343401aa16d868f310c3ae46212072b3fae11f3ddcc1",
+      "result_body_sha256": "4bf86e32bbfbdc0119982a99085a647def14e2766de12fa37e8003c6f02e84e1",
+      "role": "pizzeria",
+      "sequence": 1,
+      "signed_request": {
+        "commitment": {
+          "artifact_hash": "28d73ac6df3fca679df2e71c82819f754e8483ed30d48fcd6217098a0548c2ff",
+          "commitment_id": "g5commit:853ce1716218a3c7999fbb5fd5b0f71ec596144f66f67ce3f60e07dfe9a5bbf6",
+          "commitment_scope": "gate5:NETWORK08_DISCOVERY_REQUEST:v01",
+          "commitment_version": "v0.1",
+          "key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+          "manifest_hash": "8a3b1e762d156f9fd34f348f7dfc9baf9c8dc21d46f6205f5aaf41ee968de17e",
+          "owner_root_id": "root:radik:pizzeria",
+          "transaction_id": "transaction:gate5:reference"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "commitment_hash": "fa1099ae13a2f8dde3b8091b2cadcb714033068a45b05c09ff14fa024d8dd028",
+          "commitment_id": "g5commit:853ce1716218a3c7999fbb5fd5b0f71ec596144f66f67ce3f60e07dfe9a5bbf6",
+          "key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+          "owner_root_id": "root:radik:pizzeria",
+          "signature_hex": "6a7bfac75fb74d11f1ea5b1028d17d95a857f0e7947507e71f415d89675c0a5ad72ea79c844e88497e1601170d6bbbb75dfc9715bdc48244f506add9a5faf70f",
+          "signature_version": "v0.1",
+          "transaction_id": "transaction:gate5:reference"
+        },
+        "value": {
+          "deadline": 1796299559,
+          "issued_at": 1796299499,
+          "nonce": "c5bb21f9d6dd9586efda62a982acc92f910d62508ed1aa9700258ad20830f5a5",
+          "operation": "PUBLISH",
+          "recipient": "drs",
+          "request_id": "tcpdiscovery:650476f288274b8a809bd59ffbe9d265af0941719e31277bfc596439d5bdc175",
+          "run_id": "portable:7920706dbb884b4db8b8ec094fcfcdc9",
+          "sender": "pizzeria",
+          "value": {
+            "descriptor": {
+              "commitment": {
+                "artifact_hash": "72e5947e1b90321113bdc5f1879fe47887632ddb8ace4c437b4ab15e59e76a3f",
+                "commitment_id": "g5commit:51ed260e50676275c2d9a8aad01d9c7f54813a150e4f0a87fdb39b363402d0a9",
+                "commitment_scope": "gate5:POINTER:v01",
+                "commitment_version": "v0.1",
+                "key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+                "manifest_hash": "f65f7459a474bc9e724520581e861bea452631150153dc57531c6cfd33681375",
+                "owner_root_id": "root:radik:pizzeria",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "commitment_hash": "c3288cb3e63a0561c94f6640a87171307c48b8af491628b9ed7c278d9e5bb30e",
+                "commitment_id": "g5commit:51ed260e50676275c2d9a8aad01d9c7f54813a150e4f0a87fdb39b363402d0a9",
+                "key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+                "owner_root_id": "root:radik:pizzeria",
+                "signature_hex": "e5a6cccf20d9589fea45daa5d1e2d2abb595af82e00d3e731de8e34932046fee58c992401383f6d1719ff71cfec6e935d0efa948243afa5d7acb7cced7ac7407",
+                "signature_version": "v0.1",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "value": {
+                "access_policy_ref": "policy:game_menu02:pizzeria",
+                "allowed_use_classes": [
+                  "LOCAL_CONTEXT",
+                  "GAME_ORDER"
+                ],
+                "artifact_manifest_ref": "g5manifest:f65f7459a474bc9e724520581e861bea452631150153dc57531c6cfd33681375",
+                "body_bytes": 1279,
+                "body_sha256": "e7cb1d6019cd7c9da418148b0feebbb8bc08932ccb3e14a0686fb331b6682019",
+                "creates_authority": false,
+                "creates_permission": false,
+                "forbidden_use_classes": [
+                  "ACTION",
+                  "REAL_PAYMENT"
+                ],
+                "media_type": "application/json",
+                "pointer_id": "g5pointer:7dfbd5b165d3bfa6771004c1847a3cb9097cd3f19ce1f018d8ae66f037f28f54",
+                "published_scope": {
+                  "bank_root": "root:radik:game_bank",
+                  "currency": "GAME_EUR",
+                  "domain": "GREEN_GAME_MENU"
+                },
+                "publisher_key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+                "publisher_root_id": "root:radik:pizzeria",
+                "recipient_scope": [
+                  "root:radik:customer"
+                ],
+                "revocation_stream_id": "stream:game_menu02:pizzeria:1",
+                "safe_summary": "Simulated game-menu reference; addressed terms require pizzeria release; no real payment authority.",
+                "semantic_address": {
+                  "domain": "GREEN_GAME_MENU",
+                  "intent_class": "context_lookup",
+                  "namespace": "radik",
+                  "schema_id": "GreenGameMenuOfferV02",
+                  "schema_version": "v01",
+                  "subject_class": "menu_offer"
+                },
+                "source_lineage_refs": [
+                  "work_results:4238b9854c525ca4d37d9ba695f883c7180422a7649c1ddf0683d33850471627"
+                ],
+                "source_record_ref": "source:game_menu02:pizzeria_menu",
+                "source_review_ref": "9c7b98ebe3de00a1bc7fa4350fe9dffd5e9f9494123b27a913bc4d903ff4adb4",
+                "source_revision": 1,
+                "time_envelope": {
+                  "ct_context_anchor": 1796299499,
+                  "et_observed_at": 1796299499,
+                  "freshness_policy_id": "freshness:game_menu02:source",
+                  "kt_as_of": 1796299499,
+                  "pt_created_at": 1796299499,
+                  "source_observed_at": 1796299499,
+                  "source_reported_at": 1796299499,
+                  "system_ingested_at": 1796299499,
+                  "system_verified_at": 1796299499,
+                  "time_envelope_id": "drstime_v01:c63332d682bee271721bfd5f49a914d107e6c4e74ce03f2255d766a546020c35",
+                  "time_envelope_version": "v0.1",
+                  "ttl_seconds": 2700,
+                  "valid_from": 1796299499,
+                  "valid_to": 1796302199
+                },
+                "transport_object_id": "object:game_menu02:pizzeria_menu",
+                "version": "g51.pointer.v01"
+              }
+            }
+          },
+          "version": "green.network08_discovery_request.v01"
+        }
+      },
+      "stored_result": {
+        "kind": "ACK",
+        "nonce": "c5bb21f9d6dd9586efda62a982acc92f910d62508ed1aa9700258ad20830f5a5",
+        "recipient": "pizzeria",
+        "request_ref": "tcpdiscovery:650476f288274b8a809bd59ffbe9d265af0941719e31277bfc596439d5bdc175",
+        "run_id": "portable:7920706dbb884b4db8b8ec094fcfcdc9",
+        "server_instance": "instance:41a58954069b42fdadf84fb9d5a5e3cf",
+        "value": {
+          "pointer_ref": "g5pointer:7dfbd5b165d3bfa6771004c1847a3cb9097cd3f19ce1f018d8ae66f037f28f54"
+        }
+      }
+    },
+    {
+      "request_sha256": "37c0b7ecd9e078a3ad2b7bfa9dc40bf698fb0a1417f559079f6a80625625f518",
+      "result_body_sha256": "593155c392ce04431448c39fea6de132fff39189b07a9c48eca8cef29b12b5c7",
+      "role": "pizzeria",
+      "sequence": 2,
+      "signed_request": {
+        "commitment": {
+          "artifact_hash": "bcacc73bd19f77889dae56bcb20d4cb71ac84d602a66ac323e26280c5618e55a",
+          "commitment_id": "g5commit:95b0f5717e280936935a9a869232a87f6b5868c47d7060b8d86476c87a9b65b9",
+          "commitment_scope": "gate5:NETWORK08_DISCOVERY_REQUEST:v01",
+          "commitment_version": "v0.1",
+          "key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+          "manifest_hash": "8a3b1e762d156f9fd34f348f7dfc9baf9c8dc21d46f6205f5aaf41ee968de17e",
+          "owner_root_id": "root:radik:pizzeria",
+          "transaction_id": "transaction:gate5:reference"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "commitment_hash": "3278d94745e81acbf57d5f9e83730c0e9ff5dcaf198f55959998a1cc045292fa",
+          "commitment_id": "g5commit:95b0f5717e280936935a9a869232a87f6b5868c47d7060b8d86476c87a9b65b9",
+          "key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+          "owner_root_id": "root:radik:pizzeria",
+          "signature_hex": "2d17d2397ec11ec8359b0741b6376ca16883ecc514185c9e8623549af3a1d928f6394ea2b38b5e04a77e548791d9919752716cd7326bf4d2b7c629d9a5476c02",
+          "signature_version": "v0.1",
+          "transaction_id": "transaction:gate5:reference"
+        },
+        "value": {
+          "deadline": 1796299560,
+          "issued_at": 1796299500,
+          "nonce": "3b62cada1de528373da51c909c2df96fe6407a3d63dcbc804410c03c43c9b142",
+          "operation": "PUBLISH",
+          "recipient": "drs",
+          "request_id": "tcpdiscovery:7be411981b814c51c158492771262a45f65b29e271e02d4954b713fb0f2a2f87",
+          "run_id": "portable:7920706dbb884b4db8b8ec094fcfcdc9",
+          "sender": "pizzeria",
+          "value": {
+            "descriptor": {
+              "commitment": {
+                "artifact_hash": "e9c4e5c4043c8c91ff8e6a961366b8a6464af7a1ec40a5c35002c6cb99b15e35",
+                "commitment_id": "g5commit:5553d66aefb505602f76801c52080b9e93f6cf32b47d14b992f3e6af60780434",
+                "commitment_scope": "gate5:POINTER:v01",
+                "commitment_version": "v0.1",
+                "key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+                "manifest_hash": "586ca2ca272771935e14b2bb4d3835de4800446e61dbd05a6dfc2282cc0058f3",
+                "owner_root_id": "root:radik:pizzeria",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "signature": {
+                "algorithm": "Ed25519",
+                "commitment_hash": "7b9e069739c5a2457f96ca38c90d32c5c67361cdecda30da925acfdd02d67ac7",
+                "commitment_id": "g5commit:5553d66aefb505602f76801c52080b9e93f6cf32b47d14b992f3e6af60780434",
+                "key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+                "owner_root_id": "root:radik:pizzeria",
+                "signature_hex": "dd03cad6aabe609cf83b97cfd7ba6583f9fb92ec70b21635e38eb65e6ef78f6330a2e108d05f871e3da1e6532b261b41a73be5e12cf490cd9ec0e0e2adf50a0c",
+                "signature_version": "v0.1",
+                "transaction_id": "transaction:gate5:reference"
+              },
+              "value": {
+                "access_policy_ref": "policy:game_menu02:pizzeria",
+                "allowed_use_classes": [
+                  "LOCAL_CONTEXT",
+                  "GAME_ORDER"
+                ],
+                "artifact_manifest_ref": "g5manifest:586ca2ca272771935e14b2bb4d3835de4800446e61dbd05a6dfc2282cc0058f3",
+                "body_bytes": 1567,
+                "body_sha256": "1ce54f00215e7828a3c893d446c99f7877dc2a07978ba647f9e9c9d384281312",
+                "creates_authority": false,
+                "creates_permission": false,
+                "forbidden_use_classes": [
+                  "ACTION",
+                  "REAL_PAYMENT"
+                ],
+                "media_type": "application/json",
+                "pointer_id": "g5pointer:bef9628f2d7f954aed968ea2a02aba13275f786d82544643ca90449ac7ce4978",
+                "published_scope": {
+                  "bank_root": "root:radik:game_bank",
+                  "currency": "GAME_EUR",
+                  "domain": "GREEN_GAME_MENU"
+                },
+                "publisher_key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+                "publisher_root_id": "root:radik:pizzeria",
+                "recipient_scope": [
+                  "root:radik:customer"
+                ],
+                "revocation_stream_id": "stream:game_menu02:pizzeria:2",
+                "safe_summary": "Simulated game-menu reference; addressed terms require pizzeria release; no real payment authority.",
+                "semantic_address": {
+                  "domain": "GREEN_GAME_MENU",
+                  "intent_class": "context_lookup",
+                  "namespace": "radik",
+                  "schema_id": "GreenGameMenuOfferV02",
+                  "schema_version": "v01",
+                  "subject_class": "menu_offer"
+                },
+                "source_lineage_refs": [
+                  "work_results:4238b9854c525ca4d37d9ba695f883c7180422a7649c1ddf0683d33850471627",
+                  "work_results:b22421489d116651658dee7b34961610382de2dc52cfac3fa24f2b407676a7d1"
+                ],
+                "source_record_ref": "source:game_menu02:pizzeria_menu",
+                "source_review_ref": "cea996e8a417ae210c6ac376a5a3a2ede100796230f06a33ebdda6befbd0a586",
+                "source_revision": 2,
+                "time_envelope": {
+                  "ct_context_anchor": 1796299500,
+                  "et_observed_at": 1796299500,
+                  "freshness_policy_id": "freshness:game_menu02:source",
+                  "kt_as_of": 1796299500,
+                  "pt_created_at": 1796299500,
+                  "source_observed_at": 1796299500,
+                  "source_reported_at": 1796299500,
+                  "system_ingested_at": 1796299500,
+                  "system_verified_at": 1796299500,
+                  "time_envelope_id": "drstime_v01:f162ea265ff49c128ed3735130c18a45a289fffe1c2b4d602a4dd706141ab8e6",
+                  "time_envelope_version": "v0.1",
+                  "ttl_seconds": 2700,
+                  "valid_from": 1796299500,
+                  "valid_to": 1796302200
+                },
+                "transport_object_id": "object:game_menu02:pizzeria_menu",
+                "version": "g51.pointer.v01"
+              }
+            }
+          },
+          "version": "green.network08_discovery_request.v01"
+        }
+      },
+      "stored_result": {
+        "kind": "ACK",
+        "nonce": "3b62cada1de528373da51c909c2df96fe6407a3d63dcbc804410c03c43c9b142",
+        "recipient": "pizzeria",
+        "request_ref": "tcpdiscovery:7be411981b814c51c158492771262a45f65b29e271e02d4954b713fb0f2a2f87",
+        "run_id": "portable:7920706dbb884b4db8b8ec094fcfcdc9",
+        "server_instance": "instance:41a58954069b42fdadf84fb9d5a5e3cf",
+        "value": {
+          "pointer_ref": "g5pointer:bef9628f2d7f954aed968ea2a02aba13275f786d82544643ca90449ac7ce4978"
+        }
+      }
+    },
+    {
+      "request_sha256": "4366d9ebd68caec0eb4d2ff324732f27154946aa25736c10686c8c8ea44a57b9",
+      "result_body_sha256": "c6e81e07451bc3b9111f9bd6e39d7915f41e0178f00d799359d82ee15780cec3",
+      "role": "customer",
+      "sequence": 3,
+      "signed_request": {
+        "commitment": {
+          "artifact_hash": "ec9120cb1ea2e8a2383d21e916e0e5948d8094caf5e63d41574b8d4cb9206fe4",
+          "commitment_id": "g5commit:6356070aab932f8995e009e7dba527f2e3a90784245bf5968f8428fc08e718b3",
+          "commitment_scope": "gate5:NETWORK08_DISCOVERY_REQUEST:v01",
+          "commitment_version": "v0.1",
+          "key_id": "158403b2ae485ff9c6ddbb8583011d13d08c022694ff24ec91baf241c08b1ee9",
+          "manifest_hash": "8a3b1e762d156f9fd34f348f7dfc9baf9c8dc21d46f6205f5aaf41ee968de17e",
+          "owner_root_id": "root:radik:customer",
+          "transaction_id": "transaction:gate5:reference"
+        },
+        "signature": {
+          "algorithm": "Ed25519",
+          "commitment_hash": "db39b2a8021f9f0beb8eedeb0fedc10103e82bd05b22c516e4b97bdb9fe487a0",
+          "commitment_id": "g5commit:6356070aab932f8995e009e7dba527f2e3a90784245bf5968f8428fc08e718b3",
+          "key_id": "158403b2ae485ff9c6ddbb8583011d13d08c022694ff24ec91baf241c08b1ee9",
+          "owner_root_id": "root:radik:customer",
+          "signature_hex": "1933a6f85093e113f972e14a68f989b4207164800653fc69f995875c073047f1982d02eadfa25eb5ef0a44f8821ef0426dec76600081f1bbc822085debc0090a",
+          "signature_version": "v0.1",
+          "transaction_id": "transaction:gate5:reference"
+        },
+        "value": {
+          "deadline": 1796299646,
+          "issued_at": 1796299586,
+          "nonce": "b05a4a9bc93edeb149c3291b6a3de1b4d952f549ffa6ea21733d137f66272e48",
+          "operation": "DISCOVER",
+          "recipient": "drs",
+          "request_id": "tcpdiscovery:7210f56be2977bc20d6482128b7abca4b621f1b35565e65816eaf44cecd68ae4",
+          "run_id": "portable:7920706dbb884b4db8b8ec094fcfcdc9",
+          "sender": "customer",
+          "value": {
+            "revision": "CURRENT"
+          },
+          "version": "green.network08_discovery_request.v01"
+        }
+      },
+      "stored_result": {
+        "kind": "FOUND",
+        "nonce": "b05a4a9bc93edeb149c3291b6a3de1b4d952f549ffa6ea21733d137f66272e48",
+        "recipient": "customer",
+        "request_ref": "tcpdiscovery:7210f56be2977bc20d6482128b7abca4b621f1b35565e65816eaf44cecd68ae4",
+        "run_id": "portable:7920706dbb884b4db8b8ec094fcfcdc9",
+        "server_instance": "instance:41a58954069b42fdadf84fb9d5a5e3cf",
+        "value": {
+          "descriptor": {
+            "commitment": {
+              "artifact_hash": "e9c4e5c4043c8c91ff8e6a961366b8a6464af7a1ec40a5c35002c6cb99b15e35",
+              "commitment_id": "g5commit:5553d66aefb505602f76801c52080b9e93f6cf32b47d14b992f3e6af60780434",
+              "commitment_scope": "gate5:POINTER:v01",
+              "commitment_version": "v0.1",
+              "key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+              "manifest_hash": "586ca2ca272771935e14b2bb4d3835de4800446e61dbd05a6dfc2282cc0058f3",
+              "owner_root_id": "root:radik:pizzeria",
+              "transaction_id": "transaction:gate5:reference"
+            },
+            "signature": {
+              "algorithm": "Ed25519",
+              "commitment_hash": "7b9e069739c5a2457f96ca38c90d32c5c67361cdecda30da925acfdd02d67ac7",
+              "commitment_id": "g5commit:5553d66aefb505602f76801c52080b9e93f6cf32b47d14b992f3e6af60780434",
+              "key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+              "owner_root_id": "root:radik:pizzeria",
+              "signature_hex": "dd03cad6aabe609cf83b97cfd7ba6583f9fb92ec70b21635e38eb65e6ef78f6330a2e108d05f871e3da1e6532b261b41a73be5e12cf490cd9ec0e0e2adf50a0c",
+              "signature_version": "v0.1",
+              "transaction_id": "transaction:gate5:reference"
+            },
+            "value": {
+              "access_policy_ref": "policy:game_menu02:pizzeria",
+              "allowed_use_classes": [
+                "LOCAL_CONTEXT",
+                "GAME_ORDER"
+              ],
+              "artifact_manifest_ref": "g5manifest:586ca2ca272771935e14b2bb4d3835de4800446e61dbd05a6dfc2282cc0058f3",
+              "body_bytes": 1567,
+              "body_sha256": "1ce54f00215e7828a3c893d446c99f7877dc2a07978ba647f9e9c9d384281312",
+              "creates_authority": false,
+              "creates_permission": false,
+              "forbidden_use_classes": [
+                "ACTION",
+                "REAL_PAYMENT"
+              ],
+              "media_type": "application/json",
+              "pointer_id": "g5pointer:bef9628f2d7f954aed968ea2a02aba13275f786d82544643ca90449ac7ce4978",
+              "published_scope": {
+                "bank_root": "root:radik:game_bank",
+                "currency": "GAME_EUR",
+                "domain": "GREEN_GAME_MENU"
+              },
+              "publisher_key_id": "baabf0e5c214a78546d4d05657004328d44e2d08a7353334361486b01f817539",
+              "publisher_root_id": "root:radik:pizzeria",
+              "recipient_scope": [
+                "root:radik:customer"
+              ],
+              "revocation_stream_id": "stream:game_menu02:pizzeria:2",
+              "safe_summary": "Simulated game-menu reference; addressed terms require pizzeria release; no real payment authority.",
+              "semantic_address": {
+                "domain": "GREEN_GAME_MENU",
+                "intent_class": "context_lookup",
+                "namespace": "radik",
+                "schema_id": "GreenGameMenuOfferV02",
+                "schema_version": "v01",
+                "subject_class": "menu_offer"
+              },
+              "source_lineage_refs": [
+                "work_results:4238b9854c525ca4d37d9ba695f883c7180422a7649c1ddf0683d33850471627",
+                "work_results:b22421489d116651658dee7b34961610382de2dc52cfac3fa24f2b407676a7d1"
+              ],
+              "source_record_ref": "source:game_menu02:pizzeria_menu",
+              "source_review_ref": "cea996e8a417ae210c6ac376a5a3a2ede100796230f06a33ebdda6befbd0a586",
+              "source_revision": 2,
+              "time_envelope": {
+                "ct_context_anchor": 1796299500,
+                "et_observed_at": 1796299500,
+                "freshness_policy_id": "freshness:game_menu02:source",
+                "kt_as_of": 1796299500,
+                "pt_created_at": 1796299500,
+                "source_observed_at": 1796299500,
+                "source_reported_at": 1796299500,
+                "system_ingested_at": 1796299500,
+                "system_verified_at": 1796299500,
+                "time_envelope_id": "drstime_v01:f162ea265ff49c128ed3735130c18a45a289fffe1c2b4d602a4dd706141ab8e6",
+                "time_envelope_version": "v0.1",
+                "ttl_seconds": 2700,
+                "valid_from": 1796299500,
+                "valid_to": 1796302200
+              },
+              "transport_object_id": "object:game_menu02:pizzeria_menu",
+              "version": "g51.pointer.v01"
+            }
+          },
+          "discovery_root": "root:green:portable_discovery",
+          "resolver": {
+            "candidate_record_ids": [
+              "g5pointer:bef9628f2d7f954aed968ea2a02aba13275f786d82544643ca90449ac7ce4978"
+            ],
+            "query_id": "query:portable_menu06:2",
+            "report_sha256": "763b9030138d35c7e2224ee2f38c0f690a5623acd545bd827a0a7548ebec2513"
+          },
+          "root_decision": "a8dad45dfaf7eef4fadc39748d271ad5b495f6ec42ec56b69b4700c725a2fa63"
+        }
+      }
+    }
+  ],
+  "drs_service_ed25519": "5db6e2289f10251bf9f08ba20fa74ae8ff14914d0e33df0a537fac805b3027b8",
+  "lobby": {
+    "at_export": "ready",
+    "created_at_utc": "2026-12-03T12:02:25+00:00",
+    "distinct_enrolled_player_keys": 3,
+    "distinct_source_ipv4": 3,
+    "labels": [
+      "A",
+      "B",
+      "C"
+    ],
+    "registrations": 3
+  },
+  "publications": [
+    {
+      "descriptor_sha256": "f45662358dcec02634732854d3f2e26525a64e3de9197a042cb1518dc1b2ccc8",
+      "request_id": "tcpdiscovery:650476f288274b8a809bd59ffbe9d265af0941719e31277bfc596439d5bdc175",
+      "revision": 1
+    },
+    {
+      "descriptor_sha256": "6e9bc8486456e2e0f93f8fae1bda358fc4069eab5adf7e1173dbf0e27b022cc9",
+      "request_id": "tcpdiscovery:7be411981b814c51c158492771262a45f65b29e271e02d4954b713fb0f2a2f87",
+      "revision": 2
+    }
+  ],
+  "seen_ids": 3,
+  "server_instance": "instance:41a58954069b42fdadf84fb9d5a5e3cf",
+  "world": "portable:7920706dbb884b4db8b8ec094fcfcdc9"
+}
