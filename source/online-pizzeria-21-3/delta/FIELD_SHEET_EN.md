@@ -21,3 +21,7 @@ Enter PASS or BLOCKED with the exact message and last confirmed receipt. Leave u
 | Ask my Green: pizzeria owner, allowance and actual attempts | PENDING | |
 | Customer reads resulting signed menu revision | PENDING | |
 | New task, Oil Station, Warehouse | PENDING | |
+
+## Pausing and reopening a purchase
+
+Leave the order box open while typing. Review the current price before confirming. If the signed menu changes, decline the old preview and review the updated cart. When the original bank response is missing, use the button to check the original outcome. After the kitchen returns a ticket, the customer can reopen the order from Online Pizzeria history and choose **Download purchase trace**. The OTLP JSON includes the verified directory response on the customer clock and the bank and kitchen observations on their own clocks. Any missing observations are marked in the order.

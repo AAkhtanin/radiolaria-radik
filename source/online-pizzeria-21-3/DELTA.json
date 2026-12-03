@@ -1,13 +1,13 @@
 {
-  "archive_sha256": "329f171b2ca9bf1d9df97758fdd646a9741c0e06fa0c20ef904e8f81c8175a3d",
+  "archive_sha256": "de8ff84846643c50c0747cbbb141563e543c3c0fb6a192ad2b1a319777104ccb",
   "base_archive_sha256": "3926c29836c64979ffee5e30cbb2f043d8563f8433f15c75956189101f9d3054",
   "base_commit": "efd90045c765047759633934f0bef92ec32c3c1e",
-  "build_sha256": "6443be70a2343c97371171fb318b96042736fd32b14fc56faac16369ad72f83d",
+  "build_sha256": "d0a91a28d899660787cc96427bf7d703bc7ba61cc52980cb03e3b917d3630388",
   "files": {
     "FIELD_SHEET_EN.md": {
-      "bytes": 1357,
+      "bytes": 1974,
       "mode": 420,
-      "sha256": "1b00d8d15f5822a9c60d0c9242fe85957fd630382a840bf2255f8bf244807e63"
+      "sha256": "abd66fbc898e4bc04a593d137076baa40b0ef38598aa0856acb594fc4b2bd1cc"
     },
     "GUEST_RU.txt": {
       "bytes": 2693,
@@ -15,9 +15,9 @@
       "sha256": "e3421f507c2dda99c69cbdc9162e9d54b007ddbc4965e6e6f927b89d494b8530"
     },
     "Mac_client/CONTROL_REVIEW.json": {
-      "bytes": 152637,
+      "bytes": 158493,
       "mode": 384,
-      "sha256": "2312e05f8c78ae938242a59061bd7e6b13cd92e1529fcbc7db1b36a1e2908e2f"
+      "sha256": "2056ba9afe93fa820d44a2f1434036bd4067ca3b05f6123958eb19e29c7ff2d7"
     },
     "Mac_client/START_HERE.txt": {
       "bytes": 720,
@@ -25,19 +25,19 @@
       "sha256": "ef6af110bce09a35c2e450cb3e1872dee6416260a03c18d5ad2e5135a4ff2e79"
     },
     "Mac_client/candidate/BUILD.json": {
-      "bytes": 52521,
+      "bytes": 52618,
       "mode": 420,
-      "sha256": "6443be70a2343c97371171fb318b96042736fd32b14fc56faac16369ad72f83d"
+      "sha256": "d0a91a28d899660787cc96427bf7d703bc7ba61cc52980cb03e3b917d3630388"
     },
     "Mac_client/candidate/REVIEW.json": {
-      "bytes": 62662,
+      "bytes": 65599,
       "mode": 420,
-      "sha256": "22f76b6b953c30730e44d5cb224199df20c075ea656f8b274374d81640a95150"
+      "sha256": "88c410777699336a169b7cfd7352170fbeb528e0b5c8e7530ab06d3903763375"
     },
     "Mac_client/candidate/app/field_owner_advice.py": {
-      "bytes": 11786,
+      "bytes": 11875,
       "mode": 420,
-      "sha256": "91365638f89b329f115f934a0d98630eecf07f30ec02004bebd009a6451e6905"
+      "sha256": "15cc7a9b5e33d655358de9b6846ce2933f7fd05135c430848ad91d07a44671f0"
     },
     "Mac_client/candidate/app/game_role_budget.py": {
       "bytes": 16837,
@@ -49,30 +49,50 @@
       "mode": 420,
       "sha256": "817c893b4d5980f4b77cee7caf8c187e5268950c2d023db539ef2a7f1767925d"
     },
+    "Mac_client/candidate/app/network08_transport.py": {
+      "bytes": 19546,
+      "mode": 420,
+      "sha256": "48cdb604b9cc5eb554a16bd64c814f87cee2e7f2ae58e3aeab08dcb77c32f5c7"
+    },
     "Mac_client/candidate/app/network10_scene.py": {
       "bytes": 14962,
       "mode": 420,
       "sha256": "093332801f7c5ed56f7ff0bac4a18e0ff10e5ffcfa1b508ef55702f123a4be54"
     },
     "Mac_client/candidate/app/openai_plan_transport.py": {
-      "bytes": 169216,
+      "bytes": 169693,
       "mode": 420,
-      "sha256": "70525dca8b3ca640cef7cbd778fe776f8ea532cd4bf1a79b6a1f969e738bb5f8"
+      "sha256": "46b008cada7cf8a6e01bf99698be37e9e4bb242f0054dc4aedd4c46e461bff3f"
     },
     "Mac_client/candidate/app/pilot_browser.py": {
-      "bytes": 66424,
+      "bytes": 66497,
       "mode": 420,
-      "sha256": "20209464fd05f26f6886051db2a43c0ae85ff6ac58699f6bcd220731e3eb7755"
+      "sha256": "b84755f25462900d86e8c0f1dfad4f146582f86d6ba12fd54f89b3b7f5d3dac7"
     },
     "Mac_client/candidate/app/pilot_cockpit_terminal.py": {
       "bytes": 33487,
       "mode": 420,
       "sha256": "06a35e41105d68ed0c9c5465c1e70d21ef68685dd199eaabd92ae13917b9ce99"
     },
-    "Mac_client/candidate/app/shared_cart.py": {
-      "bytes": 16970,
+    "Mac_client/candidate/app/pilot_ledger.py": {
+      "bytes": 10362,
       "mode": 420,
-      "sha256": "f6b057ff99cb798d3490780b5f5c9c13b89530bb65d40b48bb1fa6fd98c32313"
+      "sha256": "302389f9d142b7e5a4b41e94ae62445cbddd9b54e80a1ec3bc9b080c44aa4d2c"
+    },
+    "Mac_client/candidate/app/purchase_trace.py": {
+      "bytes": 9962,
+      "mode": 420,
+      "sha256": "585f2caebfc418b3b0f14cb1531eef0dd26cf49e4801a246a08fc68b5b5de204"
+    },
+    "Mac_client/candidate/app/shared_cart.py": {
+      "bytes": 18198,
+      "mode": 420,
+      "sha256": "709a4f90f43a08dff0cdff09353f641882219c4d0db465026c690d130b8c5c68"
+    },
+    "Mac_client/candidate/app/wallet_bank.py": {
+      "bytes": 14700,
+      "mode": 420,
+      "sha256": "b88eb036f6e9807843f2a2f0c4e4d64d7a616ffcf24b0e863522781db592cf0a"
     },
     "Mac_client/candidate/config/field_player.py": {
       "bytes": 11692,
@@ -85,19 +105,19 @@
       "sha256": "6d3e01fe4e98fb59f11c49db0dceca5b840fbd7d827b7f9f55cf651f32532c8f"
     },
     "Mac_client/candidate/config/shared_world_control.py": {
-      "bytes": 19472,
+      "bytes": 21144,
       "mode": 420,
-      "sha256": "f5ff1fd1bed0016ce8d6f41c345bf6a2b946028d332b9b54b2763cad05b86d81"
+      "sha256": "fef7ab89a10618b32cf24cb3bed99130030ffb365476a1ae79a3c9a85d6a8b37"
     },
     "Mac_client/candidate/config/shared_world_peer.py": {
-      "bytes": 29729,
+      "bytes": 29944,
       "mode": 420,
-      "sha256": "08b9c17dc8961961969f9b82e532a1d08b84c0de4f76ff3400b3cf00598b0da6"
+      "sha256": "f7893af8513ad5a169b27718d939bd1aef315f50ca28485afa8d47d1b2361043"
     },
     "Mac_client/candidate/support/browser/cockpit.js": {
-      "bytes": 73226,
+      "bytes": 74852,
       "mode": 420,
-      "sha256": "fcd8b8e5064081a00ee8ac0e3faad4c85dbb1d83a57fe6e10dc9ce91ad33b66b"
+      "sha256": "7f1fe0af119277602cfa8f00596445b6b9024352a1a133ec63600813f8d2061f"
     },
     "Mac_client/candidate/support/browser/index.html": {
       "bytes": 32436,

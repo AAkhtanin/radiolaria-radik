@@ -134,6 +134,11 @@ def attest(world, msg):
     return dict(reply=reply,signature=signature(key,reply))
 
 
+def active_case():
+    held=_RUN.get()
+    return held[1]['case_id'] if held else None
+
+
 def gate_time(grant):
     return grant['issued_at']<=int(time.time())<grant['seat']['expires_at']
 

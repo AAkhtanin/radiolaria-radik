@@ -271,6 +271,10 @@ class Session:
         actions=dict(next_order=owner.next_order,prepare_live=owner.prepare_live,import_live=owner.import_live,terms=import_terms,discover=lambda _:owner.discover_current(),propose=owner.propose_cart,
              decline=owner.decline,confirm=owner.confirm,reconcile=lambda _:owner.order_action('reconcile'),
              ticket=lambda _:owner.order_action('ticket'),revoke=revoke)
+        from app.purchase_trace import NAMES
+        for name in actions.keys() & NAMES.keys():
+            fn=actions[name]
+            actions[name]=lambda value,name=name,fn=fn:owner.traced_action(name,fn,value)
         while True:self.step(actions,wait=True)
 
     def merchant(self):

@@ -446,7 +446,8 @@ class Cockpit:
             insist(self.shared_world is not None,'Shared training world unavailable.')
             if body.get('action')=='verify_advice':
                 insist(self.phase=='closed','End the live session before verifying its signed-off result.')
-            self.shared_world.command(body)
+            result=self.shared_world.command(body)
+            if body.get('action')=='download_trace':return result
             if body.get('action')=='prepare_advice' and self.phase=='closed':
                 self.live=BrowserBridge(self.project)
                 self.phase='idle'

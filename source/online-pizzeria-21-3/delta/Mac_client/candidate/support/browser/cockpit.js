@@ -50,6 +50,12 @@ function notice() {
   const failureText = failure === 'plan_http_status_503'
     ? 'Provider unavailable on this attempt (HTTP 503). '+
       (live.outcome ? 'A saved answer is available below.' : 'No answer was returned for this task.')
+    : failure && /auth|login|grant_expired|owner_reauthorization/i.test(failure)
+      ? 'Provider access needs the owner. Return to Ask my Green, prepare the question, and choose Start live session to sign in. '+failure
+    : failure && /field_not_sent|field_advice/i.test(failure)
+      ? 'The owner permission is no longer current. Open the original room and review a new question. '+failure
+    : failure && /http_status|provider|budget/i.test(failure)
+      ? 'Check the saved attempt and remaining allowance before choosing a new question. '+failure
     : failure ? 'Live session stopped · '+failure : '';
   const info = commandError || fileError || (savedNumber==='0' && (
     failureText || (state?.setup_error && 'Workspace setup could not complete. Inspect the local launcher output.') ||
@@ -892,6 +898,7 @@ function renderSharedWorld() {
     attempt_budget:'The disclosure allowance for this revision has been used. Ask the seller for a new signed revision.',
     shared_payment_already_started:'Check the original bank outcome before starting another order.'};
   put('shared-status',(labels[stage]||stage)+(s.revoked?' Wallet authority revoked.':'')+(s.error?' '+(nextForError[s.error]||s.error):''));
+  if(s.trace_warning)put('shared-status',s.trace_warning);
   const historyAdvice=s.recorded_advice||[];
   show('recorded-advice',historyAdvice.length>0);
   $('recorded-advice').replaceChildren(...historyAdvice.map(a=>element('p',a.goal+' — '+a.statement+' · Saved '+a.role+' answer · '+a.task_id)));
@@ -941,7 +948,7 @@ function renderSharedWorld() {
   show('shared-prepare-live',ask&&s.live_author_enrolled);
   show('shared-download-case',Boolean(s.live_case));show('shared-download-document',Boolean(s.live_case));
   show('shared-import-live',Boolean(s.live_case));put('shared-live-criterion',s.live_case?.criterion||'');
-  show('shared-confirm',buyer&&stage==='PROPOSAL'&&Boolean(s.tariff)&&!s.order_id&&!s.revoked);
+  show('shared-confirm',buyer&&stage==='PROPOSAL'&&s.proposal?.body_sha256===s.menu?.body_sha256&&Boolean(s.tariff)&&!s.order_id&&!s.revoked);
   show('shared-decline',buyer&&stage==='PROPOSAL'&&!s.order_id);
   show('shared-reconcile',buyer&&stage==='BANK_DELIVERY_UNKNOWN');
   show('shared-ticket',buyer&&stage==='PAYMENT_CONFIRMED');
@@ -966,7 +973,22 @@ function renderSharedWorld() {
     if(Number.isInteger(order.fee))details.push('Bank fee '+money(order.fee));
     if(Number.isInteger(order.net))details.push('Seller '+money(order.net));
     if(order.ticket)details.push('Kitchen ticket '+order.ticket);
-    return element('li',details.join(' · '));
+    const entry=element('li',details.join(' · '));
+    if(order.trace?.status?.startsWith('SAVED')){
+      const btn=element('button','Download purchase trace');
+      btn.type='button';
+      btn.onclick=async()=>{
+        try{
+          const data=await api('shared_world',{action:'download_trace',value:order.order_id});
+          const url=URL.createObjectURL(new Blob([data.text],{type:'application/json'}));
+          const link=element('a');link.href=url;link.download=data.name;link.click();
+          setTimeout(()=>URL.revokeObjectURL(url),0);
+        }catch(e){put('shared-status','Purchase recorded. '+e.message);}
+      };
+      const gaps=order.trace.status==='SAVED_WITH_GAPS'?' · Missing observations: '+order.trace.missing.join(', '):'';
+      entry.append(document.createTextNode(' · Trace '+order.trace.trace_id+gaps+' '),btn);
+    }else if(order.trace?.status==='TRACE_UNAVAILABLE')entry.append(document.createTextNode(' · Trace unavailable. The order is recorded.'));
+    return entry;
   }));
   const canAsk=live&&(bank?Boolean(s.offer):Boolean(s.menu));
   show('online-advice',canAsk);

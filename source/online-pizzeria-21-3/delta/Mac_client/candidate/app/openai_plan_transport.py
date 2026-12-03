@@ -2520,9 +2520,17 @@ class OpenAIPlanTransport:
                 response = self._send(connection, method='POST', path=RESPONSES_PATH, grant=current,
                     deadline_guard=deadline_guard, body=body, dispatch_state=dispatch_state, role_request=role_request, diagnostic=diagnostic)
             except Exception as cause:
-                if not _station_shift_role(role_request) or dispatch_state['post_may_have_started']:
+                if dispatch_state['post_may_have_started']:
                     raise
-                reason = _station_prewrite_reason(cause, expired=dispatch_state.get('catalog_expired_before_write', False))
+                from . import field_owner_advice
+                if field_owner_advice.active_case() and type(cause) is ValueError and str(cause) in (
+                        'field_advice_grant_expired_or_revoked','field_advice_owner_or_room_changed',
+                        'field_advice_local_cockpit_unavailable','field_advice_wrong_channel'):
+                    reason='field_not_sent_owner_permission'
+                elif _station_shift_role(role_request):
+                    reason = _station_prewrite_reason(cause, expired=dispatch_state.get('catalog_expired_before_write', False))
+                else:
+                    raise
                 if reason is None:
                     raise
                 # A metadata GET may itself have a terminal HTTP error. It is

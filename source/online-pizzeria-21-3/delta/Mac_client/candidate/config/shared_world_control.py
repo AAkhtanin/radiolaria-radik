@@ -129,6 +129,19 @@ class World:
             if action in ('field_card','field_open','field_claim','field_lobby_create','field_lobby_join'):self.admit()
             self.field.command(action,value)
             return
+        if action=='download_trace':
+            recorded=bool(self.record)
+            g.require(type(value) is str and re.fullmatch('gameorder:[a-f0-9]{64}',value),'shared_trace_order')
+            view=self.record if recorded else self.view(self.seats['customer']) if self.role=='customer' else {}
+            row=next((r for r in view.get('orders',[]) if r['order_id']==value),{})
+            ref=row.get('trace') or {}
+            g.require(ref.get('status') in ('SAVED','SAVED_WITH_GAPS') and ref['order_id']==value and
+                      re.fullmatch('[a-f0-9]{32}',ref['trace_id']),'shared_trace_unavailable')
+            name='purchase-'+ref['trace_id']+'.otlp.json'
+            folder=self.store/self.record_folder if recorded else self.seats['customer'][0]
+            raw=g.read(folder,name,cap=1048576)
+            g.require(ref['file']==name and g.digest(raw)==ref['sha256'],'shared_trace_file_changed')
+            return dict(name=name,sha256=ref['sha256'],text=raw.decode('utf-8'))
         if action=='history_back' and not self.role:
             self.record=None
             return
@@ -150,6 +163,7 @@ class World:
                           and result['task_id']==proof['task_id'] and result['result_sha256']==proof['result_sha256'],
                           'field_advice_recorded_source_mismatch')
                 answers.append(dict(goal=case['goal'],role=old['role'],statement=result['statement'],task_id=result['task_id']))
+            self.record_folder=f.name
             self.record=dict(stage='RECORDED',departure=exit_note,recorded_advice=answers,**{k:old[k] for k in ('role','world','identity','result','account','tariff','orders') if k in old})
             return
         if action=='start':
@@ -318,7 +332,16 @@ class World:
         else:
             g.require(row['category']==value['category'],'online_existing_item_category')
             row['unit_price_minor']=value['value']
-        self.dispatch('pizzeria','preview_catalogue',dict(previous_revision=menu['revision'],items=rows))
+        change=dict(previous_revision=menu['revision'],items=rows)
+        self.dispatch('pizzeria','preview_catalogue',change)
+        folder,_,sequence=self.seats['pizzeria']
+        command_name=f'input_{sequence}.json'
+        command=g.read(folder,command_name)
+        g.require(json.loads(command)==dict(action='preview_catalogue',value=change),'field_advice_preview_changed')
+        g.exclusive(folder,f"advice_{case['case_id']}_selection_{sequence}.json",g.canonical(dict(
+            case_id=case['case_id'],result_sha256=value['result_sha256'],item=name,
+            selected_minor=value['value'],previous_revision=menu['revision'],
+            preview_sha256=g.digest(change),command_ref=g.reference(command_name,command))))
 
 
     def close(self):

@@ -13,6 +13,8 @@ class Customer(wallet_scene.Customer):
     def __init__(self,*args,challenge,source_pin,show,live_author=None):
         super().__init__(*args,challenge=challenge,source_pin=source_pin)
         self.show=show
+        from .purchase_trace import Purchase
+        self.trace=Purchase(self.folder)
         self.selected_cart=None
         self.proposal_number=0
         self.completed_orders=[]
@@ -29,15 +31,39 @@ class Customer(wallet_scene.Customer):
         m.current_owner_scope()
         c.require(not self.attempted,'shared_payment_already_started')
         network10_scene.CustomerScene.discover_current(self, refresh_shared=True)
+        self.display_menu()
+
+    def display_menu(self):
         body=self.record['bundle']['body']
         self.show(menu=dict(revision=self.offer['revision'],items=self.offer['items'],body_sha256=c.sha(body),
-            publisher=self.record['descriptor']['value']['publisher_root_id']),stage='MENU_VERIFIED')
+            publisher=self.record['descriptor']['value']['publisher_root_id']),
+            stage='PROPOSAL' if self.selected_cart else 'MENU_VERIFIED')
+
+    def current_cart_menu(self, expected):
+        network10_scene.CustomerScene.discover_current(self)
+        if c.sha(self.record['bundle']['body'])!=expected:
+            self.display_menu()
+            raise ValueError('shared_proposal_menu_changed')
+
+    def traced_action(self, name, fn, value):
+        with self.trace.action(name):
+            result=fn(value)
+        if self.checkout_status=='TICKET_RECEIVED' and self.completed_orders and self.trace.published is None:
+            try:
+                purchase=wallet_local.read_control(self.order_folder,'network10_purchase.json')
+                ref=self.trace.finish(purchase['order'],purchase['statement'],purchase['receipt'])
+                self.completed_orders[-1]['trace']=ref
+                self.show(result=self.completed_orders[-1],orders=list(self.completed_orders))
+            except Exception:
+                self.trace.failed=True
+                self.show(trace_warning='The purchase was recorded. Trace readback is unavailable.')
+        return result
 
     def cart_case(self,question):
         m.current_owner_scope()
         c.require(self.record is not None and self.offer['revision'] in m.SHARED_MENU_REVISIONS and self.selected_cart is None and not self.attempted,
                   'shared_cart_proposal_scope')
-        network10_scene.CustomerScene.discover_current(self, expected_body=c.sha(self.record['bundle']['body']))
+        self.current_cart_menu(c.sha(self.record['bundle']['body']))
         body=self.record['bundle']['body']
         self.check(self.record)
         return authoring.make_case(self.context.config['run_id'],c.sha(body),body['offer'],question)
@@ -156,7 +182,7 @@ class Customer(wallet_scene.Customer):
         c.require(selected is not None and selected['proposal_sha256']==pin and not self.attempted,'shared_confirm_exact')
         if selected['author']['author']=='VERIFIED_GREEN_PUBLIC_PROPOSAL':
             typed_cart.require_spend(selected['cart'])
-        network10_scene.CustomerScene.discover_current(self, expected_body=selected['body_sha256'])
+        self.current_cart_menu(selected['body_sha256'])
         c.require(not (self.folder/'wallet_revoked.json').exists(),'shared_wallet_revoked')
         applied=tariff.agreement(self.folder,self.context.config,int(time.time()))
         c.require(c.sha(applied)==selected['tariff_sha256'],'shared_proposal_tariff_changed')
@@ -238,6 +264,8 @@ class Customer(wallet_scene.Customer):
         c.require(self.first is not None and self.checkout_status=='TICKET_RECEIVED' and self.completed_orders
                   and self.completed_orders[-1]['order_id']==previous==self.first[0]['order_id']
                   and len(self.completed_orders)<p.SHARED_CART_POLICY['max_orders'],'shared_next_order_scope')
+        from .purchase_trace import Purchase
+        self.trace=Purchase(self.folder)
         self.order_folder=self.folder/'orders'/str(len(self.completed_orders)+1)
         self.order_folder.mkdir(mode=0o700,parents=True)
         self.memory.evidence_folder=self.order_folder
