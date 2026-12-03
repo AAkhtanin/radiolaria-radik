@@ -1,0 +1,97 @@
+{
+  "title": "Public observations from two Green purchase experiments",
+  "date": "2026-12-03",
+  "field_21_2": {
+    "source": "https://gitlab.com/radiolaria/radik/-/blob/e5de896206c72b68a985009ad43a6b15c438df20/docs/public/evidence/green-21-2-field-drs/README.md",
+    "participants": 3,
+    "physical_macs_reported": 3,
+    "basket": "One mushroom pizza and three lemonades",
+    "menu_revision": 2,
+    "sale_minor_GAME_EUR": {
+      "gross": 2175,
+      "fee": 44,
+      "seller_net": 2131,
+      "closing_balance": 5825
+    },
+    "observed_debits": 1,
+    "observed_kitchen_tickets": 1,
+    "verified_ed25519_signatures": 11,
+    "customer_export": "Order, signed bank statement and signed kitchen ticket matched the other published copies byte for byte.",
+    "telemetry": "The field session retained a local kitchen event. No end-to-end OpenTelemetry trace was recorded."
+  },
+  "rehearsal_21_3": {
+    "source": "https://gitlab.com/radiolaria/radik/-/raw/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/REPORT.xml",
+    "release_guide": "https://gitlab.com/radiolaria/radik/-/blob/3f3b8ba9d322313d555171f071d7787d49132c90/docs/public/online-pizzeria-21-3/README.md",
+    "physical_macs": 1,
+    "independent_installations": 3,
+    "live_questions": [
+      {
+        "participant": "pizzeria",
+        "completed_roles": [
+          "orchestrator",
+          "architect",
+          "critic"
+        ],
+        "verified_answer_excerpt": "I recommend keeping the mushroom pizza at 14.25 GAME EUR.",
+        "context": "Recommendation on menu pricing. The owner approved and published revision 3 at the existing price."
+      },
+      {
+        "participant": "bank",
+        "completed_roles": [
+          "orchestrator",
+          "architect",
+          "critic"
+        ],
+        "verified_answer_excerpt": "If the bank rounds the fee to the nearest minor unit with halves rounded up, the fee is 0.44 GAME EUR and net settlement is 21.31 GAME EUR.",
+        "context": "Worked example for a hypothetical 21.75 GAME EUR sale. The verified answer explicitly made its rounding result conditional."
+      },
+      {
+        "participant": "customer",
+        "completed_roles": [
+          "orchestrator",
+          "architect",
+          "critic"
+        ],
+        "verified_answer_excerpt": "You can add 2 whole lemonades and have 0.75 GAME EUR left.",
+        "context": "Budget of 20 GAME EUR for one mushroom pizza and at most as many whole lemonades as fit. The signed menu was revision 3."
+      }
+    ],
+    "excerpt_provenance": "Exact contiguous excerpts of the saved verified answer per participant. Each question had three completed role calls. The public release XML summarizes the questions and outcomes.",
+    "sale_minor_GAME_EUR": {
+      "basket": "One mushroom pizza and two lemonades",
+      "gross": 1925,
+      "fee": 39,
+      "seller_net": 1886,
+      "closing_balance": 6075,
+      "customer_question_budget": 2000,
+      "unused_from_question_budget": 75
+    },
+    "observed_debits": 1,
+    "observed_kitchen_tickets": 1,
+    "bank_response": "The customer recovered the original outcome after the first response was lost. The same order and counts were visible after restart.",
+    "pause_observations_seconds_rounded": {
+      "typing": 306,
+      "from_visible_cart_until_confirmation": 159
+    },
+    "saved_purchase_trace": {
+      "span_count": 18,
+      "span_counts_by_name": {
+        "bank.post": 1,
+        "bank.post.handle": 1,
+        "bank.reconcile": 1,
+        "bank.reconcile.handle": 1,
+        "cart.review": 1,
+        "drs.discover": 5,
+        "kitchen.request": 1,
+        "kitchen.request.handle": 1,
+        "kitchen.request_ticket": 1,
+        "menu.read": 2,
+        "payment.confirm": 1,
+        "payment.read_original": 1,
+        "purchase": 1
+      },
+      "interpretation": "Counts describe instrumented operations. Five directory-discovery spans and two menu-read spans were recorded during this one purchase. The customer timed the directory request and signed reply; a separate server-side DRS span was not observed.",
+      "export_after_restart": "The release report records byte identity between the history download and the initial export."
+    }
+  }
+}

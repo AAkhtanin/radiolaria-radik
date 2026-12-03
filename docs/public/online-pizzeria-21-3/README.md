@@ -19,3 +19,5 @@ One training purchase settled for 19.25 GAME EUR. The bank charged 0.39, the mer
 The draft survived over four minutes while the buyer paused typing. The confirmed cart used newly signed menu evidence after a further pause of over two minutes. The downloaded purchase trace had 18 spans and matched the original export byte for byte. Its DRS interval was measured by the customer and linked to a verified signed directory response. The rehearsal did not measure an independent server-side DRS span. Separate guest Mac first launch, guest network access and three distinct accounts remain field checks.
 
 [Changes and maintainer notes](../../../source/online-pizzeria-21-3/README.md) · [Green 21.2 and its original field evidence](../online-pizzeria-21-2/README.md)
+
+[Read the illustrated account of the field purchase and live role answers](../evidence/green-field-and-live/README.md).
