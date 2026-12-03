@@ -1,0 +1,226 @@
+"""One owner's three-role informational question. The cockpit alone can attest current membership."""
+from contextlib import contextmanager
+from contextvars import ContextVar
+import hashlib
+import hmac
+import http.client
+import json
+from pathlib import Path
+import re
+import secrets
+import time
+
+from config import pilot_genesis as g, pilot_layout
+from config.field_player import ROOM_RPC_SECONDS
+
+PROFILE = 'green.field_owner_advice.v1'
+DOCUMENT = 'green.online_owner_advice.v02'
+ROLES = ('orchestrator','architect','critic')
+_RUN = ContextVar('field_advice_current_task', default=None)
+_ACTIVE_RUN = None  # One active console task per child process. A foreign thread has no grant.
+
+
+def reference(case, leaf):
+    g.require(type(case) is str and re.fullmatch('[a-f0-9]{32}', case), 'field_advice_case_id')
+    return 'state/field_advice/'+case+'/'+leaf+'.json'
+
+
+def ordinary(layout):
+    return (json.loads(layout.build.review_bytes).get('field_owner_advice') == PROFILE and
+            layout.data_root == layout.code_root.parent/'Green Station data')
+
+
+def case_of(raw):
+    try:
+        value=json.loads(raw)
+    except (UnicodeError,ValueError):
+        return None
+    if type(value) is not dict or value.get('version') not in (DOCUMENT,'green.online_owner_advice.v01'):
+        return None
+    g.require(value['version']==DOCUMENT and set(value)=={'version','case_id','facts'}
+              and raw==g.canonical(value),'field_advice_prepare_a_new_question')
+    reference(value['case_id'],'grant')
+    return value
+
+
+def reviewed(rows):
+    matches=[]
+    for name,raw in rows:
+        doc=case_of(raw)
+        if doc is not None or Path(name).name.startswith('online-role-'):
+            g.require(doc is not None and Path(name).name=='online-role-'+doc['case_id']+'.txt',
+                      'field_advice_wrong_document')
+            matches.append(doc)
+    g.require(not matches or len(rows)==len(matches)==1,'field_advice_one_exact_document')
+    return matches[0] if matches else None
+
+
+def current_seat(world, case):
+    world.field.live_action()
+    p=world.field.player
+    g.require(world.role in ('customer','bank','pizzeria') and p.invite and p.bound==world.role,
+              'field_advice_rejoin_original_role')
+    folder,proc,_=world.seats[world.role]
+    g.require(proc.poll() is None,'field_advice_role_closed')
+    member=json.loads(g.read(folder,'admission.json'))
+    roster=member['roster']
+    peer=json.loads(g.read(folder,'public_export.json'))
+    accepted=json.loads(g.read(folder,'grant.json'))
+    doc=json.loads(case['document'])
+    g.require(p.state['docs']['membership']==member and roster['peers'][world.role]==peer
+              and peer['run_id']==roster['run_id']==doc['facts']['world']==p.invite['world']
+              and peer['source_build']==roster['source_build']==world.build.identity
+              and peer['installation_id']==doc['facts']['installation'] and doc['facts']==world.advice_context()
+              and accepted['public_config_sha256']==g.digest(roster)
+              and accepted['process_id']==proc.pid,'field_advice_role_or_facts_changed')
+    proof=json.loads(g.read(folder,'field_verified_membership.json'))
+    g.require(proof==dict(membership=g.digest(member),own=g.digest(peer),pid=proc.pid),
+              'field_advice_verified_membership_changed')
+    signed=member['invitation']['value']
+    g.require(signed['world']==peer['run_id'] and signed['roles'][world.role]==g.digest(peer)
+              and signed['issued']<=int(time.time())<signed['until']==p.state['ends_at'],
+              'field_advice_membership_expired')
+    return dict(world=peer['run_id'],role=world.role,seat_installation=peer['installation_id'],
+                roster_sha256=g.digest(roster),expires_at=signed['until'])
+
+
+def approve(world, review, port):
+    case=world.advice
+    g.require(case and len(review['sources'])==1,'field_advice_open_current_question')
+    source,=review['sources']
+    doc=reviewed([(source['path'],source['text'].encode())])
+    g.require(doc and case['case_id']==doc['case_id'] and case['document']==source['text']
+              and source['sha256']==case['source_sha256']==g.digest(source['text'].encode())
+              and (review['goal'],review['criterion'],review['profile'],review['candidate'])==
+                  (case['goal'],case['criterion'],'explain',None),'field_advice_wrong_document')
+    seat=current_seat(world,case)
+    genesis=json.loads(g.read(world.workspace,g.GENESIS))
+    active=json.loads(g.read(world.workspace,'state/normal_session_active.json'))
+    op=json.loads(g.checked_bytes(world.workspace,active['operation_ref']))
+    g.require(op['owner_operation_id']==review['operation'] and op['build_id']==world.build.identity
+              and op['genesis_ref']['sha256']==g.digest(g.read(world.workspace,g.GENESIS)),
+              'field_advice_session_changed')
+    # This purpose-only secret authenticates challenges to the already running local cockpit.
+    # It grants no browser control, model access or payment capability and is never returned to the UI.
+    key=secrets.token_hex(32)
+    grant=dict(schema=PROFILE,case_id=case['case_id'],installation=genesis['installation_id'],
+               build=world.build.identity,operation=op['owner_operation_id'],review_id=review['review_id'],
+               document_sha256=source['sha256'],goal=case['goal'],criterion=case['criterion'],
+               limit=3,port=port,seat=seat,issued_at=int(time.time()),channel_commitment=g.digest(key.encode()),decision='OWNER_APPROVED_REVIEWED_ROLE_QUESTION')
+    g.exclusive(world.workspace,reference(case['case_id'],'grant'),g.canonical(grant))
+    world.advice_channel=(grant,key)
+    case['authorized']=True
+    return dict(field_grant=g.digest(g.canonical(grant)),channel_key=key)
+
+
+def signature(key, data):
+    return hmac.new(bytes.fromhex(key),g.canonical(data),hashlib.sha256).hexdigest()
+
+
+def attest(world, msg):
+    channel=getattr(world,'advice_channel',None)
+    g.require(channel and type(msg) is dict and set(msg)=={'query','signature'},'field_advice_owner_required')
+    grant,key=channel
+    query=msg['query']
+    g.require(type(query) is dict and set(query)=={'nonce','grant','stage','task','role'}
+              and query['stage'] in ('intake','reserve','send') and re.fullmatch('[a-f0-9]{64}',query['nonce'])
+              and query['grant']==g.digest(g.canonical(grant)) and type(msg['signature']) is str
+              and hmac.compare_digest(signature(key,query),msg['signature']),'field_advice_wrong_channel')
+    case=world.advice
+    g.require(case and case['case_id']==grant['case_id']
+              and not (world.workspace/reference(case['case_id'],'revoked')).exists()
+              and gate_time(grant) and current_seat(world,case)==grant['seat'],'field_advice_owner_or_room_changed')
+    reply=dict(query=query,current=True)
+    return dict(reply=reply,signature=signature(key,reply))
+
+
+def gate_time(grant):
+    return grant['issued_at']<=int(time.time())<grant['seat']['expires_at']
+
+
+def challenge(project, grant, key, stage, task=None, role=None):
+    raw=g.read(project,reference(grant['case_id'],'grant'))
+    g.require(raw==g.canonical(grant) and gate_time(grant)
+              and not (project/reference(grant['case_id'],'revoked')).exists(),'field_advice_grant_expired_or_revoked')
+    g.require(g.digest(key.encode())==grant['channel_commitment'],'field_advice_wrong_channel')
+    q=dict(nonce=secrets.token_hex(32),grant=g.digest(raw),stage=stage,task=task,role=role)
+    remaining=min(ROOM_RPC_SECONDS, grant['seat']['expires_at']-time.time())
+    g.require(remaining>0,'field_advice_grant_expired_or_revoked')
+    conn=http.client.HTTPConnection('127.0.0.1',grant['port'],timeout=remaining)
+    try:
+        conn.request('POST','/field-advice-current',g.canonical(dict(query=q,signature=signature(key,q))),
+                     {'Content-Type':'application/json'})
+        res=conn.getresponse()
+        g.require(res.status==200,'field_advice_owner_or_room_changed')
+        got=json.loads(res.read(2049))
+        reply=dict(query=q,current=True)
+        g.require(gate_time(grant) and not (project/reference(grant['case_id'],'revoked')).exists()
+                  and got['reply']==reply and hmac.compare_digest(signature(key,reply),got['signature']),
+                  'field_advice_wrong_channel')
+    except (OSError,http.client.HTTPException) as exc:
+        raise ValueError('field_advice_local_cockpit_unavailable') from exc
+    finally:
+        conn.close()
+
+
+def intake(project, review_id, operation, goal, profile, criterion, candidate, rows, approval):
+    doc=reviewed([(r['path'],r['raw']) for r in rows])
+    if not doc:
+        g.require(approval=='send','field_advice_wrong_document')
+        return None
+    g.require(type(approval) is dict and set(approval)=={'field_grant','channel_key'},'field_advice_owner_required')
+    layout=pilot_layout.current(project)
+    g.require(layout and ordinary(layout),'field_advice_wrong_installation')
+    grant=json.loads(g.read(project,reference(doc['case_id'],'grant')))
+    g.require(grant['schema']==PROFILE and grant['decision']=='OWNER_APPROVED_REVIEWED_ROLE_QUESTION'
+              and grant['case_id']==doc['case_id'] and grant['limit']==3 and grant['review_id']==review_id
+              and (grant['installation'],grant['build'],grant['operation'])==
+                  (layout.installation_id,layout.build.identity,operation)
+              and (grant['seat']['role'],grant['seat']['world'],grant['seat']['seat_installation'])==
+                  (doc['facts']['role'],doc['facts']['world'],doc['facts']['installation'])
+              and grant['document_sha256']==g.digest(rows[0]['raw']) and
+              (goal,profile,criterion,candidate)==(grant['goal'],'explain',grant['criterion'],None),
+              'field_advice_wrong_owner_or_document')
+    g.require(approval['field_grant']==g.digest(grant),'field_advice_grant_changed')
+    challenge(project,grant,approval['channel_key'],'intake')
+    return grant,approval['channel_key']
+
+
+@contextmanager
+def executing(project, approval, task):
+    global _ACTIVE_RUN
+    g.require(_ACTIVE_RUN is None, 'field_advice_task_already_active')
+    if approval is None:
+        yield
+        return
+    grant,key=approval
+    g.exclusive(project,reference(grant['case_id'],'task'),g.canonical(dict(task_id=task,grant=g.digest(g.canonical(grant)))))
+    token=_RUN.set((project,grant,key,task))
+    _ACTIVE_RUN=task
+    try:
+        yield
+    finally:
+        _RUN.reset(token)
+        _ACTIVE_RUN=None
+
+
+def boundary(project, stage, *, operation=None, binding=None, role=None, attempt=None):
+    run=_RUN.get()
+    if run is None:
+        g.require(_ACTIVE_RUN is None, 'field_advice_wrong_execution_context')
+        return
+    held,grant,key,task=run
+    g.require(project==held,'field_advice_wrong_installation')
+    rows=[a for a in json.loads(g.read(project,g.LEDGER))['attempts'] if a['round_binding'] and a['round_binding']['task_id']==task]
+    if stage=='reserve':
+        g.require(len(rows)<3 and ROLES[len(rows)]==role and all(r['outcome']=='COMPLETED' for r in rows)
+                  and operation['owner_operation_id']==grant['operation'] and binding['task_id']==task,
+                  'field_advice_attempt_scope')
+    else:
+        g.require(rows and rows[-1]['attempt_id']==attempt and rows[-1]['outcome']=='PENDING'
+                  and rows[-1]['owner_operation_id']==grant['operation'],'field_advice_dispatch_scope')
+        role=rows[-1]['role']
+    challenge(project,grant,key,stage,task,role)
+    if stage=='send':
+        g.exclusive(project,reference(grant['case_id'],'dispatch-'+role),
+                    g.canonical(dict(attempt_id=attempt,task_id=task,scope_sha256=g.digest(g.canonical(grant)))))
