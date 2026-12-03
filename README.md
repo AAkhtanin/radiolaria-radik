@@ -1,10 +1,10 @@
 # Radik — give it a task, follow the work
 
-**[Start here: Green 21.1-field.2 for Apple Silicon](docs/public/green-field-guide/README.md)** · [Download the Mac app](https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.1-field.2/downloads/Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz)
+**[Start here: Green 21.2 for Apple Silicon](docs/public/online-pizzeria-21-2/README.md)** · [Download Green](https://gitlab.com/radiolaria/radik/-/raw/74f90e6fed7a63a055a4d0cb18b84014e3f68964/docs/public/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz?inline=false)
 
 **Radik is an interactive application built on the Radiolaria reference kernel.** Bring a question and the files it depends on. Follow the model contributions, local work and decisions behind the saved outcome.
 
-**Green** is the browser workspace. **Liquid Transfer Station** is a domain application with synthetic instrument readings, investigation cases and inspectable work. Both are available in Green 21.1-field.2.
+**Green** is the browser workspace. **Liquid Transfer Station** is a domain application with synthetic instrument readings, investigation cases and inspectable work. Both are available in Green 21.2.
 
 **[Earlier Green + Station preview (22 November)](https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122/downloads/Radik_Green_Station_Mac_Preview_20261122.tar.gz)** · **[Installation guide](https://gitlab.com/radiolaria/radik/-/wikis/green-station-mac-preview)** · **[Wiki](https://gitlab.com/radiolaria/radik/-/wikis/home)** · **[FAQ](https://gitlab.com/radiolaria/radik/-/wikis/faq)**
 
@@ -12,9 +12,9 @@ For the 22 November preview, extract its archive and open `Radik Green Station/O
 
 ## Play Online Pizzeria with three people
 
-Each player uses the same Apple Silicon download and joins the organizer’s room as **Customer**, **Bank** or **Pizzeria & Kitchen**. The field release was rehearsed with three installations on one Mac and a remote Linux VPS. Play across three physical Macs remains a field check.
+Use the same Mac release for all three installations. One player opens **Create room** and shares the code. Two players choose **Join with code**. Each chooses a seat as customer, bank or pizzeria with its kitchen. The game uses training funds. Each owner approves their own actions.
 
-[Download 21.1-field.2 and open Green](docs/public/green-field-guide/download.md) · [Play both rounds](docs/public/green-field-guide/play-online.md) · [Host a room](docs/public/green-field-guide/organize.md) · [Explore Oil Station, Warehouse and New task](docs/public/green-field-guide/local-domains.md) · [Engineering checkpoints and slides](docs/public/green-field-guide/checkpoints.md)
+[Get Green 21.2 and join a room](docs/public/online-pizzeria-21-2/README.md) · [Current acceptance XML](docs/public/online-pizzeria-21-2/REPORT.xml) · [Earlier 21.1 field guide](docs/public/green-field-guide/README.md) · [Station–Workshop checkpoint](docs/public/green-field-guide/checkpoints.md)
 
 ## Follow a request across independent station and workshop owners
 

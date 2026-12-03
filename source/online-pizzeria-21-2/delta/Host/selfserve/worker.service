@@ -1,0 +1,14 @@
+[Unit]
+Description=Radik shared-room provisioning
+After=docker.service radik-shared-drs.service
+Requires=docker.service
+[Service]
+Type=simple
+EnvironmentFile=/etc/radik-selfserve/worker.env
+ExecStart=/usr/bin/python3 -I -B /opt/radik-selfserve/Host/room_worker.py --public-address ${RADIK_PUBLIC_IPV4} --port 2443
+Restart=on-failure
+RestartSec=3
+UMask=0077
+PrivateTmp=yes
+[Install]
+WantedBy=multi-user.target

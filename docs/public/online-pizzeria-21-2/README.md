@@ -1,0 +1,11 @@
+# Green 21.2 · Online Pizzeria
+
+**[Download Green for Apple Silicon](https://gitlab.com/radiolaria/radik/-/raw/74f90e6fed7a63a055a4d0cb18b84014e3f68964/docs/public/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz?inline=false)** · [First launch and game instructions](ONLINE_GAME_EN.md) · [Acceptance XML](REPORT.xml) · [Field sheet](FIELD_SHEET_EN.md) · [SHA-256](SHA256SUMS)
+
+Extract the whole archive and open **Mac_client → Open Green.command** in Finder. Keep its Terminal window open. In Green choose **Customer**, **Bank** or **Pizzeria & Kitchen**. One person chooses **Create room → Copy invitation code**. The others paste the same code and choose **Join with code**. When the counter reaches **3/3** and the room opens, each installation claims its own seat. The player gateway and directory run on the VPS. Each player gives their own business approvals. For the ordinary training game, no model sign-in is required.
+
+## What was exercised
+
+The rehearsal Mac connected to the publicly addressed VPS. Three separate Apple Silicon installations on one physical Mac joined one room. The bank recorded one training debit for 21.75 GAME EUR. Merchant net was 21.31, fee 0.44, and buyer balance 58.25. The kitchen issued one ticket. The players reopened the same order after restart. Independent review compared the original signed bank and kitchen receipts. The ordinary game spent zero model attempts. The three-physical-Mac field trial, visitor-network access and the first macOS opening prompt on each visitor’s Mac remain separate checks.
+
+Archive: 38,090,999 bytes. SHA-256: `3926c29836c64979ffee5e30cbb2f043d8563f8433f15c75956189101f9d3054`. [Source changes and reproducible file map](../../../source/online-pizzeria-21-2/README.md) · [Station–Workshop engineering checkpoint](../green-field-guide/checkpoints.md)

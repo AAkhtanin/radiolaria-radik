@@ -1,0 +1,11 @@
+[Unit]
+Description=Radik field player access
+After=network.target
+[Service]
+Type=simple
+ExecStartPre=/usr/sbin/sshd -t -f /opt/radik-selfserve/Host/selfserve/player_sshd.conf
+ExecStart=/usr/sbin/sshd -D -e -f /opt/radik-selfserve/Host/selfserve/player_sshd.conf
+Restart=on-failure
+RestartSec=3
+[Install]
+WantedBy=multi-user.target
