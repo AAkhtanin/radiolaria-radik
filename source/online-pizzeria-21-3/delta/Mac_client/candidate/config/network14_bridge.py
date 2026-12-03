@@ -212,6 +212,12 @@ def verify_green_result(build, project, goal, criterion, document, *, held_admin
                     and transport['http_response']['status']==200 and transport['http_retries']==0
                     and any(row['point'] in ('FIRST_SEND_RETURN','REQUEST_RETURN') for row in transport['send_timing']['points']),
                     'network14_observed_actual_transport_join')
+                if owner_case:
+                    audit_path = scope['observation_directory']+'/field_'+case_id+'_'+role+'_predispatch.json'
+                    expected = permission.wire_witness(owner_case, task_id, role, attempt['round_binding']['round_id'],
+                                                       attempt['context_sha256'], request['schema_sha256'], request['body_sha256'])
+                    c.require(pilot_layout.read(project,audit_path)==canonical(expected)+b'\n',
+                              'field_advice_return_wire_join')
                 public_path = scope['observation_directory']+'/public_output_'+attempt['attempt_id'].split(':',1)[1]+'.json'
                 returned = public_role_return(project,transport['public_output_ref'],public_path)
                 c.require(returned['role']==role and returned['context_sha256']==transport['context_sha256']

@@ -1888,10 +1888,15 @@ class OpenAIPlanTransport:
         from .dynamic_roles import DynamicRoleRequest
         if type(request)is not DynamicRoleRequest:return
         context=json.loads(request.context)
-        from . import green_quote
+        from . import field_owner_advice, green_quote
         quote_goal=context['task']['goal']==green_quote.GOAL and self.project.name=='customer'
         wallet=self._wallet_model_boundary(request,body,self.request_profile())
-        if context.get('topic')=='bank_merchant_fee_preview_v02' and stage in ('BEFORE_RESERVATION','BEFORE_POST'):
+        if field_owner_advice.active_case() is not None:
+            checked=field_owner_advice.verify_wire(self.project,request,body,self.request_profile(),
+                                                   self.budget._task_round,context)
+            if stage=='BEFORE_POST':
+                self._persist('field_'+checked['case_id']+'_'+request.role+'_predispatch.json',checked)
+        elif context.get('topic')=='bank_merchant_fee_preview_v02' and stage in ('BEFORE_RESERVATION','BEFORE_POST'):
             from .bank_tariff_case import verify_dispatch
             checked=verify_dispatch(self.project,request,body,self.request_profile())
             if stage=='BEFORE_POST':self._persist('bank_author_'+request.role+'_predispatch.json',checked)
@@ -1937,7 +1942,7 @@ class OpenAIPlanTransport:
                 checked = bank_context.validate_wire(body,request.role,request.context,approved,
                     schema_bytes=request.schema_bytes,profile=self.request_profile())
                 if stage=='BEFORE_POST':self._persist('network15_'+request.role+'_predispatch.json',checked)
-            else:
+            elif not field_owner_advice.ordinary_wire(self.project,context['sources']):
                 raise ValueError('network16_participant_scope_required_in_private_candidate')
         self.guard_observations.append(dict(stage=stage,role=request.role,task_id=context['task_id'],
             context_sha256=digest(request.context.encode()),body_sha256=digest(body),

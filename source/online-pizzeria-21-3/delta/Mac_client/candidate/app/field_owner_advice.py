@@ -123,7 +123,7 @@ def attest(world, msg):
     grant,key=channel
     query=msg['query']
     g.require(type(query) is dict and set(query)=={'nonce','grant','stage','task','role'}
-              and query['stage'] in ('intake','reserve','send') and re.fullmatch('[a-f0-9]{64}',query['nonce'])
+              and query['stage'] in ('intake','wire','reserve','send') and re.fullmatch('[a-f0-9]{64}',query['nonce'])
               and query['grant']==g.digest(g.canonical(grant)) and type(msg['signature']) is str
               and hmac.compare_digest(signature(key,query),msg['signature']),'field_advice_wrong_channel')
     case=world.advice
@@ -137,6 +137,59 @@ def attest(world, msg):
 def active_case():
     held=_RUN.get()
     return held[1]['case_id'] if held else None
+
+
+def ordinary_wire(project, sources):
+    """Select the owner's ordinary workspace only outside all private game profiles."""
+    from . import game_role_budget, green_quote, network15_bank_context, network16_context, wallet_model
+    layout = pilot_layout.current(project)
+    if not layout or not ordinary(layout):
+        return False
+    g.require(layout.mode == 'RUNTIME', 'field_advice_wrong_installation')
+    for name in (game_role_budget.SCOPE, green_quote.SCOPE, network15_bank_context.SCOPE,
+                 network16_context.SCOPE, wallet_model.SCOPE):
+        marker = project / name
+        g.require(not marker.exists() and not marker.is_symlink(), 'field_advice_foreign_legacy_scope')
+    if _RUN.get() is None:
+        g.require(_ACTIVE_RUN is None, 'field_advice_wrong_execution_context')
+        g.require(all(case_of(row['text'].encode()) is None for row in sources),
+                  'field_advice_owner_required')
+    return True
+
+
+def wire_witness(grant, task, role, round_id, context_sha, schema_sha, body_sha):
+    return dict(schema='green.field_owner_wire.v1', case_id=grant['case_id'],
+                grant_sha256=g.digest(grant), document_sha256=grant['document_sha256'],
+                task_id=task, role=role, round_id=round_id, context_sha256=context_sha,
+                schema_sha256=schema_sha, body_sha256=body_sha)
+
+
+def verify_wire(project, request, body, settings, binding, context):
+    """Join the runtime-issued wire to the exact owner-approved task and input."""
+    from . import network16_context
+    run = _RUN.get()
+    g.require(run is not None and ordinary_wire(project, context['sources']), 'field_advice_owner_required')
+    held, grant, key, task = run
+    seat = grant['seat']
+    spec = context['task']
+    g.require(project == held and task == _ACTIVE_RUN == binding['task_id'] == spec['task_id'] == context['task_id']
+              and spec['topic'] == 'local_informational' and spec['supplied_candidate'] is None
+              and spec['predecessor_task_id'] is None and not context['policy']['save_allowed']
+              and len(context['sources']) == 1, 'field_advice_wire_task')
+    source = context['sources'][0]['text']
+    doc = case_of(source.encode())
+    g.require(doc and doc['case_id'] == grant['case_id'] and
+              (doc['facts']['role'], doc['facts']['world'], doc['facts']['installation']) ==
+              (seat['role'], seat['world'], seat['seat_installation']) and
+              g.digest(source.encode()) == grant['document_sha256'], 'field_advice_wrong_document')
+    scope = dict(schema=network16_context.SCHEMA, participant=seat['role'], world=seat['world'],
+                 goal=grant['goal'], criterion=grant['criterion'], source=source,
+                 source_sha256=grant['document_sha256'])
+    checked = network16_context.verify(body, request, scope, settings, g.canonical, json.loads,
+                                       owned_participant=seat['role'])
+    challenge(project, grant, key, 'wire', task, request.role)
+    return wire_witness(grant, task, request.role, binding['round_id'], checked['context_sha256'],
+                        checked['schema_sha256'], checked['wire_sha256'])
 
 
 def gate_time(grant):
