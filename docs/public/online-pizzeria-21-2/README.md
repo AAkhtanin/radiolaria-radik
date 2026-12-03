@@ -4,6 +4,16 @@
 
 Extract the whole archive and open **Mac_client → Open Green.command** in Finder. Keep its Terminal window open. In Green choose **Customer**, **Bank** or **Pizzeria & Kitchen**. One person chooses **Create room → Copy invitation code**. The others paste the same code and choose **Join with code**. When the counter reaches **3/3** and the room opens, each installation claims its own seat. The player gateway and directory run on the VPS. Each player gives their own business approvals. For the ordinary training game, no model sign-in is required.
 
+## Choose your player guide
+
+One person can create the room from any seat. Each of the other players joins using the same private invitation code.
+
+| Seat | English | Русский |
+| --- | --- | --- |
+| Pizzeria and kitchen | [Play as the pizzeria](pizzeria.md) | [Пиццерия и кухня](ru/01-pizzeria.md) |
+| Bank | [Play as the bank](bank.md) | [Банк](ru/02-bank.md) |
+| Customer | [Play as the customer](customer.md) | [Покупатель](ru/03-customer.md) |
+
 ## What was exercised
 
 The rehearsal Mac connected to the publicly addressed VPS. Three separate Apple Silicon installations on one physical Mac joined one room. The bank recorded one training debit for 21.75 GAME EUR. Merchant net was 21.31, fee 0.44, and buyer balance 58.25. The kitchen issued one ticket. The players reopened the same order after restart. Independent review compared the original signed bank and kitchen receipts. The ordinary game spent zero model attempts. The three-physical-Mac field trial, visitor-network access and the first macOS opening prompt on each visitor’s Mac remain separate checks.

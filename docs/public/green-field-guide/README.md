@@ -1,5 +1,7 @@
 # Radik Green
 
+**Archived field guide for Green 21.1.** For today’s Apple Silicon download and the three-player room code, use the [Green 21.2 player guides](../online-pizzeria-21-2/README.md#choose-your-player-guide).
+
 Open an investigation at a simulated pumping station, work through a stock-count question, or play a buyer, a bank or a pizzeria in a shared world. Green runs on your Mac. The pizzeria also owns its kitchen.
 
 [Download Green for Apple Silicon](download.md) · [Choose a role and play](play-online.md) · [Explore the local domains](local-domains.md)

@@ -1,5 +1,7 @@
 # Play Online Pizzeria with three Macs
 
+**Archived field guide for Green 21.1.** For today’s Apple Silicon download and the three-player room code, use the [Green 21.2 player guides](../online-pizzeria-21-2/README.md#choose-your-player-guide).
+
 Use this walkthrough for Green **21.1-field.2**. Three people share a training world. The customer chooses what to buy. The bank sets the seller’s fee and keeps the payment record. The pizzeria publishes the menu, accepts the fee and runs its own kitchen. All amounts are fictional **GAME EUR**. A normal purchase uses zero external model calls and needs no model account.
 
 ## Before opening Green

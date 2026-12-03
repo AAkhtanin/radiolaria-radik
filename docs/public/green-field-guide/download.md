@@ -1,5 +1,7 @@
 # Download Radik Green for Mac
 
+**Archived field guide for Green 21.1.** For today’s Apple Silicon download and the three-player room code, use the [Green 21.2 player guides](../online-pizzeria-21-2/README.md#choose-your-player-guide).
+
 **Online Pizzeria 21.1-field.2** includes the three-player online game, Oil Station, Warehouse and the ordinary Green task editor. All three players download the same file.
 
 [Download Green for Apple Silicon — 38.1 MB](https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.1-field.2/downloads/Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz)

@@ -14,6 +14,8 @@ For the 22 November preview, extract its archive and open `Radik Green Station/O
 
 Use the same Mac release for all three installations. One player opens **Create room** and shares the code. Two players choose **Join with code**. Each chooses a seat as customer, bank or pizzeria with its kitchen. The game uses training funds. Each owner approves their own actions.
 
+[Pizzeria guide](docs/public/online-pizzeria-21-2/pizzeria.md) · [Bank guide](docs/public/online-pizzeria-21-2/bank.md) · [Customer guide](docs/public/online-pizzeria-21-2/customer.md)
+
 [Get Green 21.2 and join a room](docs/public/online-pizzeria-21-2/README.md) · [Current acceptance XML](docs/public/online-pizzeria-21-2/REPORT.xml) · [Earlier 21.1 field guide](docs/public/green-field-guide/README.md) · [Station–Workshop checkpoint](docs/public/green-field-guide/checkpoints.md)
 
 ## Follow a request across independent station and workshop owners
