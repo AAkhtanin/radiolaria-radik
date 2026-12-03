@@ -1,10 +1,10 @@
 # Radik — give it a task, follow the work
 
-**[Start here: Green 21.2 for Apple Silicon](docs/public/online-pizzeria-21-2/README.md)** · [Download Green](https://gitlab.com/radiolaria/radik/-/raw/74f90e6fed7a63a055a4d0cb18b84014e3f68964/docs/public/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz?inline=false)
+**[Start here · Green 21.3 for Apple Silicon](docs/public/online-pizzeria-21-3/README.md)** · [Download Green 21.3](https://gitlab.com/radiolaria/radik/-/raw/0d918448987663f5c0c07ab911d4cab357c19b43/docs/public/downloads/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz?inline=false) · [Previous Green 21.2](docs/public/online-pizzeria-21-2/README.md)
 
 **Radik is an interactive application built on the Radiolaria reference kernel.** Bring a question and the files it depends on. Follow the model contributions, local work and decisions behind the saved outcome.
 
-**Green** is the browser workspace. **Liquid Transfer Station** is a domain application with synthetic instrument readings, investigation cases and inspectable work. Both are available in Green 21.2.
+**Green** is the browser workspace. **Liquid Transfer Station** is a domain application with synthetic instrument readings, investigation cases and inspectable work. Both are available in Green 21.3.
 
 **[Earlier Green + Station preview (22 November)](https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122/downloads/Radik_Green_Station_Mac_Preview_20261122.tar.gz)** · **[Installation guide](https://gitlab.com/radiolaria/radik/-/wikis/green-station-mac-preview)** · **[Wiki](https://gitlab.com/radiolaria/radik/-/wikis/home)** · **[FAQ](https://gitlab.com/radiolaria/radik/-/wikis/faq)**
 

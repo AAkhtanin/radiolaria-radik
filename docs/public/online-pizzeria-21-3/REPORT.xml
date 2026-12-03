@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GreenFieldRehearsal version="21.3" revision="r05" date="2026-12-03">
+  <Distribution platform="macOS-arm64" name="Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz" bytes="38108950" sha256="e0951e3b126fc5f8517dcf99bab7cefa35b46f415eab3aa564fdb1dd592055ca" applicationSource="455434cdc52ffb17036c6a1012ab96a4460162ef" buildSha256="f184ecd64a8310d5b7b5cb71c356148aed15334a31faf1647f5db42251b64365" />
+  <Deployment physicalMacs="1" independentInstallations="3" signedMembers="4" directory="hosted" entry="Open Green.command" />
+  <Question role="pizzeria" dispatched="3" completed="3" verifiedAfterClosure="true" readAfterRestart="true">Keep the mushroom price at 14.25 GAME EUR. The owner published menu revision 3.</Question>
+  <Question role="bank" dispatched="3" completed="3" verifiedAfterClosure="true" readAfterRestart="true">A 21.75 sale at 2% gives 0.435 before rounding. Half-up rounding would give fee 0.44 and merchant proceeds 21.31.</Question>
+  <Question role="customer" dispatched="3" completed="3" verifiedAfterClosure="true" readAfterRestart="true">One mushroom pizza and two lemonades cost 19.25. From a budget of 20, change is 0.75.</Question>
+  <Sale currency="GAME_EUR" grossMinor="1925" feeMinor="39" netMinor="1886" closingBalanceMinor="6075" orders="1" debits="1" tickets="1" bankResponse="original recovered" afterRestart="same counts" />
+  <Trace spans="18" bytes="8612" historyDownload="matches initial export" privacy="verified attribute allowlist" drs="client-timed request and signed reply" serverDrsSpan="not observed" />
+  <FieldChecks>First launch and network access on the guest Macs; separate owner accounts.</FieldChecks>
+</GreenFieldRehearsal>
