@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Who could authorize the workshop’s author?</title>
+  <desc id="desc">One planning case passed between independently owned station and workshop installations. The workshop returned a signed request for its owner's approval. After the workshop owner approved a local grant, two model calls took place. A second linked request carried the signed offer for minutes 95 to 130 of the shift. The directory supplied discovery. No bookings or station-control actions took place.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M2 2 L10 6 L2 10" fill="none" stroke="#316d60" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#192f2e}
+      .title{font-size:57px;font-weight:700;letter-spacing:-1.6px}
+      .subtitle{font-size:27px;fill:#415854}
+      .role{font-size:30px;font-weight:700;fill:white}
+      .steplabel{font-size:23px;font-weight:700;fill:#315d54}
+      .heading{font-size:27px;font-weight:700}
+      .body{font-size:25px;fill:#344c48}
+      .token{font-size:24px;font-weight:700;fill:#7b4413}
+      .result{font-size:32px;font-weight:700;fill:#145846}
+      .foot{font-size:22px;fill:#415854}
+      .route{stroke:#316d60;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      .rule{stroke:#b8c8be;stroke-width:1.7}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#fafaf5"/>
+  <g id="heading">
+    <text x="62" y="92" class="title">Who could authorize the workshop’s author?</text>
+    <text x="64" y="144" class="subtitle">A station and a workshop handled one scheduling question under separate owners.</text>
+  </g>
+  <g id="participants">
+    <rect x="273" y="183" width="541" height="70" rx="6" fill="#234d49"/>
+    <rect x="903" y="183" width="635" height="70" rx="6" fill="#176451"/>
+    <text x="302" y="228" class="role">Station</text><text x="931" y="228" class="role">Workshop</text>
+  </g>
+  <g id="first-request">
+    <text x="64" y="304" class="steplabel">1. First request</text>
+    <text x="302" y="304" class="heading">Signed a planning question</text>
+    <text x="302" y="346" class="body">When are the technician and test stand</text>
+    <text x="302" y="380" class="body">both free for 35 minutes?</text>
+    <path class="route" d="M815 319 H888"/><path class="route" d="M888 351 H815"/>
+    <text x="931" y="304" class="heading">Referred the decision to its owner</text>
+    <text x="931" y="346" class="token">WORKSHOP_OWNER_REQUIRED</text>
+    <text x="931" y="383" class="body">Author calls: 0. Module installations: 0.</text>
+  </g>
+  <path d="M64 422 H1538" class="rule"/>
+  <g id="workshop-owner-grant">
+    <text x="64" y="474" class="steplabel">2. Owner grant</text>
+    <text x="302" y="474" class="heading">Kept the first signed response</text>
+    <text x="302" y="518" class="body">The first request was closed.</text>
+    <text x="302" y="552" class="body">The station retained its receipt.</text>
+    <text x="931" y="474" class="heading">Owner approved a scoped grant</text>
+    <text x="931" y="518" class="body">The workshop Root signed the grant.</text>
+    <text x="931" y="552" class="body">One orchestrator and one author ran.</text>
+    <text x="931" y="586" class="body">Two local Hosts admitted the same Wasm.</text>
+  </g>
+  <path d="M64 624 H1538" class="rule"/>
+  <g id="linked-response">
+    <text x="64" y="674" class="steplabel">3. Linked request</text>
+    <text x="302" y="674" class="heading">Opened a new request in the same case</text>
+    <text x="302" y="717" class="body">Verified the workshop’s reply, then signed</text>
+    <text x="302" y="751" class="body">a receipt binding it to the new request.</text>
+    <path class="route" d="M815 690 H888"/><path class="route" d="M888 722 H815"/>
+    <text x="931" y="674" class="heading">Signed the available interval</text>
+    <text x="931" y="720" class="result">[95, 130) minutes from shift start</text>
+    <text x="931" y="758" class="body">The offer links back to the first signed response.</text>
+  </g>
+  <g id="scope"><path d="M64 815 H1538" class="rule"/>
+    <text x="64" y="858" class="foot">DRS signed the discovery record. Both installations ran on one Mac. Bookings: 0. Station-control actions: 0.</text>
+  </g>
+</svg>

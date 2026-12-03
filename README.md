@@ -1,18 +1,20 @@
 # Radik — give it a task, follow the work
 
+**[Start here: Green 21.1-field.2 for Apple Silicon](docs/public/green-field-guide/README.md)** · [Download the Mac app](https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.1-field.2/downloads/Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz)
+
 **Radik is an interactive application built on the Radiolaria reference kernel.** Bring a question and the files it depends on. Follow the model contributions, local work and decisions behind the saved outcome.
 
-**Green** is the browser workspace. **Liquid Transfer Station** is a domain application with synthetic instrument readings, investigation cases and inspectable work. Both are included in the current Mac preview.
+**Green** is the browser workspace. **Liquid Transfer Station** is a domain application with synthetic instrument readings, investigation cases and inspectable work. Both are available in Green 21.1-field.2.
 
-**[Download Radik Green for Apple Silicon](https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122/downloads/Radik_Green_Station_Mac_Preview_20261122.tar.gz)** · **[Installation guide](https://gitlab.com/radiolaria/radik/-/wikis/green-station-mac-preview)** · **[Wiki](https://gitlab.com/radiolaria/radik/-/wikis/home)** · **[FAQ](https://gitlab.com/radiolaria/radik/-/wikis/faq)**
+**[Earlier Green + Station preview (22 November)](https://gitlab.com/radiolaria/radik/-/releases/mac-green-station-preview-20261122/downloads/Radik_Green_Station_Mac_Preview_20261122.tar.gz)** · **[Installation guide](https://gitlab.com/radiolaria/radik/-/wikis/green-station-mac-preview)** · **[Wiki](https://gitlab.com/radiolaria/radik/-/wikis/home)** · **[FAQ](https://gitlab.com/radiolaria/radik/-/wikis/faq)**
 
-Extract the complete archive and open `Radik Green Station/OPEN_RADIK.command`. CPython 3.14.5 and the required dependencies are included. Green opens first; **Liquid Transfer Station** opens the station, and **Open Green cockpit** returns to the same draft.
+For the 22 November preview, extract its archive and open `Radik Green Station/OPEN_RADIK.command`. CPython 3.14.5 and the required dependencies are included. Green opens first; **Liquid Transfer Station** opens the station, and **Open Green cockpit** returns to the same draft.
 
-## Play Online Pizzeria
+## Play Online Pizzeria with three people
 
-Join an invited training world as a customer, bank or pizzeria with a kitchen. The host Mac runs the bank and pizzeria separately. A world operator provides the invitation. The guest connection from a second physical Mac awaits a field test.
+Each player uses the same Apple Silicon download and joins the organizer’s room as **Customer**, **Bank** or **Pizzeria & Kitchen**. The field release was rehearsed with three installations on one Mac and a remote Linux VPS. Play across three physical Macs remains a field check.
 
-[Download the Apple Silicon preview](https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.0-preview.1/downloads/Radik_Online_Pizzeria_21.0-preview.1_Mac_arm64.tar.gz) · [First launch and roles](docs/public/online-pizzeria/README.md) · [Release and checksum](https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.0-preview.1)
+[Download 21.1-field.2 and open Green](docs/public/green-field-guide/download.md) · [Play both rounds](docs/public/green-field-guide/play-online.md) · [Host a room](docs/public/green-field-guide/organize.md) · [Explore Oil Station, Warehouse and New task](docs/public/green-field-guide/local-domains.md) · [Engineering checkpoints and slides](docs/public/green-field-guide/checkpoints.md)
 
 ## Follow a request across independent station and workshop owners
 
@@ -56,7 +58,7 @@ Follow one task through useful computation, independent owner decisions and reta
 
 These examples have separate evidence records. The [version map](https://gitlab.com/radiolaria/radik/-/wikis/evidence-and-status) identifies what was observed in each one.
 
-## Current Mac preview — 22 November 2026
+## Earlier Mac preview — 22 November 2026
 
 The package was checked on **Apple Silicon, macOS 26.5.2 (25F84), Chrome 157.0.8103.80**. The local check covered launch, workspace creation, two selected files, draft retention across navigation, updating synthetic telemetry and orderly shutdown, with **zero model attempts**.
 

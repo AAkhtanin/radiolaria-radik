@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Download Radik Green for Mac · Radik Green</title><link rel="stylesheet" href="guide.css"></head><body class="en"><a class="skip" href="#guide">Skip to guide</a><header><nav aria-label="Documentation"><a href="index.html">Radik</a><a href="download.html" aria-current="page">Download</a><a href="play-online.html">Play online</a><a href="local-domains.html">Local domains</a><a href="organize.html">Host a room</a><a href="checkpoints.html">Checkpoints</a></nav></header><main id="guide"><article><h1>Download Radik Green for Mac</h1>
+<p><strong>Online Pizzeria 21.1-field.2</strong> includes the three-player online game, Oil Station, Warehouse and the ordinary Green task editor. All three players download the same file.</p>
+<p><a class="cta" href="https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.1-field.2/downloads/Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz">Download Green for Apple Silicon — 38.1 MB</a></p>
+<p><a href="https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.1-field.2">GitLab release</a> · <a href="https://gitlab.com/radiolaria/radik/-/raw/e6c0452e4f59b62cc601518a030846eef9879972/docs/public/downloads/Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz?inline=false">Download from the pinned installer commit</a> · <a href="downloads/RELEASE_SHA256SUMS.txt">Checksum file</a></p>
+<div class="twrap"><table>
+<thead>
+<tr>
+<th>Before downloading</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mac</td>
+<td>Select <strong>Apple menu → About This Mac</strong>. An Apple M-series chip takes the arm64 installer. Record the macOS version for the field test. The recorded rehearsal used an M3 Pro on macOS 26.5.2.</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>The ordinary training game, local simulator and recorded stock example can be used without signing in to a model. Your own live Green task requires separate authorization.</td>
+</tr>
+<tr>
+<td>Online game</td>
+<td>An organizer must be running a room and must issue each player a personal invitation. Oil Station and the saved Warehouse example also work when the external directory is unavailable.</td>
+</tr>
+<tr>
+<td>File</td>
+<td><code>Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz</code> · 38,073,174 bytes</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td><code>76cc9a7162ef3d43f51c79b4e5c46c1235fb73db62268de33b8e2846db8d88cf</code></td>
+</tr>
+</tbody></table></div>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#s1">What happens on the first launch</a></li><li><a href="#s2">Verify the file yourself</a></li><li><a href="#s3">What has been exercised</a></li></ul></details><h2 id="s1">What happens on the first launch</h2>
+<ol>
+<li>Download the archive. If your browser has already expanded it, look for the <strong>Radik Online Pizzeria</strong> folder. Otherwise double-click the archive in Finder. Keep the entire extracted folder somewhere you can write to. Keep using that copy for the second round and for history.</li>
+<li>Open <strong>Mac_client → Open Green.command</strong>. A Terminal window starts the local application, and Green opens in your browser. Leave Terminal open while you use Green. The player does not type commands into that window.</li>
+<li>If macOS blocks the downloaded launcher, first verify the file and its source. For a copy you trust, look in <strong>System Settings → Privacy &amp; Security</strong> for <strong>Open Anyway</strong>, then review the confirmation. On a managed Mac an administrator may need to handle this. The two visitor Macs&#39; exact first-launch prompts will be recorded at the field meeting.</li>
+<li>In Green, choose your activity. For the online game select <strong>Pizzeria &amp; Kitchen</strong>, <strong>Bank</strong> or <strong>Customer</strong>. Select <strong>Save my player card</strong>, send the public card to your organizer, wait for your personal invitation, then return to the role screen. Selecting a role at home prepares the join screen. Your seat is claimed when the room accepts <strong>Join as …</strong>. <a href="play-online.html">Follow the game screen by screen</a></li>
+<li>If you are exploring alone, choose <strong>Oil Station</strong> or <strong>Warehouse</strong>. The <a href="local-domains.html">local guide</a> explains which buttons show a recorded result, which change the simulator and which prepare a new task for your review.</li>
+</ol>
+<figure><a href="media/01-green-home.png" title="Open full-size image"><img src="media/01-green-home.png" alt="Green home with the Customer, Bank and Pizzeria &amp; Kitchen seat buttons and the three local workspaces"></a><figcaption>The Online Pizzeria card on the left contains all three seats. The adjacent cards open Oil Station, Warehouse and the ordinary task editor.</figcaption></figure>
+<h2 id="s2">Verify the file yourself</h2>
+<p>If you want to compare the hash manually, open Terminal in the folder containing the downloaded archive and run:</p>
+<pre><code class="language-sh">shasum -a 256 Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz
+</code></pre>
+<p>The first part of the output should match the 64-character SHA-256 above. The release source is distributed with the application, together with its license and third-party notices. <a href="https://gitlab.com/radiolaria/radik/-/blob/2224d1b76d1ba13c151ab587f0cdc99f0ce93171/source/online-pizzeria-field/DELTA.json">Pinned source map</a></p>
+<h2 id="s3">What has been exercised</h2>
+<p>Three installations on one physical Mac played through a real Linux VPS. After the players changed seats, the second room accepted a new order. Independent verification counted 30 distinct Ed25519 signatures across the two rounds. First download on the visitors’ Macs, play across three physical devices and a fresh model-authored price proposal remain field checks. <a href="downloads/FIELD_REPORT.xml">Field release XML</a> · <a href="downloads/FIELD_SHEET_EN.md">Two-round field sheet</a> · <a href="checkpoints.html">Published checkpoints and presentation</a></p>
+</article></main><footer>Green 21.1-field.2 · <a href="download.html">Download and first launch</a> · <a href="checkpoints.html">Evidence and sources</a></footer></body></html>

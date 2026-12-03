@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Explore Oil Station, Warehouse and New task · Radik Green</title><link rel="stylesheet" href="guide.css"></head><body class="en"><a class="skip" href="#guide">Skip to guide</a><header><nav aria-label="Documentation"><a href="index.html">Radik</a><a href="download.html">Download</a><a href="play-online.html">Play online</a><a href="local-domains.html" aria-current="page">Local domains</a><a href="organize.html">Host a room</a><a href="checkpoints.html">Checkpoints</a></nav></header><main id="guide"><article><h1>Explore Oil Station, Warehouse and New task</h1>
+<p>Open <strong>Mac_client → Open Green.command</strong> from your extracted copy of Green. The first page is <strong>Green workspace</strong>. The station simulator, the warehouse recording and the file editor work without a game invitation, an external directory or a model account. Choose <strong>Green home</strong> to move between them. If you have joined a pizza game, <strong>Green home</strong> changes the screen. <strong>Leave world</strong> closes the shared round for all three players once a seated player leaves successfully.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#s1">Reproduce a local incident in Oil Station</a></li><li><a href="#s2">Follow the stock count from 27 to 19 in Warehouse</a></li><li><a href="#s3">Ask your own question with New task</a></li></ul></details><h2 id="s1">Reproduce a local incident in Oil Station</h2>
+<p>Choose <strong>Open Oil Station</strong>. The screen is titled <strong>Liquid transfer station</strong>. Its instrument readings come from a synthetic training bench. <strong>Live</strong> in the station header refers to the advancing simulator. You can investigate the following incident without sending anything to a model.</p>
+<ol>
+<li><strong>Watch the starting condition.</strong> Find <strong>P1</strong>, the main transfer line, and <strong>P2</strong>, the separate reference loop. Click the <strong>Pump</strong> or <strong>Outlet</strong> tile. The <strong>Instrument trend</strong> chart switches to the selected channel. Use <strong>Signal</strong> to select another instrument such as casing vibration. The window identifier next to <strong>Live</strong> changes as the simulated shift advances.</li>
+<li><strong>Enable local case recording.</strong> On a fresh copy you may see “Monitoring locally. Approve a workspace below to record incoming windows.” Scroll to <strong>Ask about the shift</strong>, read the displayed <strong>Local workspace</strong> policy, and, if you accept it, select <strong>Approve the displayed owner policy → Create workspace</strong>. You may leave <strong>Start live session</strong> untouched for this walk-through.</li>
+<li><strong>Introduce one condition.</strong> Under <strong>Instructor controls</strong>, tick <strong>P1 condition change</strong>. Watch the effective window number. This changes synthetic casing vibration, bearing temperature and power together. The next windows show the change in the trend. <strong>Pause simulation</strong> freezes sampling, <strong>Step</strong> advances one window when paused, and <strong>Resume simulation</strong> restarts sampling. The <strong>−</strong> and <strong>+</strong> controls change its display speed.</li>
+<li><strong>Open the evidence.</strong> In <strong>Investigations</strong>, select the case associated with the pump indicators. The case panel shows which observation was captured and its window. <strong>Show timeline</strong> expands the sequence. <strong>Public JSON and receipts</strong> exposes the underlying record. Use <strong>Follow latest case</strong> to resume following new observations after inspecting an earlier one.</li>
+<li><strong>Select a window for a local note.</strong> Expand <strong>Instrument register and shift history</strong>. Wait for readings if the station has just started. Choose <strong>Attach latest window to cockpit draft</strong>. This attaches the latest observed window, which can be later than the case you previously clicked. The simulator continues to advance.</li>
+<li><strong>Follow one delivery until the receiver confirms it.</strong> Expand <strong>Local training notification · operator action</strong>, enter a short note such as “Review P1 bearing and P2 reference in this simulated window,” and click <strong>Prepare note</strong>. Read the note, then choose <strong>Authorize one local send</strong>. The simulator deliberately withholds the immediate response. Click <strong>Check receiver</strong> to read back that same note. Once delivery has been verified, <strong>Acknowledge receipt</strong> records its acknowledgement. One local delivery is sufficient.</li>
+<li><strong>Finish.</strong> Choose <strong>Clear all</strong> to remove the instructor’s active interventions, or <strong>Green home</strong> to leave the station view. <strong>Quit cockpit</strong> closes the application.</li>
+</ol>
+<figure><a href="media/05-oil-station.png" title="Open full-size image"><img src="media/05-oil-station.png" alt="Liquid transfer station with synthetic process instruments and an investigation panel"></a><figcaption>The instrument tiles select a trend. The investigation panel records what was observed in a particular window.</figcaption></figure>
+<h3>Other station controls</h3>
+<div class="twrap"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Pressure sensor offset</strong></td>
+<td>Adds an offset to the pump-discharge and section pressure readings. The separate <strong>Pressure offset</strong> slider lets you choose the size of an adjustment.</td>
+</tr>
+<tr>
+<td><strong>Liquid temperature offset</strong></td>
+<td>Raises the liquid-temperature reading independently of pump-bearing temperature. For a custom change, choose a step or ramp in <strong>Apply adjustment</strong>, then move the temperature slider.</td>
+</tr>
+<tr>
+<td><strong>Held outlet pressure</strong></td>
+<td>Holds the outlet pressure reading and its sequence. This gives you an example of stale sensor data.</td>
+</tr>
+<tr>
+<td><strong>Shared vibration origin</strong></td>
+<td>Feeds the second casing indication from the first instrument. Two similar readings may trace back to one source. Inspect the separate P2 reference.</td>
+</tr>
+<tr>
+<td><strong>Armageddon · all five</strong></td>
+<td>Applies the five primary training interventions together. For a first investigation, select a single checkbox so you can follow its effect.</td>
+</tr>
+<tr>
+<td><strong>Queue question on latest window</strong></td>
+<td>Stages the visitor’s question about the current observations. A fresh model investigation needs an appropriate owner policy, a live session and the displayed review/send action or a separately authorized automatic shift.</td>
+</tr>
+</tbody></table></div>
+<figure><a href="media/06-station-controls.png" title="Open full-size image"><img src="media/06-station-controls.png" alt="Instructor controls showing condition checkboxes, time controls and adjustment sliders"></a></figure>
+<figure><a href="media/07-station-readback.png" title="Open full-size image"><img src="media/07-station-readback.png" alt="The local training receiver has verified the note and enabled Acknowledge receipt"></a></figure>
+<p><em>After <strong>Check receiver</strong>, read the verified outcome. <strong>Acknowledge receipt</strong> records that you saw it.</em></p>
+<p><strong>Optional model investigation.</strong> In <strong>Ask about the shift</strong>, the simulator and the model have separate controls. A signed-in owner can choose a case, select <strong>Review frozen input</strong> when it becomes available and inspect the exact observation before sending. <strong>Unattended investigation shift</strong> displays a role-attempt budget and an <strong>Authorize and start shift</strong> button when eligible. Read any visible checkboxes carefully. One can permit local training actions such as pausing P1 transfer. Another can let a shift close a case with uncertain delivery and continue to other cases. The walkthrough above uses the local training receiver and has no physical plant connection.</p>
+<h2 id="s2">Follow the stock count from 27 to 19 in Warehouse</h2>
+<p>From <strong>Green home</strong>, choose <strong>Open Warehouse</strong>. The heading is <strong>Optical Workshop Inventory</strong>.</p>
+<div class="twrap"><table>
+<thead>
+<tr>
+<th>Choose</th>
+<th>What you see</th>
+<th>New model call</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Explore recorded example</strong></td>
+<td>Two saved results. The first counts 7 loose filters plus 5 boxes of 4, giving 27. In the revision the stores record says 3 boxes. The loose count stays 7, so the revised total is 19. Expand <strong>Source documents and recorded result IDs</strong> for the original and revised records.</td>
+<td>Zero</td>
+</tr>
+<tr>
+<td><strong>Start inventory task</strong></td>
+<td>An editable, ordinary <strong>New task</strong> draft with the workshop question, the <strong>Compare</strong> profile and three attachments.</td>
+<td>Zero to prepare the draft</td>
+</tr>
+</tbody></table></div>
+<figure><a href="media/03-warehouse-recorded.png" title="Open full-size image"><img src="media/03-warehouse-recorded.png" alt="Warehouse recording showing both filter counts and the control for starting a new task"></a></figure>
+<p>The draft contains <strong>bench.txt</strong> (7 usable pieces), <strong>packing.txt</strong> (4 pieces per box) and <strong>stores.txt</strong> (5 usable boxes). It asks for the number of usable optical filters and an explanation of the contributions and uncertainty. If another draft already has attachments or is under review, finish it or remove its files before opening the warehouse starter.</p>
+<figure><a href="media/04-warehouse-draft.png" title="Open full-size image"><img src="media/04-warehouse-draft.png" alt="An editable warehouse draft with three separate source files, a question and an answer criterion"></a></figure>
+<p>To get a fresh answer, follow the owner-authorized steps below. After an eligible saved answer to the supplied warehouse question, <strong>Revise to three boxes</strong> opens a linked draft with the updated stores record and the same loose count and pack size. Review this second draft before sending it. The recording remains available regardless of whether you choose to run a new task.</p>
+<h2 id="s3">Ask your own question with New task</h2>
+<ol>
+<li>From <strong>Green home</strong>, choose <strong>New task with files</strong>. Type the request in <strong>What would you like Radik to do?</strong> A workable first question is “Compare these two notes and identify the quantity that changed.”</li>
+<li>Choose <strong>Choose files</strong> or drag the files into the drop area. Green accepts up to four nonempty UTF-8 text files of up to 16 KiB each. Each row shows the filename and byte count. <strong>Remove</strong> takes that file out of the draft.</li>
+<li>Select <strong>Task profile</strong> and read <strong>Answer criterion</strong>. <strong>Compare</strong> suits multiple records, <strong>Explain</strong> suits an explanatory question, and <strong>Verify</strong> reveals <strong>Statement to verify</strong> for a specific claim. The listed local calculation profiles use their own specific input shapes. If Green offers a different profile, choose <strong>Use detected profile</strong> or <strong>Edit question</strong>.</li>
+<li>You can stop here and explore the local interface. To request a fresh model answer, read the displayed owner policy and attempt allowance. Choose <strong>Approve the displayed owner policy → Create workspace</strong> if prompted, then <strong>Start live session</strong>. Use your own account if sign-in is requested.</li>
+<li>Choose <strong>Review task and files</strong> when available. The <strong>Review the exact input</strong> screen lets you inspect the task and the attached content. <strong>Edit task</strong> returns to the draft. <strong>Send</strong> submits it under the current owner policy.</li>
+<li>Once Green completes the task, inspect the <strong>Outcome</strong> and the recorded execution or evidence tabs that are available for the result. Eligible file results offer <strong>Revise this result</strong>. <strong>Task history</strong> becomes available when this workspace has accessible saved results. Choose <strong>End live session</strong> when finished and <strong>Quit cockpit</strong> to exit.</li>
+</ol>
+<p>The field release’s one-Mac acceptance exercised the local station notification, the warehouse recording and the editable three-file inventory draft without external model calls. A fresh model answer depends on the owner’s account, consent and available allowance.</p>
+</article></main><footer>Green 21.1-field.2 · <a href="download.html">Download and first launch</a> · <a href="checkpoints.html">Evidence and sources</a></footer></body></html>

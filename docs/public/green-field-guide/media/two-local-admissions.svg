@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" role="img" aria-labelledby="title desc">
+<title id="title">The same module receives two local admissions</title>
+<desc id="desc">One 86-byte Wasm module, identified by its SHA-256, appears in two separate local Host records. Each Host examines 8000 declared selector inputs, issues its own admission and records its own child result consumed by its parent. The public verifier reruns the pure module and checks retained records.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6544c7"/></marker></defs>
+<rect width="1440" height="920" fill="#fcfcfa"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#182426">
+<text x="60" y="84" font-size="44" font-weight="700">Same code, two local admissions</text>
+<text x="60" y="130" font-size="25" fill="#526164">Each receiving Root controls admission and use on its own Host</text>
+<rect x="330" y="178" width="780" height="96" fill="#f3effc"/>
+<text x="720" y="216" text-anchor="middle" font-size="26" font-weight="700" fill="#6544c7">86-byte Wasm module</text>
+<text x="720" y="251" text-anchor="middle" font-size="22" fill="#6544c7">SHA-256 7dd5248b…face8f7</text>
+<path d="M 520 274 V 313 H 370 V 349" fill="none" stroke="#6544c7" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M 920 274 V 313 H 1070 V 349" fill="none" stroke="#6544c7" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="60" y="363" width="620" height="383" fill="#ffffff" stroke="#d5dfdd" stroke-width="2"/>
+<rect x="760" y="363" width="620" height="383" fill="#ffffff" stroke="#d5dfdd" stroke-width="2"/>
+<text x="90" y="412" font-size="30" font-weight="700">Dynamic task Root</text>
+<text x="790" y="412" font-size="30" font-weight="700">Workshop owner’s Root</text>
+<text x="90" y="453" font-size="20" fill="#526164">root:radik:dynamic:39974538…</text>
+<text x="790" y="453" font-size="20" fill="#526164">root:green:provider:0dd25d9b…</text>
+<path d="M90 480 H650 M790 480 H1350" stroke="#d5dfdd" stroke-width="1.5"/>
+<text x="90" y="528" font-size="28" font-weight="700" fill="#176653">8,000 declared inputs checked</text>
+<text x="790" y="528" font-size="28" font-weight="700" fill="#176653">8,000 declared inputs checked</text>
+<text x="90" y="577" font-size="22">Admission e3376fe0…ba00c4b</text>
+<text x="790" y="577" font-size="22">Admission 9c766ac4…9011a2</text>
+<text x="90" y="637" font-size="25" font-weight="700">Child input 843 returns 4</text>
+<text x="790" y="637" font-size="25" font-weight="700">Child input 843 returns 4</text>
+<text x="90" y="688" font-size="23">Its parent marks that child’s /value USED</text>
+<text x="790" y="688" font-size="23">Its parent marks that child’s /value USED</text>
+<text x="60" y="805" font-size="24">The signed final offer binds the module hash and both parent result IDs.</text>
+<text x="60" y="847" font-size="20" fill="#526164">Native admission and use details are retained records. The public verifier reruns the pure selector.</text>
+<text x="60" y="888" font-size="18" fill="#526164">Radik Station–Workshop, 2 December 2026. Source checkpoint: 9b9ecd32d175da7c30d6ce7e42184f4b41828a10</text>
+</g></svg>
