@@ -1,12 +1,12 @@
 # Download Radik Green for Mac
 
-**Archived field guide for Green 21.1.** For today’s Apple Silicon download and the three-player room code, use the [Green 21.2 player guides](../online-pizzeria-21-2/README.md#choose-your-player-guide).
+**Archived field guide for Green 21.1.** For the current Apple Silicon installer and room-code play, start with the [Green 21.3 guide](../online-pizzeria-21-3/README.md). The [Green 21.2 player guides](../online-pizzeria-21-2/README.md#choose-your-player-guide) cover that earlier release.
 
 **Online Pizzeria 21.1-field.2** includes the three-player online game, Oil Station, Warehouse and the ordinary Green task editor. All three players download the same file.
 
-[Download Green for Apple Silicon — 38.1 MB](https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.1-field.2/downloads/Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz)
+[Download Green for Apple Silicon — 38.1 MB](https://github.com/AAkhtanin/radiolaria-radik/releases/download/online-pizzeria-21.1-field.2/Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz)
 
-[GitLab release](https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.1-field.2) · [Download from the pinned installer commit](https://gitlab.com/radiolaria/radik/-/raw/e6c0452e4f59b62cc601518a030846eef9879972/docs/public/downloads/Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz?inline=false) · [Checksum file](downloads/RELEASE_SHA256SUMS.txt)
+[Release on GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/online-pizzeria-21.1-field.2) · [Download from the pinned installer commit](https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/e6c0452e4f59b62cc601518a030846eef9879972/docs/public/downloads/Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz) · [Checksum file](downloads/RELEASE_SHA256SUMS.txt)
 
 | Before downloading | What to check |
 | --- | --- |
@@ -36,7 +36,7 @@ If you want to compare the hash manually, open Terminal in the folder containing
 shasum -a 256 Radik_Online_Pizzeria_21.1-field.2_Mac_arm64.tar.gz
 ```
 
-The first part of the output should match the 64-character SHA-256 above. The release source is distributed with the application, together with its license and third-party notices. [Pinned source map](https://gitlab.com/radiolaria/radik/-/blob/2224d1b76d1ba13c151ab587f0cdc99f0ce93171/source/online-pizzeria-field/DELTA.json)
+The first part of the output should match the 64-character SHA-256 above. The release source is distributed with the application, together with its license and third-party notices. [Pinned source map](https://github.com/AAkhtanin/radiolaria-radik/blob/2224d1b76d1ba13c151ab587f0cdc99f0ce93171/source/online-pizzeria-field/DELTA.json)
 
 ## What has been exercised
 

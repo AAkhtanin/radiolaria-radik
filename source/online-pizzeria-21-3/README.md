@@ -1,6 +1,6 @@
 # Online Pizzeria 21.3 sources
 
-The tested client comes from commit `455434cdc52ffb17036c6a1012ab96a4460162ef`. Apply the 26 files and modes listed in [DELTA.json](DELTA.json) to the [pinned 21.2 archive](https://gitlab.com/radiolaria/radik/-/raw/74f90e6fed7a63a055a4d0cb18b84014e3f68964/docs/public/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz?inline=false). The donor SHA-256 is `3926c29836c64979ffee5e30cbb2f043d8563f8433f15c75956189101f9d3054`. The latest [field results and download](../../docs/public/online-pizzeria-21-3/README.md) identify the exact 21.3 archive.
+The tested client comes from commit `455434cdc52ffb17036c6a1012ab96a4460162ef`. Apply the 26 files and modes listed in [DELTA.json](DELTA.json) to the [pinned 21.2 archive](https://github.com/AAkhtanin/radiolaria-radik/releases/download/online-pizzeria-21.2/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz). The donor SHA-256 is `3926c29836c64979ffee5e30cbb2f043d8563f8433f15c75956189101f9d3054`. The latest [field results and download](../../docs/public/online-pizzeria-21-3/README.md) identify the exact 21.3 archive.
 
 ## Hosted rooms
 

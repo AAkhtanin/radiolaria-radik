@@ -1,6 +1,6 @@
 # Green 21.2 · Online Pizzeria
 
-**[Download Green for Apple Silicon](https://gitlab.com/radiolaria/radik/-/raw/74f90e6fed7a63a055a4d0cb18b84014e3f68964/docs/public/downloads/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz?inline=false)** · [First launch and game instructions](ONLINE_GAME_EN.md) · [Acceptance XML](REPORT.xml) · [Field sheet](FIELD_SHEET_EN.md) · [SHA-256](SHA256SUMS)
+**[Download Green for Apple Silicon](https://github.com/AAkhtanin/radiolaria-radik/releases/download/online-pizzeria-21.2/Radik_Online_Pizzeria_21.2_Mac_arm64.tar.gz)** · [First launch and game instructions](ONLINE_GAME_EN.md) · [Acceptance XML](REPORT.xml) · [Field sheet](FIELD_SHEET_EN.md) · [SHA-256](SHA256SUMS)
 
 Extract the whole archive and open **Mac_client → Open Green.command** in Finder. Keep its Terminal window open. In Green choose **Customer**, **Bank** or **Pizzeria & Kitchen**. One person chooses **Create room → Copy invitation code**. The others paste the same code and choose **Join with code**. When the counter reaches **3/3** and the room opens, each installation claims its own seat. The player gateway and directory run on the VPS. Each player gives their own business approvals. For the ordinary training game, no model sign-in is required.
 

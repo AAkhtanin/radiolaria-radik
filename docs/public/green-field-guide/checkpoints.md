@@ -14,7 +14,7 @@ Round A closed with two debits and two kitchen tickets. The same order and ticke
 
 In a separate interruption check the customer explicitly left an unresolved order. The bank had one debit and the kitchen had no ticket. For play, check the original bank outcome while still in the room.
 
-[Download the English field XML](downloads/FIELD_REPORT.xml) · [Read the field test sheet](downloads/FIELD_SHEET_EN.md) · [Field guide on GitLab](https://gitlab.com/radiolaria/radik/-/blob/2224d1b76d1ba13c151ab587f0cdc99f0ce93171/docs/public/online-pizzeria-field/README.md) · [Source and release commit](https://gitlab.com/radiolaria/radik/-/commit/2224d1b76d1ba13c151ab587f0cdc99f0ce93171) · [Pinned installer commit](https://gitlab.com/radiolaria/radik/-/commit/e6c0452e4f59b62cc601518a030846eef9879972)
+[Download the English field XML](downloads/FIELD_REPORT.xml) · [Read the field test sheet](downloads/FIELD_SHEET_EN.md) · [Field guide on GitLab](https://github.com/AAkhtanin/radiolaria-radik/blob/2224d1b76d1ba13c151ab587f0cdc99f0ce93171/docs/public/online-pizzeria-field/README.md) · [Source and release commit](https://github.com/AAkhtanin/radiolaria-radik/commit/2224d1b76d1ba13c151ab587f0cdc99f0ce93171) · [Pinned installer commit](https://github.com/AAkhtanin/radiolaria-radik/commit/e6c0452e4f59b62cc601518a030846eef9879972)
 
 ## Station → Workshop · who could authorize code authorship?
 
@@ -38,10 +38,10 @@ A station asked when a technician and a test stand would be free together for 35
 
 Evidence archive: 68,375 bytes · SHA-256 `51166c8c54f888c3f24120c9520eb2eeb27989324141a56ae28d67fcde398c30`.
 
-[Checkpoint source commit](https://gitlab.com/radiolaria/radik/-/commit/9b9ecd32d175da7c30d6ce7e42184f4b41828a10) · [Presentation commit](https://gitlab.com/radiolaria/radik/-/commit/884f2841528f53c9cd751b4de03a0f9f8a7d20c5) · [Published verifier and evidence map](https://gitlab.com/radiolaria/radik/-/blob/9b9ecd32d175da7c30d6ce7e42184f4b41828a10/docs/public/evidence/station-workshop-live-u3/README.md)
+[Checkpoint source commit](https://github.com/AAkhtanin/radiolaria-radik/commit/9b9ecd32d175da7c30d6ce7e42184f4b41828a10) · [Presentation commit](https://github.com/AAkhtanin/radiolaria-radik/commit/884f2841528f53c9cd751b4de03a0f9f8a7d20c5) · [Published verifier and evidence map](https://github.com/AAkhtanin/radiolaria-radik/blob/9b9ecd32d175da7c30d6ce7e42184f4b41828a10/docs/public/evidence/station-workshop-live-u3/README.md)
 
 ## Architecture and earlier live work
 
 The architecture note traces a request across independent owners. Its diagrams show which party can approve an operation and which records connect the decisions. An earlier banking checkpoint shows a bank-authored tariff used in a training settlement. Each experiment has its own account of live calls, signed evidence and replay conditions.
 
-[Architecture PDF](downloads/ARCHITECTURE.pdf) · [Architecture commit](https://gitlab.com/radiolaria/radik/-/commit/3b785edbe0150e39b31f47da25ca6a6507880d16) · [Bank-authored tariff and settlement](https://gitlab.com/radiolaria/radik/-/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/bank-authored-tariff-settlement/README.md)
+[Architecture PDF](downloads/ARCHITECTURE.pdf) · [Architecture commit](https://github.com/AAkhtanin/radiolaria-radik/commit/3b785edbe0150e39b31f47da25ca6a6507880d16) · [Bank-authored tariff and settlement](https://github.com/AAkhtanin/radiolaria-radik/blob/64da091d791f82318c9885bad68688dc2041d857/docs/public/evidence/bank-authored-tariff-settlement/README.md)

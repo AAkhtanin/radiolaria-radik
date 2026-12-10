@@ -1,6 +1,6 @@
 # Green 21.3 for Apple Silicon
 
-[Download Green 21.3 for Mac](https://gitlab.com/radiolaria/radik/-/raw/0d918448987663f5c0c07ab911d4cab357c19b43/docs/public/downloads/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz?inline=false) · [Game instructions](ONLINE_GAME_EN.md) · [Field rehearsal](REPORT.xml) · [SHA-256](SHA256SUMS)
+[Download Green 21.3-r05 for Mac](https://github.com/AAkhtanin/radiolaria-radik/releases/download/online-pizzeria-21.3/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz) · [Game instructions](ONLINE_GAME_EN.md) · [Field rehearsal](REPORT.xml) · [SHA-256](SHA256SUMS)
 
 ## Join the game
 

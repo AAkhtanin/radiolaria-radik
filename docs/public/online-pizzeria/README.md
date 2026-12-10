@@ -1,6 +1,6 @@
 # Radik Green · Online Pizzeria 21.0 preview
 
-[Download Green for Apple Silicon](https://gitlab.com/radiolaria/radik/-/releases/online-pizzeria-21.0-preview.1/downloads/Radik_Online_Pizzeria_21.0-preview.1_Mac_arm64.tar.gz) · [Source and file inventory](../../../source/online-pizzeria/README.md) · [Acceptance report](REPORT.xml)
+[Download Green for Apple Silicon](https://github.com/AAkhtanin/radiolaria-radik/releases/download/online-pizzeria-21.0-preview.1/Radik_Online_Pizzeria_21.0-preview.1_Mac_arm64.tar.gz) · [Source and file inventory](../../../source/online-pizzeria/README.md) · [Acceptance report](REPORT.xml)
 
 The same download lets each player join a shared training world as the **customer**, **bank** or **pizzeria**. The pizzeria operates the kitchen. Arrange a session with the world operator, who provides the connection file and a personal invitation. The directory and relay must be running for new exchanges.
 

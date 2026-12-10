@@ -1,12 +1,12 @@
 # Radik Green
 
-**Archived field guide for Green 21.1.** For today’s Apple Silicon download and the three-player room code, use the [Green 21.2 player guides](../online-pizzeria-21-2/README.md#choose-your-player-guide).
+**Archived field guide for Green 21.1.** For the current Apple Silicon installer and room-code play, start with the [Green 21.3 guide](../online-pizzeria-21-3/README.md). The [Green 21.2 player guides](../online-pizzeria-21-2/README.md#choose-your-player-guide) cover that earlier release.
 
 Open an investigation at a simulated pumping station, work through a stock-count question, or play a buyer, a bank or a pizzeria in a shared world. Green runs on your Mac. The pizzeria also owns its kitchen.
 
 [Download Green for Apple Silicon](download.md) · [Choose a role and play](play-online.md) · [Explore the local domains](local-domains.md)
 
-For an offline copy, [download the illustrated English guide as a ZIP](https://gitlab.com/radiolaria/radik/-/archive/main/radik-main.zip?path=docs%2Fpublic%2Fgreen-field-guide). Extract the ZIP and open `index.html` in the guide folder. The Mac app is a separate download.
+For an offline copy, [download the illustrated English guide as a ZIP from the GitLab mirror](https://gitlab.com/radiolaria/radik/-/archive/main/radik-main.zip?path=docs%2Fpublic%2Fgreen-field-guide). Extract the ZIP and open `index.html` in the guide folder. The Mac app is a separate download.
 
 ## Start with the part you want to try
 
