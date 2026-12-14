@@ -1,0 +1,116 @@
+{
+  "base": "9612f3a02ddf6bdffc51a33bb940a77b365d2ae2",
+  "engineering": "fbc84c09aa9e8477efddf7d740b8f74955f7c3ef",
+  "inputs": {
+    "GREEN_M3_02.tar.gz": "d33576e30c481b8dda50a4997e2d72f0fffd426ad04b5a6267df3fa96f0baf1a",
+    "GREEN_R3A_M1_MAC_ARM64.tar.gz": "83f47259a328a2f0a0cecc98949d4f3eda3515743260434fc85c58717d4f2467",
+    "GREEN_R3B_M2_MAC_ARM64.tar.gz": "1cfcdb1068d004d6a46a8b9a808d78c5e467a00068e5c8f178f63eed74725feb",
+    "GREEN_SONGBO_BIBA_FIELD_EN_20261213.html": "b026ca9724f9ee03266fb9c22bfe6d76007465a1f6bffa65582865640781e746",
+    "MILL_M3_EN.html": "68cd43418dcf9e347c973d6b5c3ad0e51af1c04407e6c8fa542535ae2daf465c",
+    "RADIK_R33V_SHARED_DIRECTORY_FIELD_20261213.tar.gz": "fb7db7bde834211074778ad17a42dce71cdf06f656c562998a2f9378395f3a60",
+    "RADIK_R33_TWO_OWNERS_FIELD_20261213.tar.gz": "a25175d07f71ee001cde42dff1a9dfbefc790c46bbcc4970835da498694df90b",
+    "RADIK_R3A_M1_MILL_DISCOVERY_LOCAL_20261213.tar.gz": "2595e490b747e6869a079074582a9906ed8f9cb3b86769b3013b50fecc534585",
+    "RADIK_R3B_M2_KITCHEN_DECISION_LOCAL_20261213.tar.gz": "628672297e38828229b30e73f4d78ca8808ebbc67e86e74440a882653f893bbf",
+    "RADIK_R4_M3_QUALIFIED_OFFERS_LOCAL_20261214.tar.gz": "d02be25d732376f3822aee4e9cd42edf46ba20402d154d86fd9f15f511c7dd79"
+  },
+  "records": {
+    "choice.json": {
+      "evidence/both.json": "87ba5a62db2d0acfaa9957474142d03a1039b9e011664967fffe9e31ca308e94",
+      "evidence/cold-both.json": "cd3bf672cfe9d14ee85e9491e5cc559f66f72c473a186f0a01a4f8423012618a",
+      "evidence/cold-incomplete.json": "3adea620a742ca9f1b7ee9c280c0d610c4d21a053a6b2c51347fd1d90e073af3",
+      "evidence/cold-ineligible.json": "0cd6b65c489891cd00359a7bdb315d0339c40da892149a1d894c6461ca00b882",
+      "evidence/cold-legacy.json": "8f2f9b514563ddcf6d2efa872c0111eb204fc4a496f7c56b6c13fa1725ea6a72",
+      "evidence/cold-low.json": "22b9a0fd8e50351ae208bf1c45a868ae93689b1cb603625d36a7e77a24aa1ecb",
+      "evidence/cold-repeat.json": "be4054611d4a1e28b6e4d832b8166f4bd9ec0155edda10f7422d224c3650b9ab",
+      "evidence/cold-reverse.json": "7011e8c74c615fcfc9aa12097cd79feed7d2423557ef26ce4834312b18267bcb",
+      "evidence/cold-tie.json": "0e93f4cadb42bc77f62f3dd5bd1a98e63da75616749c41383525583a088f142a",
+      "evidence/cold-unconfirmed.json": "61ff333af8bcd0a11b942e83daf8114b488c051bcdd714677b64b4ec163fb050",
+      "evidence/history-CLOSED.json": "6a5540df906a6a29daf743f6f1d8905bb114c3b19bf3b6bba7a180fe96121ac0",
+      "evidence/incomplete.json": "ec074e745e2e4cafc52ce959d75249646d2228a9a31aa0492cf46d99db10ff37",
+      "evidence/ineligible.json": "6664072a1425040153fe787691dd3840291f1ea8f95812a83740aa9c20248b1f",
+      "evidence/kitchen-CLOSED.json": "6977d6b2bc58082308e29e094c4b0210e388eed35c7aee0078c7b10dc37835b5",
+      "evidence/legacy.json": "7cf25d1c47671bb343d6aad9c16330f07827e42b8b7beef79eeb533ee3cd6030",
+      "evidence/low.json": "e12b886797f373c5b2c491d54485314ecbb4633c2c3b69933adf7cfec0432e33",
+      "evidence/oak-CLOSED.json": "da37d492450c5f3463a601c9726606be7e908662706c4185add238aeadd44a34",
+      "evidence/oak1-end.json": "aa134b0fa2a55934ba7c6b289b624ed42fa295c86c6430c17d94e80b78359905",
+      "evidence/oak1-start.json": "7956c75b33d2399a54260bcf9a498597f97911f1872b7247a0cd1d467829a928",
+      "evidence/oak2-end.json": "45ead526318f282bf5301ea91ca295d73448a175d4b45e163521ecb12e32eafb",
+      "evidence/oak2-start.json": "a117adf3f0e4a0261c89741598d74af0c8383292d884623b73b8fab554aa3e01",
+      "evidence/oak3-end.json": "406c54cf5b1771d8da68e990f87e264768cbdde16b36bcd21d46e9b03cbf02ef",
+      "evidence/oak3-start.json": "e8c266e1d8283b6a8a39992481e7110e570c8a4b9be5d28d410f8d9df8a8229d",
+      "evidence/repeat.json": "61e56e070595d1e070422abf990f8cb05a62baca94e270bff82d123404a0ba6c",
+      "evidence/reverse.json": "6770080b3d5c3f63daafeb0d0255dde0ae1bfd1eab419c2a2087a0276054aeaf",
+      "evidence/rye-CLOSED.json": "130a64deb3f036bfd2cfca175e9db9b73717683c114dd42ebc671b070d50978c",
+      "evidence/rye1-end.json": "922a52523f362480dcbe0fb93caa211ff9fa8e704cedeb1a7ca11a7f4847c373",
+      "evidence/rye1-start.json": "4ced3e88bcdad9805eaa181913603ca9e8cd0c460ddf4d6989ecfe323af3a2cb",
+      "evidence/summary.json": "14978117f4f31b1529224622c9b1acf6fbdd6e3c51ada26ba1142f05e235eab4",
+      "evidence/tie.json": "10ec0f9cb8e28bb88e3c59e06e67414b30d9c55db148d660a9e111043a8c1e55",
+      "evidence/unconfirmed.json": "52213750ed81b656bd576b37f2a1b152ccde56f7b66eeee809532accd576b97e"
+    },
+    "field-flowers.json": {
+      "field01/after.json": "95325535f7ae809b905a458499273f0a5f604188653af949cc6fa32a946fdedc",
+      "field01/before.json": "ea5d1ce9bb49e9228f5e81211582d1971c0d2879fdac10801efd9867c73b86d6",
+      "field01/first.json": "27f991b3da364400cc55b1434f74348c84d0e44cd1b4c458c8fd67d0a9de080e",
+      "field01/late.json": "1e139ee0148451b4532f834aa2265d068e47bc9e83e30407ac757fcc78054f9c"
+    },
+    "field-mills.json": {
+      "field01/before.json": "58c230e028a209baba33e2cbf1ee82d67864bdf360332ff99b3a490090619d33",
+      "field01/first.json": "ebdd7c03c7974d534cc71811165ca0f45fddf74183426f010e49f01998597e00",
+      "field01/late.json": "d2cb9c2f8b2bb721fd3df610b6d444d35fc88fe4a2f4b41371d754847d704ddd",
+      "field01/second.json": "e913bde27142e235a6d7a44adffb8d77ce2ba4889099264f70987471c33442f8"
+    },
+    "handoff.json": {
+      "evidence/Cut.json": "956d391c12d63e44837ded2c80e600aaab74426c65160a448c29a925e5b225cf",
+      "evidence/Observer.json": "cb1cbccab6b5ee38cf7b24678df9f87a49b71d6f8172b73a5352081d636ee9c0",
+      "evidence/Seat03.json": "1b86e6d5a524b8a8c3442423030e9fdb5eb18f5a3f700a6a5dac938ac58e5f08",
+      "evidence/Seat04.json": "d7491bbc55e8469211ebaf871d3ae40e04cc386766da423629df50f0159c38c8",
+      "evidence/four-audit.json": "a3bd7e1de96055f00f39f2cb23a20f5bb94d8a0139012a7dcb54773339763179",
+      "evidence/four.json": "1bfa4f8423f44f33c01fd100f450608207138413c6347011077ed2e00208e97c",
+      "evidence/four.sqlite": "a0eccd341a21fa92ac7d5597193f3a309d00b01a3fba8f4df0faf870eb7cf7b2",
+      "evidence/one-audit.json": "062d8c571aae1c17767331f87f9cc60c0a603243a3032cda38029ee2f45f5356",
+      "evidence/one.json": "f21ab3060b2316cd4cc1b5a419eec57dc726584a42b8e34e47149ca6a4dee53a",
+      "evidence/one.sqlite": "7e71804d226d0587e1b4017345e4924e1ebeaaeb3a06a5765cc46d1b0da8560c",
+      "evidence/three-audit.json": "5aec3efc62a920f2a65a2c83fea84efd5f38f8966916af8b12e3ef972465d298",
+      "evidence/three.json": "90e2f7d8bc3b3f8e90812f7952968a115fa78f1d41b6ba0fec801ccbb1bd4cb5",
+      "evidence/three.sqlite": "1d0c14dbb519fd94584ff91beb5fee5d28389ee9106c1e7bb7ad533644c3187c",
+      "evidence/two-audit.json": "e8c3cd888075ccd4ec1f7a9f5cf4661e7a794785791407e7785c6e45e934d3a2",
+      "evidence/two.json": "223afc8cf780c78c978040d8963ff516498e37318280cdc5e912d1ab582b297d",
+      "evidence/two.sqlite": "31ba2220224be502fcc5660cde02f3085351b9cd822d9f1e7ba4a9cfc18cc1da"
+    },
+    "move.json": {
+      "evidence/Seat03.json": "f74790a814ef3f8d2f4d39352b54dda605399575cb3e794bf3f84454699643e6",
+      "evidence/Seat06.json": "939f66b1afbb96a745eb51163a64db53060c2548df2daa68ec5320cd27d36e9d",
+      "evidence/Seat08.json": "41d1352e85ce45f785ceb74356d2dc0db8f1bd6a987a12f5a3d8d0fe22d5dc50",
+      "evidence/Seat09.json": "c1a1908b5fcc1f00771a26762e979b428e7b6236afa57dc8761c1d1b2b4a1888",
+      "evidence/Seat10.json": "0838e779c2fe6c2f93b95abecf988a415700d0677dd500aeb0dd9c2f9c7aaaab",
+      "evidence/events.json": "6cffccf560825bc61aee70139ef2d2281c925d03851a0b70c505af4c6d82ab24"
+    }
+  },
+  "sources": {
+    "source/m1/home_discovery.py": {
+      "build": "GREEN_R3A_M1_MAC_ARM64.tar.gz",
+      "member": "Radik Online Pizzeria/Mac_client/candidate/app/home_discovery.py",
+      "sha256": "30e275126ea8c9581fc90634f2842652154a5dabbbb3764510fdd95a5aed567a"
+    },
+    "source/m2/home_pickup.py": {
+      "build": "GREEN_R3B_M2_MAC_ARM64.tar.gz",
+      "member": "Radik Online Pizzeria/Mac_client/candidate/app/home_pickup.py",
+      "sha256": "3b2e3a9e1e9f5e277ab75fd7d05ecd4d6b3fdf8832efb892f1fe2dcd5634e762"
+    },
+    "source/m2/home_pickup_wire.py": {
+      "build": "GREEN_R3B_M2_MAC_ARM64.tar.gz",
+      "member": "Radik Online Pizzeria/Mac_client/candidate/app/home_pickup_wire.py",
+      "sha256": "6cedc1ca8b671a183ef3982342d439daad63868043027ffce730639b80814233"
+    },
+    "source/m3/home_choices.py": {
+      "build": "GREEN_M3_02.tar.gz",
+      "member": "Radik Online Pizzeria/Mac_client/candidate/app/home_choices.py",
+      "sha256": "bfcaa393e08c6706de45689c4135a860ee77811d79d2f70b9f594a02db7b33ee"
+    },
+    "source/m3/home_public_terms.py": {
+      "build": "GREEN_M3_02.tar.gz",
+      "member": "Radik Online Pizzeria/Mac_client/candidate/app/home_public_terms.py",
+      "sha256": "26949455708dbb7af918fefc1954e883f2dc328ce986ef23ec7f985bbb38f421"
+    }
+  }
+}

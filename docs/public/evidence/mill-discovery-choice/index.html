@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Flour, trust and choice · Radiolaria Green</title>
+<style>
+:root{--bg:#f3f2ea;--ink:#132f37;--soft:#425d62;--rule:#c8d5d0;--green:#006551;--cream:#fffef9;--amber:#8a4100;--blue:#24557a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:normal 19px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main,header>div,footer{width:min(1100px,92%);margin:auto}
+header{background:#10333b;color:#fffef6;border-top:7px solid #dba24b}
+header>div{padding:1.6rem 0 2.4rem}
+.brand,.mark,.stats,.line{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
+.brand{justify-content:space-between}
+.mark{font-size:1.18rem;font-weight:760;letter-spacing:.012em}
+.mark svg{color:#f5c372}
+.mini,legend,.label{font-size:.92rem;letter-spacing:.075em;text-transform:uppercase;font-weight:750}
+.mini{color:#b9e7da}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.09;letter-spacing:-.028em}
+h1{font-size:clamp(2.55rem,5.7vw,4.9rem);margin:1.8rem 0 .9rem}
+h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:.8rem}
+h3{font-size:1.35rem;line-height:1.25;margin-bottom:.4rem}
+.lead{max-width:47em;color:#e1f1ee;font-size:clamp(1.13rem,2vw,1.39rem)}
+.notice{padding:1rem 0 0;color:var(--soft);font-size:1.04rem}
+section{margin:2.5rem 0}
+.line{margin-bottom:.8rem;color:var(--green)}
+.line:after{content:"";height:1px;flex:1;background:#b8c9c3}
+.tag{font-size:1rem;line-height:1.5;padding:.13em .64em;border:1px solid currentColor;display:inline-block;border-radius:1em;font-weight:750}
+.intro{max-width:53em;color:var(--soft)}
+fieldset{position:relative;border:0;padding:0;margin:1.3rem 0 0;min-width:0}
+legend{padding:0 0 .7rem;color:var(--soft)}
+input[type=radio]{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+label{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;margin:0 .25rem .55rem 0;padding:.55rem .95rem;background:var(--cream);border:1px solid #809992;border-radius:.55rem;cursor:pointer;font-weight:670;font-size:1.1rem;line-height:1.3}
+label:hover{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+input:checked+label{background:var(--ink);color:white;border-color:var(--ink);box-shadow:inset 0 -4px #67d2b8}
+input:focus-visible+label,summary:focus-visible{outline:3px solid #bd5900;outline-offset:3px}
+.stage{margin-top:.4rem}
+.panel{display:none;background:var(--cream);border:1px solid var(--rule);border-radius:.85rem;overflow:hidden}
+#address:checked~.stage .address,#trusted:checked~.stage .trusted,#old:checked~.stage .old,#direct:checked~.stage .direct,#dry:checked~.stage .dry,#wet:checked~.stage .wet,#neutral-yes:checked~.stage .neutral-yes,#neutral-no:checked~.stage .neutral-no,
+#before:checked~.stage .before,#published:checked~.stage .published,#restart:checked~.stage .restart,#north:checked~.stage .north,#empty:checked~.stage .empty{display:grid}
+.field{background:#e4ecea;border:1px solid #bececa;border-radius:1rem;padding:clamp(1rem,2.5vw,1.65rem)}
+.field .line{color:#24557a}.field .panel{border-color:#aebfbe}
+.field .tag{background:#24557a;border-color:#24557a;color:white}
+.field label{font-size:1.04rem}.field .stats{margin-top:1rem}
+.field .small{margin-top:.8rem}.field h3{font-size:1.27rem}
+@media print{.field{background:white;padding:.6rem}.field .tag{background:white;color:#24557a}}
+.panel{grid-template-columns:1.5fr 1fr}
+.panel>div,.box{padding:clamp(1.15rem,2.5vw,1.75rem)}
+.panel>div+div{background:#e0f1e8;border-left:1px solid var(--rule);color:var(--green)}
+.panel.hold>div+div{background:#ffedcf;color:var(--amber)}
+.panel.info>div+div{background:#e3eff8;color:var(--blue)}
+.panel h3+ p,.box p{color:var(--soft)}
+.result{display:block;font-size:clamp(1.55rem,3vw,2.05rem);font-weight:770;line-height:1.15;letter-spacing:-.025em;margin:.25rem 0 .5rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.box{background:var(--cream);border:1px solid var(--rule);border-top:4px solid var(--green);border-radius:.65rem}
+.box.control{border-top-color:var(--amber)}
+.note{padding-left:1rem;border-left:4px solid #9eb9af;margin-top:1.05rem;color:var(--soft);font-size:1.09rem}
+.stats{margin-top:1.3rem;gap:.5rem 1.6rem}
+.stats strong{color:var(--green)}
+aside{background:#e1e8e4;padding:1.25rem 1.5rem;border-radius:.7rem}
+aside p,.small{font-size:1.06rem;color:var(--soft)}
+footer{padding:1.5rem 0 2rem;margin-top:2rem;border-top:1px solid #b7c8c1}
+footer p+p{margin-top:.6rem}
+@media(max-width:720px){.panel,.compare{grid-template-columns:1fr}.panel>div+div{border-left:0;border-top:1px solid var(--rule)}label{font-size:1.04rem;flex:1;padding:.55rem .65rem}.mark{font-size:1.1rem}.mini{font-size:.82rem}section{margin:2rem 0}}
+@media print{body{font-size:11pt;background:white}header,header .mini,header .lead{background:white;color:var(--ink)}header>div{padding:.5rem 0}h1{font-size:29pt;margin:.5rem 0}h2{font-size:22pt}h3{font-size:14pt}main,header>div,footer{width:100%}.panel{display:grid!important;margin:.5rem 0}.panel>div,.box,aside{padding:.65rem}.panel,.box,aside,.note{break-inside:avoid}.result{font-size:15pt}input,label,legend,.notice{display:none}.mini,.small,.note,aside p{font-size:10.5pt}section{margin:1.4rem 0}.line{break-after:avoid}fieldset{margin:.5rem 0}}
+
+main,header>div,footer{width:min(1050px,91%)}
+header>div{padding:1.3rem 0 1.8rem}h1{font-size:clamp(2.55rem,5.1vw,4.25rem);margin:1.2rem 0 .75rem}
+.lead{max-width:42em}nav{display:flex;gap:.5rem 1.4rem;flex-wrap:wrap;margin-top:1.2rem;font-size:1rem}
+a{color:var(--green);text-underline-offset:.22em}nav a{color:#f5d595;font-weight:bold}nav a:focus-visible{outline:2px solid white}
+details{border-top:1px solid var(--rule);font-size:1rem;overflow-wrap:anywhere;margin-top:1rem}
+summary{cursor:pointer;font-weight:700;padding:.82rem 0}code{font: .92rem ui-monospace,monospace;overflow-wrap:anywhere}
+section{scroll-margin-top:1rem;margin:2.3rem 0}.panel>*{min-width:0}.panel p+p{margin-top:.5rem}
+details p+p{margin-top:.45rem}.panel>div{padding:1.3rem}small{font-size:.94rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:1rem 0}
+article{padding:1.1rem;border:1px solid var(--rule);border-radius:.65rem;background:var(--cream)}
+article strong{display:block;color:var(--green);font-size:1.45rem}.small{margin-top:.8rem}
+@media(max-width:720px){body{font-size:17px}header>div{padding-bottom:1.5rem}.grid{grid-template-columns:1fr}h2{font-size:1.94rem}label{font-size:1rem;padding:.5rem .65rem}section{margin:1.8rem 0}.panel>div{padding:1rem}nav{gap:.55rem 1.15rem}.mini{font-size:.76rem}}
+#both:checked~.stage .both,#ineligible:checked~.stage .ineligible,#unconfirmed:checked~.stage .unconfirmed,#low:checked~.stage .low,#tie:checked~.stage .tie,#incomplete:checked~.stage .incomplete{display:grid}
+</style></head><body><header><div>
+<div class="brand"><div class="mark"><svg width="34" height="39" viewBox="0 0 34 39" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 37V10M17 14Q9 8 17 2Q25 8 17 14ZM17 23Q5 22 4 11Q15 12 17 23ZM17 23Q29 22 30 11Q19 12 17 23ZM17 34Q5 33 4 22Q15 23 17 34ZM17 34Q29 33 30 22Q19 23 17 34Z"/></svg>Radiolaria Green &nbsp; / &nbsp; MILL</div><span class="mini">Recorded studies &nbsp; · &nbsp; December 2026</span></div>
+<h1>After the mill moves</h1>
+<p class="lead">Can a new kitchen find a mill it has never met? Can the cook turn down a wet sack when the directories are offline?</p>
+<nav aria-label="Studies"><a href="#move">01 Find the mill</a><a href="#cook">02 Inspect the bag</a><a href="#price">03 Compare prices</a><a href="#field">Field notes</a><a href="#verify">Verify</a></nav></div></header>
+<main><p class="notice">Choose a condition to see its saved outcome. These are separate studies with training data. Switching views never sends a request.</p>
+<section id="move"><div class="line"><span class="tag">M1</span><span class="label">Songbo Bu · Discovery</span></div><h2>Is the new address enough?</h2><p class="intro">The mill moved its listing from directory A to B. The new kitchen knew what to search for, <strong>flour</strong>. It had no seller name, direct link or introduction.</p>
+<fieldset><legend>What did the kitchen have?</legend>
+<input type="radio" name="route" id="address" checked><label for="address">Address only</label>
+<input type="radio" name="route" id="trusted"><label for="trusted">Verified B</label>
+<input type="radio" name="route" id="old"><label for="old">Original A</label>
+<div class="stage" aria-live="polite">
+<div class="panel hold address"><div><h3>The check stopped at identity</h3><p>Green asked the buyer to confirm which directory would answer. This installation made no observed call to B.</p><details><summary>Inspect this record</summary><p>Stop record<br><code>67df271169c03cfbe8f3b0b52b6b86e6</code></p><p>State<br><code>IDENTITY_REQUIRED · NOT_TESTED</code></p></details></div><div><small>Recorded outcome</small><span class="result">Identity required</span><p>Reachability was never tested. This says nothing about whether the mill was online.</p></div></div>
+<div class="panel  trusted"><div><h3>One fresh buyer found the mill</h3><p>A different clean installation checked B’s identity and allowed a search. Its one-time read went to Vale Stone Mill. The signed terms matched the earlier read through A.</p><details><summary>Inspect this record</summary><p>B certificate fingerprint<br><code>e96f3bf2d11c73fcd06d0bc7a286c089273f11fb048710d80d269b356f9c3477</code></p><p>Query<br><code>9809f9a56b5d7d8559df66e13661c172</code></p><p>Read<br><code>46e775564af3d9e89d55966c1676e1fc</code></p><p>Terms SHA-256 on A and B<br><code>0c1588947292d219aeae9713dcb80a48e65f330358e806c3d1bce6d7edd0dd02</code></p><p>Seller fingerprint<br><code>aa589a810f68f620a47f738e32298506a2baca519df7f39c63c09f0eca9b5c57</code></p></details></div><div><small>Recorded outcome</small><span class="result">2.45 GAME EUR</span><p>One 1 kg bag, local pickup. The inspected-supplier credential matched and the price was within 3.00.</p></div></div>
+<div class="panel info old"><div><h3>A returned an empty result</h3><p>The mill checked visibility at B before removing its listing from A. A fresh search at A then found no flour listing.</p><details><summary>Inspect this record</summary><p>Query<br><code>1ee650ed11748413651d5a53803c43b8</code></p><p>Withdrawn listing<br><code>b4f1ec4f901c17981383f43edc9082301686317472b95cd64f9422292ccd1dbf</code></p><p>A fingerprint<br><code>9dd1ea26f9c5492e447b41fc8698d392444f1f58699b650307b5176c0a0a68f2</code></p></details></div><div><small>Recorded outcome</small><span class="result">0 matches</span><p>This answer covers that search at A only.</p></div></div>
+</div></fieldset>
+<p class="small">The acknowledgement from B was uncertain. A signed lookup established visibility. No claim about every directory follows from this move.</p></section>
+<section id="cook"><div class="line"><span class="tag">M2</span><span class="label">Songbo Bu · Local decision</span></div><h2>Can the cook refuse a wet sack?</h2><p class="intro">A different local study starts from one signed handoff, lot <strong>WG-18</strong>. The test driver entered each observation and cook decision. No moisture sensor was involved. Both directories and the seller had stopped.</p>
+<fieldset><legend>Which alternative history?</legend>
+<input type="radio" name="decision" id="wet" checked><label for="wet">Wet · refuse</label>
+<input type="radio" name="decision" id="dry"><label for="dry">Dry · accept</label>
+<input type="radio" name="decision" id="neutral-yes"><label for="neutral-yes">Same note · accept</label>
+<input type="radio" name="decision" id="neutral-no"><label for="neutral-no">Same note · refuse</label>
+<div class="stage" aria-live="polite">
+<div class="panel hold wet"><div><h3>“The bag is wet.”</h3><p>The cook role declined the bag. Reason recorded by the driver — Water on the packaging.</p><details><summary>Inspect this record</summary><p>Signed transfer<br><code>09265ae6b1697e57b297e3186e229e9d025ed97a5a930cb432a570e6a5cb351f</code></p><p>Kitchen permission document<br><code>4e1e74345bee4bbb23a732bbc5add72cdebaec56450862c01c08fdb46dd7929a</code></p><p>Observation digest<br><code>cb4628199383fa2abc800b021593040b2f571e119031c02f99ae7532ea48dc37</code></p><p>Disposition receipt<br><code>019546c1241ea7c43be60f7f700ec49f2ddf9bc5af2836793760d0d83e113f27</code></p></details></div><div><small>Recorded outcome</small><span class="result">0 → 0 bags</span><p>The kitchen signed a receipt. Reopening it showed the same stock count.</p></div></div>
+<div class="panel  dry"><div><h3>“Dry bag, intact packaging.”</h3><p>The cook role confirmed acceptance.</p><details><summary>Inspect this record</summary><p>Signed transfer<br><code>09265ae6b1697e57b297e3186e229e9d025ed97a5a930cb432a570e6a5cb351f</code></p><p>Kitchen permission document<br><code>b256b05d28cf3cf318b6df9d7ffe6df089c10c07859c5d23e6873ed484ce71b0</code></p><p>Observation digest<br><code>57eeee4c412c0a3046bfce783e54d06e1264d0ca8f8aa39da2fab5923d4b8405</code></p><p>Disposition receipt<br><code>1197450fe8ce3ab4f45331406bbc08c4876112753ee69cca34c9db77e43a6d90</code></p></details></div><div><small>Recorded outcome</small><span class="result">0 → 1 bag</span><p>The kitchen signed a receipt. Reopening it showed the same stock count.</p></div></div>
+<div class="panel  neutral-yes"><div><h3>“Visual inspection completed.”</h3><p>The cook role confirmed acceptance.</p><details><summary>Inspect this record</summary><p>Signed transfer<br><code>09265ae6b1697e57b297e3186e229e9d025ed97a5a930cb432a570e6a5cb351f</code></p><p>Kitchen permission document<br><code>5f38f12ba05006ab9a71e92d90a6ea30b9d099b8efbd2b9407a9863640deeefb</code></p><p>Observation digest<br><code>a745495ddf34a1ccad1bafcca5c6d0718d6d9017e7a80ea51029c469a17a3370</code></p><p>Disposition receipt<br><code>7d33f64fa3b8bd3a3a3ee30361cd6de363cbf2f4293b41a19ca14b01c3533a9e</code></p></details></div><div><small>Recorded outcome</small><span class="result">0 → 1 bag</span><p>The kitchen signed a receipt. Reopening it showed the same stock count.</p></div></div>
+<div class="panel hold neutral-no"><div><h3>“Visual inspection completed.”</h3><p>The cook role declined the bag. Reason recorded by the driver — Set aside for additional checks.</p><details><summary>Inspect this record</summary><p>Signed transfer<br><code>09265ae6b1697e57b297e3186e229e9d025ed97a5a930cb432a570e6a5cb351f</code></p><p>Kitchen permission document<br><code>981c3f61a27cca55fdec3273c03173631696584eb6b63532880cb2289472e679</code></p><p>Observation digest<br><code>6c7b2dce4931cb8b5ced77eb1e4bf4487708d99c540617131b94be346d6160b2</code></p><p>Disposition receipt<br><code>41992ae2f61d4d1292cf41abd62e4d1b99a01f087739de975368dd854aeccb40</code></p></details></div><div><small>Recorded outcome</small><span class="result">0 → 0 bags</span><p>The kitchen signed a receipt. Reopening it showed the same stock count.</p></div></div>
+</div></fieldset>
+<p class="note">Try the two “Same note” cases. The observation text is identical. The cook still had both choices. These four receipts belong to alternative histories of one initial state. Never add their stock counts.</p></section>
+<section id="price"><div class="line"><span class="tag">M3</span><span class="label">Andrey’s extension · Local comparison</span></div><h2>When the cheaper offer doesn’t qualify</h2><p class="intro">A kitchen needs one 1 kg bag of wheat flour. Before searching, it requires a Retail supplier class from a chosen issuer,
+an all-in pickup price of at most 5.00 GAME EUR and at least 60 seconds of remaining validity. Among the offers received,
+it will compare total prices only for suppliers that meet every condition.</p>
+<fieldset><legend>Change Rye’s evidence or try another recorded condition</legend>
+<input type="radio" name="price-case" id="both" checked><label for="both">Retail</label>
+<input type="radio" name="price-case" id="ineligible"><label for="ineligible">Wholesale</label>
+<input type="radio" name="price-case" id="unconfirmed"><label for="unconfirmed">Missing proof</label>
+<input type="radio" name="price-case" id="low"><label for="low">Budget 2.50</label>
+<input type="radio" name="price-case" id="tie"><label for="tie">Equal totals</label>
+<input type="radio" name="price-case" id="incomplete"><label for="incomplete">Partial price</label>
+<div class="stage" aria-live="polite">
+<div class="panel  both"><div><h3>Both sellers qualify</h3><p>Rye Mill offers 3.65. Oak Mill offers 4.25. Both have a Retail confirmation from the issuer chosen by the kitchen.</p><details><summary>Inspect this record</summary><p>Comparison<br><code>adff1fb8fd195b7e4a26d760cd12b5ad</code></p><p>Rule<br><code>e0d3e6b9da27a48ab4359412f3d0bb32</code></p><p>Issuer public key<br><code>4e6930b2ebe680abcf61c036639cd36272f098a375f7e44f8f35a2c578407a06</code></p><p>Search<br><code>15ea6357235d220167db4ac7dc47eb0a</code></p><p>Rye Mill 09091E1608 · 365 cents · eligible<br><code>716458fe43275c5feab26bd978fb32579f979726ccc7263f1a1ed0651a0e496a</code></p><p>Offer digest<br><code>df0436f44a2f349b702b691295e592ac87051530c34c0b4d9a5fd7d6f790040c</code></p><p>Class binding digest<br><code>d26f0f7e07d4c5dc467ec506e36fee861602b4a60bdd6dd612f34a38d764dcca</code></p><p>Oak Mill BE661F780C · 425 cents · eligible<br><code>326d345e223cf300a08935175144bb38643bacbe8ad151a1907964911d37526a</code></p><p>Offer digest<br><code>86a925a52b2de6f70b599c81087a73e80a5964b016fdb669238613874bae9842</code></p><p>Class binding digest<br><code>1a52a5fed08e0b94da95df1473f4c56b85f1979244b7d9b4f54b3bde2e0c1e4d</code></p></details></div><div><small>Recorded outcome</small><span class="result">Rye · 3.65</span><p>The lower total also won with the order reversed and a repeated reference.</p></div></div>
+<div class="panel  ineligible"><div><h3>Rye still has stock and a valid signature</h3><p>The same price documents came back with fresh replies. The training issuer now confirms Wholesale for Rye. Oak remains Retail.</p><details><summary>Inspect this record</summary><p>Comparison<br><code>03eb37c8c38a0c764476d635d0b7210d</code></p><p>Rule<br><code>e0d3e6b9da27a48ab4359412f3d0bb32</code></p><p>Issuer public key<br><code>4e6930b2ebe680abcf61c036639cd36272f098a375f7e44f8f35a2c578407a06</code></p><p>Search<br><code>43179b0fbdec0af658243a21cc0e0bf8</code></p><p>Rye Mill 09091E1608 · 365 cents · SUPPLIER_ATTRIBUTE_MISMATCH<br><code>716458fe43275c5feab26bd978fb32579f979726ccc7263f1a1ed0651a0e496a</code></p><p>Offer digest<br><code>b2cdcad9496f62c701f765189a48da836880d8a6221f7b94a2b349b255dc510c</code></p><p>Class binding digest<br><code>1c23a8622f863e18fd5c4713434df619ea32ca9971c82af12e31dadcb58afa6e</code></p><p>Oak Mill BE661F780C · 425 cents · eligible<br><code>326d345e223cf300a08935175144bb38643bacbe8ad151a1907964911d37526a</code></p><p>Offer digest<br><code>c16097c6c2dbb9b394f07a0740d5ca61219bd1c706577242207300c09567aa31</code></p><p>Class binding digest<br><code>bde971abb400b3976dad5e103f47bce5aff2fb455d6b875cb7ed0b0e50ba9655</code></p></details></div><div><small>Recorded outcome</small><span class="result">Oak · 4.25</span><p>Rye fails the Retail requirement. Green filters first and compares prices second.</p></div></div>
+<div class="panel info unconfirmed"><div><h3>Rye’s class is unknown</h3><p>On the same second search the kitchen considered the two answers without a class statement for Rye.</p><details><summary>Inspect this record</summary><p>Comparison<br><code>c79309305d6cd6c688a11e28339ac2d7</code></p><p>Rule<br><code>e0d3e6b9da27a48ab4359412f3d0bb32</code></p><p>Issuer public key<br><code>4e6930b2ebe680abcf61c036639cd36272f098a375f7e44f8f35a2c578407a06</code></p><p>Search<br><code>43179b0fbdec0af658243a21cc0e0bf8</code></p><p>Rye Mill 09091E1608 · 365 cents · SUPPLIER_UNCONFIRMED<br><code>716458fe43275c5feab26bd978fb32579f979726ccc7263f1a1ed0651a0e496a</code></p><p>Offer digest<br><code>b2cdcad9496f62c701f765189a48da836880d8a6221f7b94a2b349b255dc510c</code></p><p>Class binding digest<br><code>absent</code></p><p>Oak Mill BE661F780C · 425 cents · eligible<br><code>326d345e223cf300a08935175144bb38643bacbe8ad151a1907964911d37526a</code></p><p>Offer digest<br><code>c16097c6c2dbb9b394f07a0740d5ca61219bd1c706577242207300c09567aa31</code></p><p>Class binding digest<br><code>bde971abb400b3976dad5e103f47bce5aff2fb455d6b875cb7ed0b0e50ba9655</code></p></details></div><div><small>Recorded outcome</small><span class="result">Oak · 4.25</span><p>Rye is unconfirmed. There is no evidence here that it belongs to a different class.</p></div></div>
+<div class="panel hold low"><div><h3>Both totals exceed the new cap</h3><p>Even the lower price, 3.65, exceeds 2.50 GAME EUR.</p><details><summary>Inspect this record</summary><p>Comparison<br><code>8f5c4b225a3e21f18f8b1a975c64c119</code></p><p>Rule<br><code>56f47e6160d67f52069186f32732a877</code></p><p>Issuer public key<br><code>4e6930b2ebe680abcf61c036639cd36272f098a375f7e44f8f35a2c578407a06</code></p><p>Search<br><code>c414a4ddf412da3a3a0bf17f38bbfff8</code></p><p>Rye Mill 09091E1608 · 365 cents · ABOVE_LIMIT<br><code>716458fe43275c5feab26bd978fb32579f979726ccc7263f1a1ed0651a0e496a</code></p><p>Offer digest<br><code>90670d7c8192468ea3fcb00eb688ba309fd588c2355a4d7bb30ae49e7f2e38f1</code></p><p>Class binding digest<br><code>32ec2c1c0b5554dd668431c3cfd2fed40663bd3e4cead59faa1c661059f1e44b</code></p><p>Oak Mill BE661F780C · 425 cents · ABOVE_LIMIT<br><code>326d345e223cf300a08935175144bb38643bacbe8ad151a1907964911d37526a</code></p><p>Offer digest<br><code>1f9c8b710d755108a2b605fca90e1a9089d1225c9c36ac6c7f3fe52ae02a6d81</code></p><p>Class binding digest<br><code>520e5e9e2bb092333d98e32d757f21cfdc5735c5e4fad02a9bd9f714fec2033f</code></p></details></div><div><small>Recorded outcome</small><span class="result">No eligible offer</span><p>Only the received offers were checked.</p></div></div>
+<div class="panel info tie"><div><h3>Two qualifying offers</h3><p>Both mills offer a full pickup total of 3.65.</p><details><summary>Inspect this record</summary><p>Comparison<br><code>ba28b251b1a885f6b81b5a0d985181ac</code></p><p>Rule<br><code>ad0b805d84832f6f503aeec96e25b160</code></p><p>Issuer public key<br><code>4e6930b2ebe680abcf61c036639cd36272f098a375f7e44f8f35a2c578407a06</code></p><p>Search<br><code>f53c21feadb68be74a4073fd7a4d52ca</code></p><p>Oak Mill BE661F780C · 365 cents · eligible<br><code>92260048324a5a51b5e4625d3e89dc453ce312d0d60c8de3246cdb819a255ff8</code></p><p>Offer digest<br><code>f92ba0eb295ebf6f5cac2c656282abcd0ad84010158b0e664a0d9f32308848a6</code></p><p>Class binding digest<br><code>d34bd867f7d9fd88f9998ca18c1b7fda094bf735c85847742bcebfc85991967d</code></p><p>Rye Mill 09091E1608 · 365 cents · eligible<br><code>716458fe43275c5feab26bd978fb32579f979726ccc7263f1a1ed0651a0e496a</code></p><p>Offer digest<br><code>e4560760b7ccf8e46fe9f010d87cf87a6198e76056a2eb195f5a0341b993ada3</code></p><p>Class binding digest<br><code>a99739331e5e82293b9feaf5ec7544ff08a989a4bcb26fc9b013bd16c427ccd1</code></p></details></div><div><small>Recorded outcome</small><span class="result">Tie · 3.65</span><p>A tie leaves both choices open.</p></div></div>
+<div class="panel  incomplete"><div><h3>1.20 lacks a complete total</h3><p>The 1.20 document has no all-in statement. The other document covers the full pickup price.</p><details><summary>Inspect this record</summary><p>Comparison<br><code>6960a278fbad7eeb56fb2afec9b7cac7</code></p><p>Rule<br><code>ad0b805d84832f6f503aeec96e25b160</code></p><p>Issuer public key<br><code>4e6930b2ebe680abcf61c036639cd36272f098a375f7e44f8f35a2c578407a06</code></p><p>Search<br><code>c8affd70a49ea23ff3228b12096452e4</code></p><p>Rye Mill 09091E1608 · 365 cents · eligible<br><code>716458fe43275c5feab26bd978fb32579f979726ccc7263f1a1ed0651a0e496a</code></p><p>Offer digest<br><code>47b231828c98cac809c0d533e6ce9ce8b620e1847e571e8f5e882485643fd0b7</code></p><p>Class binding digest<br><code>737a1782bf3fc31d844a48c0953fe553466eaa34e00216db43792dbedc236593</code></p><p>Oak Mill BE661F780C · 120 cents · ALL_IN_NOT_CONFIRMED<br><code>e2a52ab376fded00c3f3d5b6c25941378bddba99a36c6c6eb770d37feeaa7605</code></p><p>Offer digest<br><code>b7efd28d80652deb7c6ec42b0f4f2ad6b2b26a15a3d70cd590a09c65b8b0ed51</code></p><p>Class binding digest<br><code>367a7b8719ad6aa0a603f0fa46d0610fdf86819a0825849ad24cedaecfc3f566</code></p></details></div><div><small>Recorded outcome</small><span class="result">Rye · 3.65</span><p>A partial price cannot win the comparison.</p></div></div>
+</div></fieldset>
+<p class="note">The first three cases use the same two signed price documents. The issuer binds each classification to a seller and each supporting statement to a particular rule, search, read, offer and price document.</p>
+<p class="small">One directory on one Mac. Each mill still showed 13 bags. The kitchen reopened nine comparisons with no new request observed. No order, payment, reservation or delivery. A historical comparison grants no right to act.</p></section>
+<section id="field" class="field"><div class="line"><span class="tag">Field notes</span><span class="label">Separate Internet studies</span></div>
+<h2>What crossed the network?</h2><p class="intro">The directory ran on a separate Linux server. Automated Green installations ran on one Mac in Linux containers. Neither study ran the M3 ranking across the Internet.</p>
+<div class="grid"><article><small>Wheat · temporary directory</small><strong>0 → 2 → 2 → 1 → 1 → 0</strong>Two buyers saw both mills before restart. The first new search after restart came after North withdrew. A returning buyer and a late buyer saw South alone. A final search found neither.</article>
+<article><small>Tulips · shared directory</small><strong>0 → 1 → 1 → 0</strong>Two visitors obtained separate signed replies for the same bouquet at 5.75 GAME EUR. Before listing and after removal the searches were empty.</article></div>
+<details><summary>What do these counts prove?</summary><p>They count matches per signed search. Five wheat replies confirm North at 4.25 and South at 6.16 across the selected reads. These sellers differ from the M3 mills. Two tulip replies show 12 bouquets available. The host layout, restart and withdrawals come from the run log. These samples establish neither continuous availability nor unrestricted access.</p></details></section>
+<aside id="verify"><h2>Check the records yourself</h2><p>From the extracted folder, run <code>node verify.mjs</code> with Node.js 22.12 or newer. The reader verifies signatures, links the requests to responses and recomputes the outcomes. To try a new 4.00 cap, run <code>node verify.mjs --ceiling 400</code>.</p><p class="small">This page presents recorded outcomes. The second command adds a hypothetical calculation. Neither command starts Green.</p></aside></main>
+<footer><p>Radiolaria Green · MILL · 13–14 December 2026 · Andrey (AAkhtanin)</p><p>Questions by Songbo Bu for M1 and M2. M3 is a separate extension. Synthetic records, automated inputs and no endorsement claim.</p><a href="#move">Return to discovery</a></footer></body></html>
