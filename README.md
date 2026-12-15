@@ -1,6 +1,16 @@
 # Radik — give it a task, follow the work
 
-**[Start here · Green 21.3 for Apple Silicon](docs/public/online-pizzeria-21-3/README.md)** · [Download Green 21.3-r05](https://github.com/AAkhtanin/radiolaria-radik/releases/download/online-pizzeria-21.3/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz) · [Previous Green 21.2](docs/public/online-pizzeria-21-2/README.md)
+## [Green R8-RC3 en.1 for Mac and Linux ARM64](https://github.com/AAkhtanin/radiolaria-radik/blob/green-r8-rc3-en.1/docs/public/green-r8-rc3/README.md)
+
+Find a seller through the public directory, request a signed price and reopen the saved reply after the listing disappears. This training preview uses fictional goods and GAME EUR.
+
+**[Get the Mac client](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz)** · [First steps](https://github.com/AAkhtanin/radiolaria-radik/blob/green-r8-rc3-en.1/docs/public/green-r8-rc3/MAC_EN.md) · [Linux service and Mac Owner](https://github.com/AAkhtanin/radiolaria-radik/blob/green-r8-rc3-en.1/docs/public/green-r8-rc3/LINUX_EN.md) · [All downloads and checksums](https://github.com/AAkhtanin/radiolaria-radik/blob/green-r8-rc3-en.1/docs/public/green-r8-rc3/README.md)
+
+- [Two prices, two withdrawals](https://github.com/AAkhtanin/radiolaria-radik/blob/green-r8-rc3-en.1/docs/public/evidence/green-r8-rc3-two-macs/README.md) · What could the buyer still read offline on a second Mac?
+- [Gutenberg · The ninth box](https://github.com/AAkhtanin/radiolaria-radik/blob/green-r8-rc3-en.1/docs/public/evidence/gutenberg/README.md) · How did a program written for a print job change a carrier’s quote by €250?
+- [31 engineering checkpoints](https://github.com/AAkhtanin/radiolaria-radik/blob/green-r8-rc3-en.1/docs/public/green-r8-rc3/CHECKPOINTS.md) · From local controls to the original RC3 release.
+
+**[Earlier release · Green 21.3 for Apple Silicon](docs/public/online-pizzeria-21-3/README.md)** · [Download Green 21.3-r05](https://github.com/AAkhtanin/radiolaria-radik/releases/download/online-pizzeria-21.3/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz) · [Previous Green 21.2](docs/public/online-pizzeria-21-2/README.md)
 
 Extract the full 21.3-r05 archive into a new folder. Open `Mac_client → Open Green.command` and keep Terminal open.
 
