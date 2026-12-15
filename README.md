@@ -1,10 +1,10 @@
 # Radik — give it a task, follow the work
 
-## [Green R8-RC3 for Mac and Linux ARM64](docs/public/green-r8-rc3/README.md)
+## [Green R8-RC3 en.1 for Mac and Linux ARM64](docs/public/green-r8-rc3/README.md)
 
 Find a seller through the public directory, request a signed price and reopen the saved reply after the listing disappears. This training preview uses fictional goods and GAME EUR.
 
-**[Get the Mac client](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-arm64.tar.gz)** · [First steps](docs/public/green-r8-rc3/MAC_EN.md) · [Linux service and Mac Owner](docs/public/green-r8-rc3/LINUX_EN.md) · [All downloads and checksums](docs/public/green-r8-rc3/README.md)
+**[Get the Mac client](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz)** · [First steps](docs/public/green-r8-rc3/MAC_EN.md) · [Linux service and Mac Owner](docs/public/green-r8-rc3/LINUX_EN.md) · [All downloads and checksums](docs/public/green-r8-rc3/README.md)
 
 - [Two prices, two withdrawals](docs/public/evidence/green-r8-rc3-two-macs/README.md) · What could the buyer still read offline on a second Mac?
 - [Gutenberg · The ninth box](docs/public/evidence/gutenberg/README.md) · How did a program written for a print job change a carrier’s quote by €250?

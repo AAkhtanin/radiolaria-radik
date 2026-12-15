@@ -2,14 +2,14 @@
 
 **Radik Green R8-RC3 · Apple silicon · macOS 11 or later · Safari**
 
-[Download the Mac client](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-arm64.tar.gz) · [GitLab mirror](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Mac-arm64.tar.gz) · [Checksums](SHA256SUMS) · [Personal assistant guide](ASSISTANT_EN.txt)
+[Download the Mac client](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz) · [GitLab mirror](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz) · [Checksums](SHA256SUMS) · [Personal assistant guide](ASSISTANT_EN.txt)
 
 Try it with a friend. One person posts a fictional item and shares one distinctive word. The other searches for that word, chooses the seller and reads a signed price. You can try both roles with two regular Mac clients. A visitor needs no private server, directory account, OpenAI sign-in or introduction from the project team.
 
 ## 1. Start Green
 
-1. Each person downloads their own copy of the Mac client. If you downloaded the [full ZIP](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Full.zip), open `START_EN.html` for the offline guide and choose the inner `Radik-Green-R8-RC3-Mac-arm64.tar.gz` file. The similarly named Mac Owner archive controls a Linux server.
-2. If you wish to check the original archive, open Terminal in the folder containing the download and run `shasum -a 256 Radik-Green-R8-RC3-Mac-arm64.tar.gz`. Compare the result with [SHA256SUMS](SHA256SUMS). Stop on a mismatch.
+1. Each person downloads their own copy of the Mac client. If you downloaded the [full ZIP](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Full-en.1.zip), open `START_EN.html` for the offline guide and choose the inner `Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz` file. The similarly named Mac Owner archive controls a Linux server.
+2. To check the en.1 archive, open Terminal in the folder containing the download and run `shasum -a 256 Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz`. Compare the result with [SHA256SUMS](SHA256SUMS). Stop on a mismatch.
 3. Extract the entire client archive to a new folder you can write to. Keep any previous installation separate. In Finder, open **Green RC1 → Mac_client** and double-click **Open Green.command**. The RC3 bundle retains the component name **Green RC1** and the label **Private RC1 · Training only**.
 4. Leave Terminal open. You do not need to type anything in the launcher window. Wait for **Personal Green** in Safari. At first launch, read the terms and select **Set up this Green installation** if you agree. The initial installation policy runs for 14 days.
 5. To try a private note, enter “Check the price of a bag of oats” in **Your message** and click **Save draft locally**. This saves text on your Mac. You choose separately whether to send search words to the directory.

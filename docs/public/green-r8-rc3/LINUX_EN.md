@@ -8,9 +8,9 @@ A Linux server runs the seller. The Mac owner window manages the server. The pub
 
 | Where | Download | Purpose |
 | --- | --- | --- |
-| Your VPS | [Radik-Green-R8-RC3-Linux-arm64.tar.gz](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Linux-arm64.tar.gz) | Service and two administrator setup scripts |
-| Owner's personal Mac | [Radik-Green-R8-RC3-Mac-Owner-arm64.tar.gz](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-Owner-arm64.tar.gz) | Connection setup and `Linux Green Owner.app` |
-| Visitor's Mac | [Radik-Green-R8-RC3-Mac-arm64.tar.gz](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-arm64.tar.gz) | Regular client for discovery, quotes and saved replies |
+| Your VPS | [Radik-Green-R8-RC3-Linux-arm64-en.1.tar.gz](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Linux-arm64-en.1.tar.gz) | Service and two administrator setup scripts |
+| Owner's personal Mac | [Radik-Green-R8-RC3-Mac-Owner-arm64-en.1.tar.gz](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Mac-Owner-arm64-en.1.tar.gz) | Connection setup and `Linux Green Owner.app` |
+| Visitor's Mac | [Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz) | Regular client for discovery, quotes and saved replies |
 
 [GitLab mirrors](README.md) · [Checksums](SHA256SUMS) · [Owner’s assistant guide](OWNER_ASSISTANT_EN.txt)
 
@@ -33,13 +33,13 @@ The installer expects the local Docker socket at `/var/run/docker.sock`, an exis
 Download the Linux archive to the server or give it to your administrator. In an empty working directory, compare the output of this command with the archive's [SHA-256](SHA256SUMS). Stop if they differ.
 
 ```sh
-sha256sum Radik-Green-R8-RC3-Linux-arm64.tar.gz
+sha256sum Radik-Green-R8-RC3-Linux-arm64-en.1.tar.gz
 ```
 
 Extract the archive, fetch the exact runtime image in advance and run the installer from the extracted folder.
 
 ```sh
-tar -xzf Radik-Green-R8-RC3-Linux-arm64.tar.gz
+tar -xzf Radik-Green-R8-RC3-Linux-arm64-en.1.tar.gz
 cd 'Green RC2 Debian arm64'
 sudo docker pull --platform linux/arm64 python@sha256:82bc3c539b8813ada9d68c63b40158fa002f7f33de9bf3312a3dfdc0620dff56
 sudo ./setup/install.sh
@@ -55,13 +55,13 @@ Look for **Linux Green is ready** and check that the service reports `active`. T
 On the owner's Mac, open Terminal in the folder containing the archive. Check the [SHA-256](SHA256SUMS) before extracting it.
 
 ```sh
-shasum -a 256 Radik-Green-R8-RC3-Mac-Owner-arm64.tar.gz
+shasum -a 256 Radik-Green-R8-RC3-Mac-Owner-arm64-en.1.tar.gz
 ```
 
 Replace `vps.example.org` with your own verified hostname or IPv4 address as recorded on this Mac. Omit the username, password, port and URL scheme. Run the commands as the Mac owner without `sudo`.
 
 ```sh
-tar -xzf Radik-Green-R8-RC3-Mac-Owner-arm64.tar.gz
+tar -xzf Radik-Green-R8-RC3-Mac-Owner-arm64-en.1.tar.gz
 cd 'Linux Green RC2 Owner'
 ./connect.command vps.example.org
 ```

@@ -1,7 +1,8 @@
 # Radik Green R8-RC3 · Mac and Linux
 
-**Training release candidate · 15 December 2026**  
-[Get the Mac client](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-arm64.tar.gz) · [First steps](MAC_EN.md) · [Run a Linux seller](LINUX_EN.md)
+**Training release candidate · English documentation edition en.1**
+
+[Get the Mac client](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz) · [First steps](MAC_EN.md) · [Run a Linux seller](LINUX_EN.md)
 
 Can you find a shop with just one word, ask it for a signed price and reopen the answer after the shop leaves the directory? Two people can try this with two Macs. A shop owner who prefers to disconnect their Mac can run the seller on their own Linux server.
 
@@ -9,14 +10,16 @@ Can you find a shop with just one word, ask it for a signed price and reopen the
 
 | I want to… | Download | What I need |
 | --- | --- | --- |
-| Search, offer an item or join a game | **Mac client** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-arm64.tar.gz) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Mac-arm64.tar.gz) | Apple silicon, macOS 11+, Safari |
-| Host a seller on a server I control | **Linux service** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Linux-arm64.tar.gz) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Linux-arm64.tar.gz) | Linux ARM64, Docker, systemd, separately downloaded image and [server prerequisites](LINUX_EN.md) |
-| Control the Linux seller | **Mac Owner** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-Owner-arm64.tar.gz) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Mac-Owner-arm64.tar.gz) | Apple silicon, macOS 14+, dedicated owner connection |
-| Download all three and read offline | **Full ZIP** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Full.zip) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Full.zip) | Extract the ZIP and open `START_EN.html`. Then extract the archive for your platform. |
+| Search, offer an item or join a game | **Mac client** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Mac-arm64-en.1.tar.gz) | Apple silicon, macOS 11+, Safari |
+| Host a seller on a server I control | **Linux service** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Linux-arm64-en.1.tar.gz) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Linux-arm64-en.1.tar.gz) | Linux ARM64, Docker, systemd, separately downloaded image and [server prerequisites](LINUX_EN.md) |
+| Control the Linux seller | **Mac Owner** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Mac-Owner-arm64-en.1.tar.gz) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Mac-Owner-arm64-en.1.tar.gz) | Apple silicon, macOS 14+, dedicated owner connection |
+| Download all three and read offline | **Full ZIP** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3-en.1/Radik-Green-R8-RC3-Full-en.1.zip) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3-en.1/Radik-Green-R8-RC3-Full-en.1.zip) | Extract the ZIP and open `START_EN.html`. Then extract the archive for your platform. |
 
-[SHA-256 checksums](SHA256SUMS) · [Application source and build notes](https://github.com/AAkhtanin/radiolaria-radik/tree/green-r8-rc3/source/green-r8-rc3) · [GitHub release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-r8-rc3) · [GitLab release](https://gitlab.com/radiolaria/radik/-/releases/green-r8-rc3)
+[SHA-256 checksums](SHA256SUMS) · [Download manifest](DOWNLOADS.json) · [Application source and build notes](https://github.com/AAkhtanin/radiolaria-radik/tree/9b7c0bfd512c8de72a3419c51f68b988aa7d8e0e/source/green-r8-rc3) · [GitHub release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-r8-rc3-en.1) · [GitLab release](https://gitlab.com/radiolaria/radik/-/releases/green-r8-rc3-en.1)
 
-The original RC3 archives include English and Russian guides. The online guides here are in English. The automatic source archives omit bundled runtime dependencies. Use the named downloads above for installation.
+The en.1 downloads include English guides. The [original RC3 release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-r8-rc3) remains available with bilingual guides and its own checksums. The automatic source archives omit bundled runtime dependencies. Use the named downloads above for installation.
+
+The en.1 inventories cover 1,695 files. Compared with the original public inventories, six top-level guides changed and seven translated files were removed. The other 1,689 files match in SHA-256 and mode. [Inspect the inventories](../../../source/green-r8-rc3/inventory). The runtime observations below refer to RC3.
 
 ## Try it with a friend
 
