@@ -1,0 +1,12 @@
+        <details id="rc-new"><summary>Set up one item</summary>
+          <p>Use public descriptions only. This form prepares a local package. Review the details before admitting it. Publishing is a separate decision.</p>
+          <label>Service name<input id="rc-name" autocomplete="off" maxlength="80"></label>
+          <label>Search words<input id="rc-words" autocomplete="off" maxlength="256"></label>
+          <label>Item code (letters, digits, dash or underscore)<input id="rc-item" autocomplete="off" maxlength="40"></label>
+          <label>Item description<input id="rc-label" autocomplete="off" maxlength="80"></label>
+          <label>Units in stock<input id="rc-total" type="number" min="0" max="1000" step="1"></label>
+          <button type="button" id="rc-prepare">Review item</button>
+          <div id="rc-summary" role="status"></div>
+          <button type="button" id="rc-exam" hidden>Examine this item</button>
+          <button type="button" id="rc-admit" hidden>Admit this item locally</button>
+        </details>

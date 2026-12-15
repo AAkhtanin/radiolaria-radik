@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green · Pizzeria</title>
+<link rel="stylesheet" href="/cockpit.css">
+<script defer src="/cockpit.js"></script>
+<main>
+  <header><span>GREEN / TRAINING GAME</span><h1 id="title">Pizzeria</h1><p id="status" role="status"></p></header>
+  <section id="kitchen-board" hidden><h2>Accepted kitchen tickets</h2>
+    <label>Ticket <select id="kitchen-ticket"></select></label><div id="kitchen-state"></div><div id="kitchen-actions"></div>
+  </section>
+  <section id="menu" hidden><h2 id="menu-title">Menu</h2><div id="items"></div><div id="menu-actions"></div></section>
+  <section id="proposal-panel" hidden>
+    <h2>Menu proposal</h2>
+    <label for="proposal-instruction">Owner instruction</label>
+    <textarea id="proposal-instruction" rows="3" maxlength="1200"></textarea>
+    <button type="button" id="proposal-prepare">Prepare exact Green case</button>
+    <div id="proposal-capture"></div>
+    <label for="proposal-import">Import verified Green proposal</label>
+    <input id="proposal-import" type="file" accept=".json,application/json">
+    <div id="proposal-result" aria-live="polite"></div>
+  </section>
+  <div class="purchases">
+    <section id="purchase" hidden><h2>Original purchase</h2><p id="ticket"></p><code id="ticket-id"></code><div id="first-progress"></div></section>
+    <section id="second-purchase" hidden><h2>Second purchase</h2><div id="second-lines"></div>
+      <p id="second-total"></p><code id="second-ticket-id"></code><div id="second-actions"></div><div id="second-progress"></div></section>
+  </div>
+  <section id="draft" hidden><h2>Substitution draft</h2><div id="lines"></div><p id="total"></p><button id="decline">Decline draft</button><div id="cart-actions"></div></section>
+  <section id="declined-history" hidden><h2>Declined drafts</h2><div id="declined-list"></div></section>
+  <section id="quit-area" hidden><p id="observed"></p><button id="quit">Close customer view</button></section>
+</main>
+</html>

@@ -1,0 +1,8 @@
+#!/bin/sh
+# The only operation for the pre-approved restricted SSH principal.
+set -eu
+cd /opt/radik-green-rc2
+test "${SSH_ORIGINAL_COMMAND:-}" = green-home-rc2
+/usr/bin/sha256sum --strict --check --quiet SHA256SUMS
+docker_id=$(/usr/bin/python3 -ISB /opt/radik-green-rc2/check_instance.py)
+exec /usr/bin/docker --host unix:///var/run/docker.sock exec -i --user 10001:10001 "$docker_id" /usr/local/bin/python3.14 -ISB /inputs/link.py

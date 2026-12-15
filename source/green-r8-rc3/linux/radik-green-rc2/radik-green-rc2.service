@@ -1,0 +1,14 @@
+[Unit]
+Description=Green RC2 Linux Home quote service
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+UMask=0077
+WorkingDirectory=/opt/radik-green-rc2
+ExecStart=/opt/radik-green-rc2/start
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

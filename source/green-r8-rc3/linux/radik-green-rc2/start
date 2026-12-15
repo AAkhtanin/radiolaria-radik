@@ -1,0 +1,17 @@
+#!/bin/sh
+# Fixed root-owned field layout. Validate externally against the release seal first.
+set -eu
+umask 077
+cd /opt/radik-green-rc2
+test "$(/usr/bin/uname -m)" = aarch64
+/usr/bin/sha256sum --strict --check --quiet SHA256SUMS
+test -d state
+test ! -L state
+test "$(/usr/bin/stat -c '%u:%a' state)" = 10001:700
+exec /usr/bin/docker --host unix:///var/run/docker.sock run --pull=never --network bridge --ipc private --rm --name radik-green-rc2 \
+  --user 10001:10001 --platform linux/arm64 --cap-drop ALL --security-opt no-new-privileges \
+  --read-only --tmpfs /tmp:rw,exec,nosuid,nodev,mode=1777 --env HOME=/tmp --env TMPDIR=/tmp \
+  --mount type=bind,src=/opt/radik-green-rc2/inputs,dst=/inputs,readonly \
+  --mount type=bind,src=/opt/radik-green-rc2/state,dst=/state \
+  python@sha256:82bc3c539b8813ada9d68c63b40158fa002f7f33de9bf3312a3dfdc0620dff56 \
+  /usr/local/bin/python3.14 -ISB /inputs/serve.py "$(cat inputs.sha256)"

@@ -1,6 +1,14 @@
 # Radik — give it a task, follow the work
 
-**[Start here · Green 21.3 for Apple Silicon](docs/public/online-pizzeria-21-3/README.md)** · [Download Green 21.3-r05](https://github.com/AAkhtanin/radiolaria-radik/releases/download/online-pizzeria-21.3/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz) · [Previous Green 21.2](docs/public/online-pizzeria-21-2/README.md)
+## [Green R8-RC3 for Mac and Linux](docs/public/green-r8-rc3/README.md)
+
+**[Get the Mac client](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-arm64.tar.gz)** · [All three packages and offline guides](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Full.zip) · [GitLab mirror](https://gitlab.com/radiolaria/radik/-/tree/green-r8-rc3/docs/public/green-r8-rc3) · [Инструкции на русском](docs/public/green-r8-rc3/MAC_RU.md)
+
+Find a public listing and ask for a signed training price. Host a Linux seller on your own ARM64 server and manage it from a separate Mac window. This is a release candidate. [Choose your platform, check the limitations and verify downloads](docs/public/green-r8-rc3/README.md).
+
+## Earlier Green releases
+
+**[Green 21.3 for Apple Silicon](docs/public/online-pizzeria-21-3/README.md)** · [Download Green 21.3-r05](https://github.com/AAkhtanin/radiolaria-radik/releases/download/online-pizzeria-21.3/Radik_Online_Pizzeria_21.3-r05_Mac_arm64.tar.gz) · [Previous Green 21.2](docs/public/online-pizzeria-21-2/README.md)
 
 Extract the full 21.3-r05 archive into a new folder. Open `Mac_client → Open Green.command` and keep Terminal open.
 

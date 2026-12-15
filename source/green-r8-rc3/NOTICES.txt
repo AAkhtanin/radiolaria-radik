@@ -1,0 +1,26 @@
+Radiolaria Radik Green R8-RC3 · application sources and dependencies
+
+The Radik application is distributed under the GNU Affero General Public License v3.
+The license text is in LICENSE. The corresponding application sources, owner window
+source and build steps, deployment helpers and file inventories are available at
+https://github.com/AAkhtanin/radiolaria-radik/tree/green-r8-rc3/source/green-r8-rc3
+https://gitlab.com/radiolaria/radik/-/tree/green-r8-rc3/source/green-r8-rc3
+
+The Mac client bundles CPython 3.14.5 for macOS arm64 from Astral Python Build
+Standalone, release 20260602. See Mac_client/candidate/support/runtime-provenance.json
+and support/cpython/licenses under that candidate. Source for CPython 3.14.5
+https://github.com/python/cpython/tree/v3.14.5
+https://github.com/astral-sh/python-build-standalone/releases/tag/20260602
+
+Linux uses a separately obtained python:3.14.7 slim Bookworm runtime pinned by digest
+in radik-green-rc2/start. The original signed-off candidate includes shared Mac
+provenance metadata. Those references describe the Mac payload only. No Mac runtime
+is shipped in the Linux archive. Linux runtime checks are in inputs/guest.py and
+inputs/candidate/support/runtime_profile.json. Upstream source
+https://github.com/python/cpython/tree/v3.14.7
+https://github.com/docker-library/python
+
+Offline dependencies retain their individual notices, licenses and source references
+in each wheel's dist-info directory. Linux replacements are in inputs/linux-wheels.txt.
+The Mac owner window is built with Cocoa and WebKit. It uses the Mac's OpenSSH.
+No server access key, private configuration or developer installation is provided.
