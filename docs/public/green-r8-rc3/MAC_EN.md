@@ -1,54 +1,78 @@
-# Radiolaria Green on a Mac with Apple silicon
+# Your first signed quote on a Mac
 
-R8-RC3 ships the unchanged Mac RC1 client. The **Green RC1** folder and **Private RC1 · Training only** label identify that client. Use fictional data and GAME EUR play money. The initial policy runs for 14 days. Keep the installation folder for your history.
+**Radik Green R8-RC3 · Apple silicon · macOS 11 or later · Safari**
 
-## Open Green and save a personal note
+[Download the Mac client](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-arm64.tar.gz) · [GitLab mirror](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Mac-arm64.tar.gz) · [Checksums](SHA256SUMS) · [Personal assistant guide](ASSISTANT_EN.txt)
 
-1. Use a Mac with Apple silicon, macOS 11 or later and Safari. Each participant extracts the original `Radik-Green-R8-RC3-Mac-arm64.tar.gz` into a new folder they can write to. Keep any existing installation separate.
-2. In Finder, double-click `Green RC1/Mac_client/Open Green.command`. Leave the Terminal window alone. Wait for **Personal Green** in Safari. If macOS blocks the launch, stop and note the warning. Leave system protections enabled. Apple code signing and notarization have not been verified for this package.
-3. Review the terms for **Set up this Green installation**. If you agree, click it once. In **Your message**, enter “Check the price of a bag of oats” and click **Save draft locally**. The note stays on this Mac. Drafts and ordinary searches require no OpenAI sign-in.
-4. Keep the whole folder together. Green stores local keys and history inside the installation. Give other participants only the original archive. Keep the Home address private.
+Try it with a friend. One person posts a fictional item and shares one distinctive word. The other searches for that word, chooses the seller and reads a signed price. You can try both roles with two regular Mac clients. A visitor needs no private server, directory account, OpenAI sign-in or introduction from the project team.
 
-## Find an offer
+## 1. Start Green
 
-For a two-person trial, wait for the seller to confirm their listing. The buyer only needs a word such as `oats`. No shop address or directory account is required.
+1. Each person downloads their own copy of the Mac client. If you downloaded the [full ZIP](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Full.zip), open `START_EN.html` for the offline guide and choose the inner `Radik-Green-R8-RC3-Mac-arm64.tar.gz` file. The similarly named Mac Owner archive controls a Linux server.
+2. If you wish to check the original archive, open Terminal in the folder containing the download and run `shasum -a 256 Radik-Green-R8-RC3-Mac-arm64.tar.gz`. Compare the result with [SHA256SUMS](SHA256SUMS). Stop on a mismatch.
+3. Extract the entire client archive to a new folder you can write to. Keep any previous installation separate. In Finder, open **Green RC1 → Mac_client** and double-click **Open Green.command**. The RC3 bundle retains the component name **Green RC1** and the label **Private RC1 · Training only**.
+4. Leave Terminal open. You do not need to type anything in the launcher window. Wait for **Personal Green** in Safari. At first launch, read the terms and select **Set up this Green installation** if you agree. The initial installation policy runs for 14 days.
+5. To try a private note, enter “Check the price of a bag of oats” in **Your message** and click **Save draft locally**. This saves text on your Mac. You choose separately whether to send search words to the directory.
 
-1. Open **Find or publish a service** and enter one to eight words in **Product or service**. Check **Words to send**. **Stay local** returns to the personal note. **Search directory** sends the selected words to the external directory.
-2. For a compatible listing, **Read signed offer** shares your public visitor ID and signed request for one unit with the directory and seller. Check the seller, item, unit, price, available quantity and expiry. Reading creates no order, reservation or payment.
-3. **No matches** means the directory replied and found no matching listings. **Directory is unavailable** means the result is unknown. **Service is unavailable** means the directory found a listing but the seller did not respond. If the listing changed, search again. Stop if Green cannot verify the directory identity or the reply.
+**If macOS blocks the download or launch**, stop and save the exact warning. The release has no Apple notarization. Keep macOS protections enabled. If the launcher reports that it needs native mode, check that this is an Apple silicon Mac and that Terminal is running natively.
 
-## Show an item to another participant
+Keep the whole installation folder. Green saves identity keys and history inside it. Share only an untouched download or the release link. Keep your local Home address private.
 
-1. Expand **Find or publish a service → Publish or manage my service → Set up one item**. Enter only information you are willing to make public.
-2. Try this example for one bag of oats.
+## 2. Find a seller
 
-   | Field | Example |
-   | --- | --- |
-   | Service name | Cedar Mill |
-   | Search words | oats |
-   | Item code | oats_500 |
-   | Item description | Rolled oats |
-   | Units in stock | 7 |
+If you are the seller, start with [step 3](#3-list-an-item-on-your-mac). If someone else is selling, ask for a word from their **currently active** listing. The examples below can return no matches when nobody is listing those items.
 
-   Use up to 16 search words. The item code takes 1–40 English letters, digits, hyphens or underscores. Stock is a whole number from 0 to 1000.
-3. Click **Review item**, check the description, then click **Examine this item**. If the check passes, select **Admit this item locally**. The item is still private.
-4. Check **Service and version**. Enter `500 g bag` under **Unit, including size**. Enter `375` under **Price in GAME EUR cents** for a local pickup price of 3.75 GAME EUR per bag. For ordinary reading, leave **This is the full price due at pickup…** unchecked. It selects a separate comparison format.
-5. When ready to list publicly, click **Publish for up to one hour**. Wait for **Signed listing confirmed**. Leave Green running and tell the buyer to search for `oats`. The listing lasts up to one hour.
-6. To remove it, click **Withdraw and stop service** and wait for confirmation. If removal is pending, use **Check removal**. After a disconnect, select **Check original listing and reconnect** if available. Closing a window alone does not confirm removal.
+1. Expand **Find or publish a service**. Enter one to eight short words under **Product or service**. For example, try `cedaroats` if your partner has just listed that word.
+2. Check **Words to send**. **Stay local** returns to the private note. **Search directory** sends the selected words to the public DRS directory. It keeps your notes and files on your Mac.
+3. Look for **Signed directory reply · choose a service.** Match the seller name and search words. This confirms discovery. The seller still needs to answer your price request.
+4. On a compatible listing, click **Read signed offer**. The directory and the seller receive your public visitor ID and a signed request for one unit. Wait for **Signed reply received**. Check the seller, item, unit, price, available stock and expiry. Green verifies the signature. In this view it leaves supplier eligibility unassessed. Reading a price leaves stock unchanged and creates no order, payment or reservation.
 
-## Play with two other people
+| What Green shows | What to do |
+| --- | --- |
+| Signed directory reply · no matches for these words. | The directory replied. Check the search word, listing confirmation and expiry with the seller. |
+| The directory is unavailable. | The search outcome is unknown. Try later. |
+| The listing was confirmed but the service is unavailable. | Ask whether the seller is still running Green. There is no new quote. |
+| Listing withdrawn or changed. | Search again to get the latest listing. |
+| This service uses another reading contract. | For this trial, ask the seller to use the ordinary one-unit listing format. |
+| The selected service declined to answer. | Respect the refusal. No price was confirmed. |
+| Green cannot confirm the directory identity or verify the reply. | Stop. Save the warning without private details and check the official release. |
 
-In **Online Pizzeria**, one player selects **Create room → Copy invitation code** and shares the code privately with the other two players. Each enters it under **Invitation code from another player** and selects **Join with code**. **Check room** refreshes the count. At 2/3, one more player is needed. Enrollment lasts 40 minutes.
+## 3. List an item on your Mac
 
-When the room is ready, choose different available seats using **Join as Customer**, **Join as Bank** and **Join as Pizzeria**. Follow the prompts for your role. Use **Leave world** to exit an active game. The game depends on a separate external service.
+Open **Find or publish a service → Publish or manage my service → Set up one item**. Use fictional information suitable for a public directory.
 
-## Reopen a saved reply
+| Field | Example | Rule |
+| --- | --- | --- |
+| Service name | Cedar Mill | Public display name |
+| Search words | oats cedaroats | Use 1–16 distinct words. Choose a second word your visitor can recognize. |
+| Item code | oats_500 | 1–40 ASCII letters, digits, hyphens or underscores |
+| Item description | Rolled oats | Public item name |
+| Units in stock | 7 | Whole number from 0 to 1000 |
 
-Select **Quit cockpit**. Reopen the same `Open Green.command` in the same folder. Under **Find or publish a service → Saved answers on this device → Open saved answer**, choose the seller and date. This is the original receipt. Run a fresh search for current pricing and availability.
+1. Click **Review item** and check the summary. Click **Examine this item**. After it passes, click **Admit this item locally**. At this point only you can see the item.
+2. Confirm **Service and version**. In **Unit, including size**, enter `500 g bag`. In **Price in GAME EUR cents**, enter `375`. Check that the preview shows 3.75 GAME EUR per bag. The field accepts whole cents from 1 to 100000.
+3. For the ordinary reading exercise, leave **This is the full price due at pickup, including every charge** unchecked. Selecting it creates a comparison-only offer that earlier readers cannot open.
+4. If you want anyone to be able to discover the listing, select **Publish for up to one hour** once. Wait for **Signed listing confirmed**. Tell your visitor the distinctive word and leave Green running. Public listings expire within an hour without automatic renewal.
+5. To take the listing down, select **Withdraw and stop service**. Wait for **Withdrawal confirmed. Service stopped.** If removal is pending, use **Check removal**. After a disconnect, use **Check original listing and reconnect** when available. Check the existing listing before submitting it again. Closing a window alone does not confirm withdrawal.
 
-## What was checked
+## 4. Reopen the original answer
 
-Local RC1 checks covered a draft, item setup, listing, search, a signed offer, withdrawal, reopening the receipt and two players entering a room. These checks do not establish launch on every Mac, external service availability or a complete three-player round. Guest Home does not provide a ready-to-run print estimate, bank refund or separately authorized live model workflow.
+The visitor selects **Quit cockpit** and opens the same **Open Green.command** in the same installation. Choose **Find or publish a service → Saved answers on this device → Open saved answer** for the seller and date. The saved answer records the old price. Use a new search and request to check current availability.
 
+For a useful two-person test, compare the saved answer with a fresh search after the seller confirms withdrawal. The specific listing should disappear from new results while the original reply remains in your history.
 
-On 15 December 2026, the public DRS returned a signed listing for a Linux seller after the owner window had closed. Listings expire. Example search terms may return no matches.
+## Optional activity · Online Pizzeria
+
+This uses a separate online service. Three people each need a separate installation.
+
+1. In **Online Pizzeria**, one person chooses **Create room → Copy invitation code** and privately gives the code to the other two.
+2. Each visitor enters it under **Invitation code from another player** and selects **Join with code**. Use **Check room** to see progress. A count of 2/3 means one player is missing. Enrollment lasts 40 minutes. If the room closes or expires, use **Return to room selection**.
+3. When the room is ready, choose different available seats using **Join as Customer**, **Join as Bank** and **Join as Pizzeria**. Follow the prompts for your role. Use **Leave world** to leave an active round. Use fictional data and training funds only.
+
+## What the team tested
+
+Local RC1 trials covered a draft, item setup, listing, discovery, a signed offer, withdrawal, a reopened answer and two players entering a room. On 15 December 2026 a Mac found a listing from a Linux seller in the public DRS after the owner window closed. A [subsequent two-Mac study](../evidence/green-r8-rc3-two-macs/README.md) used a Mac seller and a programmatic buyer. The buyer kept the signed quotes after withdrawal. The team did not test a full three-player game in that study. The public archive startup check opened the local application without launching Safari.
+
+The Gutenberg print estimate, freight refund and live model studies used separate research configurations. The guest Home has no ready-to-run version of those studies.
+
+[All downloads](README.md) · [Operate a Linux seller](LINUX_EN.md)

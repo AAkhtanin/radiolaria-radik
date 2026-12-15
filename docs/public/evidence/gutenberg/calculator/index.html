@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>The ninth box · Gutenberg · Radiolaria Green</title>
+<style>
+:root{--ink:#173c34;--paper:#f9f8f1;--tea:#e1eddc;--tint:#f1f2e7;--rule:#c5d0bf;--mute:#4a645a;--red:#a33421;--rose:#fbe6de;--green:#12674b;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1110px,92%);margin:auto;padding:28px 0 46px}
+header,.spread,.line,.ends{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:14px;border-bottom:1.5px solid var(--ink)}
+.tag,header,.cap{font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+header div{display:flex;align-items:center;gap:10px}
+.mark{height:25px;width:25px;border-radius:50%;background:repeating-linear-gradient(110deg,var(--ink) 0 3px, transparent 3px 5px);border:1px solid}
+header span{color:var(--mute);text-align:right}
+h1,h2,p{margin:0}
+h1,h2,.price{font-family:var(--serif);font-weight:400;letter-spacing:-.035em}
+h1{font-size:clamp(48px,7.5vw,92px);line-height:1.1;margin:24px 0 9px}
+.lead{font-size:clamp(17px,2vw,21px);max-width:760px}
+.kicker{margin:24px 0 10px;color:var(--mute)}
+button{font:inherit;color:var(--ink);cursor:pointer;background:transparent;border:1px solid var(--rule);border-radius:7px;padding:12px 16px;text-align:left}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a04829;outline-offset:4px}
+button:hover{border-color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.steps b{font-size:15px;display:block}
+.steps small{display:block;font-size:14px;margin-top:4px}
+.steps button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.board{display:grid;grid-template-columns:1.25fr 1fr;margin:18px 0 12px;border:1px solid var(--rule);background:#fffefa;border-radius:12px;overflow:hidden}
+.panel{padding:clamp(20px,3vw,34px);min-width:0}
+#bill{background:var(--tint)}
+h2{font-size:clamp(26px,3.4vw,37px);line-height:1.12;margin-bottom:18px}
+.line{margin-top:18px}
+.line label,.lines strong{font-weight:650}
+output{font-size:22px;font-weight:650;line-height:1}
+input[type="range"]{display:block;width:100%;margin:6px 0 0;accent-color:var(--green);cursor:pointer;height:28px}
+.ends,.explain{color:var(--mute);font-size:13px}
+.rule{border-top:1px solid var(--rule);margin:20px 0 14px}
+#cartons{display:grid;grid-template-columns:repeat(12, minmax(0,1fr));gap:4px;margin:14px 0 10px}
+.crate{height:70px;border-radius:3px;border:1px dashed var(--rule);display:flex;align-items:flex-end;justify-content:center;position:relative}
+.crate.used{background:white;border:1px solid var(--green)}
+.crate.used:before{content:"";position:absolute;bottom:0;left:0;right:0;height:var(--level);background:repeating-linear-gradient(to top,#acd7b6 0 5px,#cee7cd 5px 6px)}
+.crate.hot{border-color:var(--red)}
+.crate.hot:before{background:repeating-linear-gradient(to top,#efa48f 0 5px,#f8c4b6 5px 6px)}
+.crate b{position:relative;margin:0 auto 4px;font-size:14px;color:#102e23}
+.crate:nth-child(9):after{content:"";position:absolute;left:-4px;top:-4px;bottom:-4px;border-left:2px dotted var(--red)}
+#packing{font-size:15px}
+#state{color:var(--green)}
+.price{font-size:clamp(56px,7vw,80px);line-height:1.15;margin:8px 0}
+#margin{display:inline-block;padding:4px 10px;border-radius:4px;background:var(--tea);font-size:15px;font-weight:700}
+#margin.over{background:var(--rose);color:var(--red)}
+.lines{margin:18px 0 0;padding:0}
+.lines .spread{align-items:baseline;padding:4px 0;font-size:15px}
+dd{margin:0;font-weight:620;white-space:nowrap}
+.subtotal{border-top:1px solid var(--rule);padding-top:10px!important;margin-top:6px}
+.charged{color:var(--red);font-weight:650}
+#difference{margin:12px 0 0;color:var(--mute);font-size:14px}
+.demo{display:flex;align-items:center;gap:16px;background:var(--tea);border-radius:8px;padding:16px 20px;margin-bottom:24px}
+.demo p{flex:1}
+.demo div{display:flex;gap:7px}
+.demo button{font-weight:650;white-space:nowrap;background:#fffefa;padding:8px 12px}
+.demo button[aria-pressed="true"]{background:var(--green);color:white}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:24px 0}
+.note h2{margin:9px 0;font-size:26px}
+.note p,details p{font-size:15px;color:#314e43}
+details,footer{border-top:1px solid var(--rule);padding:15px 0}
+summary{font-weight:650;cursor:pointer}
+details p{max-width:85ch;margin-top:10px}
+footer{color:var(--mute);font-size:13px}
+a{color:var(--green);text-underline-offset:3px}
+@media(max-width:760px){
+ main{width:92%;padding-top:16px}
+ .board,.note{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr;gap:6px}
+ .steps button{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px}
+ .steps b,.steps small{font-size:13px}
+ .steps small{margin:0;text-align:right}
+ .demo{display:block}.demo div{margin-top:12px}
+ .crate b{font-size:11px}.crate{height:58px}
+ header{font-size:10px;letter-spacing:.07em}
+ .mark{flex:none} .panel{padding:16px}
+ .note{gap:18px}
+}
+@media print{.board,.demo,.note{break-inside:avoid}main{padding:0}body{font-size:13px}button{break-inside:avoid}input{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div><i class="mark" aria-hidden="true"></i> Radiolaria Green</div><span>Gutenberg · R8E &nbsp; / &nbsp; Offline calculator</span></header>
+<h1>The ninth box</h1>
+<p class="lead">The printer offered heavier paper at the same price. Why did the total rise by €250? Change the paper or the number of albums and watch the boxes fill.</p>
+<p class="tag kicker">Three recorded quotes · venue A · choose a starting point</p>
+<nav class="steps" aria-label="Recorded quote inputs">
+<button type="button" data-n="150" data-g="130" aria-pressed="true"><b>V1 · First quote</b><small>150 × 130 g/m² · €1,640</small></button>
+<button type="button" data-n="150" data-g="150" aria-pressed="false"><b>V2 · Heavier paper</b><small>150 × 150 g/m² · €1,890</small></button>
+<button type="button" data-n="130" data-g="150" aria-pressed="false"><b>V3 · Fewer albums</b><small>130 × 150 g/m² · €1,438</small></button>
+</nav>
+<noscript>This calculator needs JavaScript. The three recorded training totals are shown above.</noscript>
+<section class="board" aria-label="Packing and quote">
+<div class="panel">
+<h2>Pack the albums</h2>
+<div class="line"><label for="copies">Albums</label><output for="copies" id="nlabel">150</output></div>
+<input type="range" id="copies" min="1" max="160" value="150" step="1">
+<div class="ends"><span>1</span><span>160</span></div>
+<div class="line"><label for="paper">Paper weight</label><output for="paper" id="glabel">130 g/m²</output></div>
+<input type="range" id="paper" min="130" max="179" value="130" step="1">
+<div class="ends"><span>130 g/m²</span><span>179 g/m²</span></div>
+<div class="rule"></div>
+<div class="spread"><strong id="count"></strong><span class="explain" id="gross"></span></div>
+<div id="cartons" aria-hidden="true"></div>
+<p id="packing"></p>
+<p class="explain">Each number counts albums in a box. The dotted line marks the limit of eight boxes before a pallet is required.</p>
+</div>
+<div class="panel" id="bill">
+<div aria-live="polite" aria-atomic="true">
+<p id="state" class="tag"></p>
+<p class="price" id="amount"></p>
+<p id="margin"></p>
+</div>
+<dl class="lines">
+<div class="spread"><dt>Base freight</dt><dd>€7</dd></div>
+<div class="spread"><dt id="boxLabel">Boxes</dt><dd id="boxCost"></dd></div>
+<div class="spread"><dt id="kgLabel">Billed mass</dt><dd id="kgCost"></dd></div>
+<div class="spread" id="palletRow"><dt>Pallet surcharge</dt><dd id="palletCost"></dd></div>
+<div class="spread subtotal"><dt><strong>Freight to venue A</strong></dt><dd id="shipping"></dd></div>
+<div class="spread"><dt>Printing at €10 per album</dt><dd id="printCost"></dd></div>
+</dl>
+<p id="difference"></p>
+</div>
+</section>
+<aside class="demo">
+<p><strong>Try the one-gram step.</strong> Keep 150 albums. Switch from 133 to 134 g/m². How much can one more box cost?</p>
+<div><button type="button" data-n="150" data-g="133" aria-pressed="false">133 g/m²</button><button type="button" data-n="150" data-g="134" aria-pressed="false">134 g/m²</button></div>
+</aside>
+<section class="note">
+<div><span class="tag">Recorded decision</span><h2>Why the buyer chose 130</h2><p>At V2, freight rose by €5 for the extra box, €12 in billed weight and €233 for the pallet. The buyer separately chose 130 albums. The V3 quote left €362 below budget. The software never reduced the quantity on its own.</p></div>
+<div><span class="tag">Beyond this calculator</span><h2>Where the €312 came from</h2><p>The buyer later changed the destination. Freight to A was never purchased. A separate decision approved €188 to B using the same eight boxes. The training ledger charged €1,300 plus €188, leaving €312. The booking was recovered after a lost reply. No goods shipped.</p></div>
+</section>
+<details><summary>Check the assumptions and arithmetic</summary>
+<p>Each hardcover has 60 double-sided A4 leaves plus 110 g of other material. At 130 g/m² one album weighs 596.486 g. Each box weighs 400 g empty and holds a single upright stack up to 200 mm high. Each album is 10 mm thick. Gross mass cannot exceed 12 kg per box.</p>
+<p>Fill each box to capacity except the last. Bill the entire shipment by rounding its combined gross mass up to the next whole kilogram, leaving exact integers unchanged. The training tariff is €7 plus €5 per box, €1 per billed kg and one €233 supplement above eight boxes. Printing costs €10 per album.</p>
+<p>The calculations use whole units of 0.1 mg. The checker covers 160 quantities × 50 paper weights. This finite range applies to these physical assumptions only. The 133 and 134 g/m² examples are hypothetical.</p>
+</details>
+<footer>Local arithmetic only · Synthetic euros · Fixed €1,800 quote ceiling · No model calls, signed quotes, orders or payments. The V1–V3 presets reproduce recorded inputs. All other settings are hypothetical. Open the accompanying README for the source reference and verification steps.</footer>
+</main>
+<script id="calculator">
+"use strict";
+function calculate(n, g) {
+  if (!Number.isInteger(n) || n < 1 || n > 160 || !Number.isInteger(g) || g < 130 || g > 179) {
+    throw new RangeError("Expected 1–160 albums and 130–179 whole g/m².");
+  }
+  // Mass unit is one tenth of a milligram. The published contract fixes geometry.
+  const unit = 37422 * g + 1100000;
+  const capacity = Math.min(20, Math.floor((120000000 - 4000000) / unit));
+  const boxes = Math.ceil(n / capacity);
+  const last = n - (boxes - 1) * capacity;
+  const loads = Array.from({length:boxes}, (_, i) => i === boxes - 1 ? last : capacity);
+  const gross = n * unit + 4000000 * boxes;
+  const kg = Math.ceil(gross / 10000000);
+  const pallet = boxes > 8 ? 233 : 0;
+  const freight = 7 + 5 * boxes + kg + pallet;
+  const print = 10 * n;
+  const total = print + freight;
+  return {unit,capacity,boxes,last,loads,gross,kg,pallet,freight,print,total,margin:1800-total};
+}
+</script>
+<script id="display">
+"use strict";
+const $ = name => document.getElementById(name);
+const money = n => "€" + n.toLocaleString("en-IE");
+const write = (id, value) => { $(id).textContent = value; };
+const buttons = Array.from(document.querySelectorAll("button[data-n]"));
+function render() {
+  const n = Number($("copies").value);
+  const g = Number($("paper").value);
+  const q = calculate(n, g);
+  let preset = "";
+  buttons.forEach((b,i) => {
+    const selected = Number(b.dataset.n) === n && Number(b.dataset.g) === g;
+    b.setAttribute("aria-pressed", String(selected));
+    if (selected && i < 3) preset = "V" + (i+1);
+  });
+  write("nlabel", n);
+  write("glabel", g + " g/m²");
+  $("paper").setAttribute("aria-valuetext",g + " grams per square metre");
+  write("count", q.boxes + (q.boxes === 1 ? " box" : " boxes") + " · up to " + q.capacity + " each");
+  write("gross", (q.gross / 10000000).toLocaleString("en-IE",{maximumFractionDigits:7}) + " kg gross");
+  $("cartons").replaceChildren();
+  for (let i = 0; i < 12; i++) {
+    const crate = document.createElement("span");
+    crate.className = "crate";
+    if (i < q.boxes) {
+      crate.classList.add("used");
+      if (i >= 8) crate.classList.add("hot");
+      crate.style.setProperty("--level", (q.loads[i] / q.capacity * 100) + "%");
+      const label = document.createElement("b");
+      label.textContent = q.loads[i];
+      crate.append(label);
+    }
+    $("cartons").append(crate);
+  }
+  write("packing", q.boxes === 1 ? (n === 1 ? "One album fits in one box." : "All " + n + " albums fit in one box.") : (q.boxes - 1) + " × " + q.capacity + " + " + q.last + " = " + n + " albums.");
+  write("state", preset ? "Recorded " + preset + " inputs · recalculated" : "Hypothetical estimate");
+  write("amount", money(q.total));
+  write("margin", q.margin === 0 ? "Exactly at the €1,800 limit" : money(Math.abs(q.margin)) + (q.margin < 0 ? " over" : " below") + " the €1,800 limit");
+  $("margin").classList.toggle("over", q.margin < 0);
+  write("boxLabel", q.boxes + (q.boxes === 1 ? " box" : " boxes") + " × €5");
+  write("boxCost",money(5*q.boxes));
+  write("kgLabel", q.kg + " kg × €1");
+  write("kgCost",money(q.kg));
+  write("palletCost",money(q.pallet));
+  $("palletRow").classList.toggle("charged",Boolean(q.pallet));
+  write("shipping",money(q.freight));
+  write("printCost",money(q.print));
+  const diff = q.total-1640;
+  write("difference",diff === 0 ? "Same total as V1." : money(Math.abs(diff)) + (diff > 0 ? " more" : " less") + " than the original €1,640 quote.");
+}
+buttons.forEach(b => b.addEventListener("click",() => {
+  $("copies").value = b.dataset.n;
+  $("paper").value = b.dataset.g;
+  render();
+}));
+["copies","paper"].forEach(id => $(id).addEventListener("input",render));
+render();
+</script>
+</body>
+</html>

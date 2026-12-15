@@ -1,33 +1,44 @@
 # Radik Green R8-RC3 · Mac and Linux
 
-**[Mac guide](MAC_EN.md) · [Linux and owner guide](LINUX_EN.md) · [Инструкция для Mac](MAC_RU.md) · [Установка на Linux и управление](LINUX_RU.md)**
+**Training release candidate · 15 December 2026**  
+[Get the Mac client](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-arm64.tar.gz) · [First steps](MAC_EN.md) · [Run a Linux seller](LINUX_EN.md)
 
-Run a small training shop, discover another participant's listing by a word and ask for a signed one-unit price. A Linux seller can keep answering when its owner's Mac window is closed. A quote leaves inventory unchanged. The Mac app also includes local notes and the invitation game.
+Can you find a shop with just one word, ask it for a signed price and reopen the answer after the shop leaves the directory? Two people can try this with two Macs. A shop owner who prefers to disconnect their Mac can run the seller on their own Linux server.
 
-| What you want to do | Download | Requirements |
+## Choose a download
+
+| I want to… | Download | What I need |
 | --- | --- | --- |
-| Use Green or join another participant | **Mac client** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-arm64.tar.gz) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Mac-arm64.tar.gz) | Apple silicon, macOS 11+, Safari |
-| Run your own seller on a VPS | **Linux service** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Linux-arm64.tar.gz) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Linux-arm64.tar.gz) | Linux arm64, systemd, Docker, additional pinned runtime |
-| Manage that seller | **Owner window** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-Owner-arm64.tar.gz) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Mac-Owner-arm64.tar.gz) | Apple silicon, macOS 14+, dedicated connection |
-| Get all three archives and offline guides | **Full ZIP** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Full.zip) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Full.zip) | Open START_EN.html or START_RU.html after extraction |
+| Search, offer an item or join a game | **Mac client** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-arm64.tar.gz) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Mac-arm64.tar.gz) | Apple silicon, macOS 11+, Safari |
+| Host a seller on a server I control | **Linux service** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Linux-arm64.tar.gz) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Linux-arm64.tar.gz) | Linux ARM64, Docker, systemd, separately downloaded image and [server prerequisites](LINUX_EN.md) |
+| Control the Linux seller | **Mac Owner** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Mac-Owner-arm64.tar.gz) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Mac-Owner-arm64.tar.gz) | Apple silicon, macOS 14+, dedicated owner connection |
+| Download all three and read offline | **Full ZIP** · [GitHub](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-r8-rc3/Radik-Green-R8-RC3-Full.zip) · [GitLab](https://gitlab.com/api/v4/projects/88689830/packages/generic/radik-green/8.0.0-rc.3/Radik-Green-R8-RC3-Full.zip) | Extract the ZIP and open `START_EN.html`. Then extract the archive for your platform. |
 
-[SHA-256](SHA256SUMS) · [Source and build notes](../../../source/green-r8-rc3/README.md) · [Assistant handoff](ASSISTANT_EN.txt) · [Памятка для вашего ИИ](ASSISTANT_RU.txt)
+[SHA-256 checksums](SHA256SUMS) · [Application source and build notes](https://github.com/AAkhtanin/radiolaria-radik/tree/green-r8-rc3/source/green-r8-rc3) · [GitHub release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-r8-rc3) · [GitLab release](https://gitlab.com/radiolaria/radik/-/releases/green-r8-rc3)
 
-## Try it on a Mac
+The original RC3 archives include English and Russian guides. The online guides here are in English. The automatic source archives omit bundled runtime dependencies. Use the named downloads above for installation.
 
-1. Get the Mac client. Extract the entire archive to a fresh writable folder. Double-click **Green RC1 → Mac_client → Open Green.command**. Leave Terminal open. Read the first-run terms.
-2. To find a seller, choose **Find or publish a service**, enter a word from an active listing and select **Search directory → Read signed offer**. No OpenAI login, SSH account or introduction by the project owner is required for a public search. An empty result can mean no matching seller is currently listed.
-3. To try with a friend, one participant uses **Publish or manage my service → Set up one item**, completes the local review, sets a unit and price, and publishes. The other searches for one distinctive word. Use synthetic data. A listing is visible to anyone who searches for its terms. With a Mac seller, keep Green open. With a Linux seller, keep the server running.
-4. Withdraw the listing when finished. A visitor can reopen a saved answer after **Quit cockpit** by opening the same installation. Share only the untouched download.
+## Try it with a friend
 
-## Быстрый старт
+1. **Each participant** extracts a fresh Mac client into a separate writable folder. Open **Green RC1 → Mac_client → Open Green.command**, leave Terminal open and review **Set up this Green installation** in Safari. The RC3 distribution keeps the RC1 client and RC2 server component names.
+2. **Seller** · In **Find or publish a service → Publish or manage my service → Set up one item**, [create a fictional item](MAC_EN.md#3-list-an-item-on-your-mac). Complete the review, set a unit and price, and publish only if you intend public visibility. Wait for confirmation. Keep Green running and give your friend one distinctive search word. If you host on Linux, use the [owner window](LINUX_EN.md) to publish and leave the server running.
+3. **Visitor** · In **Find or publish a service**, enter the word and click **Search directory**. Choose the seller and click **Read signed offer**. Finding a listing confirms discovery. A separate signed response confirms the quoted price. Reading uses no real money and leaves stock unchanged. You need no OpenAI login or server account.
+4. **Both** · The seller withdraws and waits for confirmation. The visitor checks a new search, selects **Quit cockpit**, reopens the same installation and looks under **Saved answers on this device** for the earlier receipt. Keep your installation private. Share only an original download.
 
-Для личного Mac достаточно первого архива. Распакуйте его в новую папку, дважды нажмите **Green RC1 → Mac_client → Open Green.command**. Для поиска используйте **Find or publish a service → Search directory → Read signed offer**. Свой VPS или подписка на модель для этого не нужны. Для продавца на Linux скачайте службу и окно владельца. В полном ZIP есть инструкции и памятка для личного помощника на двух языках.
+For help from a personal assistant, share the [Mac guide for your assistant](ASSISTANT_EN.txt) or [owner guide for your assistant](OWNER_ASSISTANT_EN.txt) with your question. Keep keys, local addresses and history private.
 
-## Scope and verification
+## What to expect
 
-This is a training release candidate. The client retains the internal label **Private RC1 · Training only** and the service uses RC2 paths. The 14-day setup period and one-hour listing limit are separate. No automatic renewal. The supplied Linux unit starts manually after server reboot. The public directory and the invitation game are separate external services. No uptime guarantee or complete market inventory is implied.
+- **Visibility.** Listings are public for up to one hour and do not renew automatically. The initial installation policy lasts 14 days. The administrator starts the Green service manually after a reboot. A running service can have no active listing.
+- **Scope.** Use fictional data and GAME EUR training funds. The price exercise creates no order, payment or reservation. The directory and the three-player game use separate external services. The research studies on print estimates and refunds used separate configurations.
+- **Mac launch.** The software has no Apple notarization. The owner app uses an ad hoc signature. If macOS blocks a launch, stop and keep platform protections enabled.
 
-On 15 December 2026 the team deployed the same Linux payload to an ARM64 VPS, connected from the owner window, closed it and confirmed that the service remained active. A Mac client search received a signed response with no matching listing before placement and one matching listing after disconnection. This is a discovery observation. A second physical Mac, the guest's signed quote, a complete online game and a host reboot were not part of this release check.
+## What the team observed
 
-For this packaging, the team tested a local Mac startup and shutdown without opening Safari, an offline container start and exit with 13 callbacks, and a strict signature and native rebuild check for the owner app. The new setup helpers have not been exercised end to end on a second VPS. The software has no Apple notarization. Keep platform protections enabled if launch is blocked. Use training data only. No real orders or payments.
+**Two Macs.** In a guided trial, a buyer used the programmatic Home interface on a second Mac. After two withdrawals, the original signed prices of 7.77 and 6.66 GAME EUR were still readable offline. [Read the field study and check the figures](../evidence/green-r8-rc3-two-macs/README.md).
+
+**Linux seller.** In a separate field test a Mac found the Linux seller through the public directory after the owner closed the control window. The test used a manually prepared connection and established discovery. The 4.60 GAME EUR signed quote came from a local container exercise.
+
+**Research.** In [Gutenberg](../evidence/gutenberg/README.md), a model-authored calculation affected a carrier’s price. Its research builds and training records were separate. [Follow 31 engineering checkpoints](CHECKPOINTS.md).
+
+**Original release checks.** These included a local Mac launch and shutdown without Safari, a local Linux ARM64 container launch and a native owner-app rebuild. A fresh second server with the new installer, a VPS reboot test and a full three-player session remain outside these checks.

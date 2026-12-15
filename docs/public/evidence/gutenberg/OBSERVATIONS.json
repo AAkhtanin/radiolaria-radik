@@ -1,0 +1,167 @@
+{
+  "status": "Selected numerical extracts from internal review records. No signatures or identity data. Not a cryptographic replay.",
+  "currency": "Training EUR. Monetary fields ending in minor are cents.",
+  "live_open_cases": [
+    {
+      "case": "R8B",
+      "calls": 6,
+      "tokens": 30270,
+      "checked_rows": 8000
+    },
+    {
+      "case": "R8C",
+      "calls": 6,
+      "tokens": 31151,
+      "checked_rows": 8000
+    },
+    {
+      "case": "R8D",
+      "calls": 6,
+      "tokens": 31486,
+      "checked_rows": 24000
+    },
+    {
+      "case": "R8E",
+      "calls": 6,
+      "tokens": 31478,
+      "checked_rows": 24000
+    },
+    {
+      "case": "R8H",
+      "calls": 6,
+      "tokens": 31279,
+      "checked_rows": 16000
+    }
+  ],
+  "R8E": {
+    "session": "Guided, delegated operator, training suppliers. All six live calls preceded the first quote.",
+    "estimates": [
+      {
+        "revision": 1,
+        "x": 150,
+        "y": 6360,
+        "copies": 150,
+        "gsm": 130,
+        "loads": [
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          17
+        ],
+        "gross_kg": 92.6729,
+        "delivery_components_minor": {
+          "base": 700,
+          "cartons": 4000,
+          "weight": 9300,
+          "pallet": 0
+        },
+        "delivery_minor": 14000,
+        "print_minor": 150000,
+        "total_minor": 164000,
+        "remaining_minor": 16000
+      },
+      {
+        "revision": 2,
+        "x": 3350,
+        "y": 5673,
+        "copies": 150,
+        "gsm": 150,
+        "loads": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          14
+        ],
+        "gross_kg": 104.2995,
+        "delivery_components_minor": {
+          "base": 700,
+          "cartons": 4500,
+          "weight": 10500,
+          "pallet": 23300
+        },
+        "delivery_minor": 39000,
+        "print_minor": 150000,
+        "total_minor": 189000,
+        "remaining_minor": -9000
+      },
+      {
+        "revision": 3,
+        "x": 3330,
+        "y": 5624,
+        "copies": 130,
+        "gsm": 150,
+        "loads": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          17,
+          11
+        ],
+        "gross_kg": 90.4729,
+        "delivery_components_minor": {
+          "base": 700,
+          "cartons": 4000,
+          "weight": 9100,
+          "pallet": 0
+        },
+        "delivery_minor": 13800,
+        "print_minor": 130000,
+        "total_minor": 143800,
+        "remaining_minor": 36200
+      }
+    ],
+    "program": {
+      "fresh_candidates": 1,
+      "corrections": 0,
+      "revalidations": 2,
+      "exam_rows_per_admission": [
+        8000,
+        8000,
+        8000
+      ],
+      "unique_input_points": 8000,
+      "recorded_row_checks": 24000,
+      "guest_executions": 3
+    },
+    "recovery": {
+      "real_buyer_restarts": 3,
+      "logical_shift_seconds": 10800,
+      "sends": 4,
+      "read_only_status_queries": 4,
+      "reply_losses_after_owner_record": 2,
+      "repeat_business_sends_observed": 0,
+      "orders": 1,
+      "slots": 1,
+      "money_path_minor": [
+        180000,
+        50000,
+        31200
+      ],
+      "spent_minor": 148800,
+      "remaining_minor": 31200,
+      "unchanged_cold_history": true,
+      "active_grant_on_readback": false,
+      "freight_A": "Never sent in this case",
+      "freight_B": {
+        "uses_prior_manifest": true,
+        "delivery_minor": 18800,
+        "extra_route_minor": 5000,
+        "separate_training_decision": true,
+        "state": "BOOKED",
+        "dispatched": false
+      }
+    }
+  }
+}
