@@ -1,6 +1,14 @@
 # Radik — give it a task, follow the work
 
-## [Green R8-RC3 en.1 for Mac and Linux ARM64](docs/public/green-r8-rc3/README.md)
+## [Green M2.24 · Mathematics 2.0](docs/public/green-m2.24/README.md)
+
+Check a seller's stock rule locally, inspect the decision and restart Home to read the same receipt. This ARM64 engineering release includes a Mac client, a Debian seller and a separate Mac owner window. The first exercise needs no account or model.
+
+**[Mac client](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/Green-M2.24-Mac-arm64.zip)** · [First steps](docs/public/green-m2.24/MAC.md) · [Debian and Owner](docs/public/green-m2.24/PLATFORMS.md) · [GitHub release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m2.24) · [GitLab release](https://gitlab.com/radiolaria/radik/-/releases/green-m2.24) · [Checksums](docs/public/green-m2.24/SHA256SUMS)
+
+[All 24 milestones](docs/public/green-m2.24/history/README.md) include a [refund after a lost reply](docs/public/green-m2.24/history/10.md), the [live comparison of one and three roles](docs/public/green-m2.24/history/20.md) and the [installation checks](docs/public/green-m2.24/history/24.md). Both routes passed on 13 completed pairs. One pair was incomplete. Independent human installation remains open.
+
+## Earlier release · [Green R8-RC3 en.1 for Mac and Linux ARM64](docs/public/green-r8-rc3/README.md)
 
 Find a seller through the public directory, request a signed price and reopen the saved reply after the listing disappears. This training preview uses fictional goods and GAME EUR.
 

@@ -1,0 +1,33 @@
+{
+  "builds": {
+    "debian": "b3e90910956d918bd0b03dabef11ca8b495c6f47d9b8d41fed6da7080bb30f32",
+    "mac": "3259323469f84ba1d1bc825e5d2e74cf41412e73b027835e6e72e99ed468a96a",
+    "owner_executable": "59c252be2b9f42ff2b9ecc40ff101e42220ceeb3b5baa0581b18848b5a70bcd4"
+  },
+  "components": [
+    {
+      "bytes": 39714081,
+      "file": "Green-M2.24-Mac-arm64.zip",
+      "file_map_sha256": "6b372a3f1dc1c726ccf8be82390f241f084c0edebb43eb88d8e4be3250994da7",
+      "members": 1332,
+      "sha256": "e7f54b083bbcec22cb72c4b08023ab74d73b02c5302e8464e4c4b76571b4e197"
+    },
+    {
+      "bytes": 37917249,
+      "file": "Green-M2.24-Debian-arm64.zip",
+      "file_map_sha256": "b41aec8211cd851f35729cee02c6a7eaadbc6097428277bfdf65ecefc553b331",
+      "members": 703,
+      "sha256": "d6df6d534ae3a4500375d0a056b9b414fb41cda47246490bbe8fdd1748c2485f"
+    },
+    {
+      "bytes": 58892,
+      "file": "Green-M2.24-Owner-Mac-arm64.zip",
+      "file_map_sha256": "664e826633eec961311f44bcd6dbf743f193def629c8101ab6c6e0c363caaeb8",
+      "members": 14,
+      "sha256": "3d9d2d13553786a56872d69e9169b9b0862aec6b9b86db4f7111f46735d17e04"
+    }
+  ],
+  "edition": "Green M2.24",
+  "origin": "The three original component ZIPs were kept byte-for-byte. The public English bundle packages them with updated reference material.",
+  "scope": "Local ARM64 engineering release. Independent human trial deferred. No remote delivery or general installation certification."
+}

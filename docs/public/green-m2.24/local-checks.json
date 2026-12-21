@@ -1,0 +1,83 @@
+{
+  "debian": {
+    "distinct_boot_ids": true,
+    "empty_query": {
+      "issuer_fingerprint_nonce_and_request_hash_verified": true,
+      "operation": "DOMAIN_SEARCH",
+      "receipt_present": false,
+      "search_advertisements": 0,
+      "search_signature_verified": true,
+      "status": "REFUSED_NO_CURRENT_LISTING",
+      "visitor_callbacks_matched": 8
+    },
+    "execution": "Local arm64 Docker, Debian 12.15, Python 3.14.7, two starts on a new volume, no external network. No owner setup.",
+    "stable_service_identity": true
+  },
+  "mac": {
+    "controls": [
+      {
+        "lots": [],
+        "requested": 1,
+        "result": 0
+      },
+      {
+        "lots": [
+          0
+        ],
+        "requested": 1,
+        "result": 0
+      },
+      {
+        "lots": [
+          1
+        ],
+        "requested": 1,
+        "result": 1
+      },
+      {
+        "lots": [
+          1,
+          1
+        ],
+        "requested": 1,
+        "result": 1
+      },
+      {
+        "lots": [
+          0,
+          1
+        ],
+        "requested": 1,
+        "result": 1
+      },
+      {
+        "lots": [
+          2
+        ],
+        "requested": 1,
+        "result": 1
+      }
+    ],
+    "execution": "Two ordinary loopback launches through the packaged entry with browser opening suppressed. Synthetic installation, one item, no session.",
+    "held_units": 0,
+    "initial_stop": "A nested host restriction blocked the isolated worker on the first attempt. The clean repeat retained the worker protections and used a new isolated workspace.",
+    "local_admissions": 1,
+    "local_root_decision": "ACCEPT",
+    "manage_verify_exit": 0,
+    "model_attempts": 0,
+    "permission_created": false,
+    "platform": {
+      "architecture": "arm64",
+      "build": "25F84",
+      "os": "macOS 26.5.2"
+    },
+    "premature_local_admission": "public_domain_exam_required",
+    "record_exit_codes": [
+      0,
+      0
+    ],
+    "same_reopened_exam": true,
+    "signed_reservations": 0
+  },
+  "scope": "Automated engineering repeat from the sealed ZIP files. No human installation study, remote deployment or inference."
+}

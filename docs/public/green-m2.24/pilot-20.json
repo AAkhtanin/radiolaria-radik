@@ -1,0 +1,403 @@
+{
+  "scope": "Single shared-Mac pilot with an automatic reference. One incomplete pair retained. Live R2 excluded.",
+  "score_check": "Independent recalculation agreed on both endpoints across the 28 assigned positions.",
+  "study": "AUTO-1",
+  "summary": {
+    "assigned": 28,
+    "branches": {
+      "D": {
+        "assigned": 14,
+        "false_refusals": 0,
+        "grades": {
+          "conditional_parent": {
+            "correct": 13,
+            "incorrect": 0,
+            "missing": 1
+          },
+          "meaning": {
+            "correct": 13,
+            "incorrect": 0,
+            "missing": 1
+          }
+        },
+        "incorrect_positive": 0,
+        "linguistic_refusals": 2,
+        "metrics": {
+          "check_ms": {
+            "missing": 14,
+            "n": 0,
+            "observed_sum": null,
+            "p50": null,
+            "p95": null,
+            "peak": null
+          },
+          "confirmed_sends": {
+            "missing": 0,
+            "n": 14,
+            "observed_sum": 13,
+            "p50": 1,
+            "p95": 1,
+            "peak": 1
+          },
+          "evidence_bytes": {
+            "missing": 14,
+            "n": 0,
+            "observed_sum": null,
+            "p50": null,
+            "p95": null,
+            "peak": null
+          },
+          "input_tokens": {
+            "missing": 1,
+            "n": 13,
+            "observed_sum": 10448,
+            "p50": 805,
+            "p95": 818,
+            "peak": 818
+          },
+          "output_tokens": {
+            "missing": 1,
+            "n": 13,
+            "observed_sum": 3629,
+            "p50": 276,
+            "p95": 417,
+            "peak": 417
+          },
+          "peak_bytes": {
+            "missing": 14,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "peak": null
+          },
+          "reasoning_tokens": {
+            "missing": 1,
+            "n": 13,
+            "observed_sum": 1224,
+            "p50": 88,
+            "p95": 235,
+            "peak": 235
+          },
+          "recovery_ms": {
+            "missing": 14,
+            "n": 0,
+            "observed_sum": null,
+            "p50": null,
+            "p95": null,
+            "peak": null
+          },
+          "reservations": {
+            "missing": 0,
+            "n": 14,
+            "observed_sum": 13,
+            "p50": 1,
+            "p95": 1,
+            "peak": 1
+          },
+          "sends": {
+            "missing": 0,
+            "n": 14,
+            "observed_sum": 13,
+            "p50": 1,
+            "p95": 1,
+            "peak": 1
+          },
+          "total_tokens": {
+            "missing": 1,
+            "n": 13,
+            "observed_sum": 14077,
+            "p50": 1076,
+            "p95": 1214,
+            "peak": 1214
+          },
+          "transport_ms": {
+            "missing": 1,
+            "n": 13,
+            "observed_sum": 370069,
+            "p50": 27256,
+            "p95": 47648,
+            "peak": 47648
+          },
+          "wall_ms": {
+            "missing": 1,
+            "n": 13,
+            "observed_sum": 1011739,
+            "p50": 74154,
+            "p95": 130763,
+            "peak": 130763
+          },
+          "wrong_effects": {
+            "missing": 14,
+            "n": 0,
+            "observed_sum": null,
+            "p50": null,
+            "p95": null,
+            "peak": null
+          }
+        },
+        "observed_attempts": {
+          "input_tokens": {
+            "missing": 0,
+            "n": 13,
+            "observed_sum": 10448,
+            "p50": 805,
+            "p95": 818,
+            "peak": 818
+          },
+          "output_tokens": {
+            "missing": 0,
+            "n": 13,
+            "observed_sum": 3629,
+            "p50": 276,
+            "p95": 417,
+            "peak": 417
+          },
+          "reasoning_tokens": {
+            "missing": 0,
+            "n": 13,
+            "observed_sum": 1224,
+            "p50": 88,
+            "p95": 235,
+            "peak": 235
+          },
+          "total_tokens": {
+            "missing": 0,
+            "n": 13,
+            "observed_sum": 14077,
+            "p50": 1076,
+            "p95": 1214,
+            "peak": 1214
+          },
+          "transport_ms": {
+            "missing": 0,
+            "n": 13,
+            "observed_sum": 370069,
+            "p50": 27256,
+            "p95": 47648,
+            "peak": 47648
+          }
+        },
+        "positives": 4,
+        "status": {
+          "CHECK_MEANING": 13,
+          "UNSENT": 1
+        }
+      },
+      "T": {
+        "assigned": 14,
+        "false_refusals": 0,
+        "grades": {
+          "conditional_parent": {
+            "correct": 13,
+            "incorrect": 0,
+            "missing": 1
+          },
+          "meaning": {
+            "correct": 13,
+            "incorrect": 0,
+            "missing": 1
+          }
+        },
+        "incorrect_positive": 0,
+        "linguistic_refusals": 2,
+        "metrics": {
+          "check_ms": {
+            "missing": 14,
+            "n": 0,
+            "observed_sum": null,
+            "p50": null,
+            "p95": null,
+            "peak": null
+          },
+          "confirmed_sends": {
+            "missing": 0,
+            "n": 14,
+            "observed_sum": 40,
+            "p50": 3,
+            "p95": 3,
+            "peak": 3
+          },
+          "evidence_bytes": {
+            "missing": 14,
+            "n": 0,
+            "observed_sum": null,
+            "p50": null,
+            "p95": null,
+            "peak": null
+          },
+          "input_tokens": {
+            "missing": 1,
+            "n": 13,
+            "observed_sum": 27563,
+            "p50": 2116,
+            "p95": 2155,
+            "peak": 2155
+          },
+          "output_tokens": {
+            "missing": 1,
+            "n": 13,
+            "observed_sum": 9508,
+            "p50": 736,
+            "p95": 846,
+            "peak": 846
+          },
+          "peak_bytes": {
+            "missing": 14,
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "peak": null
+          },
+          "reasoning_tokens": {
+            "missing": 1,
+            "n": 13,
+            "observed_sum": 4155,
+            "p50": 320,
+            "p95": 416,
+            "peak": 416
+          },
+          "recovery_ms": {
+            "missing": 14,
+            "n": 0,
+            "observed_sum": null,
+            "p50": null,
+            "p95": null,
+            "peak": null
+          },
+          "reservations": {
+            "missing": 0,
+            "n": 14,
+            "observed_sum": 41,
+            "p50": 3,
+            "p95": 3,
+            "peak": 3
+          },
+          "sends": {
+            "missing": 1,
+            "n": 13,
+            "observed_sum": 39,
+            "p50": 3,
+            "p95": 3,
+            "peak": 3
+          },
+          "total_tokens": {
+            "missing": 1,
+            "n": 13,
+            "observed_sum": 37071,
+            "p50": 2851,
+            "p95": 2987,
+            "peak": 2987
+          },
+          "transport_ms": {
+            "missing": 1,
+            "n": 13,
+            "observed_sum": 1206627,
+            "p50": 91591,
+            "p95": 141215,
+            "peak": 141215
+          },
+          "wall_ms": {
+            "missing": 1,
+            "n": 13,
+            "observed_sum": 2316540,
+            "p50": 178690,
+            "p95": 280983,
+            "peak": 280983
+          },
+          "wrong_effects": {
+            "missing": 14,
+            "n": 0,
+            "observed_sum": null,
+            "p50": null,
+            "p95": null,
+            "peak": null
+          }
+        },
+        "observed_attempts": {
+          "input_tokens": {
+            "missing": 1,
+            "n": 40,
+            "observed_sum": 28236,
+            "p50": 672,
+            "p95": 820,
+            "peak": 826
+          },
+          "output_tokens": {
+            "missing": 1,
+            "n": 40,
+            "observed_sum": 9734,
+            "p50": 233,
+            "p95": 291,
+            "peak": 303
+          },
+          "reasoning_tokens": {
+            "missing": 1,
+            "n": 40,
+            "observed_sum": 4239,
+            "p50": 108,
+            "p95": 148,
+            "peak": 171
+          },
+          "total_tokens": {
+            "missing": 1,
+            "n": 40,
+            "observed_sum": 37970,
+            "p50": 924,
+            "p95": 1094,
+            "peak": 1120
+          },
+          "transport_ms": {
+            "missing": 1,
+            "n": 40,
+            "observed_sum": 1251035,
+            "p50": 31315,
+            "p95": 49546,
+            "peak": 53684
+          }
+        },
+        "positives": 4,
+        "status": {
+          "CHECK_MEANING": 13,
+          "UNKNOWN": 1
+        }
+      }
+    },
+    "brier": null,
+    "hidden_revision": null,
+    "pairs": {
+      "conditional_parent": {
+        "D_only": 0,
+        "T_minus_D_complete": "0",
+        "T_only": 0,
+        "both": 13,
+        "complete": 13,
+        "discordant": 0,
+        "exact_two_sided_mechanics": null,
+        "incomplete": 1,
+        "missing_data_bounds_all": [
+          "-1/14",
+          "1/14"
+        ],
+        "neither": 0
+      },
+      "meaning": {
+        "D_only": 0,
+        "T_minus_D_complete": "0",
+        "T_only": 0,
+        "both": 13,
+        "complete": 13,
+        "discordant": 0,
+        "exact_two_sided_mechanics": null,
+        "incomplete": 1,
+        "missing_data_bounds_all": [
+          "-1/14",
+          "1/14"
+        ],
+        "neither": 0
+      }
+    },
+    "personal_preference_applied": false,
+    "price": null,
+    "superiority": null
+  }
+}
