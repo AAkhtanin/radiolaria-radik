@@ -1,0 +1,12 @@
+Green Owner M2.24 • private local training distribution
+
+This work derives from the Green R8-RC3 en.1 Mac owner window.
+Corresponding owner sources, interface and build instructions are included here.
+The application is licensed under the GNU Affero General Public License,
+version 3. See LICENSE. Changes cover the local connection, service checks,
+scope and display, read-only status and offline packaging.
+
+Apple AppKit and WebKit are supplied by macOS. The owner invokes a separately
+installed Docker Desktop CLI over its local Unix socket. This package includes
+no Docker image, Apple SDK, service account, SSH client, provider or key.
+Use those products subject to their respective terms.

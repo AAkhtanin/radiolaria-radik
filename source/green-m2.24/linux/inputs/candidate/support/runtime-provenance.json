@@ -1,0 +1,15 @@
+{
+  "deployment_target": "11.0",
+  "digests_verified_against": "GitHub Releases API asset digests",
+  "distributor": "Astral Python Build Standalone",
+  "license_directory": "support/cpython/licenses",
+  "license_source_sha256": "e8bdcefddbf0060c5d2f5dc7fec6a951c9eb557176d2d7b7c24736702d5cccfa",
+  "license_source_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260602/cpython-3.14.5%2B20260602-aarch64-apple-darwin-pgo%2Blto-full.tar.zst",
+  "metadata_adjustment": "Removed the upstream runner userbase string. sysconfig computes userbase on the destination; the installer always uses its isolated wheel environment.",
+  "offline_dependency_wheel_count": 12,
+  "release": "20260602",
+  "runtime_sha256": "f3219c9b562a9e5d16c0f3f544412341c515079e7544e07aa0432676df319c27",
+  "runtime_url": "https://github.com/astral-sh/python-build-standalone/releases/download/20260602/cpython-3.14.5%2B20260602-aarch64-apple-darwin-install_only.tar.gz",
+  "selection": "Unmodified executable, non-GUI standard library and notices; no vendor site-packages, GUI, headers, config utilities or shared Python library required. Runtime-only acceptance on macOS 26.5.2.",
+  "target_triple": "aarch64-apple-darwin"
+}

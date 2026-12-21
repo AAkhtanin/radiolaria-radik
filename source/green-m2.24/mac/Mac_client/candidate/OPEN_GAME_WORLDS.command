@@ -1,0 +1,9 @@
+#!/bin/zsh
+set -eu
+RADIK_GAME_KIT="$(cd -- "$(dirname -- "$0")" && pwd -P)"
+cd -- "$RADIK_GAME_KIT"
+if [[ ! -x .venv-pilot/bin/python ]]; then
+  support/cpython/bin/python3.14 -I -S -B config/pilot_cli.py --prepare-browser
+fi
+RADIK_GAME_STORE="${RADIK_GAME_KIT:h}/world_store"
+exec .venv-pilot/bin/python -I -S -B config/world_cli.py --browser "$RADIK_GAME_STORE"

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'">
+<title>Green Home · Linux</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#182f28;font:17px/1.45 -apple-system,sans-serif}
+main,header>div{max-width:1040px;margin:auto;padding:24px 34px}header{background:#103d33;color:white}
+header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1,h2,p{margin:0 0 10px}h1{font-size:31px;letter-spacing:-.6px}h2{font-size:23px}
+section,details{background:white;border:1px solid #d3dfd5;border-radius:17px;padding:22px;margin:16px 0}
+summary{font-size:21px;font-weight:630;cursor:pointer}
+b{font-weight:650}.hint{color:#456355}.sub{color:#b8e9d5;font-size:16px}small{font-size:15px;letter-spacing:1px}
+label{display:block;font-weight:570;margin-top:12px}input,select,button{font:inherit}
+input,select{display:block;width:100%;margin:5px 0 10px;padding:10px;border:1px solid #81968a;background:#fff;color:inherit;border-radius:8px}
+button{background:#08684d;border:0;color:white;border-radius:10px;font-weight:620;padding:13px 19px;margin:9px 0;cursor:pointer}
+button:disabled{opacity:.5}button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #dd9c2c}
+[hidden]{display:none!important}#stop{background:#933729}#refresh{background:#edf6ee;color:#134539}
+#domain-feedback{font-weight:630}#state{background:#dff1e6;border-radius:12px;padding:14px 18px}
+#history,#ids{word-break:break-word;white-space:pre-wrap}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}
+</style></head><body>
+<header><div><div><small>GREEN HOME &nbsp; / &nbsp; OWNER</small>
+<h1>Linux Green · M2.24</h1><div class="sub" id="identity">Connecting to your service…</div></div>
+<button id="refresh">Refresh activity</button></div></header>
+<main>
+<p class="hint">This window controls a local teaching service. Verify the service ID before any change. Closing the window disconnects it. A published quote stays available until withdrawal or expiry.</p>
+<details id="details"><summary>Service identity and last signed quote</summary><pre id="ids"></pre></details>
+<div id="domain-feedback" role="status" aria-live="polite">Reading server identity…</div>
+<section id="welcome" hidden><h2>Set up this Linux installation</h2>
+<p id="policy"></p><p>This service only quotes one unit for local pickup. No model connection, checkout or reservation. Listing is a separate choice.</p>
+<button id="setup">Approve local setup on Linux</button></section>
+<div id="workspace" hidden>
+<section><div id="state"></div>
+<div id="live" hidden><h2 id="service"></h2><p id="terms"></p><p id="until"></p>
+<button id="stop">Withdraw this listing</button></div>
+<p id="history"></p><p class="hint" id="last"></p></section>
+<div id="manage" hidden>
+<!-- ITEM -->
+<section id="first-terms" hidden><h2>List one unit for local pickup</h2>
+<label>Admitted item<select id="first-choice"></select></label><p id="first-terms-info"></p>
+<div class="fields"><label>Unit, including size<input id="first-unit" maxlength="32" autocomplete="off"></label>
+<label>Price in GAME EUR cents<input id="first-price" type="number" min="1" max="100000" step="1"></label></div>
+<p id="first-amount" class="hint"></p><p>Participants in the local teaching directory can request a signed quote. A quote leaves stock unchanged. No automatic renewal.</p>
+<button id="first-publish">Publish locally for up to one hour</button></section>
+</div></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,show=(id,v)=>$(id).hidden=!v;
+const firstChoice=$('first-choice'), firstUnit=$('first-unit'), firstPrice=$('first-price');
+const money=n=>(n/100).toFixed(2)+' GAME EUR';
+const date=t=>new Date(t*1000).toLocaleString();
+let domainBusy=false,current=null,connection=true;
+function notice(v){put('domain-feedback',v);}
+function amount(){
+  const n=Number(firstPrice.value);
+  const ok=/^[0-9]+$/.test(firstPrice.value)&&Number.isInteger(n)&&n>=1&&n<=100000;
+  put('first-amount',ok?money(n)+' per unit · Local pickup':'Use 1 to 100000 whole cents.');
+  return ok?n:null;
+}
+function choice(){
+  if(firstChoice.dataset.selected!==firstChoice.value){
+    firstUnit.value=firstPrice.value='';
+    firstChoice.dataset.selected=firstChoice.value;
+  }
+  put('first-terms-info',firstChoice.selectedOptions[0]?.dataset.words||'');
+  amount();
+}
+firstChoice.onchange=choice; firstPrice.oninput=amount;
+function render(s){
+  if(s.build!=='b3e90910956d918bd0b03dabef11ca8b495c6f47d9b8d41fed6da7080bb30f32')throw Error('Unsupported service');
+  if(current&&(current.server!==s.server||current.boot!==s.boot||current.build!==s.build))throw Error('Changed host');
+  if(!s.configured && s.setup_limit!==3)throw Error('Unsupported setup');
+  if(current?.configured && (!s.configured || current.installation!==s.installation))throw Error('Changed installation');
+  current=s;
+  put('ids',['Service '+s.server, 'Build '+s.build, 'Installation '+(s.installation||'pending'),
+    'Seller '+(s.active?.[0]?.signer||'no active listing'), 'Last signed quote '+(s.latest||'none')].join('\n'));
+  put('identity',s.server.slice(0,12)+' · '+s.directory+' · '+s.build.slice(0,10));
+  show('welcome',!s.configured);show('workspace',s.configured);
+  if(!s.configured){
+    put('policy','Installation policy through '+date(s.until)+' · teaching policy ceiling 3 attempts. Setup does not authorize a model session.');
+    return;
+  }
+  const active=s.active[0], expired=s.until*1000<=Date.now();
+  show('live',!!active);
+  show('manage',!active&&!s.pending&&!expired);
+  put('state',active?(active.serving&&active.until*1000>Date.now()?'Listed · quotes only':'Listing not confirmed · check before acting'):
+      s.pending?'Unresolved listing · do not publish again':expired?'Installation policy expired':'No active listing');
+  if(active){
+    put('service',active.name+' · revision '+active.revision);
+    put('terms',money(active.terms.price_minor)+' / '+active.terms.unit+' · '+active.available+' in stock · '+active.reserved+' reserved');
+    put('until','Expires '+date(active.until)+' · seller '+active.signer.slice(0,16));
+  }
+  put('history',s.offers+' signed quotes saved'+(s.latest?' · last '+s.latest.slice(0,20):''));
+  put('last','Installation '+s.installation.slice(0,16)+' · refresh to see recent activity');
+  const old=firstChoice.value;
+  firstChoice.replaceChildren();
+  for(const i of s.items.filter(i=>i.admitted)){
+    const option=new Option(i.title+' · '+i.label+' · '+i.stock+' units · '+i.id.slice(0,10),i.id);
+    option.dataset.words='Search words · '+i.terms.join(', '); firstChoice.add(option);
+    if(i.id===old)firstChoice.value=old;
+  }
+  show('first-terms',firstChoice.options.length>0);choice();
+}
+async function domainCommand(action,value){
+  if(domainBusy||!connection)return;
+  domainBusy=true;
+  for(const el of document.querySelectorAll('button,select,#first-terms input'))el.disabled=true;
+  notice('Waiting for Linux Green…');
+  try{
+    const r=await window.webkit.messageHandlers.home.postMessage({action,value});
+    if(r.error){notice('Stopped · '+r.error+'. Refresh activity before acting.');return;}
+    render(r.state);
+    const issue=r.result?.reason||r.result?.state;
+    notice(issue?'Server · '+issue:'Connected to your Linux Green');
+    if(action==='admit')$('rc-new').open=false;
+    if(action==='stop'&&!current.active.length&&!current.pending)notice('Withdrawal confirmed');
+    if(action==='discovery_list_here')window.scrollTo(0,0);
+    document.body.dataset.last=action;
+    return r.result;
+  }catch(e){
+    connection=false;
+    notice('Connection interrupted. Outcome unknown. Reopen to check before acting.');
+  }finally{
+    domainBusy=false;
+    if(connection)for(const el of document.querySelectorAll('button,select,#first-terms input'))el.disabled=false;
+  }
+}
+$('refresh').onclick=()=>domainCommand('state',null);
+$('setup').onclick=()=>domainCommand('setup',{approval:'APPROVE 3',until:current.until,server:current.server});
+$('stop').onclick=()=>{
+  const {domain,id,revision}=current.active[0];domainCommand('stop',{domain,id,revision});
+};
+$('first-publish').onclick=()=>{
+  const id=firstChoice.value, unit=firstUnit.value.trim().normalize('NFC'), price_minor=amount();
+  if(!id||id!==firstChoice.dataset.selected||!unit||!price_minor||new TextEncoder().encode(unit).length>32){
+    notice('Check your item, unit and whole-cent price.');return;
+  }
+  domainCommand('discovery_list_here',{id,terms:{unit,price_minor,currency:'GAME_EUR',delivery:'local_pickup',quantity:1}});
+};
+/* ITEM */
+domainCommand('state',null);
+</script></body></html>

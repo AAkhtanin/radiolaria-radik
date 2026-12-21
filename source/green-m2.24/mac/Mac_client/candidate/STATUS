@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+exec "$ROOT/.venv-pilot/bin/python" -I -S -B "$ROOT/config/pilot_cli.py" --status "$@"
