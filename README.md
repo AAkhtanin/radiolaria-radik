@@ -1,12 +1,22 @@
-# Radik — give it a task, follow the work
+# Radik · What changes the decision?
+
+Radik lets people share a task while each person decides what to share and which actions to allow. Follow a decision back to the inputs it used. When something changes, see which parts of the work you can keep.
+
+A team needs three practice sessions. Every schedule fails. One meeting moves by half an hour, and all three sessions fit. When the team reopens the case, it finds [one booking for all three](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/12.md).
 
 ## [Green M2.24 · Mathematics 2.0](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/README.md)
 
-Check a seller's stock rule locally, inspect the decision and restart Home to read the same receipt. This ARM64 engineering release includes a Mac client, a Debian seller and a separate Mac owner window. The first exercise needs no account or model.
+**[Download for Apple silicon](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/Green-M2.24-Mac-arm64.zip)** · [Mac guide](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/MAC.md) · [All files](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m2.24) · [FAQ](M224-FAQ.md)
 
-**[Mac client](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/Green-M2.24-Mac-arm64.zip)** · [First steps](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/MAC.md) · [Debian and Owner](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/PLATFORMS.md) · [Release files](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m2.24) · [Checksums](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/SHA256SUMS)
+**Try it offline.** Set up one item in Home, the workspace in Radik. Compare the same request with two units in stock and an empty shelf. Quit and run `Record.command`. Reopen the case, then repeat the check. You can do this without an account or a model call.
 
-[All 24 milestones](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/README.md) include a [refund after a lost reply](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/10.md), the [live comparison of one and three roles](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/20.md) and the [installation checks](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/24.md). Both routes passed on 13 completed pairs. One pair was incomplete. Independent human installation remains open.
+| What would you like to try? | Start here |
+|---|---|
+| Follow one change through a calculation | [Same measurements, different conclusion](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/13.md) · [When the ranking changes](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/08.md) |
+| See what happens when a reply goes missing | [Recover a receipt](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/10.md) · [Check a recorded stop](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/17.md) |
+| Check the experiments | [24 chapters](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/README.md) · [Local tests and open questions](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/scope.md) · [Arithmetic](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/checks.md) |
+| Try your own data | [Item editor](https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/source/green-m2.24/mac/Mac_client/candidate/app/home_supplier_authoring.py) · [Domain packages](https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/source/green-m2.24/mac/Mac_client/candidate/app/home_domain_package.py) |
+| Run a local service | [Debian and Owner](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/PLATFORMS.md) · [Installation tests](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/24.md) · [Checksums](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/SHA256SUMS) |
 
 ## Earlier release · [Green R8-RC3 en.1 for Mac and Linux ARM64](https://github.com/AAkhtanin/radiolaria-radik/blob/green-r8-rc3-en.1/docs/public/green-r8-rc3/README.md)
 
