@@ -8,7 +8,7 @@ You can share a task, follow a decision back to the inputs it used and reopen th
 
 ## Can I look around before installing?
 
-[Follow the schedule](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/12.md) from three impossible practice sessions to a single booking. Then see how a buyer [recovered a refund after losing the reply](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/10.md). The two stories show what changed and what the next participant could still use.
+[Move a meeting by half an hour](https://radiolaria.dev/understand/radik-math/#map-schedule) and see whether three training sessions fit. The map shows saved trials. For a calculation you can change yourself, try the [cost of risk](https://radiolaria.dev/understand/radik-math/#math-risk). Then [open the formula guide](https://radiolaria.dev/understand/radik-math/#formulas).
 
 ## Which download should I choose?
 
@@ -36,7 +36,7 @@ The [milestones package](https://github.com/AAkhtanin/radiolaria-radik/releases/
 
 ## What can I give my AI assistant?
 
-Start with [chapter 02](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/02.md) and [chapter 08](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/08.md). Ask your assistant why the buyer might pay more for the same answer. Have it cite both chapters, reconstruct one score and explain when a tie leaves the question unasked.
+[Get the XML and JSON together](https://radiolaria.dev/understand/radik-math/#ai). The mathematical appendix describes each rule. The machine manifest connects rules, roles and decisions. Use the same edition of both files. Ask your assistant to find [SCI.02](https://radiolaria.dev/understand/radik-math/#rule-SCI.02), explain which inputs the recipient reused and distinguish the worked example from the observation. Use the extended pair for source lines and checksums. [Reference](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24-math-r1/specs/mathematics-2.0/README.md)
 
 ## What would make an independent test useful?
 
