@@ -1,0 +1,3020 @@
+{
+  "edition": "compact",
+  "release": {
+    "product": "Radiolaria Radik / Green",
+    "tag": "green-m2.24",
+    "commit": "00dfe1963f0b43af90467b33aebbb2e01491dbb9",
+    "reference_version": "2.0-r1",
+    "language": "en",
+    "mac_build_file_sha256": "3259323469f84ba1d1bc825e5d2e74cf41412e73b027835e6e72e99ed468a96a",
+    "kernel_reference_commit": "800f38c3407b3f4ec93dc943c977ffeecb614881",
+    "kernel_replaced": false,
+    "math2_base_assigned": false
+  },
+  "reading": [
+    "Use the appendix for equations and the companion manifest for connections. Join by the stable, case-sensitive rule ID. Symbols are local to a profile. Read the rule, example and scope together.",
+    "Each record is one definition, related family of equations, invariant or observed accounting identity. Counts refer to records. Inputs and guards qualify equations. Examples illustrate a rule unless explicitly attributed to a report.",
+    "1[P] is the indicator of P. H in a binding denotes the implementation digest. Brackets on time intervals indicate included endpoints. ⌊·⌋ and ⌈·⌉ round down and up. Division denotes the exact quotient unless the profile specifies floating point, a fixed scale or rounding.",
+    "Keep utilities, teaching minor currency units, research credits, calls, logical tasks, physical seconds and tokens separate. A ranking point has no automatic exchange rate. No universal expected net value of a question is asserted.",
+    "In one case a validated observation can inform a later calculation. It cannot change policy, grant rights, erase prior exposure or vote on behalf of another owner. Root review and permission to act remain separate.",
+    "The 22 local qualifications at passage 23 and the four distribution criteria are distinct. Scores from passage 20 are a partial automatic pilot. Independent human use was deferred. Historical gaps remain unknown.",
+    "This reference describes a release and its recorded studies. No later deployment, mathematical baseline, general accuracy, permanent operating permission or replacement of the frozen kernel is certified.",
+    "K.01–13 and NAV.01–05 include Python floating-point arithmetic. Reproduce their operation order and tolerance checks when comparing boundaries. K.14–24 use the separately specified fixed-point profile. Legacy diagnostic payoff, outcome calibration and finite strategic utility have different consumers."
+  ],
+  "status": {
+    "IMPLEMENTED": "A rule or guard is present in the pinned source. A named implementation may require a different admitted configuration.",
+    "VERIFIED": "A public account reports the stated scoped outcome. The status covers only that observation, never every input or every clause of an equation.",
+    "PARTIAL": "The cited measurement has a material gap. The scope states what is unresolved.",
+    "LIMITATION": "A documented restriction, discrepancy or absent prerequisite qualifies interpretation.",
+    "THEORETICAL": "An analytical comparison only, without an assertion of an executable route."
+  },
+  "graph_notes": [
+    "These typed views describe multiple routes and profiles. Filter by view. Combine relevant common edges with domain edges only after checking that profile. Direction is producer to consumer. Context and rule edges are conceptual associations. They do not assert that one module imports another.",
+    "Checks are necessary preconditions, never transfers of authority. Each peer retains its own Root. Review can stop, and only a separate present decision can enable an admitted effect. Read-only status and recommendation paths can end without a new effect.",
+    "Within a Work pass use the acyclic dependency order. Feedback belongs to a later decision with refreshed evidence and the same accounting obligations. A dialogue may stop before any Work or model call. Structural depth, question slots, interpreter attempts and study size have distinct bounds.",
+    "For the pilot select pilot plus direct or pilot plus trio. Both views terminate at measurement. This is an interpretation subtask. No edge selects the three-role route as default or recursively invokes it on every node."
+  ],
+  "roles": {
+    "OWNER": "Human or simulated owner for the stated profile. Supplies a preference or a limited decision.",
+    "HOME": "Case, question and persistent history in one installation.",
+    "ORCH": "Orchestrator interprets the utterance or selects bounded material.",
+    "ARCH": "Architect proposes a class and exact quotation in T.",
+    "CRIT": "Critic checks the bound proposal and can veto T.",
+    "WORK": "Admitted child calculation with identified inputs and output.",
+    "PARENT": "Consumer that checks and actually uses a child result.",
+    "PEER": "Separate participant with its own decisions and evidence.",
+    "GATE": "Local effect boundary. Requires present and scoped authorization.",
+    "RECEIPT": "Outcome of one bound operation or a historical status read.",
+    "SCORE": "Offline comparison against an external reference. Cannot apply preferences."
+  },
+  "nodes": {
+    "MESH": {
+      "layer": "protocol",
+      "label": "Evidence graph and structural budgets",
+      "formulas": [
+        "MESH.01",
+        "MESH.02",
+        "MESH.03",
+        "MESH.04",
+        "MESH.05",
+        "MESH.06"
+      ]
+    },
+    "ROOT": {
+      "layer": "protocol",
+      "label": "Root review, owner stop and effect boundary",
+      "formulas": [
+        "ROOT.01",
+        "ROOT.02",
+        "ROOT.03"
+      ]
+    },
+    "LIMIT": {
+      "layer": "execution",
+      "label": "Reservations, competition and recovery",
+      "formulas": [
+        "LIMIT.01",
+        "LIMIT.02",
+        "LIMIT.03",
+        "LIMIT.04",
+        "LIMIT.05",
+        "LIMIT.06"
+      ]
+    },
+    "SHIP": {
+      "layer": "distribution",
+      "label": "Build identity and profile selection",
+      "formulas": [
+        "SHIP.01",
+        "SHIP.02",
+        "SHIP.03"
+      ]
+    },
+    "K": {
+      "layer": "native",
+      "label": "Post-validation, legacy GT and calibration",
+      "formulas": [
+        "K.01",
+        "K.02",
+        "K.03",
+        "K.04",
+        "K.05",
+        "K.06",
+        "K.07",
+        "K.08",
+        "K.09",
+        "K.10",
+        "K.11",
+        "K.12",
+        "K.13",
+        "K.14",
+        "K.15",
+        "K.16",
+        "K.17",
+        "K.18",
+        "K.19",
+        "K.20",
+        "K.21",
+        "K.22",
+        "K.23",
+        "K.24"
+      ]
+    },
+    "NAV": {
+      "layer": "native",
+      "label": "Native AVF masks and scoring",
+      "formulas": [
+        "NAV.01",
+        "NAV.02",
+        "NAV.03",
+        "NAV.04",
+        "NAV.05",
+        "NAV.06",
+        "NAV.07",
+        "NAV.08"
+      ]
+    },
+    "MEM": {
+      "layer": "memory",
+      "label": "Evidence, freshness, retrieval and reuse",
+      "formulas": [
+        "MEM.01",
+        "MEM.02",
+        "MEM.03",
+        "MEM.04",
+        "MEM.05",
+        "MEM.06",
+        "MEM.07",
+        "MEM.08",
+        "MEM.09",
+        "MEM.10",
+        "MEM.11",
+        "MEM.12",
+        "MEM.13",
+        "MEM.14",
+        "MEM.15",
+        "MEM.16",
+        "MEM.17",
+        "MEM.18",
+        "MEM.19",
+        "MEM.20",
+        "MEM.21",
+        "MEM.22",
+        "MEM.23"
+      ]
+    },
+    "GT": {
+      "layer": "strategic",
+      "label": "Finite games and stability",
+      "formulas": [
+        "GT.01",
+        "GT.02",
+        "GT.03",
+        "GT.04",
+        "GT.05",
+        "GT.06",
+        "GT.07",
+        "GT.08",
+        "GT.09",
+        "GT.10",
+        "GT.11"
+      ]
+    },
+    "AIR": {
+      "layer": "strategic",
+      "label": "Airline and distinct G4 allocation profile",
+      "formulas": [
+        "AIR.01",
+        "AIR.02",
+        "AIR.03",
+        "AIR.04",
+        "AIR.05",
+        "AIR.06",
+        "AIR.07",
+        "AIR.08",
+        "AIR.09",
+        "AIR.10",
+        "AIR.11",
+        "AIR.12",
+        "AIR.13",
+        "AIR.14",
+        "AIR.15",
+        "AIR.16",
+        "AIR.17",
+        "AIR.18",
+        "AIR.19",
+        "AIR.20",
+        "AIR.21"
+      ]
+    },
+    "WATER": {
+      "layer": "strategic",
+      "label": "Water ranking and feedback",
+      "formulas": [
+        "WATER.01",
+        "WATER.02",
+        "WATER.03",
+        "WATER.04",
+        "WATER.05",
+        "WATER.06",
+        "WATER.07",
+        "WATER.08",
+        "WATER.09",
+        "WATER.10",
+        "WATER.11",
+        "WATER.12",
+        "WATER.13",
+        "WATER.14",
+        "WATER.15",
+        "WATER.16",
+        "WATER.17",
+        "WATER.18",
+        "WATER.19",
+        "WATER.20"
+      ]
+    },
+    "RISK": {
+      "layer": "decision",
+      "label": "Finite loss and one costed inquiry",
+      "formulas": [
+        "RISK.01",
+        "RISK.02",
+        "RISK.03",
+        "RISK.04",
+        "RISK.05",
+        "RISK.06",
+        "RISK.07",
+        "RISK.08",
+        "RISK.09",
+        "RISK.10",
+        "RISK.11",
+        "RISK.12"
+      ]
+    },
+    "ASK": {
+      "layer": "decision",
+      "label": "Bounded clarification and interpretations",
+      "formulas": [
+        "ASK.01",
+        "ASK.02",
+        "ASK.03",
+        "ASK.04",
+        "ASK.05",
+        "ASK.06",
+        "ASK.07",
+        "ASK.08",
+        "ASK.09",
+        "ASK.10",
+        "ASK.11"
+      ]
+    },
+    "PAIR": {
+      "layer": "measurement",
+      "label": "D versus T interpretation study",
+      "formulas": [
+        "PAIR.01",
+        "PAIR.02",
+        "PAIR.03",
+        "PAIR.04",
+        "PAIR.05"
+      ]
+    },
+    "BAG": {
+      "layer": "application",
+      "label": "M5 pickup memory",
+      "formulas": [
+        "BAG.01",
+        "BAG.02",
+        "BAG.03",
+        "BAG.04",
+        "BAG.05",
+        "BAG.06"
+      ]
+    },
+    "M6": {
+      "layer": "application",
+      "label": "M6 mill and bank negotiation",
+      "formulas": [
+        "M6.01",
+        "M6.02",
+        "M6.03",
+        "M6.04",
+        "M6.05",
+        "M6.06",
+        "M6.07"
+      ]
+    },
+    "H11": {
+      "layer": "application",
+      "label": "Readiness and buyer order",
+      "formulas": [
+        "H11.01",
+        "H11.02",
+        "H11.03",
+        "H11.04",
+        "H11.05",
+        "H11.06"
+      ]
+    },
+    "FUNDS": {
+      "layer": "application",
+      "label": "Balances, recovery and current approval",
+      "formulas": [
+        "FUNDS.01",
+        "FUNDS.02",
+        "FUNDS.03",
+        "FUNDS.04",
+        "FUNDS.05"
+      ]
+    },
+    "TRADE": {
+      "layer": "application",
+      "label": "Stock, offers and continuing agreements",
+      "formulas": [
+        "TRADE.01",
+        "TRADE.02",
+        "TRADE.03",
+        "TRADE.04",
+        "TRADE.05"
+      ]
+    },
+    "FIT": {
+      "layer": "application",
+      "label": "Typed conversion and Gutenberg",
+      "formulas": [
+        "FIT.01",
+        "FIT.02",
+        "FIT.03",
+        "FIT.04"
+      ]
+    },
+    "SEAT": {
+      "layer": "application",
+      "label": "Wedding feasibility and QUBO",
+      "formulas": [
+        "SEAT.01",
+        "SEAT.02",
+        "SEAT.03"
+      ]
+    },
+    "SENSE": {
+      "layer": "application",
+      "label": "Sensing and recovery",
+      "formulas": [
+        "SENSE.01",
+        "SENSE.02",
+        "SENSE.03",
+        "SENSE.04"
+      ]
+    },
+    "SCI": {
+      "layer": "application",
+      "label": "Sampling, correction and retained work",
+      "formulas": [
+        "SCI.01",
+        "SCI.02",
+        "SCI.03"
+      ]
+    },
+    "PLAY": {
+      "layer": "application",
+      "label": "Menu and basket",
+      "formulas": [
+        "PLAY.01",
+        "PLAY.02",
+        "PLAY.03",
+        "PLAY.04"
+      ]
+    },
+    "PLANT": {
+      "layer": "application",
+      "label": "Station simulation",
+      "formulas": [
+        "PLANT.01",
+        "PLANT.02",
+        "PLANT.03",
+        "PLANT.04",
+        "PLANT.05",
+        "PLANT.06",
+        "PLANT.07",
+        "PLANT.08",
+        "PLANT.09",
+        "PLANT.10",
+        "PLANT.11"
+      ]
+    },
+    "MORE": {
+      "layer": "application",
+      "label": "Schedule, food and station details",
+      "formulas": [
+        "MORE.01",
+        "MORE.02",
+        "MORE.03",
+        "MORE.04",
+        "MORE.05",
+        "MORE.06",
+        "MORE.07",
+        "MORE.08",
+        "MORE.09",
+        "MORE.10",
+        "MORE.11",
+        "MORE.12",
+        "MORE.13"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "view": "all",
+      "origin": "OWNER",
+      "target": "HOME",
+      "kind": "input",
+      "value": "case_and_constraints",
+      "rule": "ASK.04",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "all",
+      "origin": "HOME",
+      "target": "LIMIT",
+      "kind": "check",
+      "value": "current_ledger",
+      "rule": "LIMIT.03",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "all",
+      "origin": "LIMIT",
+      "target": "WORK",
+      "kind": "guard",
+      "value": "resource_available",
+      "rule": "LIMIT.01",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "all",
+      "origin": "WORK",
+      "target": "PARENT",
+      "kind": "data",
+      "value": "identified_output",
+      "rule": "MESH.05",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "all",
+      "origin": "PARENT",
+      "target": "ROOT",
+      "kind": "review",
+      "value": "checked_proposal",
+      "rule": "ROOT.01",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "all",
+      "origin": "ROOT",
+      "target": "HOME",
+      "kind": "record",
+      "value": "decision_only",
+      "rule": "ROOT.01",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "effects",
+      "origin": "OWNER",
+      "target": "GATE",
+      "kind": "check",
+      "value": "current_independent_decision",
+      "rule": "ROOT.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "effects",
+      "origin": "ROOT",
+      "target": "GATE",
+      "kind": "check",
+      "value": "bound_decision",
+      "rule": "ROOT.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "effects",
+      "origin": "GATE",
+      "target": "RECEIPT",
+      "kind": "result",
+      "value": "single_authorized_effect",
+      "rule": "ROOT.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "effects",
+      "origin": "RECEIPT",
+      "target": "HOME",
+      "kind": "record",
+      "value": "original_receipt",
+      "rule": "FUNDS.04",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "recovery",
+      "origin": "HOME",
+      "target": "PEER",
+      "kind": "inquiry",
+      "value": "authorized_status_only",
+      "rule": "FUNDS.04",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "recovery",
+      "origin": "PEER",
+      "target": "RECEIPT",
+      "kind": "evidence",
+      "value": "original_body_and_identity",
+      "rule": "FUNDS.04",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "recovery",
+      "origin": "RECEIPT",
+      "target": "LIMIT",
+      "kind": "reconcile",
+      "value": "move_held_to_spent_once",
+      "rule": "LIMIT.01",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "memory",
+      "origin": "RECEIPT",
+      "target": "MEM",
+      "kind": "evidence",
+      "value": "candidate_observation",
+      "rule": "MEM.11",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "memory",
+      "origin": "MEM",
+      "target": "WORK",
+      "kind": "reuse",
+      "value": "recheck_context_before_use",
+      "rule": "MEM.23",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "native",
+      "origin": "K",
+      "target": "NAV",
+      "kind": "prior",
+      "value": "bounded_if_admitted",
+      "rule": "NAV.06",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "native",
+      "origin": "NAV",
+      "target": "PARENT",
+      "kind": "rank",
+      "value": "advisory_only",
+      "rule": "NAV.07",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "g4",
+      "origin": "AIR",
+      "target": "WORK",
+      "kind": "allocation",
+      "value": "document_profile_only",
+      "rule": "AIR.20",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "airline",
+      "origin": "GT",
+      "target": "AIR",
+      "kind": "rule",
+      "value": "feasibility_and_deviation",
+      "rule": "GT.07",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "airline",
+      "origin": "AIR",
+      "target": "PARENT",
+      "kind": "result",
+      "value": "risk_adjusted_deviation",
+      "rule": "AIR.08",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "airline",
+      "origin": "PEER",
+      "target": "PARENT",
+      "kind": "evidence",
+      "value": "independent_answer",
+      "rule": "AIR.16",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "water",
+      "origin": "HOME",
+      "target": "WATER",
+      "kind": "data",
+      "value": "current_sources_and_prior",
+      "rule": "WATER.10",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "water",
+      "origin": "GT",
+      "target": "WATER",
+      "kind": "prior",
+      "value": "checked_gain_change",
+      "rule": "WATER.11",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "water",
+      "origin": "WATER",
+      "target": "NAV",
+      "kind": "projection",
+      "value": "order_embedding",
+      "rule": "WATER.14",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "water",
+      "origin": "WATER",
+      "target": "LIMIT",
+      "kind": "bid",
+      "value": "screened_choice",
+      "rule": "WATER.18",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "water",
+      "origin": "WORK",
+      "target": "PARENT",
+      "kind": "data",
+      "value": "verified_quantity",
+      "rule": "WATER.19",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "water",
+      "origin": "PARENT",
+      "target": "GT",
+      "kind": "feedback",
+      "value": "next_checked_comparison",
+      "rule": "WATER.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "water",
+      "origin": "PARENT",
+      "target": "WATER",
+      "kind": "feedback",
+      "value": "next_eligible_observation",
+      "rule": "WATER.09",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "m5",
+      "origin": "HOME",
+      "target": "BAG",
+      "kind": "data",
+      "value": "eligible_history",
+      "rule": "BAG.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "m5",
+      "origin": "BAG",
+      "target": "PARENT",
+      "kind": "decision",
+      "value": "fallback_direct_inspect_tie_or_no_action",
+      "rule": "BAG.04",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "m5",
+      "origin": "PEER",
+      "target": "PARENT",
+      "kind": "evidence",
+      "value": "bound_packaging_reply",
+      "rule": "BAG.06",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "m6",
+      "origin": "M6",
+      "target": "PARENT",
+      "kind": "decision",
+      "value": "eligible_bargain",
+      "rule": "M6.03",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "m6",
+      "origin": "PEER",
+      "target": "PARENT",
+      "kind": "evidence",
+      "value": "separate_veto",
+      "rule": "M6.06",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "clarify",
+      "origin": "RISK",
+      "target": "ASK",
+      "kind": "decision",
+      "value": "difference_between_plans",
+      "rule": "ASK.01",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "clarify",
+      "origin": "ASK",
+      "target": "OWNER",
+      "kind": "question",
+      "value": "pending_question",
+      "rule": "ASK.04",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "clarify",
+      "origin": "OWNER",
+      "target": "ASK",
+      "kind": "input",
+      "value": "explicit_answer",
+      "rule": "ASK.06",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "clarify",
+      "origin": "ASK",
+      "target": "RISK",
+      "kind": "feedback",
+      "value": "selected_rule_or_refine",
+      "rule": "ASK.06",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "clarify",
+      "origin": "RISK",
+      "target": "PARENT",
+      "kind": "result",
+      "value": "chosen_policy",
+      "rule": "RISK.07",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "pilot",
+      "origin": "HOME",
+      "target": "ORCH",
+      "kind": "input",
+      "value": "phrase_and_question",
+      "rule": "PAIR.01",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "direct",
+      "origin": "ORCH",
+      "target": "ROOT",
+      "kind": "review",
+      "value": "exact_span_and_class",
+      "rule": "PAIR.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "trio",
+      "origin": "ORCH",
+      "target": "ARCH",
+      "kind": "data",
+      "value": "selected_material",
+      "rule": "PAIR.01",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "trio",
+      "origin": "ARCH",
+      "target": "CRIT",
+      "kind": "data",
+      "value": "bound_proposal",
+      "rule": "PAIR.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "trio",
+      "origin": "CRIT",
+      "target": "ROOT",
+      "kind": "review",
+      "value": "accepted_interpretation_only",
+      "rule": "PAIR.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "pilot",
+      "origin": "ROOT",
+      "target": "SCORE",
+      "kind": "measurement",
+      "value": "conditional_projection_only",
+      "rule": "PAIR.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "pilot",
+      "origin": "SCORE",
+      "target": "PAIR",
+      "kind": "measurement",
+      "value": "aggregate_including_omissions",
+      "rule": "PAIR.03",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "h11",
+      "origin": "H11",
+      "target": "PARENT",
+      "kind": "decision",
+      "value": "legal_next_step",
+      "rule": "H11.03",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "trade",
+      "origin": "TRADE",
+      "target": "WORK",
+      "kind": "data",
+      "value": "comparable_offers",
+      "rule": "TRADE.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "gutenberg",
+      "origin": "FIT",
+      "target": "PARENT",
+      "kind": "result",
+      "value": "checked_box_witness",
+      "rule": "FIT.03",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "wedding",
+      "origin": "SEAT",
+      "target": "PARENT",
+      "kind": "result",
+      "value": "finite_optima",
+      "rule": "SEAT.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "sentinel",
+      "origin": "SENSE",
+      "target": "PARENT",
+      "kind": "recommendation",
+      "value": "measured_clearance",
+      "rule": "SENSE.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "drs",
+      "origin": "SCI",
+      "target": "PARENT",
+      "kind": "result",
+      "value": "corrected_assessment",
+      "rule": "SCI.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "menu",
+      "origin": "PLAY",
+      "target": "PARENT",
+      "kind": "data",
+      "value": "bounded_basket",
+      "rule": "PLAY.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "station",
+      "origin": "PLANT",
+      "target": "SENSE",
+      "kind": "context",
+      "value": "related_simulation_only",
+      "rule": "SENSE.03",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "football",
+      "origin": "MORE",
+      "target": "PARENT",
+      "kind": "result",
+      "value": "selected_schedule",
+      "rule": "MORE.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "funds",
+      "origin": "FUNDS",
+      "target": "GATE",
+      "kind": "constraint",
+      "value": "spendable_ceiling",
+      "rule": "FUNDS.02",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "deployment",
+      "origin": "SHIP",
+      "target": "HOME",
+      "kind": "configuration",
+      "value": "scoped_build",
+      "rule": "SHIP.03",
+      "authority_flow_allowed": false
+    },
+    {
+      "view": "composition",
+      "origin": "MESH",
+      "target": "WORK",
+      "kind": "structure",
+      "value": "dependency_order",
+      "rule": "MESH.04",
+      "authority_flow_allowed": false
+    }
+  ],
+  "avf_families": [
+    {
+      "name": "Semantic relevance",
+      "rule": "WATER.03"
+    },
+    {
+      "name": "Success probability",
+      "rule": "WATER.07"
+    },
+    {
+      "name": "Utility",
+      "rule": "WATER.07"
+    },
+    {
+      "name": "Cost and latency",
+      "rule": "WATER.06"
+    },
+    {
+      "name": "Risk",
+      "rule": "WATER.07"
+    },
+    {
+      "name": "Freshness and expiry",
+      "rule": "WATER.04"
+    },
+    {
+      "name": "Source authority",
+      "rule": "WATER.04"
+    },
+    {
+      "name": "Provenance",
+      "rule": "WATER.04"
+    },
+    {
+      "name": "Conflict",
+      "rule": "WATER.05"
+    },
+    {
+      "name": "Legal and policy boundaries",
+      "rule": "WATER.15"
+    },
+    {
+      "name": "Reuse",
+      "rule": "WATER.06"
+    },
+    {
+      "name": "Strategic history",
+      "rule": "WATER.11"
+    },
+    {
+      "name": "Outcome history",
+      "rule": "WATER.11"
+    },
+    {
+      "name": "Novelty and bounded exploration",
+      "rule": "WATER.16"
+    },
+    {
+      "name": "Uncertainty",
+      "rule": "WATER.08"
+    },
+    {
+      "name": "Adversarial pressure",
+      "rule": "WATER.05"
+    }
+  ],
+  "criteria": [
+    {
+      "label": "Choices, missing evidence and outside action",
+      "nodes": [
+        "GT",
+        "AIR"
+      ],
+      "history": [
+        "09"
+      ],
+      "id": "1.1",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Utilities, disagreement, IR and Pareto dominance",
+      "nodes": [
+        "GT",
+        "AIR",
+        "M6"
+      ],
+      "history": [
+        "08"
+      ],
+      "id": "1.2",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Bargaining rule, scale and ties",
+      "nodes": [
+        "GT",
+        "M6"
+      ],
+      "history": [
+        "08"
+      ],
+      "id": "1.3",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Deviation and stability",
+      "nodes": [
+        "GT",
+        "AIR"
+      ],
+      "history": [
+        "09"
+      ],
+      "id": "1.4",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Risk and sensitivity",
+      "nodes": [
+        "AIR",
+        "RISK"
+      ],
+      "history": [
+        "09"
+      ],
+      "id": "1.5",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Actual use and strategic history",
+      "nodes": [
+        "AIR",
+        "WATER"
+      ],
+      "history": [
+        "09"
+      ],
+      "id": "1.6",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Sixteen scoped signal families",
+      "nodes": [
+        "NAV",
+        "WATER"
+      ],
+      "history": [
+        "02"
+      ],
+      "id": "2.1",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Screening, ties and actual allocation",
+      "nodes": [
+        "WATER"
+      ],
+      "history": [
+        "08"
+      ],
+      "id": "2.2",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Bounded exploration",
+      "nodes": [
+        "WATER"
+      ],
+      "history": [
+        "08"
+      ],
+      "id": "2.3",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Separated strategic, outcome and alignment priors",
+      "nodes": [
+        "WATER",
+        "K"
+      ],
+      "history": [
+        "02"
+      ],
+      "id": "2.4",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Matched history controls",
+      "nodes": [
+        "WATER",
+        "BAG"
+      ],
+      "history": [
+        "02"
+      ],
+      "id": "3.1",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Eligible evidence changes allocation",
+      "nodes": [
+        "WATER",
+        "GT"
+      ],
+      "history": [
+        "02"
+      ],
+      "id": "3.2",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Fixed-candidate comparison",
+      "nodes": [
+        "AIR",
+        "WATER"
+      ],
+      "history": [
+        "09"
+      ],
+      "id": "3.3",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Duplicate, revoked or expired observations",
+      "nodes": [
+        "WATER",
+        "BAG",
+        "MEM"
+      ],
+      "history": [
+        "02"
+      ],
+      "id": "3.4",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Checked composition and actual use",
+      "nodes": [
+        "MESH",
+        "ROOT",
+        "ASK"
+      ],
+      "history": [
+        "05",
+        "22"
+      ],
+      "id": "4.1",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Shared resources and exhaustion",
+      "nodes": [
+        "LIMIT"
+      ],
+      "history": [
+        "03",
+        "04"
+      ],
+      "id": "4.2",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Distinct solvers and round transition",
+      "nodes": [
+        "LIMIT",
+        "ASK"
+      ],
+      "history": [
+        "01",
+        "06"
+      ],
+      "id": "4.3",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Recovery across interruptions",
+      "nodes": [
+        "ROOT",
+        "LIMIT",
+        "FUNDS"
+      ],
+      "history": [
+        "03",
+        "17"
+      ],
+      "id": "4.4",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Comparison and load. Pilot remains partial",
+      "nodes": [
+        "PAIR",
+        "LIMIT"
+      ],
+      "history": [
+        "20",
+        "22"
+      ],
+      "id": "4.5",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Ten demonstrations with inherited results",
+      "nodes": [
+        "SEAT",
+        "SCI",
+        "SENSE",
+        "TRADE"
+      ],
+      "history": [
+        "13",
+        "22"
+      ],
+      "id": "5.1",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Eight H11 decisions",
+      "nodes": [
+        "H11",
+        "AIR",
+        "WATER",
+        "FUNDS"
+      ],
+      "history": [
+        "09",
+        "10",
+        "11"
+      ],
+      "id": "5.2",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Application scope and dependencies",
+      "nodes": [
+        "TRADE",
+        "BAG",
+        "M6"
+      ],
+      "history": [
+        "23"
+      ],
+      "id": "5.3",
+      "qualification": "LOCAL_SCOPE_AT_23"
+    },
+    {
+      "label": "Version and build evidence",
+      "nodes": [
+        "SHIP"
+      ],
+      "history": [
+        "24"
+      ],
+      "id": "6.1",
+      "qualification": "ENGINEERING_MAP"
+    },
+    {
+      "label": "Installation, transition and rollback within platform limits",
+      "nodes": [
+        "SHIP"
+      ],
+      "history": [
+        "24"
+      ],
+      "id": "6.2",
+      "qualification": "LOCAL_LIMITS"
+    },
+    {
+      "label": "Independent human installation deferred",
+      "nodes": [
+        "SHIP"
+      ],
+      "history": [
+        "24"
+      ],
+      "id": "6.3",
+      "qualification": "DEFERRED"
+    },
+    {
+      "label": "Reproducible engineering delivery",
+      "nodes": [
+        "SHIP"
+      ],
+      "history": [
+        "24"
+      ],
+      "id": "6.4",
+      "qualification": "ENGINEERING_DELIVERY"
+    }
+  ],
+  "application_rows": [
+    {
+      "label": "Entry",
+      "nodes": [
+        "SHIP",
+        "LIMIT"
+      ],
+      "history": [
+        "18",
+        "24"
+      ],
+      "row": 1,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Use",
+      "nodes": [
+        "ROOT",
+        "MESH"
+      ],
+      "history": [
+        "05",
+        "06"
+      ],
+      "row": 2,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Restraint",
+      "nodes": [
+        "ROOT",
+        "LIMIT"
+      ],
+      "history": [
+        "03",
+        "16"
+      ],
+      "row": 3,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Expiry",
+      "nodes": [
+        "LIMIT",
+        "MEM"
+      ],
+      "history": [
+        "16",
+        "21"
+      ],
+      "row": 4,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "M1",
+      "nodes": [
+        "TRADE"
+      ],
+      "history": [
+        "23"
+      ],
+      "row": 5,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "M1b",
+      "nodes": [
+        "TRADE"
+      ],
+      "history": [
+        "23"
+      ],
+      "row": 6,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "M2",
+      "nodes": [
+        "TRADE"
+      ],
+      "history": [
+        "23"
+      ],
+      "row": 7,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "M3",
+      "nodes": [
+        "TRADE"
+      ],
+      "history": [
+        "23"
+      ],
+      "row": 8,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "M4",
+      "nodes": [
+        "TRADE"
+      ],
+      "history": [
+        "23"
+      ],
+      "row": 9,
+      "reading": "retained_history"
+    },
+    {
+      "label": "M5",
+      "nodes": [
+        "BAG"
+      ],
+      "history": [
+        "23"
+      ],
+      "row": 10,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "M6",
+      "nodes": [
+        "M6"
+      ],
+      "history": [
+        "14",
+        "23"
+      ],
+      "row": 11,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Workspace",
+      "nodes": [
+        "SCI",
+        "LIMIT"
+      ],
+      "history": [
+        "13"
+      ],
+      "row": 12,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Wedding",
+      "nodes": [
+        "SEAT"
+      ],
+      "history": [
+        "13",
+        "22"
+      ],
+      "row": 13,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Airline",
+      "nodes": [
+        "AIR",
+        "GT"
+      ],
+      "history": [
+        "09",
+        "13"
+      ],
+      "row": 14,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Water Filter Supplier",
+      "nodes": [
+        "WATER"
+      ],
+      "history": [
+        "02",
+        "08"
+      ],
+      "row": 15,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Testflix",
+      "nodes": [
+        "TRADE"
+      ],
+      "history": [
+        "12"
+      ],
+      "row": 16,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Football",
+      "nodes": [
+        "TRADE",
+        "MORE"
+      ],
+      "history": [
+        "12"
+      ],
+      "row": 17,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Sentinel",
+      "nodes": [
+        "SENSE"
+      ],
+      "history": [
+        "14",
+        "19"
+      ],
+      "row": 18,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "External DRS",
+      "nodes": [
+        "SCI"
+      ],
+      "history": [
+        "13"
+      ],
+      "row": 19,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Experience",
+      "nodes": [
+        "BAG",
+        "MEM"
+      ],
+      "history": [
+        "22",
+        "23"
+      ],
+      "row": 20,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Incident Atlas",
+      "nodes": [
+        "SCI",
+        "SENSE",
+        "TRADE"
+      ],
+      "history": [
+        "12",
+        "13",
+        "14",
+        "19"
+      ],
+      "row": 21,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Game",
+      "nodes": [
+        "PLAY"
+      ],
+      "history": [
+        "scope"
+      ],
+      "row": 22,
+      "reading": "index_only"
+    },
+    {
+      "label": "Seller",
+      "nodes": [
+        "TRADE",
+        "SHIP"
+      ],
+      "history": [
+        "23",
+        "24"
+      ],
+      "row": 23,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Linux owner",
+      "nodes": [
+        "SHIP"
+      ],
+      "history": [
+        "24"
+      ],
+      "row": 24,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Gutenberg",
+      "nodes": [
+        "FIT"
+      ],
+      "history": [
+        "21",
+        "22"
+      ],
+      "row": 25,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Clarification",
+      "nodes": [
+        "ASK",
+        "RISK"
+      ],
+      "history": [
+        "05",
+        "06"
+      ],
+      "row": 26,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "R7",
+      "nodes": [
+        "FUNDS"
+      ],
+      "history": [
+        "14"
+      ],
+      "row": 27,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "#447",
+      "nodes": [
+        "FUNDS"
+      ],
+      "history": [
+        "11",
+        "22"
+      ],
+      "row": 28,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "#468",
+      "nodes": [
+        "FUNDS"
+      ],
+      "history": [
+        "scope"
+      ],
+      "row": 29,
+      "reading": "index_only"
+    },
+    {
+      "label": "H11.1 Airline",
+      "nodes": [
+        "AIR",
+        "GT"
+      ],
+      "history": [
+        "09"
+      ],
+      "row": 30,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "H11.2 Invoice",
+      "nodes": [
+        "WATER"
+      ],
+      "history": [
+        "09"
+      ],
+      "row": 31,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "H11.3 Refund",
+      "nodes": [
+        "H11",
+        "FUNDS"
+      ],
+      "history": [
+        "10",
+        "11"
+      ],
+      "row": 32,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "H11.4 Onboarding",
+      "nodes": [
+        "H11"
+      ],
+      "history": [
+        "10"
+      ],
+      "row": 33,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "H11.5 Current source",
+      "nodes": [
+        "H11"
+      ],
+      "history": [
+        "10"
+      ],
+      "row": 34,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "H11.6 Minimum disclosure",
+      "nodes": [
+        "H11"
+      ],
+      "history": [
+        "11"
+      ],
+      "row": 35,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "H11.7 Insurance",
+      "nodes": [
+        "H11"
+      ],
+      "history": [
+        "09"
+      ],
+      "row": 36,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "H11.8 Stop and reconcile",
+      "nodes": [
+        "H11",
+        "FUNDS"
+      ],
+      "history": [
+        "11"
+      ],
+      "row": 37,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Load",
+      "nodes": [
+        "LIMIT"
+      ],
+      "history": [
+        "15",
+        "22"
+      ],
+      "row": 38,
+      "reading": "scoped_reference"
+    },
+    {
+      "label": "Manual use",
+      "nodes": [
+        "SHIP"
+      ],
+      "history": [
+        "24"
+      ],
+      "row": 39,
+      "reading": "open_human_trial"
+    },
+    {
+      "label": "Legacy preference",
+      "nodes": [
+        "ASK"
+      ],
+      "history": [
+        "scope"
+      ],
+      "row": 40,
+      "reading": "index_only"
+    },
+    {
+      "label": "Distribution",
+      "nodes": [
+        "SHIP"
+      ],
+      "history": [
+        "24"
+      ],
+      "row": 41,
+      "reading": "scoped_reference"
+    }
+  ],
+  "history": {
+    "01": {
+      "title": "01 · A change of method inside one Home case"
+    },
+    "02": {
+      "title": "02 · Water filters and the value of another question"
+    },
+    "03": {
+      "title": "03 · Competition for resources and a missing reply"
+    },
+    "04": {
+      "title": "04 · One durable attempt budget"
+    },
+    "05": {
+      "title": "05 · Mean loss or protection against the worst tenth?"
+    },
+    "06": {
+      "title": "06 · A failed launch, then a mixed live and local case"
+    },
+    "07": {
+      "title": "07 · Designing a paired comparison"
+    },
+    "08": {
+      "title": "08 · Testing four mathematical assumptions"
+    },
+    "09": {
+      "title": "09 · A bank receipt and the case that still showed uncertainty"
+    },
+    "10": {
+      "title": "10 · Resolving a lost refund inside Home"
+    },
+    "11": {
+      "title": "11 · Preferences that leave some choices unresolved"
+    },
+    "12": {
+      "title": "12 · Keeping one paid period and one sports reservation"
+    },
+    "13": {
+      "title": "13 · What the incident archive could establish"
+    },
+    "14": {
+      "title": "14 · Four recovery cases and the interrupted first comparison"
+    },
+    "15": {
+      "title": "15 · Reproducing a stop and measuring local work"
+    },
+    "16": {
+      "title": "16 · Preserving a refusal reason across a race"
+    },
+    "17": {
+      "title": "17 · Can a restarted process trust a recorded stop?"
+    },
+    "18": {
+      "title": "18 · First installed read before sign-in"
+    },
+    "19": {
+      "title": "19 · A simulated signal in ordinary Home"
+    },
+    "20": {
+      "title": "20 · Direct interpretation and three roles on the same phrases"
+    },
+    "21": {
+      "title": "21 · A saved request for a missing packer"
+    },
+    "22": {
+      "title": "22 · Joint workload, a signed estimate and a second review"
+    },
+    "23": {
+      "title": "23 · Seller decisions and the distribution input"
+    },
+    "24": {
+      "title": "24 · Packaging the client, seller and owner window"
+    },
+    "checks": {
+      "title": "Rechecking the reported numbers"
+    },
+    "scope": {
+      "title": "What the review counted"
+    }
+  },
+  "records": {
+    "MESH.01": {
+      "name": "Independent Roots",
+      "node": "MESH",
+      "status": "IMPLEMENTED"
+    },
+    "MESH.02": {
+      "name": "Bounded child allocation",
+      "node": "MESH",
+      "status": "IMPLEMENTED"
+    },
+    "MESH.03": {
+      "name": "Budget transition",
+      "node": "MESH",
+      "status": "IMPLEMENTED"
+    },
+    "MESH.04": {
+      "name": "Topological Work order",
+      "node": "MESH",
+      "status": "IMPLEMENTED"
+    },
+    "MESH.05": {
+      "name": "Joined evidence",
+      "node": "MESH",
+      "status": "IMPLEMENTED"
+    },
+    "MESH.06": {
+      "name": "Affected closure",
+      "node": "MESH",
+      "status": "IMPLEMENTED"
+    },
+    "ROOT.01": {
+      "name": "Deterministic review",
+      "node": "ROOT",
+      "status": "IMPLEMENTED"
+    },
+    "ROOT.02": {
+      "name": "Bound mock effect",
+      "node": "ROOT",
+      "status": "IMPLEMENTED"
+    },
+    "ROOT.03": {
+      "name": "Owner stop and historical read",
+      "node": "ROOT",
+      "status": "VERIFIED"
+    },
+    "LIMIT.01": {
+      "name": "Conserved allowance",
+      "node": "LIMIT",
+      "status": "VERIFIED"
+    },
+    "LIMIT.02": {
+      "name": "Competing descendants",
+      "node": "LIMIT",
+      "status": "VERIFIED"
+    },
+    "LIMIT.03": {
+      "name": "Attempt ledger",
+      "node": "LIMIT",
+      "status": "VERIFIED"
+    },
+    "LIMIT.04": {
+      "name": "Round switch",
+      "node": "LIMIT",
+      "status": "VERIFIED"
+    },
+    "LIMIT.05": {
+      "name": "Time and authority",
+      "node": "LIMIT",
+      "status": "VERIFIED"
+    },
+    "LIMIT.06": {
+      "name": "Load accounting",
+      "node": "LIMIT",
+      "status": "VERIFIED"
+    },
+    "SHIP.01": {
+      "name": "Distribution identity",
+      "node": "SHIP",
+      "status": "VERIFIED"
+    },
+    "SHIP.02": {
+      "name": "Boundary of deployment evidence",
+      "node": "SHIP",
+      "status": "LIMITATION"
+    },
+    "SHIP.03": {
+      "name": "Profile reachability",
+      "node": "SHIP",
+      "status": "LIMITATION"
+    },
+    "K.01": {
+      "name": "Six checks on a proposed result",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.02": {
+      "name": "Completion and the decision gate",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.03": {
+      "name": "Utility, robustness and violations",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.04": {
+      "name": "Compute cost",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.05": {
+      "name": "Status and feature selection",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.06": {
+      "name": "Violation matching and double counting",
+      "node": "K",
+      "status": "VERIFIED"
+    },
+    "K.07": {
+      "name": "Base diagnostic payoff",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.08": {
+      "name": "Vector roles and metadata",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.09": {
+      "name": "Full diagnostic payoff",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.10": {
+      "name": "Diagnostic pool and eligible pool",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.11": {
+      "name": "Near ties and dominated rows",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.12": {
+      "name": "Accepted mix and dominance label",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.13": {
+      "name": "One-round Elo and half-life",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.14": {
+      "name": "Fixed-point arithmetic and event eligibility",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.15": {
+      "name": "Bounded history and duplicate deliveries",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.16": {
+      "name": "Rating update",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.17": {
+      "name": "Half-life from outcome evidence",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.18": {
+      "name": "Advice windows before decay",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.19": {
+      "name": "Decayed trust and review pressure",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.20": {
+      "name": "Signed outcome prior",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.21": {
+      "name": "Qualified experience and current reuse",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.22": {
+      "name": "What the predictive outcome scores",
+      "node": "K",
+      "status": "IMPLEMENTED"
+    },
+    "K.23": {
+      "name": "Attainable half-life bounds",
+      "node": "K",
+      "status": "THEORETICAL"
+    },
+    "K.24": {
+      "name": "Saturation and reversal",
+      "node": "K",
+      "status": "VERIFIED"
+    },
+    "NAV.01": {
+      "name": "Candidate validation and masking",
+      "node": "NAV",
+      "status": "IMPLEMENTED"
+    },
+    "NAV.02": {
+      "name": "Hard vetoes",
+      "node": "NAV",
+      "status": "IMPLEMENTED"
+    },
+    "NAV.03": {
+      "name": "Additive soft pressure",
+      "node": "NAV",
+      "status": "IMPLEMENTED"
+    },
+    "NAV.04": {
+      "name": "Executable score and displayed formula",
+      "node": "NAV",
+      "status": "LIMITATION"
+    },
+    "NAV.05": {
+      "name": "Batch ordering",
+      "node": "NAV",
+      "status": "IMPLEMENTED"
+    },
+    "NAV.06": {
+      "name": "Current advisory with matched history",
+      "node": "NAV",
+      "status": "IMPLEMENTED"
+    },
+    "NAV.07": {
+      "name": "Current check and application choices",
+      "node": "NAV",
+      "status": "IMPLEMENTED"
+    },
+    "NAV.08": {
+      "name": "Water uses a separate route score",
+      "node": "NAV",
+      "status": "VERIFIED"
+    },
+    "MEM.01": {
+      "name": "Linear freshness in the simple reuse gate",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.02": {
+      "name": "Trust proxy, policy and conflict",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.03": {
+      "name": "Simple reuse decision and reported best ID",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.04": {
+      "name": "Local search and score saturation",
+      "node": "MEM",
+      "status": "LIMITATION"
+    },
+    "MEM.05": {
+      "name": "Duplicate and poisoning pressure",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.06": {
+      "name": "Blocking and review in local search",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.07": {
+      "name": "Semantic address identity",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.08": {
+      "name": "Typed time interval and freshness units",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.09": {
+      "name": "Clock axes and query modes",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.10": {
+      "name": "Meaning records and query bounds",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.11": {
+      "name": "Reuse class and lifecycle",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.12": {
+      "name": "Provenance and action boundary",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.13": {
+      "name": "Evidence and forbidden changes",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.14": {
+      "name": "Rankable states and refusal priority",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.15": {
+      "name": "Integer memory ranking",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.16": {
+      "name": "One candidate per eligible evaluation",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.17": {
+      "name": "Controlled retrieval budgets",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.18": {
+      "name": "Existing informational shortcut certificate",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.19": {
+      "name": "Document memory windows and inventory",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.20": {
+      "name": "Document selection after search",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.21": {
+      "name": "Clearance context read",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.22": {
+      "name": "Local v0.2 freshness labels and vetoes",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "MEM.23": {
+      "name": "Local v0.2 direct reuse threshold",
+      "node": "MEM",
+      "status": "IMPLEMENTED"
+    },
+    "GT.01": {
+      "name": "Admissible finite table",
+      "node": "GT",
+      "status": "IMPLEMENTED"
+    },
+    "GT.02": {
+      "name": "Weak individual rationality",
+      "node": "GT",
+      "status": "IMPLEMENTED"
+    },
+    "GT.03": {
+      "name": "Two Pareto frontiers",
+      "node": "GT",
+      "status": "IMPLEMENTED"
+    },
+    "GT.04": {
+      "name": "Bargaining product and display order",
+      "node": "GT",
+      "status": "IMPLEMENTED"
+    },
+    "GT.05": {
+      "name": "Scale sensitivity at a zero gain",
+      "node": "GT",
+      "status": "LIMITATION"
+    },
+    "GT.06": {
+      "name": "Decision gates",
+      "node": "GT",
+      "status": "IMPLEMENTED"
+    },
+    "GT.07": {
+      "name": "Unilateral deviation bound",
+      "node": "GT",
+      "status": "IMPLEMENTED"
+    },
+    "GT.08": {
+      "name": "Stability with incomplete evidence",
+      "node": "GT",
+      "status": "VERIFIED"
+    },
+    "GT.09": {
+      "name": "Joint opportunity versus unilateral gain",
+      "node": "GT",
+      "status": "IMPLEMENTED"
+    },
+    "GT.10": {
+      "name": "Posted M6 transfer",
+      "node": "GT",
+      "status": "IMPLEMENTED"
+    },
+    "GT.11": {
+      "name": "Strict-gain comparison",
+      "node": "GT",
+      "status": "THEORETICAL"
+    },
+    "AIR.01": {
+      "name": "Airline teaching boundary",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.02": {
+      "name": "Eligibility under incomplete facts",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.03": {
+      "name": "Q9 utility conversion",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.04": {
+      "name": "Agreement mechanics",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.05": {
+      "name": "Normalized loss support",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.06": {
+      "name": "Tail loss at an atom boundary",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.07": {
+      "name": "State-dependent client payoff",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.08": {
+      "name": "Sensitivity of the stability verdict",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.09": {
+      "name": "History as bounded evidence",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.10": {
+      "name": "Admissible history and threshold crossing",
+      "node": "AIR",
+      "status": "VERIFIED"
+    },
+    "AIR.11": {
+      "name": "Legal minimax certificate",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.12": {
+      "name": "One optional investigation",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.13": {
+      "name": "Inspection witness",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.14": {
+      "name": "Conditioning a single offer",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.15": {
+      "name": "Costed calculation and revision",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.16": {
+      "name": "Separate decisions of owners",
+      "node": "AIR",
+      "status": "VERIFIED"
+    },
+    "AIR.17": {
+      "name": "Separate G4 document allocation",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.18": {
+      "name": "Document pressure and history",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.19": {
+      "name": "Softmax weights with fixed precision",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.20": {
+      "name": "Capped integer apportionment",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "AIR.21": {
+      "name": "What the extra check changes",
+      "node": "AIR",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.01": {
+      "name": "Reconciliation domain",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.02": {
+      "name": "Finite interests behind the query",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.03": {
+      "name": "Semantic relevance and disclosure",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.04": {
+      "name": "Freshness, authority and provenance",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.05": {
+      "name": "Conflict and adversarial exclusions",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.06": {
+      "name": "Cost, reuse and funding",
+      "node": "WATER",
+      "status": "VERIFIED"
+    },
+    "WATER.07": {
+      "name": "Success probability, utility and risk",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.08": {
+      "name": "Dispersion sensitivity",
+      "node": "WATER",
+      "status": "VERIFIED"
+    },
+    "WATER.09": {
+      "name": "From a verified outcome to history",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.10": {
+      "name": "Scoped history and revocation",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.11": {
+      "name": "Three bounded history terms",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.12": {
+      "name": "Exact combined Water score",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.13": {
+      "name": "Measured shift in source selection",
+      "node": "WATER",
+      "status": "VERIFIED"
+    },
+    "WATER.14": {
+      "name": "Order embedding into native AVF",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.15": {
+      "name": "Native safety masks",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.16": {
+      "name": "Ties, novelty and exploration reserve",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "WATER.17": {
+      "name": "Four matched ranking profiles",
+      "node": "WATER",
+      "status": "VERIFIED"
+    },
+    "WATER.18": {
+      "name": "Dispatch, commitment and settlement",
+      "node": "WATER",
+      "status": "VERIFIED"
+    },
+    "WATER.19": {
+      "name": "Reply validity and reuse after interruption",
+      "node": "WATER",
+      "status": "VERIFIED"
+    },
+    "WATER.20": {
+      "name": "Withdrawal and competing descendants",
+      "node": "WATER",
+      "status": "IMPLEMENTED"
+    },
+    "RISK.01": {
+      "name": "One-question admission and priors",
+      "node": "RISK",
+      "status": "IMPLEMENTED"
+    },
+    "RISK.02": {
+      "name": "Fallback and refusal loss",
+      "node": "RISK",
+      "status": "IMPLEMENTED"
+    },
+    "RISK.03": {
+      "name": "Enumerating contingent strategies",
+      "node": "RISK",
+      "status": "VERIFIED"
+    },
+    "RISK.04": {
+      "name": "From signals to a loss distribution",
+      "node": "RISK",
+      "status": "IMPLEMENTED"
+    },
+    "RISK.05": {
+      "name": "Mean, maximum and conditional value at risk",
+      "node": "RISK",
+      "status": "IMPLEMENTED"
+    },
+    "RISK.06": {
+      "name": "Tail weight at the reversal",
+      "node": "RISK",
+      "status": "VERIFIED"
+    },
+    "RISK.07": {
+      "name": "Exact minima and AVF ranking",
+      "node": "RISK",
+      "status": "IMPLEMENTED"
+    },
+    "RISK.08": {
+      "name": "Break-even fee and value of information",
+      "node": "RISK",
+      "status": "IMPLEMENTED"
+    },
+    "RISK.09": {
+      "name": "Consuming a bid and one reply",
+      "node": "RISK",
+      "status": "IMPLEMENTED"
+    },
+    "RISK.10": {
+      "name": "Sensitivity and execution limits",
+      "node": "RISK",
+      "status": "LIMITATION"
+    },
+    "RISK.11": {
+      "name": "Complete illustrative four-action table",
+      "node": "RISK",
+      "status": "THEORETICAL"
+    },
+    "RISK.12": {
+      "name": "Best plan over the full illustrative menu",
+      "node": "RISK",
+      "status": "THEORETICAL"
+    },
+    "ASK.01": {
+      "name": "When a preference matters",
+      "node": "ASK",
+      "status": "VERIFIED"
+    },
+    "ASK.02": {
+      "name": "Minimax regret over possible rules",
+      "node": "ASK",
+      "status": "IMPLEMENTED"
+    },
+    "ASK.03": {
+      "name": "Question value and menu selection",
+      "node": "ASK",
+      "status": "IMPLEMENTED"
+    },
+    "ASK.04": {
+      "name": "One case budget for questions",
+      "node": "ASK",
+      "status": "IMPLEMENTED"
+    },
+    "ASK.05": {
+      "name": "Escalation through three jobs",
+      "node": "ASK",
+      "status": "VERIFIED"
+    },
+    "ASK.06": {
+      "name": "Resolution, refinement and replay",
+      "node": "ASK",
+      "status": "IMPLEMENTED"
+    },
+    "ASK.07": {
+      "name": "Checking an interpretation",
+      "node": "ASK",
+      "status": "VERIFIED"
+    },
+    "ASK.08": {
+      "name": "Local interpreter languages",
+      "node": "ASK",
+      "status": "IMPLEMENTED"
+    },
+    "ASK.09": {
+      "name": "Local direct interpretation",
+      "node": "ASK",
+      "status": "LIMITATION"
+    },
+    "ASK.10": {
+      "name": "Chaining local interpretation rounds",
+      "node": "ASK",
+      "status": "VERIFIED"
+    },
+    "ASK.11": {
+      "name": "Mixed interpretation in one case",
+      "node": "ASK",
+      "status": "VERIFIED"
+    },
+    "PAIR.01": {
+      "name": "Balanced comparison",
+      "node": "PAIR",
+      "status": "VERIFIED"
+    },
+    "PAIR.02": {
+      "name": "Two distinct endpoints",
+      "node": "PAIR",
+      "status": "VERIFIED"
+    },
+    "PAIR.03": {
+      "name": "Matched difference and missingness",
+      "node": "PAIR",
+      "status": "PARTIAL"
+    },
+    "PAIR.04": {
+      "name": "Matched and whole-session use",
+      "node": "PAIR",
+      "status": "PARTIAL"
+    },
+    "PAIR.05": {
+      "name": "The earlier unscored cohort",
+      "node": "PAIR",
+      "status": "VERIFIED"
+    },
+    "BAG.01": {
+      "name": "Observable pickup outcomes",
+      "node": "BAG",
+      "status": "IMPLEMENTED"
+    },
+    "BAG.02": {
+      "name": "Reading one prior inspection",
+      "node": "BAG",
+      "status": "IMPLEMENTED"
+    },
+    "BAG.03": {
+      "name": "Wet-lot probability from experience",
+      "node": "BAG",
+      "status": "VERIFIED"
+    },
+    "BAG.04": {
+      "name": "Three pickup policies",
+      "node": "BAG",
+      "status": "VERIFIED"
+    },
+    "BAG.05": {
+      "name": "When inspection changes the recommendation",
+      "node": "BAG",
+      "status": "VERIFIED"
+    },
+    "BAG.06": {
+      "name": "Applying a packaging reply",
+      "node": "BAG",
+      "status": "VERIFIED"
+    },
+    "M6.01": {
+      "name": "Posted choices and feasibility",
+      "node": "M6",
+      "status": "IMPLEMENTED"
+    },
+    "M6.02": {
+      "name": "Outside option and individual rationality",
+      "node": "M6",
+      "status": "IMPLEMENTED"
+    },
+    "M6.03": {
+      "name": "Three rankings and a stopping rule",
+      "node": "M6",
+      "status": "VERIFIED"
+    },
+    "M6.04": {
+      "name": "Pareto frontier and unilateral gains",
+      "node": "M6",
+      "status": "IMPLEMENTED"
+    },
+    "M6.05": {
+      "name": "Costs and changes across revisions",
+      "node": "M6",
+      "status": "IMPLEMENTED"
+    },
+    "M6.06": {
+      "name": "Conditional agreement and vetoes",
+      "node": "M6",
+      "status": "VERIFIED"
+    },
+    "M6.07": {
+      "name": "One reversible stock hold",
+      "node": "M6",
+      "status": "IMPLEMENTED"
+    },
+    "H11.01": {
+      "name": "Qualification before choice",
+      "node": "H11",
+      "status": "VERIFIED"
+    },
+    "H11.02": {
+      "name": "Coverage document readiness",
+      "node": "H11",
+      "status": "VERIFIED"
+    },
+    "H11.03": {
+      "name": "Ordinal decision",
+      "node": "H11",
+      "status": "VERIFIED"
+    },
+    "H11.04": {
+      "name": "Prepare or recover",
+      "node": "H11",
+      "status": "VERIFIED"
+    },
+    "H11.05": {
+      "name": "Minimal disclosure",
+      "node": "H11",
+      "status": "VERIFIED"
+    },
+    "H11.06": {
+      "name": "Veto and reconciliation",
+      "node": "H11",
+      "status": "VERIFIED"
+    },
+    "FUNDS.01": {
+      "name": "Book balance",
+      "node": "FUNDS",
+      "status": "VERIFIED"
+    },
+    "FUNDS.02": {
+      "name": "Common spending limit",
+      "node": "FUNDS",
+      "status": "VERIFIED"
+    },
+    "FUNDS.03": {
+      "name": "Bounded fee oracle",
+      "node": "FUNDS",
+      "status": "IMPLEMENTED"
+    },
+    "FUNDS.04": {
+      "name": "Refund recovery",
+      "node": "FUNDS",
+      "status": "VERIFIED"
+    },
+    "FUNDS.05": {
+      "name": "Current revision and single write",
+      "node": "FUNDS",
+      "status": "IMPLEMENTED"
+    },
+    "TRADE.01": {
+      "name": "Stock review witnesses",
+      "node": "TRADE",
+      "status": "VERIFIED"
+    },
+    "TRADE.02": {
+      "name": "Comparable offers",
+      "node": "TRADE",
+      "status": "VERIFIED"
+    },
+    "TRADE.03": {
+      "name": "Receipt inventory",
+      "node": "TRADE",
+      "status": "VERIFIED"
+    },
+    "TRADE.04": {
+      "name": "Period accounting",
+      "node": "TRADE",
+      "status": "VERIFIED"
+    },
+    "TRADE.05": {
+      "name": "Common time and revision",
+      "node": "TRADE",
+      "status": "VERIFIED"
+    },
+    "FIT.01": {
+      "name": "Semantic projection",
+      "node": "FIT",
+      "status": "IMPLEMENTED"
+    },
+    "FIT.02": {
+      "name": "Largest valid stack",
+      "node": "FIT",
+      "status": "VERIFIED"
+    },
+    "FIT.03": {
+      "name": "Packing codec and conservation",
+      "node": "FIT",
+      "status": "VERIFIED"
+    },
+    "FIT.04": {
+      "name": "Shipping and printing",
+      "node": "FIT",
+      "status": "VERIFIED"
+    },
+    "SEAT.01": {
+      "name": "Feasible assignments",
+      "node": "SEAT",
+      "status": "VERIFIED"
+    },
+    "SEAT.02": {
+      "name": "Two exact objectives",
+      "node": "SEAT",
+      "status": "VERIFIED"
+    },
+    "SEAT.03": {
+      "name": "Binary quadratic compilation",
+      "node": "SEAT",
+      "status": "IMPLEMENTED"
+    },
+    "SENSE.01": {
+      "name": "Coincident observations",
+      "node": "SENSE",
+      "status": "IMPLEMENTED"
+    },
+    "SENSE.02": {
+      "name": "Measured recovery",
+      "node": "SENSE",
+      "status": "VERIFIED"
+    },
+    "SENSE.03": {
+      "name": "Station residuals",
+      "node": "SENSE",
+      "status": "IMPLEMENTED"
+    },
+    "SENSE.04": {
+      "name": "Two-channel local review",
+      "node": "SENSE",
+      "status": "IMPLEMENTED"
+    },
+    "SCI.01": {
+      "name": "A sampling dead end",
+      "node": "SCI",
+      "status": "IMPLEMENTED"
+    },
+    "SCI.02": {
+      "name": "Producer correction and recipient evaluation",
+      "node": "SCI",
+      "status": "VERIFIED"
+    },
+    "SCI.03": {
+      "name": "Incremental media",
+      "node": "SCI",
+      "status": "VERIFIED"
+    },
+    "PLAY.01": {
+      "name": "Single-item menu arithmetic",
+      "node": "PLAY",
+      "status": "IMPLEMENTED"
+    },
+    "PLAY.02": {
+      "name": "Bounded catalogue basket",
+      "node": "PLAY",
+      "status": "IMPLEMENTED"
+    },
+    "PLAY.03": {
+      "name": "Two-edit replacement invariant",
+      "node": "PLAY",
+      "status": "IMPLEMENTED"
+    },
+    "PLAY.04": {
+      "name": "Validity of a consumed draft",
+      "node": "PLAY",
+      "status": "IMPLEMENTED"
+    },
+    "PLANT.01": {
+      "name": "Synthetic station clock and perturbation",
+      "node": "PLANT",
+      "status": "IMPLEMENTED"
+    },
+    "PLANT.02": {
+      "name": "Operator adjustment versus overlay",
+      "node": "PLANT",
+      "status": "IMPLEMENTED"
+    },
+    "PLANT.03": {
+      "name": "Load and synthetic flow",
+      "node": "PLANT",
+      "status": "IMPLEMENTED"
+    },
+    "PLANT.04": {
+      "name": "Inventory transient and reported outlet",
+      "node": "PLANT",
+      "status": "IMPLEMENTED"
+    },
+    "PLANT.05": {
+      "name": "Load-adjusted pressure departures",
+      "node": "PLANT",
+      "status": "IMPLEMENTED"
+    },
+    "PLANT.06": {
+      "name": "Condition signature and decay",
+      "node": "PLANT",
+      "status": "IMPLEMENTED"
+    },
+    "PLANT.07": {
+      "name": "Independent evidence and sampling cadence",
+      "node": "PLANT",
+      "status": "IMPLEMENTED"
+    },
+    "PLANT.08": {
+      "name": "Storage-adjusted corroboration",
+      "node": "PLANT",
+      "status": "IMPLEMENTED"
+    },
+    "PLANT.09": {
+      "name": "Effective-dated calibration",
+      "node": "PLANT",
+      "status": "IMPLEMENTED"
+    },
+    "PLANT.10": {
+      "name": "Three-window recovery rule",
+      "node": "PLANT",
+      "status": "IMPLEMENTED"
+    },
+    "PLANT.11": {
+      "name": "Python exhibition generator",
+      "node": "PLANT",
+      "status": "IMPLEMENTED"
+    },
+    "MORE.01": {
+      "name": "Football session eligibility",
+      "node": "MORE",
+      "status": "IMPLEMENTED"
+    },
+    "MORE.02": {
+      "name": "Football offer ranking",
+      "node": "MORE",
+      "status": "VERIFIED"
+    },
+    "MORE.03": {
+      "name": "Three sessions under one reservation",
+      "node": "MORE",
+      "status": "VERIFIED"
+    },
+    "MORE.04": {
+      "name": "Menu affordability for four people",
+      "node": "MORE",
+      "status": "IMPLEMENTED"
+    },
+    "MORE.05": {
+      "name": "Converting kitchen stock into a quote",
+      "node": "MORE",
+      "status": "IMPLEMENTED"
+    },
+    "MORE.06": {
+      "name": "Exhibition clock and measured pause",
+      "node": "MORE",
+      "status": "IMPLEMENTED"
+    },
+    "MORE.07": {
+      "name": "Eight-hour exhibition schedule",
+      "node": "MORE",
+      "status": "IMPLEMENTED"
+    },
+    "MORE.08": {
+      "name": "Requested episodes and operator adjustments",
+      "node": "MORE",
+      "status": "IMPLEMENTED"
+    },
+    "MORE.09": {
+      "name": "Exhibition follow-up measurements",
+      "node": "MORE",
+      "status": "IMPLEMENTED"
+    },
+    "MORE.10": {
+      "name": "Native station window validity",
+      "node": "MORE",
+      "status": "IMPLEMENTED"
+    },
+    "MORE.11": {
+      "name": "Native station balance band",
+      "node": "MORE",
+      "status": "IMPLEMENTED"
+    },
+    "MORE.12": {
+      "name": "Independent outlet agreement",
+      "node": "MORE",
+      "status": "IMPLEMENTED"
+    },
+    "MORE.13": {
+      "name": "Station amendments and cumulative work",
+      "node": "MORE",
+      "status": "IMPLEMENTED"
+    }
+  }
+}
