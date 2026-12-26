@@ -25,6 +25,14 @@ We ran this small library twice using the same Linux compiler. The counts below 
 
 The second experiment asks a harder question. Suppose the **right** case keeps the **right** document after a rollback. The next check may produce exactly the same data. How can the caller establish which check justified the final write? In a separate model we substituted the witness from an abandoned attempt. The recorded result was **9/9 → 8/9 → 9/9**. [Explore the four attempts and the assumptions behind them](EVIDENCE.md#which-attempt).
 
+## Follow the experiments
+
+Which error can get through all 13 answer checks? Reopen a case and emit one extra command. The [proof of silence](https://github.com/AAkhtanin/radiolaria-research-lab/blob/164286d3a04dcfb780bcc120df36008a4b234bb9/models/P2/series/B/theorem.stderr) catches it. Follow [six models and two examples](MILESTONES.md#follow-the-eight-experiments) back to their individual changes and diagnostics, or read the [sixteen steps](MILESTONES.md#sixteen-steps-through-the-study) from the first lost reply to the client decision.
+
+The two shorter examples have separate [case](https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/examples/case/reproduce.py) and [attempt](https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/examples/attempt/reproduce.py) drivers in [Research Lab](https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/REPRODUCE.md). Inspect the archived evidence offline or follow the guide for a fresh compiler run.
+
+**Verified collection** · [GitHub](https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/MILESTONE.md) · [GitLab](https://gitlab.com/radiolaria/research-lab/-/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/MILESTONE.md)
+
 ## Try it
 
 With Python 3.11 or later, run this from the directory containing this page. Keep the original LF line endings.
@@ -55,3 +63,7 @@ A useful first question is “What exactly changes in the two mutations, which p
 How should separately verified libraries express that a write belongs to **this case** and **this still-live attempt**, even when the document survives a rollback? The [short technical note](example/NOTE_EN.md) states the question for Rattle and AnTT users.
 
 [Eight-page brief](Radik-Rattle-Brief.pdf) · [Research milestones](MILESTONES.md) · [Evidence and scope](EVIDENCE.md) · [Green M2.24](https://radiolaria.dev/radik/download/) · [Mathematics 2.0](https://radiolaria.dev/understand/radik-math/)
+
+## Which check still counts?
+
+Two local calls validate the same reply. If the later call rolls back, can the earlier call still save its result? [Compare both recorded schedules](EVIDENCE.md#which-check-remained-live) and [inspect the sequential model](attempt/README.md). The [finite derivation](finite/RETENTION.md) explains what can disappear even when an observer retains all eight opportunities to learn.

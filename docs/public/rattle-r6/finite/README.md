@@ -49,3 +49,5 @@ python3 -ISB coverage.py
 ```
 
 The fixture contains the R4 [transition certificate](r6/baseline/certificate.json) and [observer](automata.json), also used in R5, and the separate R6 lift records under model/. The scripts recheck the finite calculations using Python 3.11+ and the standard library. The top-level [verification command](../verify.py) compares the results to the shipped JSON. It does not run Green or a theorem prover.
+
+[Read the derivation](RETENTION.md) or run `python3 -ISB check_retention.py` here to check the three groups of states and all sixteen codes directly.

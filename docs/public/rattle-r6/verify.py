@@ -52,6 +52,23 @@ def main():
     for a in claims.values():
         assert set(a['evidence'])<=m['files'].keys() and set(a['related'])<=claims.keys()
     results={k:v['results'] for k,v in claims.items()}
+    lab=m['metadata']['research_lab']
+    rows=lab['series']
+    assert len(rows)==8 and len(lab['study_path'])==16
+    assert [r['key'] for r in rows]==['P2','P1','P3','P4','R4','R5','CASE','ATTEMPT']
+    assert [r['answers'] for r in rows[:4]]==[[13,13,13],[75,74,75],[41,40,41],[84,83,84]]
+    for r,tag in zip(rows[4:],('HISTORY','JOINT','CASE','ATTEMPT'),strict=True):
+        assert r['answers']==results[tag]['sealed']
+    text=(ROOT/'MILESTONES.md').read_text()
+    for i,r in enumerate(rows,1):
+        assert i==r['step'] and r['condition'] in text and r['theorem']==['pass','refused','pass']
+        assert r['refusal_layer']==('proofs' if i==1 else 'answers')
+        assert set(r['corresponding_claims'])<=claims.keys()
+        for links in r['record'].values():
+            assert all(url in text for url in links.values())
+            assert all(r['commit'] in url for k,url in links.items() if k!='issue')
+    assert all(s['observation'] in text for s in lab['study_path'])
+    print('Local index · 16 steps, 8 Lab records. External files excluded from this offline check.')
     with zipfile.ZipFile(ROOT/'Rattle-Two-Reports.zip') as z:
         assert len(z.namelist())==10
         assert set(z.namelist())=={s[8:] for s in actual if s.startswith('example/')}
@@ -75,7 +92,9 @@ def main():
     assert obs['single_61']==results['LEARN']['single_61'] and obs['observation']['full']==results['LEARN']['full']
     assert [obs['observation'][x]['kept'] for x in ('full','verified','sigtime','generic')]==[8,8,6,0]
     assert (obs['pairs']['all'],obs['pairs']['matched'])==(4590,414)
-    print('Observer and routing passed. Two methods agree on 16 tables and eight counts.')
+    proof=execute('finite/check_retention.py').decode().splitlines()
+    assert len([line for line in proof if line[:4] in bit['encodings']])==16
+    print('Observer and routing passed. Retention formula checked across all 16 codes.')
     g=json.loads(execute('finite/layers.py','finite'))
     assert g==read('finite/layers.json') and g['positive_budget_affine']==results['BUDGET']['coefficients']
     assert g['totals']==results['BUDGET']['graphs']

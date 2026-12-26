@@ -2,7 +2,7 @@
   "format_version": 2,
   "metadata": {
     "study": "Radik / One case closes. Which one?",
-    "edition": "R6 research companion v2",
+    "edition": "R6 research companion v2.2",
     "date": "2026-12-26",
     "language": "en",
     "scope": "Independent study of Green M2.24. The recovery experiments ran on laboratory copies. The released client remains unchanged.",
@@ -14,7 +14,483 @@
     "green": "00dfe1963f0b43af90467b33aebbb2e01491dbb9",
     "math_docs": "2890ead042e97af9721eca3e30d863d78d2aa462",
     "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
-    "compiler_sha256": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0"
+    "compiler_sha256": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "research_lab": {
+      "repository": "Radiolaria Research Lab",
+      "publication": "retrospective",
+      "commit": "2e92ffc607b4c96dea4b49e95605eb223021160e",
+      "tree": "6c14d1570a388984a4e4b728a42913cac83c3d6b",
+      "files_including_inventory": 272,
+      "inventory_sha256": "abf2483353d3d4dbfc9013f6ea8b0a1f46ccd7ae675586657278692cd444b6ec",
+      "milestone": {
+        "github": "https://github.com/AAkhtanin/radiolaria-research-lab/milestone/1",
+        "gitlab": "https://gitlab.com/radiolaria/research-lab/-/milestones/1"
+      },
+      "index": {
+        "github": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/MILESTONE.md",
+        "gitlab": "https://gitlab.com/radiolaria/research-lab/-/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/MILESTONE.md"
+      },
+      "reproduction": {
+        "github": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/REPRODUCE.md",
+        "gitlab": "https://gitlab.com/radiolaria/research-lab/-/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/REPRODUCE.md"
+      },
+      "offline": [
+        "python3 -ISB verify.py",
+        "python3 -ISB check_controls.py"
+      ],
+      "compiler": "Use a prepared Rattle checkout. Strict replay, the attempt driver and the six-model runner require the recorded compiler binary. The binary is not included.",
+      "scope": "Six research models and two reductions. Admission counts refer to answers. B fails at the stated layer. Green component observations remain in the study.",
+      "integration_commit": {
+        "github": "https://github.com/AAkhtanin/radiolaria-research-lab/commit/2e92ffc607b4c96dea4b49e95605eb223021160e",
+        "gitlab": "https://gitlab.com/radiolaria/research-lab/-/commit/2e92ffc607b4c96dea4b49e95605eb223021160e"
+      },
+      "series": [
+        {
+          "step": 1,
+          "key": "P2",
+          "kind": "model",
+          "title": "Reopen a case",
+          "corresponding_claims": [
+            "HISTORY"
+          ],
+          "answers": [
+            13,
+            13,
+            13
+          ],
+          "theorem": [
+            "pass",
+            "refused",
+            "pass"
+          ],
+          "refusal_layer": "proofs",
+          "condition": "reopen-returns-clause-silent",
+          "commit": "164286d3a04dcfb780bcc120df36008a4b234bb9",
+          "tree": "3ebfe3a3e9a0f29c8352535952523adf7aa5d1c6",
+          "checkout_inventory_sha256": "3a2f8a51783de57798eeb7e628a4b585387e68da52a53ff9d4fdf5412fa84145",
+          "folder": "models/P2",
+          "record": {
+            "github": {
+              "issue": "https://github.com/AAkhtanin/radiolaria-research-lab/issues/1",
+              "commit": "https://github.com/AAkhtanin/radiolaria-research-lab/commit/164286d3a04dcfb780bcc120df36008a4b234bb9",
+              "source": "https://github.com/AAkhtanin/radiolaria-research-lab/tree/164286d3a04dcfb780bcc120df36008a4b234bb9/models/P2",
+              "change": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/164286d3a04dcfb780bcc120df36008a4b234bb9/models/P2/intentional-error.patch",
+              "diagnostic": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/164286d3a04dcfb780bcc120df36008a4b234bb9/models/P2/series/B/theorem.stderr"
+            },
+            "gitlab": {
+              "issue": "https://gitlab.com/radiolaria/research-lab/-/work_items/1",
+              "commit": "https://gitlab.com/radiolaria/research-lab/-/commit/164286d3a04dcfb780bcc120df36008a4b234bb9",
+              "source": "https://gitlab.com/radiolaria/research-lab/-/tree/164286d3a04dcfb780bcc120df36008a4b234bb9/models/P2",
+              "change": "https://gitlab.com/radiolaria/research-lab/-/blob/164286d3a04dcfb780bcc120df36008a4b234bb9/models/P2/intentional-error.patch",
+              "diagnostic": "https://gitlab.com/radiolaria/research-lab/-/blob/164286d3a04dcfb780bcc120df36008a4b234bb9/models/P2/series/B/theorem.stderr"
+            }
+          }
+        },
+        {
+          "step": 2,
+          "key": "P1",
+          "kind": "model",
+          "title": "Keep a completed posting final",
+          "corresponding_claims": [
+            "HISTORY"
+          ],
+          "answers": [
+            75,
+            74,
+            75
+          ],
+          "theorem": [
+            "pass",
+            "refused",
+            "pass"
+          ],
+          "refusal_layer": "answers",
+          "condition": "same_body_replay-returns-clause-capacity",
+          "commit": "cbfdc8e9b40ae452a7bd40c8b0e53b829b3edb61",
+          "tree": "3d9561583ec96dd0c5459381595b48d60eb3a3ea",
+          "checkout_inventory_sha256": "376d144e9bd78cf0c654ae2a5ae1ee4c9e7691274af41a3e6fc5ce279351ad40",
+          "folder": "models/P1",
+          "record": {
+            "github": {
+              "issue": "https://github.com/AAkhtanin/radiolaria-research-lab/issues/2",
+              "commit": "https://github.com/AAkhtanin/radiolaria-research-lab/commit/cbfdc8e9b40ae452a7bd40c8b0e53b829b3edb61",
+              "source": "https://github.com/AAkhtanin/radiolaria-research-lab/tree/cbfdc8e9b40ae452a7bd40c8b0e53b829b3edb61/models/P1",
+              "change": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/cbfdc8e9b40ae452a7bd40c8b0e53b829b3edb61/models/P1/intentional-error.patch",
+              "diagnostic": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/cbfdc8e9b40ae452a7bd40c8b0e53b829b3edb61/models/P1/series/B/theorem.stderr"
+            },
+            "gitlab": {
+              "issue": "https://gitlab.com/radiolaria/research-lab/-/work_items/2",
+              "commit": "https://gitlab.com/radiolaria/research-lab/-/commit/cbfdc8e9b40ae452a7bd40c8b0e53b829b3edb61",
+              "source": "https://gitlab.com/radiolaria/research-lab/-/tree/cbfdc8e9b40ae452a7bd40c8b0e53b829b3edb61/models/P1",
+              "change": "https://gitlab.com/radiolaria/research-lab/-/blob/cbfdc8e9b40ae452a7bd40c8b0e53b829b3edb61/models/P1/intentional-error.patch",
+              "diagnostic": "https://gitlab.com/radiolaria/research-lab/-/blob/cbfdc8e9b40ae452a7bd40c8b0e53b829b3edb61/models/P1/series/B/theorem.stderr"
+            }
+          }
+        },
+        {
+          "step": 3,
+          "key": "P3",
+          "kind": "model",
+          "title": "Recognize the right reply",
+          "corresponding_claims": [
+            "HISTORY"
+          ],
+          "answers": [
+            41,
+            40,
+            41
+          ],
+          "theorem": [
+            "pass",
+            "refused",
+            "pass"
+          ],
+          "refusal_layer": "answers",
+          "condition": "validate_reply-returns-clause-binding",
+          "commit": "ec435ad222475a421f82a7722bd3b348a955f694",
+          "tree": "ba51afb4eb8ddfe53fbf4e99ab6da74853174212",
+          "checkout_inventory_sha256": "6bda9cae6cc50c87d4c4fbe92dc8fc008eb783564e660857448bba7398244cdb",
+          "folder": "models/P3",
+          "record": {
+            "github": {
+              "issue": "https://github.com/AAkhtanin/radiolaria-research-lab/issues/3",
+              "commit": "https://github.com/AAkhtanin/radiolaria-research-lab/commit/ec435ad222475a421f82a7722bd3b348a955f694",
+              "source": "https://github.com/AAkhtanin/radiolaria-research-lab/tree/ec435ad222475a421f82a7722bd3b348a955f694/models/P3",
+              "change": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/ec435ad222475a421f82a7722bd3b348a955f694/models/P3/intentional-error.patch",
+              "diagnostic": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/ec435ad222475a421f82a7722bd3b348a955f694/models/P3/series/B/theorem.stderr"
+            },
+            "gitlab": {
+              "issue": "https://gitlab.com/radiolaria/research-lab/-/work_items/3",
+              "commit": "https://gitlab.com/radiolaria/research-lab/-/commit/ec435ad222475a421f82a7722bd3b348a955f694",
+              "source": "https://gitlab.com/radiolaria/research-lab/-/tree/ec435ad222475a421f82a7722bd3b348a955f694/models/P3",
+              "change": "https://gitlab.com/radiolaria/research-lab/-/blob/ec435ad222475a421f82a7722bd3b348a955f694/models/P3/intentional-error.patch",
+              "diagnostic": "https://gitlab.com/radiolaria/research-lab/-/blob/ec435ad222475a421f82a7722bd3b348a955f694/models/P3/series/B/theorem.stderr"
+            }
+          }
+        },
+        {
+          "step": 4,
+          "key": "P4",
+          "kind": "model",
+          "title": "Read without acting",
+          "corresponding_claims": [
+            "HISTORY"
+          ],
+          "answers": [
+            84,
+            83,
+            84
+          ],
+          "theorem": [
+            "pass",
+            "refused",
+            "pass"
+          ],
+          "refusal_layer": "answers",
+          "condition": "read_status-returns-clause-command",
+          "commit": "facdc412e2d423b60939537418cff6cf7a67a216",
+          "tree": "be91f09026be7529eb51e7102e8e208e5d03a9ac",
+          "checkout_inventory_sha256": "131efa3dbe8dac0a7bc527838801547fd3646a94aab287c98323c481a62a8a5e",
+          "folder": "models/P4",
+          "record": {
+            "github": {
+              "issue": "https://github.com/AAkhtanin/radiolaria-research-lab/issues/4",
+              "commit": "https://github.com/AAkhtanin/radiolaria-research-lab/commit/facdc412e2d423b60939537418cff6cf7a67a216",
+              "source": "https://github.com/AAkhtanin/radiolaria-research-lab/tree/facdc412e2d423b60939537418cff6cf7a67a216/models/P4",
+              "change": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/facdc412e2d423b60939537418cff6cf7a67a216/models/P4/intentional-error.patch",
+              "diagnostic": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/facdc412e2d423b60939537418cff6cf7a67a216/models/P4/series/B/theorem.stderr"
+            },
+            "gitlab": {
+              "issue": "https://gitlab.com/radiolaria/research-lab/-/work_items/4",
+              "commit": "https://gitlab.com/radiolaria/research-lab/-/commit/facdc412e2d423b60939537418cff6cf7a67a216",
+              "source": "https://gitlab.com/radiolaria/research-lab/-/tree/facdc412e2d423b60939537418cff6cf7a67a216/models/P4",
+              "change": "https://gitlab.com/radiolaria/research-lab/-/blob/facdc412e2d423b60939537418cff6cf7a67a216/models/P4/intentional-error.patch",
+              "diagnostic": "https://gitlab.com/radiolaria/research-lab/-/blob/facdc412e2d423b60939537418cff6cf7a67a216/models/P4/series/B/theorem.stderr"
+            }
+          }
+        },
+        {
+          "step": 5,
+          "key": "R4",
+          "kind": "model",
+          "title": "Follow one case over time",
+          "corresponding_claims": [
+            "HISTORY"
+          ],
+          "answers": [
+            113,
+            112,
+            113
+          ],
+          "theorem": [
+            "pass",
+            "refused",
+            "pass"
+          ],
+          "refusal_layer": "answers",
+          "condition": "receive-returns-clause-durable",
+          "commit": "28741b0f49ca11008544979ea01f015b87962d04",
+          "tree": "b5d3b48b3d23a8ef0d768a261e056ec692434090",
+          "checkout_inventory_sha256": "02b6cd8bcdef44ee3b84ffe6876a7a3cb9c9f1be4f889d2874a73935e44965eb",
+          "folder": "models/R4",
+          "record": {
+            "github": {
+              "issue": "https://github.com/AAkhtanin/radiolaria-research-lab/issues/5",
+              "commit": "https://github.com/AAkhtanin/radiolaria-research-lab/commit/28741b0f49ca11008544979ea01f015b87962d04",
+              "source": "https://github.com/AAkhtanin/radiolaria-research-lab/tree/28741b0f49ca11008544979ea01f015b87962d04/models/R4",
+              "change": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/28741b0f49ca11008544979ea01f015b87962d04/models/R4/intentional-error.patch",
+              "diagnostic": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/28741b0f49ca11008544979ea01f015b87962d04/models/R4/series/B/theorem.stderr"
+            },
+            "gitlab": {
+              "issue": "https://gitlab.com/radiolaria/research-lab/-/work_items/5",
+              "commit": "https://gitlab.com/radiolaria/research-lab/-/commit/28741b0f49ca11008544979ea01f015b87962d04",
+              "source": "https://gitlab.com/radiolaria/research-lab/-/tree/28741b0f49ca11008544979ea01f015b87962d04/models/R4",
+              "change": "https://gitlab.com/radiolaria/research-lab/-/blob/28741b0f49ca11008544979ea01f015b87962d04/models/R4/intentional-error.patch",
+              "diagnostic": "https://gitlab.com/radiolaria/research-lab/-/blob/28741b0f49ca11008544979ea01f015b87962d04/models/R4/series/B/theorem.stderr"
+            }
+          }
+        },
+        {
+          "step": 6,
+          "key": "R5",
+          "kind": "model",
+          "title": "Keep two cases apart",
+          "corresponding_claims": [
+            "JOINT",
+            "PAIRS"
+          ],
+          "answers": [
+            132,
+            131,
+            132
+          ],
+          "theorem": [
+            "pass",
+            "refused",
+            "pass"
+          ],
+          "refusal_layer": "answers",
+          "condition": "assign-returns-clause-attribution",
+          "commit": "a6c71bd9db76120503b9dab8810c0c9d389e65ff",
+          "tree": "7bbffa839f567d7418b8a93f288be9bbee128afd",
+          "checkout_inventory_sha256": "bd3970f056021b426003fd386c1a1570712deb75c90e5dae4ef4a016d5074674",
+          "folder": "models/R5",
+          "record": {
+            "github": {
+              "issue": "https://github.com/AAkhtanin/radiolaria-research-lab/issues/6",
+              "commit": "https://github.com/AAkhtanin/radiolaria-research-lab/commit/a6c71bd9db76120503b9dab8810c0c9d389e65ff",
+              "source": "https://github.com/AAkhtanin/radiolaria-research-lab/tree/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5",
+              "change": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5/intentional-error.patch",
+              "diagnostic": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5/series/B/theorem.stderr"
+            },
+            "gitlab": {
+              "issue": "https://gitlab.com/radiolaria/research-lab/-/work_items/6",
+              "commit": "https://gitlab.com/radiolaria/research-lab/-/commit/a6c71bd9db76120503b9dab8810c0c9d389e65ff",
+              "source": "https://gitlab.com/radiolaria/research-lab/-/tree/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5",
+              "change": "https://gitlab.com/radiolaria/research-lab/-/blob/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5/intentional-error.patch",
+              "diagnostic": "https://gitlab.com/radiolaria/research-lab/-/blob/a6c71bd9db76120503b9dab8810c0c9d389e65ff/models/R5/series/B/theorem.stderr"
+            }
+          }
+        },
+        {
+          "step": 7,
+          "key": "CASE",
+          "kind": "reduction",
+          "title": "Swap two reports",
+          "corresponding_claims": [
+            "CASE"
+          ],
+          "answers": [
+            8,
+            7,
+            8
+          ],
+          "theorem": [
+            "pass",
+            "refused",
+            "pass"
+          ],
+          "refusal_layer": "answers",
+          "condition": "assign-returns-clause-attribution",
+          "commit": "70164a666e7d2de997f71d464030a50b7bb94577",
+          "tree": "24194d3568931aed36302795d98c13574ec4c3d7",
+          "checkout_inventory_sha256": "d4c310a21135c1ff8a429140564e455b8ff49875a08f64777d06ec0f42f111d9",
+          "folder": "examples/case",
+          "record": {
+            "github": {
+              "issue": "https://github.com/AAkhtanin/radiolaria-research-lab/issues/7",
+              "commit": "https://github.com/AAkhtanin/radiolaria-research-lab/commit/70164a666e7d2de997f71d464030a50b7bb94577",
+              "source": "https://github.com/AAkhtanin/radiolaria-research-lab/tree/70164a666e7d2de997f71d464030a50b7bb94577/examples/case",
+              "change": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/70164a666e7d2de997f71d464030a50b7bb94577/examples/case/intentional-error.patch",
+              "diagnostic": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/70164a666e7d2de997f71d464030a50b7bb94577/examples/case/evidence/B-theorem.stderr"
+            },
+            "gitlab": {
+              "issue": "https://gitlab.com/radiolaria/research-lab/-/work_items/7",
+              "commit": "https://gitlab.com/radiolaria/research-lab/-/commit/70164a666e7d2de997f71d464030a50b7bb94577",
+              "source": "https://gitlab.com/radiolaria/research-lab/-/tree/70164a666e7d2de997f71d464030a50b7bb94577/examples/case",
+              "change": "https://gitlab.com/radiolaria/research-lab/-/blob/70164a666e7d2de997f71d464030a50b7bb94577/examples/case/intentional-error.patch",
+              "diagnostic": "https://gitlab.com/radiolaria/research-lab/-/blob/70164a666e7d2de997f71d464030a50b7bb94577/examples/case/evidence/B-theorem.stderr"
+            }
+          }
+        },
+        {
+          "step": 8,
+          "key": "ATTEMPT",
+          "kind": "reduction",
+          "title": "Trace one write through two rollbacks",
+          "corresponding_claims": [
+            "ATTEMPT"
+          ],
+          "answers": [
+            9,
+            8,
+            9
+          ],
+          "theorem": [
+            "pass",
+            "refused",
+            "pass"
+          ],
+          "refusal_layer": "answers",
+          "condition": "replay-returns-clause-origin",
+          "commit": "422ec52935ce4ec370c6843b8176c4e8407d618a",
+          "tree": "aec09385c70c8b64ee66a0877dbd23da84a57859",
+          "checkout_inventory_sha256": "b4a1e54fa87d2740e9a36dd6e51b65c5b57007ca7769879dd7d2eb39835bf4cb",
+          "folder": "examples/attempt",
+          "record": {
+            "github": {
+              "issue": "https://github.com/AAkhtanin/radiolaria-research-lab/issues/8",
+              "commit": "https://github.com/AAkhtanin/radiolaria-research-lab/commit/422ec52935ce4ec370c6843b8176c4e8407d618a",
+              "source": "https://github.com/AAkhtanin/radiolaria-research-lab/tree/422ec52935ce4ec370c6843b8176c4e8407d618a/examples/attempt",
+              "change": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/422ec52935ce4ec370c6843b8176c4e8407d618a/examples/attempt/intentional-error.patch",
+              "diagnostic": "https://github.com/AAkhtanin/radiolaria-research-lab/blob/422ec52935ce4ec370c6843b8176c4e8407d618a/examples/attempt/evidence/B-theorem.stderr"
+            },
+            "gitlab": {
+              "issue": "https://gitlab.com/radiolaria/research-lab/-/work_items/8",
+              "commit": "https://gitlab.com/radiolaria/research-lab/-/commit/422ec52935ce4ec370c6843b8176c4e8407d618a",
+              "source": "https://gitlab.com/radiolaria/research-lab/-/tree/422ec52935ce4ec370c6843b8176c4e8407d618a/examples/attempt",
+              "change": "https://gitlab.com/radiolaria/research-lab/-/blob/422ec52935ce4ec370c6843b8176c4e8407d618a/examples/attempt/intentional-error.patch",
+              "diagnostic": "https://gitlab.com/radiolaria/research-lab/-/blob/422ec52935ce4ec370c6843b8176c4e8407d618a/examples/attempt/evidence/B-theorem.stderr"
+            }
+          }
+        }
+      ],
+      "study_path": [
+        {
+          "stage": "R0",
+          "linked_series": [],
+          "question": "What are we checking?",
+          "observation": "We pinned the Green M2.24 Mac client and followed a single operation across the caller and the owner. Each keeps a different record."
+        },
+        {
+          "stage": "R1",
+          "linked_series": [],
+          "question": "What survives a lost reply?",
+          "observation": "The same signed reply can coexist with different records at the caller. A restart exposes which one survived."
+        },
+        {
+          "stage": "R2",
+          "linked_series": [],
+          "question": "Can the tool reject a false promise?",
+          "observation": "A control program returned 42. A conflicting promise of 43 failed before execution. Restoring the original brought back 42. This calibrated the tool."
+        },
+        {
+          "stage": "R3.1 · P2",
+          "linked_series": [
+            1
+          ],
+          "question": "Reopen without acting",
+          "observation": "One extra command escaped on reopening. All 13 answers survived. The proof of silence caught the command."
+        },
+        {
+          "stage": "R3.2 · P1",
+          "linked_series": [
+            2
+          ],
+          "question": "Can a finished operation be authorized again?",
+          "observation": "We deliberately reopened permission after a posting. The model caught that change before a second posting occurred."
+        },
+        {
+          "stage": "R3.3 · P3",
+          "linked_series": [
+            3
+          ],
+          "question": "Whose reply is this?",
+          "observation": "The parties and amount agreed. The request number differed. A separate check at the write boundary kept the case open."
+        },
+        {
+          "stage": "R3.4 · P4",
+          "linked_series": [
+            4
+          ],
+          "question": "What does an empty read allow?",
+          "observation": "An empty result can precede a later posting. Checking status must leave the caller without a new command to send."
+        },
+        {
+          "stage": "R4",
+          "linked_series": [
+            5
+          ],
+          "question": "Does the rule hold for a longer history?",
+          "observation": "Induction covers every permitted finite history of the original one-operation model. A separate comparison covered 12,036 transitions."
+        },
+        {
+          "stage": "R5.1",
+          "linked_series": [
+            6
+          ],
+          "question": "Can we read each case on its own?",
+          "observation": "For two cases with independent resources, a combined history projects to a valid history for each case."
+        },
+        {
+          "stage": "R5.2",
+          "linked_series": [
+            6,
+            7
+          ],
+          "question": "One case closes. Which one?",
+          "observation": "The combined model and the two-function example both expose a report swap. A correct count can hide the wrong case."
+        },
+        {
+          "stage": "R6.1",
+          "linked_series": [],
+          "question": "What crosses the application boundary?",
+          "observation": "We mapped calls, stored records and observations to model transitions for a selected Mac client path."
+        },
+        {
+          "stage": "R6.2",
+          "linked_series": [],
+          "question": "Do the two readers agree?",
+          "observation": "Controlled stops on either side of a commit exposed what the caller had saved. Home and the history reader disagreed on three of six event orders."
+        },
+        {
+          "stage": "R6 refinement",
+          "linked_series": [
+            8
+          ],
+          "question": "Which check supported the write?",
+          "observation": "The harness kept the reply outside the buyer’s store. Two rollbacks preceded one commit. The sequential example follows that write. Two separate schedules test overlapping calls."
+        },
+        {
+          "stage": "R6.3",
+          "linked_series": [],
+          "question": "Can both answers be true?",
+          "observation": "An operation committed between two snapshots. An absence and a later confirmation carried the same logical time."
+        },
+        {
+          "stage": "R6.4",
+          "linked_series": [],
+          "question": "What should happen to late evidence?",
+          "observation": "A laboratory reader kept the absence and linked the later confirmation to its operation. The harness supplied the second read."
+        },
+        {
+          "stage": "R6.5",
+          "linked_series": [],
+          "question": "What reached the ordinary client?",
+          "observation": "A component recovered an already saved confirmation. We could not establish the same path through the ordinary interface. The released client stayed at M2.24."
+        }
+      ]
+    }
   },
   "appendix": "Research-Appendix.xml",
   "read_first": [
@@ -28,7 +504,7 @@
     "TICK",
     "COVER"
   ],
-  "evidence_guide": "The sealed counts describe previously recorded Direct runs. Local Python verifies finite data and artifacts. The eight-goal case includes a Direct driver for a prepared Rattle environment. The nine-goal attempt includes the source and a Python trace. Its Direct driver and BUILD.bazel are outside the package. Evidence paths are relative to the research ZIP root.",
+  "evidence_guide": "The sealed counts describe previously recorded Direct runs. Local Python verifies finite data and artifacts. The eight-goal case includes a Direct driver for a prepared Rattle environment. The nine-goal attempt includes the source and a Python trace. The external research_lab collection supplies the second Direct driver and BUILD.bazel. Its eight records are linked to the study and have their own inventory. Evidence paths are relative to the research ZIP root.",
   "reproduction": {
     "python": "3.11+",
     "offline": [
@@ -78,9 +554,9 @@
       "id": "ATTEMPT",
       "title": "Which validation justified the write?",
       "method": "recorded_rattle_direct",
-      "statement": "The third validation produces tag 4. A one-byte change selects discarded tag 3. Both variants leave the right case closed and a single owner posting.",
+      "statement": "In the recorded counterexample the third validation produced tag 4. A one-byte change made the only local commit cite discarded tag 3. Both variants close the same case. The model starts with one owner posting.",
       "relation": "commit(i) implies used_tag = fresh_tag(i). Rollback clears the live tag. D, the retained reply, survives.",
-      "boundary": "Four ordered distinct positive byte tags and supplied gate outcomes. The labels model provenance. No freshness generator is proved here.",
+      "boundary": "The sequential replay assumes a retained reply and four strictly increasing positive byte tags. It fixes the gates and storage inputs. The example uses tags 3 and 4 for the two middle attempts. It assumes freshness and does not prove concurrent correctness.",
       "evidence": [
         "attempt/src/lib.rt",
         "attempt/specs/Lib.antt",
@@ -253,13 +729,15 @@
       "title": "Which one-bit summaries preserve the eight opportunities?",
       "method": "exhaustive_finite_encoding",
       "statement": "Four truth tables preserve all eight baseline opportunities. Only the match bit and its complement also preserve the collection of possible-world sets per profile.",
-      "relation": "f: {20,60} × {other,own} → {0,1}. There are 2^4 = 16 choices. Compare original prefixes after projection.",
+      "relation": "For outputs a,b,c,d ordered by (20 other, 20 own, 60 other, 60 own), K = 2[c ≠ d] + 3[a ≠ d] + 3[(a ≠ b) or (a ≠ d)]. K = 8 iff a = c and a ≠ d. Preserving all original collections also requires b = d. Brackets are indicators.",
       "boundary": "Only the rejection label changes. Other observations remain visible. Matching classes are trusted in this closed fixture. This result makes no universal minimality claim.",
       "evidence": [
         "finite/README.md",
         "finite/observe.py",
         "finite/recheck.py",
-        "finite/projections.json"
+        "finite/projections.json",
+        "finite/RETENTION.md",
+        "finite/check_retention.py"
       ],
       "related": [
         "LEARN"
@@ -534,7 +1012,8 @@
       "boundary": "An interface design question for Rattle or AnTT users. Both intentional mutations were caught.",
       "evidence": [
         "example/NOTE_EN.md",
-        "attempt/README.md"
+        "attempt/README.md",
+        "EVIDENCE.md"
       ],
       "related": [
         "CASE",
@@ -545,16 +1024,16 @@
   ],
   "files": {
     "EVIDENCE.md": {
-      "bytes": 11704,
-      "sha256": "d4a79a119249f60f917e7be5b9966e6c96577c7f0440a36d6e9239ac5d837986"
+      "bytes": 14674,
+      "sha256": "57f2ce1778b1f44aa54daddbb0d934b5eedb5ac2764045bc2a8b85b7bfff366b"
     },
     "MILESTONES.md": {
-      "bytes": 4772,
-      "sha256": "45ec66d257050cc02d4407dbd71fd480fb72d0079fe24ae255447eaca4254867"
+      "bytes": 23043,
+      "sha256": "6a036aad7a0cbc7b180ca90cb6b8bc643f783dcddf21d66fc9491126dae3b8b1"
     },
     "README.md": {
-      "bytes": 3985,
-      "sha256": "fdae3fd52eb3591c90645958c967dcb8fca25c05bb23368a6ab412d7fa31dfcb"
+      "bytes": 5750,
+      "sha256": "36bc106013b652fc7807d331695c392bb3608e584448929b59690ea19ef0da1b"
     },
     "Radik-Rattle-Brief.pdf": {
       "bytes": 116624,
@@ -565,12 +1044,12 @@
       "sha256": "de91d931244946ca9933da1d5dddecd680b5f7b13205228ccd37d0b419e321ff"
     },
     "Research-Appendix.xml": {
-      "bytes": 14860,
-      "sha256": "6b01eb067c16a5e944af109986d1b1721bf0cf5e7ee5542fbfcf0f86469a24d9"
+      "bytes": 33833,
+      "sha256": "0f7a238f56aa232080e2fe42bef08d55c92a9b5bf3b581e0fa014ebc800f2072"
     },
     "attempt/README.md": {
-      "bytes": 3610,
-      "sha256": "419bd803691cf656de0e0e2f9ae0d05436b0383b2b4330bd8dd7a4d9ab5c1349"
+      "bytes": 4077,
+      "sha256": "7c2aacea4958982321fae122919ba087ef7fcb75e75bfc755f0e795c62ae0894"
     },
     "attempt/diagnostic.txt": {
       "bytes": 1076,
@@ -641,12 +1120,20 @@
       "sha256": "6a26dda5d1a92eede6955d36a18633b83d41a7ae5fb4b703b5fa582a6b48ea8b"
     },
     "finite/README.md": {
-      "bytes": 4665,
-      "sha256": "fbcc5e556278433999a7e102eac7ebeeb180c7cf396e813efe36467e5e6b6da6"
+      "bytes": 4816,
+      "sha256": "52501379bee6bffbb6b7570c1cad3ee3014fb5f11b700229d72b3ad465f91553"
+    },
+    "finite/RETENTION.md": {
+      "bytes": 5760,
+      "sha256": "4dd1f381a2c6e761de0401383c77848a708ded5ca28e4dd88b4b172d85be85c6"
     },
     "finite/automata.json": {
       "bytes": 549010,
       "sha256": "3ca196aef33dc85cda30b8d2892b23edda1d00becbbb4a78bc1b05774b7822b9"
+    },
+    "finite/check_retention.py": {
+      "bytes": 6597,
+      "sha256": "10267b45ab44954a54eb6c140fd522da5bb1f633afe6ca99fe10a15dc63c0d6f"
     },
     "finite/coverage.json": {
       "bytes": 634,
@@ -697,8 +1184,8 @@
       "sha256": "6b1010a96de408e85f97c9998753406f1b2ecefbf64bec45dc34768085f13e60"
     },
     "verify.py": {
-      "bytes": 5606,
-      "sha256": "c3b40f8b378cfae745675dbaa711c8aee525ccb3eae1f9c9d30476212e7be507"
+      "bytes": 6842,
+      "sha256": "e4cfeafbcb4d68445b84155e421275da1dcda2287fa7a590468f6c86d149837c"
     }
   }
 }

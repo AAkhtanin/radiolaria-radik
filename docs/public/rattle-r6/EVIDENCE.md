@@ -26,7 +26,7 @@ The [caller](example/minimal/src/lib.rt) promises the exact pair of results. In 
 
 ## Which attempt
 
-One operation has already posted at its owner. The caller retains the same reply through two local rollbacks. A successful check supplies a witness, a value that identifies the verification just performed. The example labels below illustrate the four attempts.
+One operation has already posted at its owner. The sequential model assumes the same reply remains available through two local rollbacks. In the separate component experiment, the test harness kept the copy outside the buyer’s store. A successful check supplies a witness, a value that identifies the verification just performed. The example labels below illustrate the four attempts.
 
 | Presentation | Label | Local outcome | Witness on exit |
 | --- | ---: | --- | ---: |
@@ -35,11 +35,11 @@ One operation has already posted at its owner. The caller retains the same reply
 | Third | 4 | Local commit | 4 |
 | Fourth | 5 | Case already closed, no update | None |
 
-In the separate Rattle model, the deliberate error selected the second attempt’s discarded witness at the third commit. The final record still looked closed. One owner posting and one local commit still appeared in the model. The diagnostic showed **expected 4, obtained 3**. Only `replay-returns-clause-origin` failed. The recorded sequence was **9/9 → 8/9 → 9/9**.
+In the separate Rattle model, the third attempt made the only local commit. We deliberately made it cite the second attempt’s discarded witness. The final record still looked closed. One owner posting and one local commit still appeared in the model. For the counterexample in the diagnostic, the third check produced **4** and the write cited **3**. Only `replay-returns-clause-origin` failed. The recorded sequence was **9/9 → 8/9 → 9/9**.
 
-This result relies on four strictly increasing positive byte labels. The caller supplies checks for case, request, document body, issuer and deadline, together with the row and transaction outcomes. Generating fresh labels and establishing those inputs in a real application are separate obligations. The labels are model values. We did not observe numerical verification labels in Green.
+This result relies on four strictly increasing positive byte labels. The replay fixes the case, request, body, issuer and deadline checks to true. It fixes the current-row input to true and supplies the transaction outcomes. The model computes whether the update matches. Generating fresh labels and establishing those inputs in a real application are separate obligations. The labels are model values. We did not observe numerical verification labels in Green.
 
-[The Python illustration](check.py) also tries labels `1, 2, 2, 3`, deliberately outside the assumptions. When two attempts share a label the substitution becomes invisible to a value comparison. This directory includes the full compiler example for **case attribution**. For **attempt origin** it supplies the [original model, specification, patch, diagnostic excerpt and a Python illustration](attempt/README.md). The short compiler driver covers the first model only.
+[The Python illustration](check.py) also tries labels `1, 2, 2, 3`, deliberately outside the assumptions. When two attempts share a label the substitution becomes invisible to a value comparison. This directory includes the full compiler example for **case attribution**. For **attempt origin** it supplies the [original model, specification, patch, diagnostic excerpt and a Python illustration](attempt/README.md). The study ZIP contains the driver for scene 01. Research Lab publishes drivers for both scenes.
 
 ## Reader order
 
@@ -93,3 +93,24 @@ The original comparison classified 100 matches, 7 mismatches, 21 scope boundarie
 **Source anchors.** [Reply binding](https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/source/green-m2.24/mac/Mac_client/candidate/app/operation_record.py#L31-L36) · [Deadline check](https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/source/green-m2.24/mac/Mac_client/candidate/app/freight_refund.py#L350-L360) · [Conditional update](https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/source/green-m2.24/mac/Mac_client/candidate/app/home_terms.py#L29-L34) · [Release source on GitLab](https://gitlab.com/radiolaria/radik/-/tree/00dfe1963f0b43af90467b33aebbb2e01491dbb9/source/green-m2.24/mac/Mac_client/candidate/app)
 
 **Related reading.** [Status recovery](https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/docs/public/green-m2.24/history/10.md#L5-L20) · [Mathematical Appendix](https://github.com/AAkhtanin/radiolaria-radik/blob/2890ead042e97af9721eca3e30d863d78d2aa462/specs/mathematics-2.0/MATH_APPENDIX_2_0_EXTENDED.xml#L1716-L1724) · [Machine Manifest](https://github.com/AAkhtanin/radiolaria-radik/blob/2890ead042e97af9721eca3e30d863d78d2aa462/specs/mathematics-2.0/MACHINE_MANIFEST_2_0_EXTENDED.json#L4076-L4090)
+
+## Which check remained live?
+
+The test harness kept one reply outside the buyer’s store. The owner had posted once. Two local updates matched a row and rolled back before commit. The third call rechecked the reply and committed. The fourth found the case closed. The final task digest also matched a separate branch that succeeded on its first try. That digest alone cannot tell us how much work preceded the write.
+
+In a separate controlled test, two calls validated the same reply against the same initial row. We paused the earlier call just before its update.
+
+| Later call | Earlier call on resumption | Owner postings | Local commits |
+| --- | --- | ---: | ---: |
+| Matched one row and rolled back | Matched one row and committed | 1 | 1 |
+| Matched one row and committed | Matched zero rows, returned `terms_superseded` | 1 | 1 |
+
+A rule that always discards the earlier check when a later one starts would lose the first successful path. The second path also shows why validity at check time alone cannot guarantee a successful write.
+
+These are two recorded component schedules. The [four-attempt model](attempt/README.md) checks witness selection in a sequential setting. Its proof does not cover concurrent schedules. The [conditional update](https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/source/green-m2.24/mac/Mac_client/candidate/app/home_terms.py#L27-L34) checks the expected row. Agreement at that instant alone cannot rule out every intermediate change.
+
+**Open question.** Across separately verified libraries, what should a producer expose so the caller can prove at commit time that a check still belongs to this case and this attempt, while the producer keeps its internal state private?
+
+### From the schedules to the model
+
+The [attempt driver](https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/examples/attempt/reproduce.py) and [recorded refusal](https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/examples/attempt/evidence/B-theorem.stderr) reproduce the sequential witness question. The [case example](https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/examples/case/reproduce.py) isolates attribution. Follow the [eight experiment records](MILESTONES.md#follow-the-eight-experiments) or the [Lab guide](https://github.com/AAkhtanin/radiolaria-research-lab/blob/2e92ffc607b4c96dea4b49e95605eb223021160e/REPRODUCE.md) for the exact compiler requirements. The overlapping component calls in the table above are a separate observation.
