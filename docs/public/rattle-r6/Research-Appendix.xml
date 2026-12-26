@@ -1,0 +1,176 @@
+<?xml version='1.0' encoding='utf-8'?>
+<researchAppendix version="2" language="en">
+  <metadata>
+    <study>Radik / One case closes. Which one?</study>
+    <edition>R6 research companion v2</edition>
+    <date>2026-12-26</date>
+    <language>en</language>
+    <scope>Independent study of Green M2.24. The recovery experiments ran on laboratory copies. The released client remains unchanged.</scope>
+    <order encoding="json">["original","intentional_mutation","restored"]</order>
+    <green>00dfe1963f0b43af90467b33aebbb2e01491dbb9</green>
+    <math_docs>2890ead042e97af9721eca3e30d863d78d2aa462</math_docs>
+    <rattle>3237c1496bb7566637d2bacf51c67d8c984d4e56</rattle>
+    <compiler_sha256>f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0</compiler_sha256>
+  </metadata>
+  <claim id="CASE">
+    <title>Which case closed?</title>
+    <method>recorded_rattle_direct</method>
+    <statement>Both receivers meet their local contracts. A caller swaps a validated report and a saved report. Exactly one case still closes, with the wrong identity.</statement>
+    <relation>A = ((2,ca),(3,0)). B = ((3,0),(2,cb)). Both mode sums are 5. The sums of remaining copies agree iff ca = cb.</relation>
+    <boundary>Valid reports in their intended positions at entry. Aggregate is a mode-code sum. The experiment assumes this input binding.</boundary>
+    <source href="example/minimal/src/lib.rt" />
+    <source href="example/minimal/specs/Lib.antt" />
+    <source href="example/intentional-error.patch" />
+    <source href="example/B.stderr" />
+    <source href="example/README_EN.md" />
+    <source href="check.py" />
+    <results encoding="json">{"goal":"assign-returns-clause-attribution","obligations":8,"sealed":[8,7,8],"byte_pairs":65536,"equal_initial_copy_counts":256}</results>
+  </claim>
+  <claim id="ATTEMPT">
+    <title>Which validation justified the write?</title>
+    <method>recorded_rattle_direct</method>
+    <statement>The third validation produces tag 4. A one-byte change selects discarded tag 3. Both variants leave the right case closed and a single owner posting.</statement>
+    <relation>commit(i) implies used_tag = fresh_tag(i). Rollback clears the live tag. D, the retained reply, survives.</relation>
+    <boundary>Four ordered distinct positive byte tags and supplied gate outcomes. The labels model provenance. No freshness generator is proved here.</boundary>
+    <source href="attempt/src/lib.rt" />
+    <source href="attempt/specs/Lib.antt" />
+    <source href="attempt/intentional-error.patch" />
+    <source href="attempt/diagnostic.txt" />
+    <source href="attempt/README.md" />
+    <source href="attempt/replay.py" />
+    <related ref="CASE" />
+    <results encoding="json">{"goal":"replay-returns-clause-origin","obligations":9,"sealed":[9,8,9],"expected":4,"obtained":3,"local_commits":1,"owner_postings":1}</results>
+  </claim>
+  <claim id="HISTORY">
+    <title>Can closure survive every allowed step?</title>
+    <method>archived_model_induction</method>
+    <statement>The original one-operation specification preserves the evidence chain along every admissible finite prefix.</statement>
+    <relation>I(s0) and (I(s) and Step(s,e,t) implies I(t)) give I(last(h)) for every admitted finite history h.</relation>
+    <boundary>Separate matching to the four component models uses a finite certificate. This bundle carries the certificate and recorded counts. Native imports of all four theorems, extended replay and Green correspondence remain separate.</boundary>
+    <source href="MILESTONES.md" />
+    <source href="finite/r6/baseline/certificate.json" />
+    <source href="finite/recorded.json" />
+    <related ref="CASE" />
+    <results encoding="json">{"sealed":[113,112,113],"goals":113,"specification_theorems_each":33,"transitions":12036,"separate_SMT":{"sat":11,"unsat":101}}</results>
+  </claim>
+  <claim id="JOINT">
+    <title>What composes across two cases?</title>
+    <method>archived_model_induction</method>
+    <statement>For two independent resources, each case projection of an admitted joint history is an admitted local history.</statement>
+    <relation>h in Joint implies project_A(h) in Hist_A and project_B(h) in Hist_B.</relation>
+    <boundary>The two cases have disjoint resources. Shared mutable accounts and quotas are outside this induction. The 268 sealed files span three runs and include repetitions.</boundary>
+    <source href="MILESTONES.md" />
+    <source href="finite/recorded.json" />
+    <related ref="HISTORY" />
+    <results encoding="json">{"obligations":132,"sealed":[132,131,132],"specification_theorems_each":75,"files_by_run":[90,88,90]}</results>
+  </claim>
+  <claim id="PAIRS">
+    <title>Where do the 414 pairs come from?</title>
+    <method>finite_enumeration</method>
+    <statement>Every ordered validation and save pair changes the closed case after swapping. The strict slice also matches the phase, remaining copies and profile.</statement>
+    <relation>45 × 102 = 4590. Same phase → 1629. Also equal copies → 990. Also equal profile → 414.</relation>
+    <boundary>These are transition pairs in three model profiles. The byte-sized input experiment has a different denominator.</boundary>
+    <source href="finite/observe.py" />
+    <source href="finite/projections.json" />
+    <source href="finite/r6/baseline/certificate.json" />
+    <related ref="JOINT" />
+    <related ref="CASE" />
+    <results encoding="json">{"all":4590,"duplicate":234,"matched":414,"misassigned_spare":117,"ordinal":63,"phase":1629,"phase_copies":990,"phase_copies_spare":117,"same_multiset":2799,"single":117}</results>
+  </claim>
+  <claim id="LEARN">
+    <title>What does a refusal reveal?</title>
+    <method>finite_reachability</method>
+    <statement>Of 68 ambiguous observer states, 29 admit eventual closure, 8 admit learning of a posting without any path to closure, and 31 remain ambiguous under every allowed continuation.</statement>
+    <relation>For the world set W, P(W) = {N(w) for w in W}. Ambiguous iff P(W) = {0,1}. Learn only iff a {1} set is reachable and closure is unreachable.</relation>
+    <boundary>The eight are initially ambiguous. Reachability describes a possible continuation. An arrival guarantee would require extra assumptions.</boundary>
+    <source href="finite/README.md" />
+    <source href="finite/automata.json" />
+    <source href="finite/observe.py" />
+    <source href="finite/projections.json" />
+    <related ref="HISTORY" />
+    <results encoding="json">{"full":{"arcs":1614,"close":29,"different_world_sets":0,"kept":8,"learn":8,"locked":31,"states":284,"unknown":68},"single_61_columns":["incoming_request","signature_tick","next_observer","possible_posting_counts"],"single_61":[[9002,60,61,[0,1]],[9003,60,73,[1]]]}</results>
+  </claim>
+  <claim id="BIT">
+    <title>Which one-bit summaries preserve the eight opportunities?</title>
+    <method>exhaustive_finite_encoding</method>
+    <statement>Four truth tables preserve all eight baseline opportunities. Only the match bit and its complement also preserve the collection of possible-world sets per profile.</statement>
+    <relation>f: {20,60} × {other,own} → {0,1}. There are 2^4 = 16 choices. Compare original prefixes after projection.</relation>
+    <boundary>Only the rejection label changes. Other observations remain visible. Matching classes are trusted in this closed fixture. This result makes no universal minimality claim.</boundary>
+    <source href="finite/README.md" />
+    <source href="finite/observe.py" />
+    <source href="finite/recheck.py" />
+    <source href="finite/projections.json" />
+    <related ref="LEARN" />
+    <results encoding="json">{"input_order":["20 other","20 own","60 other","60 own"],"all_eight":["0001","0101","1010","1110"],"same_world_sets":["0101","1010"],"retained_by_policy":{"full":8,"verified_match":8,"signature_tick":6,"generic":0},"encodings":{"0000":{"kept":0,"unknown":76,"states":291,"different_world_sets":21},"0001":{"kept":8,"unknown":71,"states":289,"different_world_sets":5},"0010":{"kept":2,"unknown":74,"states":290,"different_world_sets":14},"0011":{"kept":6,"unknown":73,"states":290,"different_world_sets":12},"0100":{"kept":3,"unknown":76,"states":295,"different_world_sets":17},"0101":{"kept":8,"unknown":68,"states":284,"different_world_sets":0},"0110":{"kept":5,"unknown":74,"states":294,"different_world_sets":10},"0111":{"kept":6,"unknown":70,"states":285,"different_world_sets":7},"1000":{"kept":6,"unknown":70,"states":285,"different_world_sets":7},"1001":{"kept":5,"unknown":74,"states":294,"different_world_sets":10},"1010":{"kept":8,"unknown":68,"states":284,"different_world_sets":0},"1011":{"kept":3,"unknown":76,"states":295,"different_world_sets":17},"1100":{"kept":6,"unknown":73,"states":290,"different_world_sets":12},"1101":{"kept":2,"unknown":74,"states":290,"different_world_sets":14},"1110":{"kept":8,"unknown":71,"states":289,"different_world_sets":5},"1111":{"kept":0,"unknown":76,"states":291,"different_world_sets":21}}}</results>
+  </claim>
+  <claim id="BUDGET">
+    <title>Can retries add work without another posting?</title>
+    <method>finite_layer_decomposition</method>
+    <statement>Closing the offer targets under the ordinary transitions reproduces the retained layer. Positive finite budgets add one identical layer per extra slot.</statement>
+    <relation>Off: (V,E)=(1611,12036). For integer b ≥ 1, V=2181+570b and E=16281+4314b. With m permitted request copies, validations ≤ m+b and write attempts ≤ m+b.</relation>
+    <boundary>Three sequential profiles, one retained reply. From 33 of 54 baseline rollback destinations a retained reply and spare delivery allow closure without another read. Unlimited presentations use a separate cyclic graph.</boundary>
+    <source href="finite/layers.py" />
+    <source href="finite/layers.json" />
+    <source href="finite/model/vertices.json" />
+    <source href="finite/r6/baseline/certificate.json" />
+    <related ref="ATTEMPT" />
+    <related ref="HISTORY" />
+    <results encoding="json">{"coefficients":{"edges_intercept":16281,"edges_slope":4314,"states_intercept":2181,"states_slope":570},"graphs":{"off":{"edges":12036,"projected_rollback_states_with_spare_D_closable_without_reread":0,"states":1611},"one":{"edges":20595,"projected_rollback_states_with_spare_D_closable_without_reread":33,"states":2751},"two":{"edges":24909,"projected_rollback_states_with_spare_D_closable_without_reread":33,"states":3321},"unlimited":{"edges":16428,"projected_rollback_states_with_spare_D_closable_without_reread":33,"states":2181}},"rollback_destinations":54}</results>
+  </claim>
+  <claim id="ORDER">
+    <title>Is a receipt visible when the caller asks?</title>
+    <method>recorded_component_test</method>
+    <statement>The released historical reader accepted three of six completed histories with distinct ticks. A research reader accepted all six. Restoring the original returned to three.</statement>
+    <relation>R precedes B and Q precedes S. A receipt is visible at the first snapshot when owner commit B precedes read S. The old additional comparison uses signature R and request Q.</relation>
+    <boundary>Controlled orders with retained context and comparable clocks. Equal timestamps are a separate control. Home and the independent history reader are distinct.</boundary>
+    <source href="EVIDENCE.md" />
+    <source href="check.py" />
+    <related ref="HISTORY" />
+    <results encoding="json">{"distinct_tick_counts":[3,6,3],"orders":6}</results>
+  </claim>
+  <claim id="TICK">
+    <title>Two true observations at one timestamp</title>
+    <method>recorded_component_test</method>
+    <statement>An owner transaction commits between two snapshots of the same request. Both responses have the same logical tick. Two laboratory changes consume the lookup too soon.</statement>
+    <relation>Receipt signed before empty snapshot. Empty snapshot precedes commit. Commit precedes positive snapshot. signed_at(empty) = signed_at(positive).</relation>
+    <boundary>Supported double delivery in the user interface remains open. An empty read alone authorizes no retry or release. A candidate fix requires client-path validation.</boundary>
+    <source href="finite/recorded.json" />
+    <source href="EVIDENCE.md" />
+    <related ref="ORDER" />
+    <results encoding="json">{"same_query":true,"observed":["NOT_FOUND","CONFIRMED"],"client_delivery":"open"}</results>
+  </claim>
+  <claim id="VIEW">
+    <title>What does a receipt say about available funds?</title>
+    <method>recorded_component_test</method>
+    <statement>An identical historical receipt can coexist with different current balances. A controlled 350-unit attempt stopped at the caller or owner with 310 left. The inspected card did not display 410.</statement>
+    <relation>410 − 100 = 310. A historical receipt alone does not determine the current owner balance.</relation>
+    <boundary>Selected Green M2.24 components using synthetic GAME EUR. No incorrect 350 posting was demonstrated in these trials.</boundary>
+    <source href="EVIDENCE.md" />
+    <related ref="ORDER" />
+    <results encoding="json">{"historical":410,"owner_after_other_spend":310,"requested":350}</results>
+  </claim>
+  <claim id="COVER">
+    <title>Which commitments remain outstanding on a particular view?</title>
+    <method>finite_accounting_control</method>
+    <statement>Subtract each issued amount absent from the chosen statement once. The two faulty policies overstate 14 histories or understate 24 histories respectively.</statement>
+    <relation>coverage(S)=balance(S)−sum(issued obligations absent from S). In this controlled trace 444−360 = 434−350 = 84−0 = 84.</relation>
+    <boundary>Two known commitments with no unrelated changes in this enumeration. The local estimate grants no authority to act.</boundary>
+    <source href="finite/coverage.py" />
+    <source href="finite/coverage.json" />
+    <source href="EVIDENCE.md" />
+    <related ref="VIEW" />
+    <results encoding="json">{"histories":30,"by_statement_exact":30,"global_skip_exact":16,"global_keep_under":24,"global_skip_over":14,"global_keep_exact":6}</results>
+  </claim>
+  <claim id="QUESTION">
+    <title>Which contract belongs at the library boundary?</title>
+    <method>open_question</method>
+    <statement>How would a caller prove which case and which live validation justified a write while keeping producer state private?</statement>
+    <relation>Same reply bytes do not imply the same verification event.</relation>
+    <boundary>An interface design question for Rattle or AnTT users. Both intentional mutations were caught.</boundary>
+    <source href="example/NOTE_EN.md" />
+    <source href="attempt/README.md" />
+    <related ref="CASE" />
+    <related ref="ATTEMPT" />
+    <results encoding="json">{}</results>
+  </claim>
+</researchAppendix>

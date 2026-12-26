@@ -1,0 +1,160 @@
+{
+ "disjoint_diamonds": 1225,
+ "mismatched_fields": [
+  "owner",
+  "buyer",
+  "case",
+  "operation",
+  "debit",
+  "body",
+  "query",
+  "receipt",
+  "amount",
+  "until",
+  "signed_at"
+ ],
+ "overlap": [
+  {
+   "K": 0,
+   "commit": [
+    false,
+    false
+   ],
+   "decisions": [
+    "rollback",
+    "rollback"
+   ],
+   "matches": 2,
+   "order": [
+    1,
+    2
+   ]
+  },
+  {
+   "K": 1,
+   "commit": [
+    false,
+    true
+   ],
+   "decisions": [
+    "rollback",
+    "committed"
+   ],
+   "matches": 2,
+   "order": [
+    1,
+    2
+   ]
+  },
+  {
+   "K": 1,
+   "commit": [
+    true,
+    false
+   ],
+   "decisions": [
+    "committed",
+    "superseded"
+   ],
+   "matches": 1,
+   "order": [
+    1,
+    2
+   ]
+  },
+  {
+   "K": 1,
+   "commit": [
+    true,
+    true
+   ],
+   "decisions": [
+    "committed",
+    "superseded"
+   ],
+   "matches": 1,
+   "order": [
+    1,
+    2
+   ]
+  },
+  {
+   "K": 0,
+   "commit": [
+    false,
+    false
+   ],
+   "decisions": [
+    "rollback",
+    "rollback"
+   ],
+   "matches": 2,
+   "order": [
+    2,
+    1
+   ]
+  },
+  {
+   "K": 1,
+   "commit": [
+    false,
+    true
+   ],
+   "decisions": [
+    "rollback",
+    "committed"
+   ],
+   "matches": 2,
+   "order": [
+    2,
+    1
+   ]
+  },
+  {
+   "K": 1,
+   "commit": [
+    true,
+    false
+   ],
+   "decisions": [
+    "committed",
+    "superseded"
+   ],
+   "matches": 1,
+   "order": [
+    2,
+    1
+   ]
+  },
+  {
+   "K": 1,
+   "commit": [
+    true,
+    true
+   ],
+   "decisions": [
+    "committed",
+    "superseded"
+   ],
+   "matches": 1,
+   "order": [
+    2,
+    1
+   ]
+  }
+ ],
+ "rejected": [
+  "after reset",
+  "prior same-value check",
+  "rollback spent",
+  "old row",
+  "after close",
+  "other pending call"
+ ],
+ "same_input": {
+  "first": 1,
+  "second": 2,
+  "source": 2
+ },
+ "swapped": 32
+}

@@ -1,0 +1,59 @@
+#![targets("x86_64-linux")]
+// External D available, live H tag (0 means none), local K, owner N.
+pub type State = (bool,u8,u8,u8);
+// Verified by caller for this presentation: case, Q, body, issuer, deadline.
+pub type Gate = (bool,bool,bool,bool,bool);
+// State after exit, UPDATE matched, witness actually used to commit (0 if none).
+pub type Exit = (State,bool,u8);
+
+#[total]
+pub fn retain(d: bool, k: u8, n: u8) -> State
+    ensures copy { result ≡ (d,0,k,n) }
+{
+    (d,0,k,n)
+}
+
+#[total]
+pub fn present(s: State, g: Gate, tag: u8) -> State
+    ensures verification { result ≡ (s.0,specs.check s g tag,s.2,s.3) }
+{
+    let active = (s.0 & (s.1 == 0)) & ((s.2 == 0) & (s.3 == 1));
+    let ready = (g.0 & g.1) & ((g.2 & g.3) & g.4);
+    let h = if active & ready { tag } else { 0 };
+    (s.0,h,s.2,s.3)
+}
+
+#[total]
+pub fn finish(s: State, current: bool, durable: bool) -> Exit
+    ensures attempted { result.1 ≡ specs.stage s current }
+    ensures frame { result.0 ≡ (s.0,0,cond (specs.keep s current durable) 1 s.2,s.3) }
+    ensures witness { result.2 ≡ cond (specs.keep s current durable) s.1 0 }
+{
+    let matched = (s.0 & !(s.1 == 0)) & (((s.2 == 0) & (s.3 == 1)) & current);
+    if matched & durable { ((s.0,0,1,s.3),matched,s.1) } else { ((s.0,0,s.2,s.3),matched,0) }
+}
+
+// One retained snapshot. Two rollbacks, a commit, then a presentation after close.
+#[total]
+pub fn replay(one: u8, two: u8, three: u8, four: u8) -> (Exit,Exit,Exit,Exit)
+    requires positive { 0 < one }
+    requires ordered { (one < two) × (two < three) × (three < four) }
+    ensures rollback { (result.0 ≡ ((true,0,0,1),true,0)) × (result.1 ≡ result.0) }
+    ensures committed { (result.2.0 ≡ (true,0,1,1)) × (result.2.1 ≡ true) }
+    ensures origin { result.2.2 ≡ three }
+    ensures closed { result.3 ≡ ((true,0,1,1),false,0) }
+{
+    let g = (true,true,true,true,true);
+    let start = retain(true,0,1);
+    let a = present(start,g,one);
+    let r = finish(a,true,false);
+    let b = present(r.0,g,two);
+    let t = finish(b,true,false);
+    let c = present(t.0,g,three);
+    let pool = (b.1,c.1);
+    let used = pool.1;
+    let saved = finish((c.0,used,c.2,c.3),true,true);
+    let again = present(saved.0,g,four);
+    let ending = finish(again,true,true);
+    (r,t,saved,ending)
+}

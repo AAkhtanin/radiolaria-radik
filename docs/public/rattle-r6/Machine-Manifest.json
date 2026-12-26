@@ -1,0 +1,704 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "study": "Radik / One case closes. Which one?",
+    "edition": "R6 research companion v2",
+    "date": "2026-12-26",
+    "language": "en",
+    "scope": "Independent study of Green M2.24. The recovery experiments ran on laboratory copies. The released client remains unchanged.",
+    "order": [
+      "original",
+      "intentional_mutation",
+      "restored"
+    ],
+    "green": "00dfe1963f0b43af90467b33aebbb2e01491dbb9",
+    "math_docs": "2890ead042e97af9721eca3e30d863d78d2aa462",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "compiler_sha256": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0"
+  },
+  "appendix": "Research-Appendix.xml",
+  "read_first": [
+    "CASE",
+    "ATTEMPT",
+    "QUESTION"
+  ],
+  "deeper": [
+    "LEARN",
+    "BIT",
+    "TICK",
+    "COVER"
+  ],
+  "evidence_guide": "The sealed counts describe previously recorded Direct runs. Local Python verifies finite data and artifacts. A fresh compiler run is separate. Evidence paths are relative to the research ZIP root.",
+  "reproduction": {
+    "python": "3.11+",
+    "offline": [
+      "python3 -ISB check.py",
+      "python3 -ISB verify.py"
+    ],
+    "compiler_guide": "example/README_EN.md",
+    "prerequisites": [
+      "trusted Linux x86-64 compiler",
+      "pinned Rattle checkout",
+      "Python 3.11+",
+      "Git"
+    ],
+    "compiler_included": false,
+    "independent_bootstrap": "open"
+  },
+  "claims": [
+    {
+      "id": "CASE",
+      "title": "Which case closed?",
+      "method": "recorded_rattle_direct",
+      "statement": "Both receivers meet their local contracts. A caller swaps a validated report and a saved report. Exactly one case still closes, with the wrong identity.",
+      "relation": "A = ((2,ca),(3,0)). B = ((3,0),(2,cb)). Both mode sums are 5. The sums of remaining copies agree iff ca = cb.",
+      "boundary": "Valid reports in their intended positions at entry. Aggregate is a mode-code sum. The experiment assumes this input binding.",
+      "evidence": [
+        "example/minimal/src/lib.rt",
+        "example/minimal/specs/Lib.antt",
+        "example/intentional-error.patch",
+        "example/B.stderr",
+        "example/README_EN.md",
+        "check.py"
+      ],
+      "related": [],
+      "results": {
+        "goal": "assign-returns-clause-attribution",
+        "obligations": 8,
+        "sealed": [
+          8,
+          7,
+          8
+        ],
+        "byte_pairs": 65536,
+        "equal_initial_copy_counts": 256
+      }
+    },
+    {
+      "id": "ATTEMPT",
+      "title": "Which validation justified the write?",
+      "method": "recorded_rattle_direct",
+      "statement": "The third validation produces tag 4. A one-byte change selects discarded tag 3. Both variants leave the right case closed and a single owner posting.",
+      "relation": "commit(i) implies used_tag = fresh_tag(i). Rollback clears the live tag. D, the retained reply, survives.",
+      "boundary": "Four ordered distinct positive byte tags and supplied gate outcomes. The labels model provenance. No freshness generator is proved here.",
+      "evidence": [
+        "attempt/src/lib.rt",
+        "attempt/specs/Lib.antt",
+        "attempt/intentional-error.patch",
+        "attempt/diagnostic.txt",
+        "attempt/README.md",
+        "attempt/replay.py"
+      ],
+      "related": [
+        "CASE"
+      ],
+      "results": {
+        "goal": "replay-returns-clause-origin",
+        "obligations": 9,
+        "sealed": [
+          9,
+          8,
+          9
+        ],
+        "expected": 4,
+        "obtained": 3,
+        "local_commits": 1,
+        "owner_postings": 1
+      }
+    },
+    {
+      "id": "HISTORY",
+      "title": "Can closure survive every allowed step?",
+      "method": "archived_model_induction",
+      "statement": "The original one-operation specification preserves the evidence chain along every admissible finite prefix.",
+      "relation": "I(s0) and (I(s) and Step(s,e,t) implies I(t)) give I(last(h)) for every admitted finite history h.",
+      "boundary": "Separate matching to the four component models uses a finite certificate. This bundle carries the certificate and recorded counts. Native imports of all four theorems, extended replay and Green correspondence remain separate.",
+      "evidence": [
+        "MILESTONES.md",
+        "finite/r6/baseline/certificate.json",
+        "finite/recorded.json"
+      ],
+      "related": [
+        "CASE"
+      ],
+      "results": {
+        "sealed": [
+          113,
+          112,
+          113
+        ],
+        "goals": 113,
+        "specification_theorems_each": 33,
+        "transitions": 12036,
+        "separate_SMT": {
+          "sat": 11,
+          "unsat": 101
+        }
+      }
+    },
+    {
+      "id": "JOINT",
+      "title": "What composes across two cases?",
+      "method": "archived_model_induction",
+      "statement": "For two independent resources, each case projection of an admitted joint history is an admitted local history.",
+      "relation": "h in Joint implies project_A(h) in Hist_A and project_B(h) in Hist_B.",
+      "boundary": "The two cases have disjoint resources. Shared mutable accounts and quotas are outside this induction. The 268 sealed files span three runs and include repetitions.",
+      "evidence": [
+        "MILESTONES.md",
+        "finite/recorded.json"
+      ],
+      "related": [
+        "HISTORY"
+      ],
+      "results": {
+        "obligations": 132,
+        "sealed": [
+          132,
+          131,
+          132
+        ],
+        "specification_theorems_each": 75,
+        "files_by_run": [
+          90,
+          88,
+          90
+        ]
+      }
+    },
+    {
+      "id": "PAIRS",
+      "title": "Where do the 414 pairs come from?",
+      "method": "finite_enumeration",
+      "statement": "Every ordered validation and save pair changes the closed case after swapping. The strict slice also matches the phase, remaining copies and profile.",
+      "relation": "45 × 102 = 4590. Same phase → 1629. Also equal copies → 990. Also equal profile → 414.",
+      "boundary": "These are transition pairs in three model profiles. The byte-sized input experiment has a different denominator.",
+      "evidence": [
+        "finite/observe.py",
+        "finite/projections.json",
+        "finite/r6/baseline/certificate.json"
+      ],
+      "related": [
+        "JOINT",
+        "CASE"
+      ],
+      "results": {
+        "all": 4590,
+        "duplicate": 234,
+        "matched": 414,
+        "misassigned_spare": 117,
+        "ordinal": 63,
+        "phase": 1629,
+        "phase_copies": 990,
+        "phase_copies_spare": 117,
+        "same_multiset": 2799,
+        "single": 117
+      }
+    },
+    {
+      "id": "LEARN",
+      "title": "What does a refusal reveal?",
+      "method": "finite_reachability",
+      "statement": "Of 68 ambiguous observer states, 29 admit eventual closure, 8 admit learning of a posting without any path to closure, and 31 remain ambiguous under every allowed continuation.",
+      "relation": "For the world set W, P(W) = {N(w) for w in W}. Ambiguous iff P(W) = {0,1}. Learn only iff a {1} set is reachable and closure is unreachable.",
+      "boundary": "The eight are initially ambiguous. Reachability describes a possible continuation. An arrival guarantee would require extra assumptions.",
+      "evidence": [
+        "finite/README.md",
+        "finite/automata.json",
+        "finite/observe.py",
+        "finite/projections.json"
+      ],
+      "related": [
+        "HISTORY"
+      ],
+      "results": {
+        "full": {
+          "arcs": 1614,
+          "close": 29,
+          "different_world_sets": 0,
+          "kept": 8,
+          "learn": 8,
+          "locked": 31,
+          "states": 284,
+          "unknown": 68
+        },
+        "single_61_columns": [
+          "incoming_request",
+          "signature_tick",
+          "next_observer",
+          "possible_posting_counts"
+        ],
+        "single_61": [
+          [
+            9002,
+            60,
+            61,
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            9003,
+            60,
+            73,
+            [
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "BIT",
+      "title": "Which one-bit summaries preserve the eight opportunities?",
+      "method": "exhaustive_finite_encoding",
+      "statement": "Four truth tables preserve all eight baseline opportunities. Only the match bit and its complement also preserve the collection of possible-world sets per profile.",
+      "relation": "f: {20,60} × {other,own} → {0,1}. There are 2^4 = 16 choices. Compare original prefixes after projection.",
+      "boundary": "Only the rejection label changes. Other observations remain visible. Matching classes are trusted in this closed fixture. This result makes no universal minimality claim.",
+      "evidence": [
+        "finite/README.md",
+        "finite/observe.py",
+        "finite/recheck.py",
+        "finite/projections.json"
+      ],
+      "related": [
+        "LEARN"
+      ],
+      "results": {
+        "input_order": [
+          "20 other",
+          "20 own",
+          "60 other",
+          "60 own"
+        ],
+        "all_eight": [
+          "0001",
+          "0101",
+          "1010",
+          "1110"
+        ],
+        "same_world_sets": [
+          "0101",
+          "1010"
+        ],
+        "retained_by_policy": {
+          "full": 8,
+          "verified_match": 8,
+          "signature_tick": 6,
+          "generic": 0
+        },
+        "encodings": {
+          "0000": {
+            "kept": 0,
+            "unknown": 76,
+            "states": 291,
+            "different_world_sets": 21
+          },
+          "0001": {
+            "kept": 8,
+            "unknown": 71,
+            "states": 289,
+            "different_world_sets": 5
+          },
+          "0010": {
+            "kept": 2,
+            "unknown": 74,
+            "states": 290,
+            "different_world_sets": 14
+          },
+          "0011": {
+            "kept": 6,
+            "unknown": 73,
+            "states": 290,
+            "different_world_sets": 12
+          },
+          "0100": {
+            "kept": 3,
+            "unknown": 76,
+            "states": 295,
+            "different_world_sets": 17
+          },
+          "0101": {
+            "kept": 8,
+            "unknown": 68,
+            "states": 284,
+            "different_world_sets": 0
+          },
+          "0110": {
+            "kept": 5,
+            "unknown": 74,
+            "states": 294,
+            "different_world_sets": 10
+          },
+          "0111": {
+            "kept": 6,
+            "unknown": 70,
+            "states": 285,
+            "different_world_sets": 7
+          },
+          "1000": {
+            "kept": 6,
+            "unknown": 70,
+            "states": 285,
+            "different_world_sets": 7
+          },
+          "1001": {
+            "kept": 5,
+            "unknown": 74,
+            "states": 294,
+            "different_world_sets": 10
+          },
+          "1010": {
+            "kept": 8,
+            "unknown": 68,
+            "states": 284,
+            "different_world_sets": 0
+          },
+          "1011": {
+            "kept": 3,
+            "unknown": 76,
+            "states": 295,
+            "different_world_sets": 17
+          },
+          "1100": {
+            "kept": 6,
+            "unknown": 73,
+            "states": 290,
+            "different_world_sets": 12
+          },
+          "1101": {
+            "kept": 2,
+            "unknown": 74,
+            "states": 290,
+            "different_world_sets": 14
+          },
+          "1110": {
+            "kept": 8,
+            "unknown": 71,
+            "states": 289,
+            "different_world_sets": 5
+          },
+          "1111": {
+            "kept": 0,
+            "unknown": 76,
+            "states": 291,
+            "different_world_sets": 21
+          }
+        }
+      }
+    },
+    {
+      "id": "BUDGET",
+      "title": "Can retries add work without another posting?",
+      "method": "finite_layer_decomposition",
+      "statement": "Closing the offer targets under the ordinary transitions reproduces the retained layer. Positive finite budgets add one identical layer per extra slot.",
+      "relation": "Off: (V,E)=(1611,12036). For integer b ≥ 1, V=2181+570b and E=16281+4314b. With m permitted request copies, validations ≤ m+b and write attempts ≤ m+b.",
+      "boundary": "Three sequential profiles, one retained reply. From 33 of 54 baseline rollback destinations a retained reply and spare delivery allow closure without another read. Unlimited presentations use a separate cyclic graph.",
+      "evidence": [
+        "finite/layers.py",
+        "finite/layers.json",
+        "finite/model/vertices.json",
+        "finite/r6/baseline/certificate.json"
+      ],
+      "related": [
+        "ATTEMPT",
+        "HISTORY"
+      ],
+      "results": {
+        "coefficients": {
+          "edges_intercept": 16281,
+          "edges_slope": 4314,
+          "states_intercept": 2181,
+          "states_slope": 570
+        },
+        "graphs": {
+          "off": {
+            "edges": 12036,
+            "projected_rollback_states_with_spare_D_closable_without_reread": 0,
+            "states": 1611
+          },
+          "one": {
+            "edges": 20595,
+            "projected_rollback_states_with_spare_D_closable_without_reread": 33,
+            "states": 2751
+          },
+          "two": {
+            "edges": 24909,
+            "projected_rollback_states_with_spare_D_closable_without_reread": 33,
+            "states": 3321
+          },
+          "unlimited": {
+            "edges": 16428,
+            "projected_rollback_states_with_spare_D_closable_without_reread": 33,
+            "states": 2181
+          }
+        },
+        "rollback_destinations": 54
+      }
+    },
+    {
+      "id": "ORDER",
+      "title": "Is a receipt visible when the caller asks?",
+      "method": "recorded_component_test",
+      "statement": "The released historical reader accepted three of six completed histories with distinct ticks. A research reader accepted all six. Restoring the original returned to three.",
+      "relation": "R precedes B and Q precedes S. A receipt is visible at the first snapshot when owner commit B precedes read S. The old additional comparison uses signature R and request Q.",
+      "boundary": "Controlled orders with retained context and comparable clocks. Equal timestamps are a separate control. Home and the independent history reader are distinct.",
+      "evidence": [
+        "EVIDENCE.md",
+        "check.py"
+      ],
+      "related": [
+        "HISTORY"
+      ],
+      "results": {
+        "distinct_tick_counts": [
+          3,
+          6,
+          3
+        ],
+        "orders": 6
+      }
+    },
+    {
+      "id": "TICK",
+      "title": "Two true observations at one timestamp",
+      "method": "recorded_component_test",
+      "statement": "An owner transaction commits between two snapshots of the same request. Both responses have the same logical tick. Two laboratory changes consume the lookup too soon.",
+      "relation": "Receipt signed before empty snapshot. Empty snapshot precedes commit. Commit precedes positive snapshot. signed_at(empty) = signed_at(positive).",
+      "boundary": "Supported double delivery in the user interface remains open. An empty read alone authorizes no retry or release. A candidate fix requires client-path validation.",
+      "evidence": [
+        "finite/recorded.json",
+        "EVIDENCE.md"
+      ],
+      "related": [
+        "ORDER"
+      ],
+      "results": {
+        "same_query": true,
+        "observed": [
+          "NOT_FOUND",
+          "CONFIRMED"
+        ],
+        "client_delivery": "open"
+      }
+    },
+    {
+      "id": "VIEW",
+      "title": "What does a receipt say about available funds?",
+      "method": "recorded_component_test",
+      "statement": "An identical historical receipt can coexist with different current balances. A controlled 350-unit attempt stopped at the caller or owner with 310 left. The inspected card did not display 410.",
+      "relation": "410 − 100 = 310. A historical receipt alone does not determine the current owner balance.",
+      "boundary": "Selected Green M2.24 components using synthetic GAME EUR. No incorrect 350 posting was demonstrated in these trials.",
+      "evidence": [
+        "EVIDENCE.md"
+      ],
+      "related": [
+        "ORDER"
+      ],
+      "results": {
+        "historical": 410,
+        "owner_after_other_spend": 310,
+        "requested": 350
+      }
+    },
+    {
+      "id": "COVER",
+      "title": "Which commitments remain outstanding on a particular view?",
+      "method": "finite_accounting_control",
+      "statement": "Subtract each issued amount absent from the chosen statement once. The two faulty policies overstate 14 histories or understate 24 histories respectively.",
+      "relation": "coverage(S)=balance(S)−sum(issued obligations absent from S). In this controlled trace 444−360 = 434−350 = 84−0 = 84.",
+      "boundary": "Two known commitments with no unrelated changes in this enumeration. The local estimate grants no authority to act.",
+      "evidence": [
+        "finite/coverage.py",
+        "finite/coverage.json",
+        "EVIDENCE.md"
+      ],
+      "related": [
+        "VIEW"
+      ],
+      "results": {
+        "histories": 30,
+        "by_statement_exact": 30,
+        "global_skip_exact": 16,
+        "global_keep_under": 24,
+        "global_skip_over": 14,
+        "global_keep_exact": 6
+      }
+    },
+    {
+      "id": "QUESTION",
+      "title": "Which contract belongs at the library boundary?",
+      "method": "open_question",
+      "statement": "How would a caller prove which case and which live validation justified a write while keeping producer state private?",
+      "relation": "Same reply bytes do not imply the same verification event.",
+      "boundary": "An interface design question for Rattle or AnTT users. Both intentional mutations were caught.",
+      "evidence": [
+        "example/NOTE_EN.md",
+        "attempt/README.md"
+      ],
+      "related": [
+        "CASE",
+        "ATTEMPT"
+      ],
+      "results": {}
+    }
+  ],
+  "files": {
+    "EVIDENCE.md": {
+      "bytes": 11477,
+      "sha256": "19fc204fd88f224451c94c4fa07a240a1b7735c29ee9b65b13aa0a83e4b92285"
+    },
+    "MILESTONES.md": {
+      "bytes": 4772,
+      "sha256": "45ec66d257050cc02d4407dbd71fd480fb72d0079fe24ae255447eaca4254867"
+    },
+    "README.md": {
+      "bytes": 3985,
+      "sha256": "fdae3fd52eb3591c90645958c967dcb8fca25c05bb23368a6ab412d7fa31dfcb"
+    },
+    "Radik-Rattle-Brief.pdf": {
+      "bytes": 116624,
+      "sha256": "81001cd9c116c2ad9cbb0470e94b252a2c9ab0cecbc9bf838ce4df5f4acb8495"
+    },
+    "Rattle-Two-Reports.zip": {
+      "bytes": 12091,
+      "sha256": "de91d931244946ca9933da1d5dddecd680b5f7b13205228ccd37d0b419e321ff"
+    },
+    "Research-Appendix.xml": {
+      "bytes": 14860,
+      "sha256": "6b01eb067c16a5e944af109986d1b1721bf0cf5e7ee5542fbfcf0f86469a24d9"
+    },
+    "attempt/README.md": {
+      "bytes": 3436,
+      "sha256": "438a2b5a038cea090f73675b3da137844aa58e92603f25593d97864f6205f088"
+    },
+    "attempt/diagnostic.txt": {
+      "bytes": 1089,
+      "sha256": "4571e935b5bf3507fc39040c8084ddc05c0843ce4e584127936b34fb033eb9e0"
+    },
+    "attempt/intentional-error.patch": {
+      "bytes": 337,
+      "sha256": "85ea5034a485c6886ea13bbea6ac0cf7db5483dd11eaffeb1307cc2866486c68"
+    },
+    "attempt/proofs/Lib.antt": {
+      "bytes": 159,
+      "sha256": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4"
+    },
+    "attempt/replay.py": {
+      "bytes": 3419,
+      "sha256": "c170ae88ff3500bc876eea3621482724706fab73f2d8a61b7f9d0869807162d4"
+    },
+    "attempt/specs/Lib.antt": {
+      "bytes": 710,
+      "sha256": "64da2e0485f00a6813e7d6bc917007c48c4dfe8e651c728730eb890fd7b197b9"
+    },
+    "attempt/src/lib.rt": {
+      "bytes": 2295,
+      "sha256": "3a3889d870ee6180425fb236921c45314fb4621a8b925881c6dbd279db020c87"
+    },
+    "check.py": {
+      "bytes": 5740,
+      "sha256": "d218ddda7470f8e36b5b6c079daeee1fd9402e6645a06e9e4c156d82c0137101"
+    },
+    "example/B.stderr": {
+      "bytes": 2912,
+      "sha256": "bd48bfb6d0f752cb0cfe8fe47c5658c363ac425ca70dc9e97c121a42ed23b58a"
+    },
+    "example/NOTE_EN.md": {
+      "bytes": 1618,
+      "sha256": "e30fc5319242fe8257aefaaa03526d2d98362880ab1376792047c6c1f9696358"
+    },
+    "example/README_EN.md": {
+      "bytes": 4328,
+      "sha256": "1d4477f1481cd6f21f095d3c13d6cf434288fa88674b1064fa0eae23382a618b"
+    },
+    "example/intentional-error.patch": {
+      "bytes": 340,
+      "sha256": "1fb91f44c14f060a20ced8aa5b24c101fdc813e0d337b92b6ba3d4d9b95f0030"
+    },
+    "example/minimal/BUILD.bazel": {
+      "bytes": 86,
+      "sha256": "eb1d5a6539ffc51575563676bf7a3a72749a3b78eb760e5db5e8a548bd70446a"
+    },
+    "example/minimal/proofs/Lib.antt": {
+      "bytes": 159,
+      "sha256": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4"
+    },
+    "example/minimal/specs/Lib.antt": {
+      "bytes": 315,
+      "sha256": "a1bd3e900404ff9eee8803862fb9b8343e796f2191cd8cf81aa684c14d22d6e5"
+    },
+    "example/minimal/src/lib.rt": {
+      "bytes": 995,
+      "sha256": "86a29923a591141b010e235f4a7c17bcf4735034365f8ad34868c77d1b8f130c"
+    },
+    "example/read_answers.py": {
+      "bytes": 2763,
+      "sha256": "bfa49145e4fe04ec057042a2e91e1fdbb78829f38e0b781e9f5efd7bb7891416"
+    },
+    "example/reproduce.py": {
+      "bytes": 11652,
+      "sha256": "6a26dda5d1a92eede6955d36a18633b83d41a7ae5fb4b703b5fa582a6b48ea8b"
+    },
+    "finite/README.md": {
+      "bytes": 4665,
+      "sha256": "fbcc5e556278433999a7e102eac7ebeeb180c7cf396e813efe36467e5e6b6da6"
+    },
+    "finite/automata.json": {
+      "bytes": 549010,
+      "sha256": "3ca196aef33dc85cda30b8d2892b23edda1d00becbbb4a78bc1b05774b7822b9"
+    },
+    "finite/coverage.json": {
+      "bytes": 634,
+      "sha256": "f928bf3c0cd0c1c5c4c97ed6a3b2a34e24df2e4326bddc7672186c037971cc42"
+    },
+    "finite/coverage.py": {
+      "bytes": 1817,
+      "sha256": "af203d818ec7b7d03822652b12bc335625f7a2b317b65651a59cbe92662685e0"
+    },
+    "finite/layers.json": {
+      "bytes": 5328,
+      "sha256": "6c688afc85a2cab8c8f88b64966ed6f7d94b7596d66baf5cfd9faf15879ebdd0"
+    },
+    "finite/layers.py": {
+      "bytes": 10339,
+      "sha256": "c118ebd3f4d208ba61a12036c264a2dc23904e9d4b2bf9b17dc0d691f2689985"
+    },
+    "finite/model/calls.json": {
+      "bytes": 1756,
+      "sha256": "15ff050953d33a7584adf2369363bdac1c07ce5e02cf0e7c72e8d6ddb7dbcd7d"
+    },
+    "finite/model/results.json": {
+      "bytes": 7853,
+      "sha256": "68ec215c1c0af5f10b821fe2d5109c13b68739c36923bda06a4d085d2f8e03d3"
+    },
+    "finite/model/vertices.json": {
+      "bytes": 9571,
+      "sha256": "83cf807246b62a796cb7859482eec622959d0ba1e9e3c462105e1b7c06d6dca8"
+    },
+    "finite/observe.py": {
+      "bytes": 5681,
+      "sha256": "5a966f6414cd4dc7083bb74ea714a31dc18064c02ac8d2b061d981677ba8f0d6"
+    },
+    "finite/projections.json": {
+      "bytes": 5862,
+      "sha256": "c80713d39b55af7d511686b8210f36d596444c8c638945711b47c02dece75a55"
+    },
+    "finite/r6/baseline/certificate.json": {
+      "bytes": 1728994,
+      "sha256": "7947a6d302250b8f09d7151e0ed9cd65e3659dcbc930544080111ee7a346a000"
+    },
+    "finite/recheck.py": {
+      "bytes": 4830,
+      "sha256": "a4999f7e6c3bcecf49c8eec36a930473cffcea25704b7dda9c58f0e75b9c1062"
+    },
+    "finite/recorded.json": {
+      "bytes": 6949,
+      "sha256": "6b1010a96de408e85f97c9998753406f1b2ecefbf64bec45dc34768085f13e60"
+    },
+    "verify.py": {
+      "bytes": 5606,
+      "sha256": "c3b40f8b378cfae745675dbaa711c8aee525ccb3eae1f9c9d30476212e7be507"
+    }
+  }
+}

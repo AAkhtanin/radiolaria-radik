@@ -1,0 +1,29 @@
+REVIEW DRAFT
+Recorded run B, selected compiler output
+
+The lines below retain the original wording of the error header, the
+failed return condition and six assignments. Long lines have been
+shortened and rewrapped. The rest of the proof context is omitted.
+
+error: `replay` has goals that its tactic doesn't prove
+goal returns-clause-origin, line 58 : ⟦result.2.2 ≡ three⟧
+
+`known.args.three` = `4`
+`known.present-c.result.1` = `4`
+`known.finish-saved.result.2` = `3`
+`known.finish-saved.result.0.2` = `1`
+`known.finish-saved.result.0.3` = `1`
+`known.finish-saved.result.1` = `std.Bool.true`
+
+found 1 error
+
+Reading the excerpt
+
+The third validation produced tag 4. The commit used tag 3 from the
+second call. The update matched, and the local and upstream counts both
+equal 1. The origin postcondition at line 43 fails at the return on
+line 58. The deliberate change is at line 54.
+
+The full diagnostic printed 12 assignments and omitted 132 more terms.
+The sequence (1, 3, 4, 5) is one compatible input. The first and fourth
+tags are not uniquely determined by the printed values.

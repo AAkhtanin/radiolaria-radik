@@ -1,0 +1,27 @@
+#![targets("x86_64-linux")]
+pub type Report = (bool,u8);
+// p3 = (accepted, write from Effects). Project receive_frame on case and copies.
+#[total]
+pub fn receive(mode: u8, copies: u8, p3: Report) -> (u8,u8)
+    requires count { p3.1 ≤ 1 }
+    requires committed { p3.1 ≡ 1 → p3.0 ≡ true }
+    ensures durable { result ≡ specs.wire mode copies p3.1 }
+{
+    let saved = p3.1 == 1;
+    if (mode == 2) & saved { (3, 0) } else { (mode, copies) }
+}
+
+pub type Route = (u8,u8);
+#[total]
+pub fn assign(ca: u8, cb: u8, alpha: Report, beta: Report) -> (Route,Route)
+    requires validated { (alpha.0 ≡ true) × (alpha.1 ≡ 0) }
+    requires stored { (beta.0 ≡ true) × (beta.1 ≡ 1) }
+    ensures attribution { result ≡ ((2,ca),(3,0)) }
+    ensures aggregate { result.0.0 + result.1.0 ≡ 5 }
+    ensures remaining { ca ≡ cb → result.0.1 + result.1.1 ≡ ca }
+{
+    let chosen = (alpha, beta);
+    let a = receive(2, ca, chosen.0);
+    let b = receive(2, cb, chosen.1);
+    (a, b)
+}

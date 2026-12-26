@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -20,7 +20,7 @@
+     ensures aggregate { result.0.0 + result.1.0 ≡ 5 }
+     ensures remaining { ca ≡ cb → result.0.1 + result.1.1 ≡ ca }
+ {
+-    let chosen = (alpha, beta);
++    let chosen = (beta, alpha);
+     let a = receive(2, ca, chosen.0);
+     let b = receive(2, cb, chosen.1);
+     (a, b)

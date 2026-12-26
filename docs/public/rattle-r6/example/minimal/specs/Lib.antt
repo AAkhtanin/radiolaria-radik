@@ -1,0 +1,5 @@
+from Prim.Native.Nat use ℕ, ◌-◌, ◌+◌, ◌≤◌, ◌*◌, ◌<◌
+from native.Bool use eqb, leb, ltb
+from std.Bool use Bool, true, false, not, cond, ◌&&◌, ◌||◌
+abbrev pub wire : ℕ → ℕ → ℕ → (ℕ × ℕ)
+wire mode copies writes = cond (eqb mode 2 && eqb writes 1) (3, 0) (mode, copies)

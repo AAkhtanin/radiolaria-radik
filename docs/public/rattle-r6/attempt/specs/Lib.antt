@@ -1,0 +1,13 @@
+from Prim.Native.Nat use ℕ, ◌-◌, ◌+◌, ◌≤◌, ◌*◌, ◌<◌
+from native.Bool use eqb, leb, ltb
+from std.Bool use Bool, true, false, not, cond, ◌&&◌, ◌||◌
+abbrev pub State : Type 0
+State = Bool × ℕ × ℕ × ℕ
+abbrev pub Gate : Type 0
+Gate = Bool × Bool × Bool × Bool × Bool
+abbrev pub check : State → Gate → ℕ → ℕ
+check s g tag = cond (((s.0 && eqb s.1 0) && (eqb s.2 0 && eqb s.3 1)) && ((g.0 && g.1) && ((g.2 && g.3) && g.4))) tag 0
+abbrev pub stage : State → Bool → Bool
+stage s current = ((s.0 && not (eqb s.1 0)) && ((eqb s.2 0 && eqb s.3 1) && current))
+abbrev pub keep : State → Bool → Bool → Bool
+keep s current durable = stage s current && durable

@@ -1,0 +1,27 @@
+error: `assign` has goals that its tactic doesn't prove
+  --> target/src/lib.rt:16:1
+   |
+16 | pub fn assign(ca: u8, cb: u8, alpha: Report, beta: Report) -> (Route,Route)
+   | ^
+      this-call : ThisCall
+      args : { ca : ℕ; cb : ℕ; alpha : TupleOf (cons Bool (cons ℕ nil)); beta : TupleOf (cons Bool (cons ℕ nil)); }
+      requires : ⟦validated : (alpha.0 ≡ true) × (alpha.1 ≡ 0); stored : (beta.0 ≡ true) × (beta.1 ≡ 1)⟧ where alpha = args.alpha, beta = args.beta
+      ranges : { ca : args.ca < (2 ^ 8); cb : args.cb < (2 ^ 8); alpha-field-1 : args.alpha.1 < (2 ^ 8); beta-field-1 : args.beta.1 < (2 ^ 8); }
+      receive-a : { result : TupleOf (cons ℕ (cons ℕ nil)); ensures : ⟦durable : result ≡ specs.wire mode copies p3.1⟧ where mode = 2, copies = args.ca, p3 = args.beta, result = receive-a.result; range-field-0 : receive-a.result.0 < (2 ^ 8); range-field-1 : receive-a.result.1 < (2 ^ 8); }
+      receive-b : { result : TupleOf (cons ℕ (cons ℕ nil)); ensures : ⟦durable : result ≡ specs.wire mode copies p3.1⟧ where mode = 2, copies = args.cb, p3 = args.alpha, result = receive-b.result; range-field-0; range-field-1; }
+    goal returns-clause-attribution, line 26 : ⟦result ≡ ((2,ca),(3,0))⟧ where ca = args.ca, result = (receive-a.result, receive-b.result)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.radik_r5.contracts.assign-ensures-attribution {𝓁} record {} known.this-call known.args.ca known.args.cb known.args.alpha known.args.beta (known.receive-a.result, known.receive-b.result)`
+      -- at `known.args.ca` = `0`, `known.receive-a.result.0` = `3`, `known.receive-b.result.0` = `2`, `Prim.Native.Nat.compare known.args.alpha.1 1` = `Prim.Native.Nat.lt`, `native.Bool.eqb known.args.alpha.1 1` = `std.Bool.false`, `known.args.beta.1` = `1`, `Prim.Native.Nat.compare known.args.beta.1 1` = `Prim.Native.Nat.eq`, `native.Bool.eqb known.args.beta.1 1` = `std.Bool.true`,
+      -- `known.args.alpha.0` = `std.Bool.true`, `known.args.beta.0` = `std.Bool.true`, `known.receive-a.result.1` = `0`, `known.receive-b.result.1` = `0`, and 2 more terms
+      -- long terms are shown computed here, as a hole's goal is
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.radik_r5.crate.needs use assign-returns-clause-attribution-goal
+      pub assign-returns-clause-attribution {𝓁} : assign-returns-clause-attribution-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      assign-returns-clause-attribution known = grind_qf
+
+found 1 error

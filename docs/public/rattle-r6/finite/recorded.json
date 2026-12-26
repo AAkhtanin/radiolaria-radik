@@ -1,0 +1,204 @@
+{
+  "type": "Excerpts of prior results. Only the finite calculations can be rerun with this package alone.",
+  "relation_smt": {
+    "version": "4.13.3.0",
+    "translation_sha256": "4f915eecbe45719e2c18a6e148d2ff819fa61ac26955aaa06f975796632ccef3",
+    "outcomes": {
+      "already_saved_is_closed": "unsat",
+      "blocked_bank-approves-and-stages": "unsat",
+      "blocked_bank-commit": "unsat",
+      "blocked_bank-refuses": "unsat",
+      "blocked_deadline": "unsat",
+      "blocked_deliver-credit": "unsat",
+      "blocked_inspect": "unsat",
+      "blocked_late-reject": "unsat",
+      "blocked_lookup-authorized": "unsat",
+      "blocked_lookup-blocked": "unsat",
+      "blocked_lookup-refused": "unsat",
+      "blocked_lose-credit": "unsat",
+      "blocked_lose-query": "unsat",
+      "blocked_lose-reply": "unsat",
+      "blocked_no-original-evidence": "unsat",
+      "blocked_pickup": "unsat",
+      "blocked_query-expired": "unsat",
+      "blocked_read-original": "unsat",
+      "blocked_reject-unrelated": "unsat",
+      "blocked_release-commit": "unsat",
+      "blocked_release-denied": "unsat",
+      "blocked_reopen": "unsat",
+      "blocked_rollback": "unsat",
+      "blocked_same-body-replay": "unsat",
+      "blocked_save-commit": "unsat",
+      "blocked_save-rollback-and-discard": "unsat",
+      "blocked_send": "unsat",
+      "blocked_send-query": "unsat",
+      "blocked_send-query-with-duplicate": "unsat",
+      "blocked_send-with-duplicate": "unsat",
+      "blocked_validate-reply": "unsat",
+      "blocked_validation-denied": "unsat",
+      "can_save_if_verified": "unsat",
+      "destroy_on_reopen": "unsat",
+      "destroy_on_save-rollback-and-discard": "unsat",
+      "held_reachable_0": "sat",
+      "held_reachable_1": "sat",
+      "held_reachable_2": "sat",
+      "init_breaks_inv": "unsat",
+      "initially_blocked_implies_open": "unsat",
+      "lockstep_bank-approves-and-stages": "unsat",
+      "lockstep_bank-commit": "unsat",
+      "lockstep_bank-refuses": "unsat",
+      "lockstep_deadline": "unsat",
+      "lockstep_deliver-credit": "unsat",
+      "lockstep_inspect": "unsat",
+      "lockstep_late-reject": "unsat",
+      "lockstep_lookup-authorized": "unsat",
+      "lockstep_lookup-blocked": "unsat",
+      "lockstep_lookup-refused": "unsat",
+      "lockstep_lose-credit": "unsat",
+      "lockstep_lose-query": "unsat",
+      "lockstep_lose-reply": "unsat",
+      "lockstep_no-original-evidence": "unsat",
+      "lockstep_pickup": "unsat",
+      "lockstep_query-expired": "unsat",
+      "lockstep_read-original": "unsat",
+      "lockstep_reject-unrelated": "unsat",
+      "lockstep_release-commit": "unsat",
+      "lockstep_release-denied": "unsat",
+      "lockstep_reopen": "unsat",
+      "lockstep_rollback": "unsat",
+      "lockstep_same-body-replay": "unsat",
+      "lockstep_save-commit": "unsat",
+      "lockstep_save-rollback-and-discard": "unsat",
+      "lockstep_send": "unsat",
+      "lockstep_send-query": "unsat",
+      "lockstep_send-query-with-duplicate": "unsat",
+      "lockstep_send-with-duplicate": "unsat",
+      "lockstep_validate-reply": "unsat",
+      "lockstep_validation-denied": "unsat",
+      "paired_with_H_or_reply_or_K_or_false_progress": "unsat",
+      "positive_reply_still_too_late_0": "sat",
+      "positive_reply_still_too_late_1": "sat",
+      "positive_reply_still_too_late_2": "sat",
+      "preserve_bank-approves-and-stages": "unsat",
+      "preserve_bank-commit": "unsat",
+      "preserve_bank-refuses": "unsat",
+      "preserve_deadline": "unsat",
+      "preserve_deliver-credit": "unsat",
+      "preserve_inspect": "unsat",
+      "preserve_late-reject": "unsat",
+      "preserve_lookup-authorized": "unsat",
+      "preserve_lookup-blocked": "unsat",
+      "preserve_lookup-refused": "unsat",
+      "preserve_lose-credit": "unsat",
+      "preserve_lose-query": "unsat",
+      "preserve_lose-reply": "unsat",
+      "preserve_no-original-evidence": "unsat",
+      "preserve_pickup": "unsat",
+      "preserve_query-expired": "unsat",
+      "preserve_read-original": "unsat",
+      "preserve_reject-unrelated": "unsat",
+      "preserve_release-commit": "unsat",
+      "preserve_release-denied": "unsat",
+      "preserve_reopen": "unsat",
+      "preserve_rollback": "unsat",
+      "preserve_same-body-replay": "unsat",
+      "preserve_save-commit": "unsat",
+      "preserve_save-rollback-and-discard": "unsat",
+      "preserve_send": "unsat",
+      "preserve_send-query": "unsat",
+      "preserve_send-query-with-duplicate": "unsat",
+      "preserve_send-with-duplicate": "unsat",
+      "preserve_validate-reply": "unsat",
+      "preserve_validation-denied": "unsat",
+      "reachable_before_deadline_second_copy_distinguishes": "sat",
+      "reachable_pair_profile_0": "sat",
+      "reachable_pair_profile_1": "sat",
+      "reachable_pair_profile_2": "sat",
+      "reachable_same_View_only_H_distinguishes_local_save": "sat",
+      "settled_without_commit_or_save": "unsat"
+    }
+  },
+  "joint_series": {
+    "A": {
+      "seals": 90,
+      "source_goals": 132,
+      "sealed": {
+        "answers": 132,
+        "link": 1,
+        "specs": 75,
+        "theorems": 37
+      }
+    },
+    "A2": {
+      "seals": 90,
+      "source_goals": 132,
+      "sealed": {
+        "answers": 132,
+        "link": 1,
+        "specs": 75,
+        "theorems": 37
+      }
+    },
+    "B": {
+      "seals": 88,
+      "source_goals": 132,
+      "sealed": {
+        "answers": 131,
+        "link": 0,
+        "specs": 75,
+        "theorems": 36
+      }
+    }
+  },
+  "controlled_component": {
+    "units": "hundredths of GAME EUR",
+    "source_sha256": "183d6932c0564811cacafca5c13aeabd08880d17f19580c2bf2bfbddd0b1bd2e",
+    "receipt_signed_at": 1798251663,
+    "command_cutoff": 1798251664,
+    "read_cutoff": 1798256064,
+    "reads": [
+      {
+        "at": 1798251665,
+        "available": 41000,
+        "body": "7b0d9703c6a7246e8a9c2ab0ee6c8da2249e189bb6db7d41aa557c79de0072d1",
+        "original": null,
+        "query": "da1932b42f820f63303b4bbf8e6e069f4560837d196500d9d1cd32921768dabd",
+        "state": "NOT_FOUND"
+      },
+      {
+        "at": 1798251665,
+        "available": 6000,
+        "body": "7b0d9703c6a7246e8a9c2ab0ee6c8da2249e189bb6db7d41aa557c79de0072d1",
+        "original": "e0ebd0ac9db40a776143f174ca5d9807fb2d65ccfc74c1330d198b7d81b11047",
+        "query": "da1932b42f820f63303b4bbf8e6e069f4560837d196500d9d1cd32921768dabd",
+        "state": "CONFIRMED"
+      }
+    ],
+    "presented_in_order": [
+      "empty at read cutoff minus one",
+      "positive at read cutoff"
+    ],
+    "outcomes": {
+      "candidate": [
+        "saved",
+        "read_already_closed"
+      ],
+      "combined": [
+        "saved",
+        "read_already_closed"
+      ],
+      "curator": [
+        "saved",
+        "read_already_closed"
+      ],
+      "original": [
+        "prior_debit",
+        "saved"
+      ],
+      "restored": [
+        "prior_debit",
+        "saved"
+      ]
+    }
+  }
+}

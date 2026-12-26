@@ -1,0 +1,376 @@
+{
+ "mutants": [
+  "copy_as_H",
+  "offer_as_H",
+  "rollback_keeps_H",
+  "lost_commit",
+  "alien_clears_H",
+  "reopen_keeps_H"
+ ],
+ "profiles": {
+  "duplicate": {
+   "off": {
+    "checks": {
+     "maximum": 2,
+     "witness": [
+      "release_commit",
+      "send",
+      "reopen",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "lookup_authorized",
+      "send_query_with_duplicate",
+      "read_original",
+      "validate_reply",
+      "reopen",
+      "read_original",
+      "validate_reply"
+     ]
+    },
+    "edges": 6116,
+    "initial_potentials": [
+     2,
+     2
+    ],
+    "offers": 0,
+    "retentions": 0,
+    "sha256": "4f5e3b16a85045f2e1ed0c60e71c01de9badb319286e2c7619984930e74c1301",
+    "states": 781,
+    "writes": {
+     "maximum": 2,
+     "witness": [
+      "release_commit",
+      "send",
+      "reopen",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "lookup_authorized",
+      "send_query_with_duplicate",
+      "read_original",
+      "validate_reply",
+      "save_rollback_and_discard",
+      "read_original",
+      "validate_reply",
+      "save_commit"
+     ]
+    }
+   },
+   "two": {
+    "checks": {
+     "maximum": 4,
+     "witness": [
+      "release_commit",
+      "send",
+      "reopen",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "lookup_authorized",
+      "send_query_with_duplicate",
+      "read_original",
+      "validate_reply",
+      "reopen",
+      "read_original",
+      "retain_D",
+      "validate_reply",
+      "reopen",
+      "offer_D",
+      "validate_reply",
+      "reopen",
+      "offer_D",
+      "validate_reply"
+     ]
+    },
+    "edges": 13463,
+    "initial_potentials": [
+     4,
+     4
+    ],
+    "no_reread_now": 18,
+    "no_reread_then": 0,
+    "offers": 168,
+    "old_possible": 9,
+    "old_rollback_edges": 54,
+    "old_rollback_vertices": 30,
+    "retentions": 42,
+    "sha256": "cbb0dd4552b7a6212833b78ca865087c1e88b5706f75ec180f413f5d07ef086e",
+    "spare_nodes": 84,
+    "spare_nodes_closable": 48,
+    "states": 1726,
+    "writes": {
+     "maximum": 4,
+     "witness": [
+      "release_commit",
+      "send",
+      "reopen",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "lookup_authorized",
+      "send_query_with_duplicate",
+      "read_original",
+      "validate_reply",
+      "save_rollback_and_discard",
+      "read_original",
+      "retain_D",
+      "validate_reply",
+      "save_rollback_and_discard",
+      "offer_D",
+      "validate_reply",
+      "save_rollback_and_discard",
+      "offer_D",
+      "validate_reply",
+      "save_commit"
+     ]
+    }
+   },
+   "unlimited": {
+    "edges": 8621,
+    "offers": 84,
+    "positive_cycle_base_projections": 18,
+    "retentions": 42,
+    "sha256": "04e963b10077b0c87485e46f2be776c6869f90bdb067430840987656c05ca5b6",
+    "states": 1096
+   }
+  },
+  "ordinal": {
+   "off": {
+    "checks": {
+     "maximum": 1,
+     "witness": [
+      "release_commit",
+      "send",
+      "reopen",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "lookup_authorized",
+      "send_query",
+      "read_original",
+      "validate_reply"
+     ]
+    },
+    "edges": 2374,
+    "initial_potentials": [
+     1,
+     1
+    ],
+    "offers": 0,
+    "retentions": 0,
+    "sha256": "6e8bd7e42a465bde51d5b6caf8e4f736b303b49ceb16de0c315fd7595c96d363",
+    "states": 335,
+    "writes": {
+     "maximum": 1,
+     "witness": [
+      "release_commit",
+      "send",
+      "reopen",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "lookup_authorized",
+      "send_query",
+      "read_original",
+      "validate_reply",
+      "save_commit"
+     ]
+    }
+   },
+   "two": {
+    "checks": {
+     "maximum": 3,
+     "witness": [
+      "release_commit",
+      "send",
+      "reopen",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "lookup_authorized",
+      "send_query",
+      "read_original",
+      "retain_D",
+      "validate_reply",
+      "reopen",
+      "offer_D",
+      "validate_reply",
+      "reopen",
+      "offer_D",
+      "validate_reply"
+     ]
+    },
+    "edges": 4720,
+    "initial_potentials": [
+     3,
+     3
+    ],
+    "no_reread_now": 6,
+    "no_reread_then": 0,
+    "offers": 54,
+    "old_possible": 0,
+    "old_rollback_edges": 21,
+    "old_rollback_vertices": 9,
+    "retentions": 15,
+    "sha256": "7d5005918e4e06e11b9fb175ccca72a3ab9b0732178a9c35b8866caf6ce89292",
+    "spare_nodes": 30,
+    "spare_nodes_closable": 18,
+    "states": 659,
+    "writes": {
+     "maximum": 3,
+     "witness": [
+      "release_commit",
+      "send",
+      "reopen",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "lookup_authorized",
+      "send_query",
+      "read_original",
+      "retain_D",
+      "validate_reply",
+      "save_rollback_and_discard",
+      "offer_D",
+      "validate_reply",
+      "save_rollback_and_discard",
+      "offer_D",
+      "validate_reply",
+      "save_commit"
+     ]
+    }
+   },
+   "unlimited": {
+    "edges": 3175,
+    "offers": 27,
+    "positive_cycle_base_projections": 6,
+    "retentions": 15,
+    "sha256": "ab11f284a99f1c7e6669b2f6a9e9b70303bee10dfdce39477dceda81684f9cab",
+    "states": 443
+   }
+  },
+  "single": {
+   "off": {
+    "checks": {
+     "maximum": 1,
+     "witness": [
+      "release_commit",
+      "send",
+      "reopen",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "lookup_authorized",
+      "send_query",
+      "read_original",
+      "validate_reply"
+     ]
+    },
+    "edges": 3546,
+    "initial_potentials": [
+     1,
+     1
+    ],
+    "offers": 0,
+    "retentions": 0,
+    "sha256": "721c3708ab31d7a8c232d0d328999a2aacabe2e89428bc1260461e65ae47a6c3",
+    "states": 495,
+    "writes": {
+     "maximum": 1,
+     "witness": [
+      "release_commit",
+      "send",
+      "reopen",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "lookup_authorized",
+      "send_query",
+      "read_original",
+      "validate_reply",
+      "save_commit"
+     ]
+    }
+   },
+   "two": {
+    "checks": {
+     "maximum": 3,
+     "witness": [
+      "release_commit",
+      "send",
+      "reopen",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "lookup_authorized",
+      "send_query",
+      "read_original",
+      "retain_D",
+      "validate_reply",
+      "reopen",
+      "offer_D",
+      "validate_reply",
+      "reopen",
+      "offer_D",
+      "validate_reply"
+     ]
+    },
+    "edges": 6726,
+    "initial_potentials": [
+     3,
+     3
+    ],
+    "no_reread_now": 9,
+    "no_reread_then": 0,
+    "offers": 72,
+    "old_possible": 0,
+    "old_rollback_edges": 27,
+    "old_rollback_vertices": 15,
+    "retentions": 21,
+    "sha256": "9fd12cbb3920446534813d4d05ed52ec5e4d4d88a5915ecc177f102db9f08feb",
+    "spare_nodes": 42,
+    "spare_nodes_closable": 24,
+    "states": 936,
+    "writes": {
+     "maximum": 3,
+     "witness": [
+      "release_commit",
+      "send",
+      "reopen",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "lookup_authorized",
+      "send_query",
+      "read_original",
+      "retain_D",
+      "validate_reply",
+      "save_rollback_and_discard",
+      "offer_D",
+      "validate_reply",
+      "save_rollback_and_discard",
+      "offer_D",
+      "validate_reply",
+      "save_commit"
+     ]
+    }
+   },
+   "unlimited": {
+    "edges": 4632,
+    "offers": 36,
+    "positive_cycle_base_projections": 9,
+    "retentions": 21,
+    "sha256": "4f06ad96020fd6de64d2e36671b467338b62117e28c38766f3938b80807d0504",
+    "states": 642
+   }
+  }
+ },
+ "totals": {
+  "no_reread_now": 33,
+  "no_reread_then": 0,
+  "old_possible": 9,
+  "old_rollback_edges": 102,
+  "old_rollback_vertices": 54
+ }
+}

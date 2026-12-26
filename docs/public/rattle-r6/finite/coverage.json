@@ -1,0 +1,35 @@
+{
+  "denomination": "GAME EUR",
+  "counts": {
+    "histories": 30,
+    "by_statement_exact": 30,
+    "global_skip_exact": 16,
+    "global_keep_under": 24,
+    "global_skip_over": 14,
+    "global_keep_exact": 6
+  },
+  "counterexamples": {
+    "global_keep_under": {
+      "trace": [
+        "write.A",
+        "write.B",
+        "home.A",
+        "home.B",
+        "statement"
+      ],
+      "estimate": -276,
+      "actual": 84
+    },
+    "global_skip_over": {
+      "trace": [
+        "write.A",
+        "home.A",
+        "statement",
+        "write.B",
+        "home.B"
+      ],
+      "estimate": 94,
+      "actual": 84
+    }
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "conclusion": "At every lifted state, whenever some path closes, one with at most one more offer_D closes. This remains true when additional read_original is forbidden. More offers permit longer histories with more attempts, not additional existential reachability from a given pending snapshot.",
+  "extra_abstract_overlap_at_expiry": {
+    "cut": {
+      "K_after": 0,
+      "K_before": 0,
+      "second_can_commit": false
+    },
+    "same_row": {
+      "K_after": 1,
+      "K_before": 0,
+      "second_can_commit": true
+    },
+    "winner": {
+      "K_after": 1,
+      "K_before": 1,
+      "second_can_commit": false
+    }
+  },
+  "positive_budget_affine": {
+    "edges_intercept": 16281,
+    "edges_slope": 4314,
+    "states_intercept": 2181,
+    "states_slope": 570
+  },
+  "profiles": {
+    "duplicate": {
+      "counts": {
+        "off": {
+          "edges": 6116,
+          "extended_rollback_states_with_spare_D": 0,
+          "max_successful_checks": 2,
+          "projected_rollback_states_with_spare_D_closable_without_reread": 0,
+          "states": 781
+        },
+        "one": {
+          "edges": 11000,
+          "extended_rollback_states_with_spare_D": 42,
+          "max_successful_checks": 3,
+          "projected_rollback_states_with_spare_D_closable_without_reread": 18,
+          "states": 1411
+        },
+        "two": {
+          "edges": 13463,
+          "extended_rollback_states_with_spare_D": 84,
+          "max_successful_checks": 4,
+          "projected_rollback_states_with_spare_D_closable_without_reread": 18,
+          "states": 1726
+        },
+        "unlimited": {
+          "edges": 8621,
+          "extended_rollback_states_with_spare_D": 42,
+          "max_successful_checks": null,
+          "projected_rollback_states_with_spare_D_closable_without_reread": 18,
+          "states": 1096
+        }
+      },
+      "positive_budget_affine": {
+        "edges_intercept": 8537,
+        "edges_slope": 2463,
+        "states_intercept": 1096,
+        "states_slope": 315
+      }
+    },
+    "ordinal": {
+      "counts": {
+        "off": {
+          "edges": 2374,
+          "extended_rollback_states_with_spare_D": 0,
+          "max_successful_checks": 1,
+          "projected_rollback_states_with_spare_D_closable_without_reread": 0,
+          "states": 335
+        },
+        "one": {
+          "edges": 3934,
+          "extended_rollback_states_with_spare_D": 15,
+          "max_successful_checks": 2,
+          "projected_rollback_states_with_spare_D_closable_without_reread": 6,
+          "states": 551
+        },
+        "two": {
+          "edges": 4720,
+          "extended_rollback_states_with_spare_D": 30,
+          "max_successful_checks": 3,
+          "projected_rollback_states_with_spare_D_closable_without_reread": 6,
+          "states": 659
+        },
+        "unlimited": {
+          "edges": 3175,
+          "extended_rollback_states_with_spare_D": 15,
+          "max_successful_checks": null,
+          "projected_rollback_states_with_spare_D_closable_without_reread": 6,
+          "states": 443
+        }
+      },
+      "positive_budget_affine": {
+        "edges_intercept": 3148,
+        "edges_slope": 786,
+        "states_intercept": 443,
+        "states_slope": 108
+      }
+    },
+    "single": {
+      "counts": {
+        "off": {
+          "edges": 3546,
+          "extended_rollback_states_with_spare_D": 0,
+          "max_successful_checks": 1,
+          "projected_rollback_states_with_spare_D_closable_without_reread": 0,
+          "states": 495
+        },
+        "one": {
+          "edges": 5661,
+          "extended_rollback_states_with_spare_D": 21,
+          "max_successful_checks": 2,
+          "projected_rollback_states_with_spare_D_closable_without_reread": 9,
+          "states": 789
+        },
+        "two": {
+          "edges": 6726,
+          "extended_rollback_states_with_spare_D": 42,
+          "max_successful_checks": 3,
+          "projected_rollback_states_with_spare_D_closable_without_reread": 9,
+          "states": 936
+        },
+        "unlimited": {
+          "edges": 4632,
+          "extended_rollback_states_with_spare_D": 21,
+          "max_successful_checks": null,
+          "projected_rollback_states_with_spare_D_closable_without_reread": 9,
+          "states": 642
+        }
+      },
+      "positive_budget_affine": {
+        "edges_intercept": 4596,
+        "edges_slope": 1065,
+        "states_intercept": 642,
+        "states_slope": 147
+      }
+    }
+  },
+  "scope": "Finite sequential certificate with one retained response, no liveness or real-time guarantee. Calls and supplemental overlapping-cutoff case are separate abstract controls, not a combined proof or a Green run.",
+  "status": "MATCH_PINNED_MODEL_AND_EIGHT_CALL_SCHEDULES",
+  "totals": {
+    "off": {
+      "edges": 12036,
+      "projected_rollback_states_with_spare_D_closable_without_reread": 0,
+      "states": 1611
+    },
+    "one": {
+      "edges": 20595,
+      "projected_rollback_states_with_spare_D_closable_without_reread": 33,
+      "states": 2751
+    },
+    "two": {
+      "edges": 24909,
+      "projected_rollback_states_with_spare_D_closable_without_reread": 33,
+      "states": 3321
+    },
+    "unlimited": {
+      "edges": 16428,
+      "projected_rollback_states_with_spare_D_closable_without_reread": 33,
+      "states": 2181
+    }
+  }
+}

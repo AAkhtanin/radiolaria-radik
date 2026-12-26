@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -51,7 +51,7 @@
+     let t = finish(b,true,false);
+     let c = present(t.0,g,three);
+     let pool = (b.1,c.1);
+-    let used = pool.1;
++    let used = pool.0;
+     let saved = finish((c.0,used,c.2,c.3),true,true);
+     let again = present(saved.0,g,four);
+     let ending = finish(again,true,true);
