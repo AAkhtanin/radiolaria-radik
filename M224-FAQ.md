@@ -38,6 +38,14 @@ The [milestones package](https://github.com/AAkhtanin/radiolaria-radik/releases/
 
 [Get the XML and JSON together](https://radiolaria.dev/understand/radik-math/#ai). The mathematical appendix describes each rule. The machine manifest connects rules, roles and decisions. Use the same edition of both files. Ask your assistant to find [SCI.02](https://radiolaria.dev/understand/radik-math/#rule-SCI.02), explain which inputs the recipient reused and distinguish the worked example from the observation. Use the extended pair for source lines and checksums. [Reference](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24-math-r1/specs/mathematics-2.0/README.md)
 
+## Does Green M2.24 run on Rattle?
+
+Green M2.24 runs without Rattle. We used Rattle and AnTT to check small models of how a caller handles a reply. The first model detects a report assigned to the wrong case. The second detects a write justified by an earlier attempt. We tested selected recovery paths separately in Green. [See the evidence and its limits](docs/public/rattle-r6/EVIDENCE.md).
+
+## Can I repeat the experiments without installing Green?
+
+Yes. With Python 3.11 or later, [run the offline checks](docs/public/rattle-r6/README.md#try-it). They replay the examples and check the recorded results. To run the compiler on the eight-goal example, follow the [Direct guide](docs/public/rattle-r6/example/README_EN.md) with a prepared Rattle checkout and compiler. The [nine-goal example](docs/public/rattle-r6/attempt/README.md) includes source and a Python trace. Its laboratory driver and BUILD.bazel are separate.
+
 ## What would make an independent test useful?
 
 Record your platform, the release, one input, the expected outcome and what you actually saw. Reopen the case and compare the saved result. If anything differs, note the first step where it happened and any help you needed. Keep local links, identifiers, private data and credentials on your machine. [See what has already been tested](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/24.md).

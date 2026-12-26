@@ -19,6 +19,14 @@ A team needs three practice sessions. Every schedule fails. One meeting moves by
 | Try your own data | [Item editor](https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/source/green-m2.24/mac/Mac_client/candidate/app/home_supplier_authoring.py) · [Domain packages](https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/source/green-m2.24/mac/Mac_client/candidate/app/home_domain_package.py) |
 | Run a local service | [Debian and Owner](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/PLATFORMS.md) · [Installation tests](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/24.md) · [Checksums](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/SHA256SUMS) |
 
+## One case closes. Which one?
+
+Two reports arrive. One says a reply passed validation. The other says it was saved. Swap the reports and exactly one case still closes. The wrong one.
+
+[Explore the study](docs/public/rattle-r6/README.md) · [Read the two functions](docs/public/rattle-r6/example/minimal/src/lib.rt) · [Read the eight-page brief](docs/public/rattle-r6/Radik-Rattle-Brief.pdf) · [Run the local checks](docs/public/rattle-r6/README.md#try-it)
+
+The second experiment keeps the right reply but uses a check from a rolled-back attempt. [Follow the four attempts](docs/public/rattle-r6/attempt/README.md) or give your model the [research appendix](docs/public/rattle-r6/Research-Appendix.xml) and [machine manifest](docs/public/rattle-r6/Machine-Manifest.json).
+
 ## Earlier release · [Green R8-RC3 en.1 for Mac and Linux ARM64](https://github.com/AAkhtanin/radiolaria-radik/blob/green-r8-rc3-en.1/docs/public/green-r8-rc3/README.md)
 
 Find a seller through the public directory, request a signed price and reopen the saved reply after the listing disappears. This training preview uses fictional goods and GAME EUR.
