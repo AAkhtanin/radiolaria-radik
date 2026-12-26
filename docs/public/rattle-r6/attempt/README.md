@@ -1,6 +1,6 @@
 # Which validation did the commit use?
 
-**Review draft · Rattle and AnTT**
+**Recorded Rattle and AnTT experiment · Four attempts, one write**
 
 Three attempts each validate the same saved response. The first two writes roll back. The third commits. A fourth presentation after close has no effect. Both versions of the model end with one local record and one upstream posting. Only one version uses the third validation to commit.
 
@@ -48,7 +48,7 @@ Tags are strictly increasing positive eight-bit values. The [diagnostic excerpt]
 
 The only refused goal was `replay-returns-clause-origin`. The rollback, commit and closed-case conditions still passed. The theorem step exited with code 1 in B and the typing step was skipped. The 34 output files from A and A′ were byte-identical in the recorded run.
 
-These results come from a prior Rattle run. The Python illustration exercises a concrete family of inputs and makes no theorem claims. The original [specification](specs/Lib.antt) and [proof entry point](proofs/Lib.antt) accompany the source for review. Rechecking the proofs requires a separate Rattle setup with its core library and logic. The compiler, dependencies, build products and private project files are excluded.
+These results come from a prior Rattle run. The Python illustration exercises a concrete family of inputs and makes no theorem claims. The original [specification](specs/Lib.antt) and [proof entry point](proofs/Lib.antt) accompany the source for review. We repeated the nine-goal experiment with our laboratory driver and BUILD.bazel. Those two files are outside this package. You can run the Python trace here and inspect the Rattle source, specification and proof entry point. For a complete Direct driver, see the [eight-goal case study](../example/README_EN.md).
 
 ## Scope
 

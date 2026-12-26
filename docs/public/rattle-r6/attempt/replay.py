@@ -1,4 +1,4 @@
-"""Review draft. A finite Python illustration of the four calls, independent of the prover."""
+"""A finite Python illustration of the four calls, independent of the prover."""
 
 from hashlib import sha256
 from pathlib import Path
