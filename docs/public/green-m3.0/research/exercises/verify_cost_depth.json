@@ -1,0 +1,28 @@
+{
+  "constraint": "b = indicator(c differs from d)",
+  "exact_policy": "read a, then read e if a else b",
+  "exhaustive_cost_depth": [
+    4,
+    2
+  ],
+  "fields": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+  ],
+  "local_lexicographic_cost_depth": [
+    4,
+    3
+  ],
+  "price": [
+    1,
+    3,
+    1,
+    1,
+    3
+  ],
+  "rows": 16,
+  "target": "if a then e else b"
+}

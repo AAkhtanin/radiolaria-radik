@@ -1,0 +1,12 @@
+0001          # MATH3-1: only a local exam can bind the optional, one-use buyer projection.
+0002          watch = getattr(self, 'math3', None)
+0003          if watch is not None:
+0004              try:
+0005                  from . import math3_tariff as mt
+0006                  if watch.context != (self.peers['buyer']['signer'], j['id'], result['sequence']) or watch.records:
+0007                      watch.records.append(dict(status='restricted'))
+0008                  elif not (a['version'] == b['version'] == 1 and req['destination'] == mt.ADDRESS
+0009                            and req['currency'] == 'EUR' and a['record']['per_copy_minor'] == mt.PROFILE[9]
+0010                            and c.same(rates, mt.RATES) and c.same(b['record']['box'], c.BOX)):
+0011                      watch.records.append(dict(status='profile_mismatch'))
+0012                  else:

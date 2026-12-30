@@ -1,0 +1,12 @@
+0053      return sorted(g for groups,_ in child for g in groups),cost
+0054  visible=classes(ids,answer)
+0055  history,worst=walk(ids,q['budget'])
+0056  def singles(groups):return sum(len(g)==1 for g in groups)
+0057  assert sorted(i for g in history for i in g)==ids
+0058  assert (singles(visible),singles(history),worst)==(4,9,7)
+0059  profiles=json.loads((root/'evidence/sweep/profiles.json').read_bytes())
+0060  choices={}
+0061  for key in ('range','bucket'):
+0062      spec=profiles[key]
+0063      names=sorted(spec['sources'])
+0064      rows=[([w[k] for k in names],('Low' if w['pressure']<64 else 'High',)) for w in spec['worlds']]

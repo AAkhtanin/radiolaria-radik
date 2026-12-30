@@ -1,0 +1,12 @@
+0031          assert row['order'] not in seen,'duplicate operation'
+0032          seen.add(row['order'])
+0033          assert row['result'] in ('RESERVED','REFUSED'),'result'
+0034          if row['result']=='RESERVED':
+0035              held+=row['amount']
+0036          assert 0<=held<=2,'capacity'
+0037          assert held==2,'unnecessary refusal'
+0038          assert (row['free'],row['held'])==(2-held,held),'balance'
+0039      return held
+0040
+0041
+0042  def verify(series,ids):

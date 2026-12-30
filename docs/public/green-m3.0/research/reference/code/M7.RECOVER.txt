@@ -1,0 +1,12 @@
+0271          book=s['book']
+0272          if not book or book['state']!='UNKNOWN':
+0273              return self.view()
+0274          if not self.local['read']:
+0275              return 'READ_DENIED'
+0276          if book['queries']:
+0277              return 'EXHAUSTED'
+0278          with self.h.db() as db:
+0279              db.execute('BEGIN IMMEDIATE')
+0280              query=bridge.query(self,book,self.local['read'])
+0281              self.save(db)
+0282          q=query['value']

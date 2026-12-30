@@ -1,0 +1,12 @@
+0082              for i,losses in enumerate([pair_cost,second]):
+0083                  for z,move in acts.items():
+0084                      if kernel[z][i]:
+0085                          laws[i][losses[move]+charge]+=kernel[z][i]
+0086              table["/".join([mode,*choices])] = (dict(question=mode,fee=charge,acts=acts),laws)
+0087      assert Counter(x[0]["question"] for x in table.values())=={"skip":4,"lane":16,"processor":12}
+0088      return table,menu
+0089
+0090
+0091  def mixture(d,p):
+0092      assert 0<=p<=1
+0093      weights = {k:(1-p)*d[0].get(k,0)+p*d[1].get(k,0) for k in set(d[0])|set(d[1])}

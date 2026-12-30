@@ -1,0 +1,12 @@
+0105      elif (profile, subject, revision, version) != self.scope or type(revision) is not int:
+0106          self.records.append(dict(status='unknown',reason='revision'))
+0107      else:
+0108          try:
+0109              # The adapter runs here, never on denied access or a stale binding.
+0110              packets = tuple(emit(self.scope))
+0111              report = self.inspect(self.scope, packets)
+0112              self.records.append(dict(sample='saved', **report))
+0113              for label, scope, parts in self.controls:
+0114                  if scope != (profile, 'study:'+subject, revision, version):
+0115                      raise Unknown('study_scope')
+0116                  self.records.append(dict(sample=label, **self.inspect(scope, parts)))

@@ -1,0 +1,12 @@
+0017  def common(rows,pair,fields,left):
+0018      """The best complete common policy or None. Immediate stop applies at each node."""
+0019      determined=[max(r[2] for r in rows)<=b or min(r[2] for r in rows)>b for b in pair]
+0020      if all(determined):
+0021          return (0,0,'stop')
+0022      if any(determined):
+0023          return None
+0024      best=[]
+0025      for f in fields:
+0026          i='bk'.index(f)
+0027          price=COST[f]
+0028          if price>left:

@@ -1,0 +1,17 @@
+branch	phase	journal	local_status	held	paid	status_reads	local_receipt_commits	parent_commits
+C0	pre_exit	UNKNOWN	None	2	0	0	0	0
+C0	first_reopen	UNKNOWN	UNKNOWN	2	0	0	0	0
+C0	after_recovery	RESOLVED	CONFIRMED	0	2	1	1	1
+C0	second_reopen	RESOLVED	CONFIRMED	0	2	1	1	1
+C1	pre_exit	RESOLVED	None	0	2	0	1	0
+C1	first_reopen	RESOLVED	PENDING_USE	0	2	0	1	0
+C1	after_recovery	RESOLVED	CONFIRMED	0	2	0	1	1
+C1	second_reopen	RESOLVED	CONFIRMED	0	2	0	1	1
+C2	pre_exit	RESOLVED	None	0	2	0	1	0
+C2	first_reopen	RESOLVED	PENDING_USE	0	2	0	1	0
+C2	after_recovery	RESOLVED	CONFIRMED	0	2	0	1	1
+C2	second_reopen	RESOLVED	CONFIRMED	0	2	0	1	1
+C3	pre_exit	RESOLVED	None	0	2	0	1	1
+C3	first_reopen	RESOLVED	CONFIRMED	0	2	0	1	1
+C3	after_recovery	RESOLVED	CONFIRMED	0	2	0	1	1
+C3	second_reopen	RESOLVED	CONFIRMED	0	2	0	1	1

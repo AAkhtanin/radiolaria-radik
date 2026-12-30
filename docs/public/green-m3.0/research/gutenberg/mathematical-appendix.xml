@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mathematical-appendix id="Green-ZH2-Gutenberg-20261229" version="2-draft">
+  <scope>
+    <tariff>A.1</tariff>
+    <books>1..160</books>
+    <density_g_m2>130..179 integers</density_g_m2>
+    <budget_eur>1530</budget_eur>
+    <decision>price_eur &lt;= budget_eur</decision>
+    <formal_status>ZH2-02 has a Lean proof for tariff A.1. ZH2-03 to ZH2-05 are analytic or exhaustive checks. Integration of automatic question generation into Home remains open.</formal_status>
+  </scope>
+  <claim id="ZH2-01" method="byte comparison and exhaustive replay">
+    <grid_rows>8000</grid_rows>
+    <control_mismatches>466</control_mismatches>
+    <tsv_sha256>3e73a5d178b16d4e3d12ab328e41fc237fe6b7b55e5a358c08ffd69a8f1d5e93</tsv_sha256>
+    <control_sha256>3e72e843d690397a86b8380a59188128a900c71a93cc26e022b02ba814bc7241</control_sha256>
+  </claim>
+  <claim id="ZH2-02" method="Lean on Dell for the rule, exact budget range and one-bit sufficiency and necessity. Error counts by exhaustive enumeration.">
+    <source>lean/Gutenberg.lean</source>
+    <toolchains>Lean 4.33.1 and 4.37.1</toolchains>
+    <theorem_rule>Gutenberg.zh2_02</theorem_rule>
+    <theorem_limits>Gutenberg.exactLimits</theorem_limits>
+    <theorem_sufficiency>Gutenberg.enoughIff</theorem_sufficiency>
+    <theorem_necessity>Gutenberg.mustDistinguish</theorem_necessity>
+    <theorem_bit>Gutenberg.oneBit</theorem_bit>
+    <reports_per_version>34</reports_per_version>
+    <negative_controls_per_version>3</negative_controls_per_version>
+    <source_sha256>b0e05f6a64b234f120fafa0f76d6ed06e72992a9ebed2935e1184ad392b4a26c</source_sha256>
+    <packing_sha256>04ccab51a2efc0cdcc6b7eace543e8ab8b4dbff02cf861d179dbdee72610d0c0</packing_sha256>
+    <log_4_33_1_sha256>90dc63f5517e9aba908e0a9629b5b9c25adf27b8c479793cdbedd1a8a0a65c6f</log_4_33_1_sha256>
+    <log_4_37_1_sha256>2b5c91036c975a05fadcded4bda4fa6ea4f4792bb25d1c0a59b5112e2e399e7c</log_4_37_1_sha256>
+    <always_yes_n>1..115</always_yes_n>
+    <conditional_n>116..139</conditional_n>
+    <always_no_n>140..160</always_no_n>
+    <conditional_predicate>boxes &lt;= 8</conditional_predicate>
+    <wrong_without_n>103</wrong_without_n>
+    <largest_accept>1530</largest_accept>
+    <smallest_reject>1534</smallest_reject>
+    <min_budget_cents>153000</min_budget_cents>
+    <max_budget_cents>153399</max_budget_cents>
+  </claim>
+  <claim id="ZH2-03" method="single observation, known n and EUR 1530">
+    <conditional_rows>1200</conditional_rows>
+    <strictly_more_candidates>992</strictly_more_candidates>
+    <equal_candidates>208</equal_candidates>
+    <both_sufficient_rows>1050</both_sufficient_rows>
+    <kg_singletons>62</kg_singletons>
+    <box_singletons>0</box_singletons>
+    <ambiguous_weight_n_kg>
+      <row>119 96</row>
+      <row>127 96</row>
+      <row>137 92</row>
+    </ambiguous_weight_n_kg>
+  </claim>
+  <claim id="ZH2-04" method="analytic argument plus finite grid, arbitrary fixed budgets">
+    <cuts>2504</cuts>
+    <boxes_only>45</boxes_only>
+    <kg_only>2264</kg_only>
+    <both>195</both>
+    <at_least_one_singleton_side>111</at_least_one_singleton_side>
+    <cut_table_sha256>2fea6b6a470ac68e69355bc1f4779cb666e9170bbd25bea559f32a0afe9cab80</cut_table_sha256>
+  </claim>
+  <claim id="ZH2-05" method="finite grid, repeated budget decisions, same paper at EUR 1530">
+    <density_min_max_and_last_affordable_n>
+      <row>130 142 139</row>
+      <row>143 152 136</row>
+      <row>153 164 128</row>
+      <row>165 177 120</row>
+      <row>178 179 115</row>
+    </density_min_max_and_last_affordable_n>
+    <distinguishing_runs>
+      <row>116</row>
+      <row>121</row>
+      <row>129</row>
+      <row>137</row>
+    </distinguishing_runs>
+  </claim>
+</mathematical-appendix>

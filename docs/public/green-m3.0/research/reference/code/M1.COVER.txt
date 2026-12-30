@@ -1,0 +1,12 @@
+0053          counts[key] = counts.get(key, 0)+1
+0054          if lo == row[-1]:
+0055              low.add(key)
+0056          if hi == row[-1]:
+0057              high.add(key)
+0058      require(len(rows) == 8000 and groups.keys() == low == high
+0059              and all(counts[k] == cell[0] for k, cell in groups.items()), 'failed_coverage')
+0060
+0061
+0062  class _CheckedTable(tuple):
+0063      """Only the local complete enumeration can construct the query input."""
+0064      def __new__(cls, *args):

@@ -1,0 +1,12 @@
+0024              and support['check']['size'] == len(expected), 'coverage_incomplete')
+0025      key = 'g4' if goal == 'g4' else 'choice'
+0026      worlds = {k:row[key] for k,row in support['worlds'].items()}
+0027      require(all(worlds.values()), 'no_advice')
+0028      rows=[((int(bit),), tuple(sorted(v))) for bit,v in worlds.items()]
+0029      result=math8.decide(rows, 'ONE' if goal=='price_one' else 'ALL', [0], 0, complete=True)
+0030      require(result['status'] in ('ASK','KNOWN') and not result['permits_action'], 'decision')
+0031      need=result['status']=='ASK'
+0032      common=sorted(set.intersection(*(set(x) for x in worlds.values())))
+0033      possible=sorted(set.union(*(set(x) for x in worlds.values())))
+0034      return dict(status=result['status'],goal=goal,winners=result['winners'],
+0035                  worlds=worlds,common=common,possible=possible,need=need,

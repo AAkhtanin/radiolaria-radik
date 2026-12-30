@@ -1,0 +1,12 @@
+0043      return t+sum(max(0,x-t)*m for x,m in d.items())/(1-alpha)
+0044
+0045
+0046  def measures(d,alpha=F(9,10),weight=F(1,4)):
+0047      e = mean(d)
+0048      c = min(threshold(d,t,alpha) for t in d)
+0049      atoms = []
+0050      for x in sorted(d,reverse=True):
+0051          room = 1-alpha-sum(m for v,m in d.items() if v>x)
+0052          atoms.append(dict(loss=x,mass=pair(d[x]),tail=pair(max(0,min(d[x],room)))))
+0053      assert sum(F(*r["tail"]) for r in atoms)==1-alpha
+0054      assert sum(r["loss"]*F(*r["tail"]) for r in atoms)==c*(1-alpha)

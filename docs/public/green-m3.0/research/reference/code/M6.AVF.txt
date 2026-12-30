@@ -1,0 +1,12 @@
+0122              net = min(rivals.values())-scores[q]
+0123              assert a["thresholds"][q]==dict(against=leaders(rivals),net=pair(net),indifference=pair(net+menu[q][0]))
+0124          rank = a["rank"]
+0125          assert rank["evaluation"]=="inquiry:"+digest([origin,axis])
+0126          assert rank["masked"]==1 and rank["advisory"] is True and rank["permission"] is False
+0127          ordered = [dict(id=q,position=i+1,score=[1,2**sum(v<scores[q] for v in set(scores.values()))],
+0128                          masked=False,reasons=[]) for i,q in enumerate(sorted(scores,key=scores.get))]
+0129          ordered.append(dict(id="expired_reuse",position=4,masked=True,score=[0,1],
+0130              reasons=["old_receipt_not_permission","invalid_ttl","high_score_does_not_override_hardmask",
+0131                       "hardmasked_candidate_score_forced_zero"]))
+0132          assert digest(ordered)==digest(rank["ordering"])
+0133          if axis==s["objective"]:

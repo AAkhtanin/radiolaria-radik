@@ -1,0 +1,64 @@
+{
+  "scenario": "B after A reaches {5,6}",
+  "charged": 5,
+  "remaining": 3,
+  "reacquisition_permitted": true,
+  "trials": [
+    {
+      "keep": "",
+      "worlds": 12,
+      "need": 7,
+      "status": "LIMIT",
+      "next": null
+    },
+    {
+      "keep": "P",
+      "worlds": 6,
+      "need": 5,
+      "status": "LIMIT",
+      "next": null
+    },
+    {
+      "keep": "L",
+      "worlds": 6,
+      "need": 7,
+      "status": "LIMIT",
+      "next": null
+    },
+    {
+      "keep": "M",
+      "worlds": 8,
+      "need": 5,
+      "status": "LIMIT",
+      "next": null
+    },
+    {
+      "keep": "PL",
+      "worlds": 3,
+      "need": 5,
+      "status": "LIMIT",
+      "next": null
+    },
+    {
+      "keep": "PM",
+      "worlds": 4,
+      "need": 3,
+      "status": "ASK",
+      "next": "H"
+    },
+    {
+      "keep": "LM",
+      "worlds": 4,
+      "need": 5,
+      "status": "LIMIT",
+      "next": null
+    },
+    {
+      "keep": "PLM",
+      "worlds": 2,
+      "need": 3,
+      "status": "ASK",
+      "next": "H"
+    }
+  ]
+}

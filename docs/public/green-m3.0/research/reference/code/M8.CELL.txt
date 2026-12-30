@@ -1,0 +1,12 @@
+0017
+0018  def cell(family, mode):
+0019      """An empty tuple of leaders in a feasible world denotes refusal."""
+0020      if not any(family):
+0021          return 'NO_ACTION', ()
+0022      common = set.intersection(*(set(v) for v in family))
+0023      if mode == 'ONE' and common:
+0024          return 'KNOWN', (min(common),)
+0025      if mode == 'ALL' and all(v == family[0] for v in family):
+0026          return 'KNOWN', family[0]
+0027      return 'OPEN', ()
+0028

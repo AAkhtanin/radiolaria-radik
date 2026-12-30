@@ -1,0 +1,12 @@
+0022
+0023
+0024  def price(n, b, k):
+0025      r = mt.RATES
+0026      return (n*mt.PROFILE[9] + r['base'] + r['per_box']*b + r['per_started_kg']*k
+0027              + r['supplement']*(b > r['above']))
+0028
+0029
+0030  class _Grid(tuple):
+0031      def __new__(cls, *args):
+0032          raise TypeError('use compile_map')
+0033

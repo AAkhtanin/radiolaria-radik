@@ -1,0 +1,12 @@
+0178      def question(self,c,k):
+0179          g=self.check(c)
+0180          with self.h.db() as db:
+0181              db.execute('BEGIN IMMEDIATE')
+0182              before,unknown=db.execute("SELECT coalesce(sum(charge),0),count(*)-count(evidence) FROM attempts WHERE case_id=?",(c,)).fetchone()
+0183              require(not unknown and k in g['allow'] and before+COST[k]<=g['cap'],'cap')
+0184              q=dict(ticket=uid(),case=c,grant=p.digest(g),field=k,before=before)
+0185              raw=p.sign(self.keys,REQ,q)
+0186              require(self.valid(c) and self.right('send'),'send')
+0187              db.execute('INSERT INTO attempts VALUES(?,?,?,?,?,NULL,?)',
+0188                         (q['ticket'],c,k,COST[k],p.raw(raw),'pending'))
+0189          return raw

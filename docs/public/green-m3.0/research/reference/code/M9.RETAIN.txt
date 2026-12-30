@@ -1,0 +1,12 @@
+0168              last=state['history'][-1]
+0169              require(last['case']==state['case'] and last['event']==state['event']
+0170                      and last['status']==state['status'] and not state['held']
+0171                      and last['receipt']==state['receipt'] and last['paid']==state['paid'],
+0172                      'teaching_observation')
+0173              update['retained']=last
+0174          self._control(h,update)
+0175
+0176      def _issuer(self, control, buyer):
+0177          from . import math7_store as journal
+0178          x=self._home('processor')
+0179          card=x.domains.card()

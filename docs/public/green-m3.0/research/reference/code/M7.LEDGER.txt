@@ -1,0 +1,12 @@
+0017
+0018
+0019  def release_cost(ledger):
+0020      hold = sum(r[2] for r in ledger if r[3]=='pending')
+0021      settled = sum(r[2] for r in ledger if r[3]=='observed')
+0022      require(hold+settled == sum(r[2] for r in ledger) <= 2 and
+0023              len({r[1] for r in ledger})==len(ledger), 'duplicate_charge')
+0024      return dict(allocated=hold+settled, pending=hold, confirmed=settled)
+0025
+0026
+0027  class Party(m5.Owner):
+0028      def __init__(self,h,side,peer,grants):

@@ -1,0 +1,12 @@
+0076      g = spec['grant']
+0077      p.require(price_inputs(spec),'price')
+0078      bound = lookup(visible)
+0079      if type(bound) is str:
+0080          return 'unknown:'+bound, []
+0081      B = spec['B']-spec['extra']
+0082      # Keep access, compatibility and incomplete search checks ahead of this shortcut.
+0083      if B <= 0 and bound[0] > B:
+0084          return 'no', []
+0085      if spec['mode'] in ('fixed','observe'):
+0086          holes = [x for x in FIELDS if x not in visible]
+0087          if holes:

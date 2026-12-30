@@ -1,0 +1,12 @@
+0253              spent=sum(x[2] for x in self.ledger(c))
+0254              step=self.choose(g,B,known,g['cap']-spent)
+0255              if step in ('yes','no'):
+0256                  # A revoked right to finalize leaves an explicit local hold.
+0257                  # Keep existing receipts and fees. Do not issue a boundary.
+0258                  if not self.right('save'):
+0259                      return self.close(c,'revoked')
+0260                  self.valid(c)
+0261                  self.close(c,step)
+0262                  if self.ledger(c):
+0263                      self.boundary(c,g)
+0264                  return

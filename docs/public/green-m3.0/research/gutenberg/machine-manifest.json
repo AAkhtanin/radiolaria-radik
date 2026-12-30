@@ -1,0 +1,128 @@
+{
+  "claims": [
+    {
+      "id": "ZH2-01",
+      "method": "byte comparison and exhaustive replay",
+      "values": {
+        "control_mismatches": 466,
+        "control_sha256": "3e72e843d690397a86b8380a59188128a900c71a93cc26e022b02ba814bc7241",
+        "grid_rows": 8000,
+        "tsv_sha256": "3e73a5d178b16d4e3d12ab328e41fc237fe6b7b55e5a358c08ffd69a8f1d5e93"
+      }
+    },
+    {
+      "id": "ZH2-02",
+      "method": "Lean on Dell for the rule, exact budget range and one-bit sufficiency and necessity. Error counts by exhaustive enumeration.",
+      "values": {
+        "always_no_n": "140..160",
+        "always_yes_n": "1..115",
+        "conditional_n": "116..139",
+        "conditional_predicate": "boxes <= 8",
+        "largest_accept": 1530,
+        "log_4_33_1_sha256": "90dc63f5517e9aba908e0a9629b5b9c25adf27b8c479793cdbedd1a8a0a65c6f",
+        "log_4_37_1_sha256": "2b5c91036c975a05fadcded4bda4fa6ea4f4792bb25d1c0a59b5112e2e399e7c",
+        "max_budget_cents": 153399,
+        "min_budget_cents": 153000,
+        "negative_controls_per_version": 3,
+        "packing_sha256": "04ccab51a2efc0cdcc6b7eace543e8ab8b4dbff02cf861d179dbdee72610d0c0",
+        "reports_per_version": 34,
+        "smallest_reject": 1534,
+        "source": "lean/Gutenberg.lean",
+        "source_sha256": "b0e05f6a64b234f120fafa0f76d6ed06e72992a9ebed2935e1184ad392b4a26c",
+        "theorem_bit": "Gutenberg.oneBit",
+        "theorem_limits": "Gutenberg.exactLimits",
+        "theorem_necessity": "Gutenberg.mustDistinguish",
+        "theorem_rule": "Gutenberg.zh2_02",
+        "theorem_sufficiency": "Gutenberg.enoughIff",
+        "toolchains": "Lean 4.33.1 and 4.37.1",
+        "wrong_without_n": 103
+      }
+    },
+    {
+      "id": "ZH2-03",
+      "method": "single observation, known n and EUR 1530",
+      "values": {
+        "ambiguous_weight_n_kg": [
+          [
+            119,
+            96
+          ],
+          [
+            127,
+            96
+          ],
+          [
+            137,
+            92
+          ]
+        ],
+        "both_sufficient_rows": 1050,
+        "box_singletons": 0,
+        "conditional_rows": 1200,
+        "equal_candidates": 208,
+        "kg_singletons": 62,
+        "strictly_more_candidates": 992
+      }
+    },
+    {
+      "id": "ZH2-04",
+      "method": "analytic argument plus finite grid, arbitrary fixed budgets",
+      "values": {
+        "at_least_one_singleton_side": 111,
+        "both": 195,
+        "boxes_only": 45,
+        "cut_table_sha256": "2fea6b6a470ac68e69355bc1f4779cb666e9170bbd25bea559f32a0afe9cab80",
+        "cuts": 2504,
+        "kg_only": 2264
+      }
+    },
+    {
+      "id": "ZH2-05",
+      "method": "finite grid, repeated budget decisions, same paper at EUR 1530",
+      "values": {
+        "density_min_max_and_last_affordable_n": [
+          [
+            130,
+            142,
+            139
+          ],
+          [
+            143,
+            152,
+            136
+          ],
+          [
+            153,
+            164,
+            128
+          ],
+          [
+            165,
+            177,
+            120
+          ],
+          [
+            178,
+            179,
+            115
+          ]
+        ],
+        "distinguishing_runs": [
+          116,
+          121,
+          129,
+          137
+        ]
+      }
+    }
+  ],
+  "scope": {
+    "books": "1..160",
+    "budget_eur": 1530,
+    "decision": "price_eur <= budget_eur",
+    "density_g_m2": "130..179 integers",
+    "formal_status": "ZH2-02 has a Lean proof for tariff A.1. ZH2-03 to ZH2-05 are analytic or exhaustive checks. Integration of automatic question generation into Home remains open.",
+    "tariff": "A.1"
+  },
+  "study": "Green-ZH2-Gutenberg-20261229"
+}

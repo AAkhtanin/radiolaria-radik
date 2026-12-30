@@ -1,0 +1,12 @@
+0026          delta = {'Buyer':menu['value']-price, mill:m['price']-m['expense'],
+0027                   bank:b['fee']-b['expense']}
+0028          if min(delta.values()) >= 0:
+0029              gains[mill+'+'+bank] = tuple(delta.get(a,0) for a in menu['actors'])
+0030      def dominates(a,b):
+0031          return a != b and all(i >= j for i,j in zip(a,b,strict=True))
+0032      products = {k:math.prod(max(n,1) for n in g) for k,g in gains.items()}
+0033      bargaining = {k:products[k] for k,g in gains.items()
+0034                    if not any(dominates(other,g) for other in gains.values())}
+0035      assert bargaining and max(x[0] for x in gains.values())>0
+0036      def optima(table):
+0037          return sorted(name for name,pay in table.items() if pay == max(table.values()))

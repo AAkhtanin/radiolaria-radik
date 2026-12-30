@@ -1,0 +1,12 @@
+0069          if a != 0:
+0070              continue
+0071          for j, b in enumerate(task):
+0072              if b != 1:
+0073                  continue
+0074              edge = (i ^ j) & allowed
+0075              expanded = {m | f for m in options for f in (1,2,4) if edge & f}
+0076              options = {m for m in expanded if not any(s != m and s & m == s for s in expanded)}
+0077      return tuple(sorted(options))
+0078
+0079
+0080  def choose(maps, n, ceiling, known, allowed, costs, limit, criterion):

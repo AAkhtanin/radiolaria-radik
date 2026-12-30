@@ -1,0 +1,12 @@
+0030              available=sorted(k for k,v in g['options'].items() if v['state']=='AVAILABLE'))
+0031      candidates=set(game.evaluate(model)['options'])
+0032      events={}
+0033      for key in next(iter(rows.values())):
+0034          family=[{'REFUSE' if k=='OUT' else k for k in v[key]} for v in rows.values()]
+0035          possible=set.union(*family)
+0036          events[key]=dict(necessary=sorted(set.intersection(*family)),possible=sorted(possible),
+0037                           impossible=sorted(candidates-possible))
+0038      return dict(status='COMPLETE',worlds=rows,classifications=events,check=status)
+0039
+0040
+0041  def compact(work):

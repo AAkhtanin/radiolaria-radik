@@ -1,0 +1,12 @@
+0329                              and book['head']==state['head'] and state['proposal']['action']['request']==answer['work'],
+0330                              'teaching_record')
+0331                      status='PENDING_USE'
+0332                      if live:
+0333                          allow('status')
+0334                      elif now>=grant['until']:
+0335                          # Receipt and charge are facts. No finish, read or renewal.
+0336                          marker=digest(state)
+0337                          item=dict(case=c,event=marker,status='HISTORICAL',goal=t['goal'],fee=fee,
+0338                                    revision=state['rev'],question=None,winners=[],held=0,paid=2,
+0339                                    receipt=result['receipt'])
+0340                          allow('new')

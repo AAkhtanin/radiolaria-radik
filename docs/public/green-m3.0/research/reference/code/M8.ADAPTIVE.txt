@@ -1,0 +1,12 @@
+0094              children=groups(rows,ids,(j,))
+0095              if len(children)==1:
+0096                  continue
+0097              tails=[solve(g)[0] for g in children]
+0098              if None not in tails:
+0099                  options.append((price+max(tails),price,j))
+0100          if not options:
+0101              return None,None,'UNRESOLVED',()
+0102          cost,_,field=min(options)
+0103          return cost,field,'ASK',()
+0104
+0105      try:

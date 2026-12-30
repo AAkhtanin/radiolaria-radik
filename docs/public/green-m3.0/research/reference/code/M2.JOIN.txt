@@ -1,0 +1,12 @@
+0148              support = [Counter(path[i] for path in paths) for i in range(len(d))]
+0149              removable = any(all(t[r] > 1 for t, r in zip(support, path)) for path in paths)
+0150          lost = [sum(not t.get(r, 0) for r in rows) for rows, t in zip(d, support)]
+0151          coverage = not any(lost)
+0152          return dict(status='checked', pairwise=agree, exists=size > 0, size=size,
+0153                      coverage=coverage, unique=coverage and not removable, lost=lost, work=m.used)
+0154      except Unknown as exc:
+0155          return dict(status='unknown', reason=str(exc))
+0156
+0157
+0158  def bag_report(schemas, tables, *, budget=10000):
+0159      """Count distinct nonnegative integer lifts up to two, independent of row order."""

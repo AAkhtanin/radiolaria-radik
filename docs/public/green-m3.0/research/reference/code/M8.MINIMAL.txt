@@ -1,0 +1,12 @@
+0038  def minimal(rows, mode, allowed):
+0039      """Separate static projection, only for a checked, complete relation."""
+0040      check(bool(rows) and mode in MODES and len(allowed) <= MAX_FIELDS, 'static')
+0041      valid = []
+0042      for mask in range(1 << len(allowed)):
+0043          if any(k & mask == k for k in valid):
+0044              continue
+0045          indices = [i for i, permit in enumerate(allowed) if mask & (1 << i) and permit]
+0046          if len(indices) != mask.bit_count():
+0047              continue
+0048          if all(cell([rows[i][1] for i in part], mode)[0] != 'OPEN'
+0049                 for part in groups(rows,range(len(rows)),indices)):

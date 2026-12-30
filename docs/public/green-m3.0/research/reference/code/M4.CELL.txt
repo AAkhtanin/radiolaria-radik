@@ -1,0 +1,12 @@
+0090                          self.audit['reuse'].append(key)
+0091          return True
+0092
+0093      def lookup(self,visible):
+0094          # Versioned, owner-private cache. Losing a fact prevents a hit on its old cell.
+0095          key=p.digest([m.GRID,m.physical(self.g),self.g['search'],
+0096                        {k:p.digest(self.facts[k]) for k in visible}])
+0097          if key in self.bounds:
+0098              return self.bounds[key]
+0099          pair=None
+0100          if self.rev>1 and self.g['memo']:
+0101              with self.h.db() as db:

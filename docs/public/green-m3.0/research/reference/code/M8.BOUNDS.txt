@@ -1,0 +1,12 @@
+0065      def result(status, answer=(), field=None, worst=None):
+0066          return dict(status=status,winners=list(answer),index=field,
+0067                      cost=0 if field is None else prices[field],worst=worst,
+0068                      states=visited,permits_action=False)
+0069
+0070      if not complete or len(rows)>MAX_ROWS:
+0071          return result('INCOMPLETE')
+0072      if not rows:
+0073          return result('CONFLICT')
+0074      for values, leaders in rows:
+0075          check(len(values)==len(prices) and all(type(x) in (int,str) for x in values),'coordinates')
+0076          check(len(leaders)<=MAX_ACTIONS and all(type(x) is str and x for x in leaders),'actions')

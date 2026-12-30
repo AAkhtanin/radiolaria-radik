@@ -1,0 +1,12 @@
+0205          e['permit'] = digest(s['permit'])
+0206          self.fact(False)
+0207          bid = s['proposal']
+0208          with self.h.db() as db:
+0209              db.execute('BEGIN IMMEDIATE')
+0210              usable_grant(permit, self._approval(ticket, permit['at'], True),
+0211                           self.valid(self.c)['cap'], bridge.hr.now())
+0212              require(not db.execute('SELECT 1 FROM attempts WHERE case_id=? AND field=?',
+0213                                     (self.c, 'processor')).fetchone(), 'teaching_once')
+0214              book = bridge.issue(self, bid['packet'], bid['action'], s['head'], ticket, e['permit'], s['post'])
+0215              wire = book['journal']['research']['body']
+0216              db.execute('INSERT INTO attempts VALUES(?,?,?,?,?,?,?)',

@@ -1,0 +1,12 @@
+0120      if cell is None:
+0121          return 'incompatible'
+0122      _, lo, hi = cell
+0123      if hi <= limit_minor:
+0124          return 'yes'
+0125      return 'no' if lo > limit_minor else 'ambiguous'
+0126
+0127
+0128  class Observer:
+0129      """Bound by the screened local buyer harness. No Home command can enable it."""
+0130      def __init__(self, view, *, owner, case, revision):
+0131          require(view in VIEWS and owner and case and revision == 1, 'local_observation')

@@ -1,0 +1,12 @@
+0120                  self.log.append(step)
+0121                  if step not in BOTH:
+0122                      return step
+0123                  fields = [step]
+0124              else:
+0125                  fields = [x for x in BOTH if x not in visible]
+0126                  if not fields:
+0127                      return 'yes' if a.price(t['n'],**visible)<=g['B'] else 'no'
+0128                  self.log.append(''.join(fields))
+0129              if not set(fields)<=set(t['allow'])-visible.keys():
+0130                  return 'unknown:denied'
+0131              if self.spent+cost(t,fields)>t['limit']:

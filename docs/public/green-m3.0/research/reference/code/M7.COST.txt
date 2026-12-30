@@ -1,0 +1,12 @@
+0155                  and r["recovered"] == role["counters"]["retrieved"], "exchange counts")
+0156          require(r["work"] == role["decision_count"] == 74 and role["asks"] == 33, "decision count")
+0157      delta = {}
+0158      for k in "work native_attempts free request query outgoing payload_out payload_in".split():
+0159          a, c = old["A"][k], old["C"][k]
+0160          delta[k] = {"A_minus_C": a-c, "reduction_percent": round(100*(a-c)/a, 2)}
+0161      return dict(archive_sha256=M7, table_sha256=digest(table), report_sha256=digest(blob),
+0162                  build=data["build"], archived_M7=old, archived_change=delta,
+0163                  advice_changes_A_to_C=changed, installed_C_simulated=fresh,
+0164                  simulated=data["simulated"], tie_fixture_Y_fee_and_adverse_fraction=TIES,
+0165                  measured_installed_costs=None)
+0166

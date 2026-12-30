@@ -1,0 +1,12 @@
+0054      if fields:
+0055          check = join.set_report([('b','k'),fields],
+0056                 [{(b,k) for b,k,_ in block},{tuple(facts[x] for x in fields)}],budget=budget)
+0057          if check['status']!='checked':
+0058              return 'search'
+0059          if not check['exists']:
+0060              return 'conflict'
+0061      elif budget<len(block):
+0062          return 'search'
+0063      amounts = [price for b,k,price in block if facts.get('b',b)==b and facts.get('k',k)==k]
+0064      p.require(bool(amounts),'nonempty')
+0065      return [min(amounts),max(amounts)]

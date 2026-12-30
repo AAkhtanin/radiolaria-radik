@@ -1,0 +1,12 @@
+0101          with self.h.db() as db:
+0102              ticket,query,reply=db.execute("SELECT ticket,raw,evidence FROM attempts WHERE case_id=? AND field=? AND state='observed'",(c,COVER)).fetchone()
+0103          q=doc.verify(self.card,ASK,json.loads(query))
+0104          require(f['case']==q['case']==c and f['version']==q['version']==g['version']
+0105                  and f['grant']==q['grant']==digest(g) and f['ticket']==ticket==q['ticket']
+0106                  and reply==raw(s['post']) and f['request']==digest(json.loads(query))
+0107                  and f['until']==g['until'] and q['field']==COVER,'memory')
+0108          bit=f['facts']['serves']['Rye']
+0109          require(type(bit) is bool,'boolean_fact')
+0110          e.update(post=digest(s['post']),value=bit)
+0111          e['fields'].append('X.serves.Rye')
+0112          e['check_ns']+=tick()-t

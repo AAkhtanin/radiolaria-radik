@@ -1,0 +1,1477 @@
+{
+  "format": "D1-01",
+  "expected_omits": "states",
+  "authority": "permits_action must be false in every result",
+  "cases": [
+    {
+      "name": "empty_ONE",
+      "request": {
+        "rows": [],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "CONFLICT",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "empty_ALL",
+      "request": {
+        "rows": [],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "CONFLICT",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "incomplete_empty_ONE",
+      "request": {
+        "rows": [],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": false,
+        "states": 8192
+      },
+      "expected": {
+        "status": "INCOMPLETE",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "incomplete_empty_ALL",
+      "request": {
+        "rows": [],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": false,
+        "states": 8192
+      },
+      "expected": {
+        "status": "INCOMPLETE",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "all_empty_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            []
+          ],
+          [
+            [
+              1
+            ],
+            []
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "NO_ACTION",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": 0
+      },
+      "permits_action": false
+    },
+    {
+      "name": "all_empty_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            []
+          ],
+          [
+            [
+              1
+            ],
+            []
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "NO_ACTION",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": 0
+      },
+      "permits_action": false
+    },
+    {
+      "name": "mixed_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            []
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "ASK",
+        "winners": [],
+        "index": 0,
+        "cost": 2,
+        "worst": 2
+      },
+      "permits_action": false
+    },
+    {
+      "name": "mixed_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            []
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "ASK",
+        "winners": [],
+        "index": 0,
+        "cost": 2,
+        "worst": 2
+      },
+      "permits_action": false
+    },
+    {
+      "name": "mixed_hidden_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            []
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          null
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "UNRESOLVED",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "mixed_hidden_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            []
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          null
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "UNRESOLVED",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "mixed_low_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            []
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 1,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "LIMIT",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": 2
+      },
+      "permits_action": false
+    },
+    {
+      "name": "mixed_low_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            []
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 1,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "LIMIT",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": 2
+      },
+      "permits_action": false
+    },
+    {
+      "name": "zero_price_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            []
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          0
+        ],
+        "left": 0,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "ASK",
+        "winners": [],
+        "index": 0,
+        "cost": 0,
+        "worst": 0
+      },
+      "permits_action": false
+    },
+    {
+      "name": "zero_price_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            []
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          0
+        ],
+        "left": 0,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "ASK",
+        "winners": [],
+        "index": 0,
+        "cost": 0,
+        "worst": 0
+      },
+      "permits_action": false
+    },
+    {
+      "name": "pairwise_only_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "b",
+              "c"
+            ]
+          ],
+          [
+            [
+              2
+            ],
+            [
+              "a",
+              "c"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "ASK",
+        "winners": [],
+        "index": 0,
+        "cost": 2,
+        "worst": 2
+      },
+      "permits_action": false
+    },
+    {
+      "name": "pairwise_only_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "b",
+              "c"
+            ]
+          ],
+          [
+            [
+              2
+            ],
+            [
+              "a",
+              "c"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "ASK",
+        "winners": [],
+        "index": 0,
+        "cost": 2,
+        "worst": 2
+      },
+      "permits_action": false
+    },
+    {
+      "name": "pairwise_hidden_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "b",
+              "c"
+            ]
+          ],
+          [
+            [
+              2
+            ],
+            [
+              "a",
+              "c"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          null
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "UNRESOLVED",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "pairwise_hidden_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "b",
+              "c"
+            ]
+          ],
+          [
+            [
+              2
+            ],
+            [
+              "a",
+              "c"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          null
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "UNRESOLVED",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "overlap_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "a",
+              "c"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "KNOWN",
+        "winners": [
+          "a"
+        ],
+        "index": null,
+        "cost": 0,
+        "worst": 0
+      },
+      "permits_action": false
+    },
+    {
+      "name": "overlap_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "a",
+              "c"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "ASK",
+        "winners": [],
+        "index": 0,
+        "cost": 2,
+        "worst": 2
+      },
+      "permits_action": false
+    },
+    {
+      "name": "overlap_colliding_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "c"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "KNOWN",
+        "winners": [
+          "a"
+        ],
+        "index": null,
+        "cost": 0,
+        "worst": 0
+      },
+      "permits_action": false
+    },
+    {
+      "name": "overlap_colliding_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "c"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "UNRESOLVED",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "before_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "b",
+              "c"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "KNOWN",
+        "winners": [
+          "b"
+        ],
+        "index": null,
+        "cost": 0,
+        "worst": 0
+      },
+      "permits_action": false
+    },
+    {
+      "name": "before_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "b",
+              "c"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "ASK",
+        "winners": [],
+        "index": 0,
+        "cost": 2,
+        "worst": 2
+      },
+      "permits_action": false
+    },
+    {
+      "name": "narrow_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "KNOWN",
+        "winners": [
+          "a"
+        ],
+        "index": null,
+        "cost": 0,
+        "worst": 0
+      },
+      "permits_action": false
+    },
+    {
+      "name": "narrow_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "KNOWN",
+        "winners": [
+          "a",
+          "b"
+        ],
+        "index": null,
+        "cost": 0,
+        "worst": 0
+      },
+      "permits_action": false
+    },
+    {
+      "name": "identical_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "c"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "a",
+              "c"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "KNOWN",
+        "winners": [
+          "a"
+        ],
+        "index": null,
+        "cost": 0,
+        "worst": 0
+      },
+      "permits_action": false
+    },
+    {
+      "name": "identical_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a",
+              "c"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "a",
+              "c"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "KNOWN",
+        "winners": [
+          "a",
+          "c"
+        ],
+        "index": null,
+        "cost": 0,
+        "worst": 0
+      },
+      "permits_action": false
+    },
+    {
+      "name": "same_read_different_outcome_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a"
+            ]
+          ],
+          [
+            [
+              0
+            ],
+            [
+              "b"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "UNRESOLVED",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "same_read_different_outcome_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a"
+            ]
+          ],
+          [
+            [
+              0
+            ],
+            [
+              "b"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "UNRESOLVED",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "zero_states_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 0
+      },
+      "expected": {
+        "status": "INCOMPLETE",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "zero_states_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": true,
+        "states": 0
+      },
+      "expected": {
+        "status": "INCOMPLETE",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "missing_registry_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": false,
+        "states": 8192
+      },
+      "expected": {
+        "status": "INCOMPLETE",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "missing_registry_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "a"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          2
+        ],
+        "left": 2,
+        "complete": false,
+        "states": 8192
+      },
+      "expected": {
+        "status": "INCOMPLETE",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "museum_A_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "v"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "v"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          3
+        ],
+        "left": 3,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "KNOWN",
+        "winners": [
+          "v"
+        ],
+        "index": null,
+        "cost": 0,
+        "worst": 0
+      },
+      "permits_action": false
+    },
+    {
+      "name": "museum_A_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "v"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "v"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          3
+        ],
+        "left": 3,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "KNOWN",
+        "winners": [
+          "v"
+        ],
+        "index": null,
+        "cost": 0,
+        "worst": 0
+      },
+      "permits_action": false
+    },
+    {
+      "name": "museum_B_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "v"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "z"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          3
+        ],
+        "left": 3,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "ASK",
+        "winners": [],
+        "index": 0,
+        "cost": 3,
+        "worst": 3
+      },
+      "permits_action": false
+    },
+    {
+      "name": "museum_B_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "v"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "z"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          3
+        ],
+        "left": 3,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "ASK",
+        "winners": [],
+        "index": 0,
+        "cost": 3,
+        "worst": 3
+      },
+      "permits_action": false
+    },
+    {
+      "name": "museum_B_hidden_ONE",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "v"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "z"
+            ]
+          ]
+        ],
+        "mode": "ONE",
+        "prices": [
+          null
+        ],
+        "left": 3,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "UNRESOLVED",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    },
+    {
+      "name": "museum_B_hidden_ALL",
+      "request": {
+        "rows": [
+          [
+            [
+              0
+            ],
+            [
+              "v"
+            ]
+          ],
+          [
+            [
+              1
+            ],
+            [
+              "z"
+            ]
+          ]
+        ],
+        "mode": "ALL",
+        "prices": [
+          null
+        ],
+        "left": 3,
+        "complete": true,
+        "states": 8192
+      },
+      "expected": {
+        "status": "UNRESOLVED",
+        "winners": [],
+        "index": null,
+        "cost": 0,
+        "worst": null
+      },
+      "permits_action": false
+    }
+  ],
+  "exhaustive_distinct_coordinates": {
+    "CONFLICT": 18,
+    "NO_ACTION": 54,
+    "KNOWN": 2106,
+    "UNRESOLVED": 2784,
+    "ASK": 3712,
+    "LIMIT": 1856
+  }
+}

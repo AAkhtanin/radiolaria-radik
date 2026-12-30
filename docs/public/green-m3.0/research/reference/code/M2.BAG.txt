@@ -1,0 +1,12 @@
+0174                  return 1
+0175              if i == len(paths):
+0176                  return 0
+0177              count = 0
+0178              refs = tuple(zip(d, paths[i]))
+0179              cap = min(t[r] for t, r in refs)
+0180              for multiplicity in range(cap+1):
+0181                  for t, r in refs:
+0182                      t[r] -= multiplicity
+0183                  count += solve(i+1, remaining-multiplicity)
+0184                  for t, r in refs:
+0185                      t[r] += multiplicity

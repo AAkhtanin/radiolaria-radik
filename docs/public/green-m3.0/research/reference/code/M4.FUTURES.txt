@@ -1,0 +1,12 @@
+0025
+0026  def refine(obs, edges):
+0027      parts = [labels(obs)]
+0028      while True:
+0029          old = parts[-1]
+0030          new = labels((old[i], signature(row, old)) for i, row in enumerate(edges))
+0031          if old == new:
+0032              return parts
+0033          assert max(new) > max(old)
+0034          parts.append(new)
+0035
+0036

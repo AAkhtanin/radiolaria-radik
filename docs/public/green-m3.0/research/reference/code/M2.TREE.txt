@@ -1,0 +1,12 @@
+0116
+0117      def send(i, j, rows):
+0118          c = Counter()
+0119          for r in rows:
+0120              m.spend()
+0121              c[_key(r, idx[i, j])] += count(i, r, j)
+0122          msg[i, j] = c
+0123
+0124      for i in reversed(order[1:]):
+0125          send(i, parent[i], d[i])
+0126      for i in order[1:]:
+0127          send(parent[i], i, d[parent[i]])

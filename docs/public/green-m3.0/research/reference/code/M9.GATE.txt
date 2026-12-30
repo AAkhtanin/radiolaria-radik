@@ -1,0 +1,12 @@
+0016      op=payload['op']
+0017      require(op in FIELDS and set(payload)==({'op'} if op=='view' else {'op','stamp',*FIELDS[op]}),
+0018              'public_market_contract')
+0019      if op=='plan':
+0020          require(payload['goal'] in ('g4','price_one','price_all','risk')
+0021                  and type(payload['fee']) is int and payload['fee'] in (5,51,52,75)
+0022                  and (payload['goal']!='risk' or payload['fee']==5)
+0023                  and payload['caption'] in ('Offer','Reworded offer'), 'public_market_profile')
+0024      if op=='new':
+0025          require(type(payload['coverage']) is bool,'public_market_world')
+0026      if op=='root':
+0027          require(type(payload['approve']) is bool,'public_market_approval')

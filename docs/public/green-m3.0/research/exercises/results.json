@@ -1,0 +1,147 @@
+{
+  "M0": {
+    "claim": "M0.PROJECTION",
+    "negative": "Ignoring revision admits revision 2 before the valid request.",
+    "negative_rejected": true,
+    "result": "Only the first approved request for the bound revision is evaluated.",
+    "values": {
+      "calls": 1,
+      "revision": 1
+    }
+  },
+  "M1": {
+    "claim": "M1.TARIFF",
+    "negative": "A surcharge at eight boxes incorrectly exceeds the 153000-cent limit.",
+    "negative_rejected": true,
+    "result": "8,000 packing rows checked. For 139 copies at 130 g/m2, 8 boxes and 87 started kg cost 152400 cents.",
+    "values": [
+      8,
+      87,
+      6184,
+      152400,
+      600
+    ]
+  },
+  "M2": {
+    "claim": "M2.JOIN",
+    "negative": "Approving the full join on agreement of shared columns alone fails.",
+    "negative_rejected": true,
+    "result": "All three column comparisons agree, but no triple satisfies all relations.",
+    "values": [
+      true,
+      false
+    ]
+  },
+  "M3": {
+    "claim": "M3.CHOICE",
+    "negative": "Ignoring second questions incorrectly favors boxes at 34099 cents.",
+    "negative_rejected": true,
+    "result": "30 copies, equal density weights. Ask started kg at 34099 cents and boxes at 34100.",
+    "values": [
+      "started_kg",
+      "boxes"
+    ]
+  },
+  "M4": {
+    "claim": "M4.CELL",
+    "negative": "Reusing a cache entry after withdrawal incorrectly gives a definite answer.",
+    "negative_rejected": true,
+    "result": "With two boxes, 34100 cents suffices. Withdrawing that fact reopens the question.",
+    "values": [
+      [
+        33600,
+        34100
+      ],
+      "open",
+      "yes",
+      "open"
+    ]
+  },
+  "M5": {
+    "claim": "M5.ATTEMPT",
+    "negative": "Checking cost alone would admit another request before prior evidence arrives.",
+    "negative_rejected": true,
+    "result": "One pending unit blocks a second request costing five even under a six-unit cap.",
+    "values": [
+      false,
+      true,
+      false
+    ]
+  },
+  "M6": {
+    "claim": "M6.G4",
+    "negative": "Choosing the first displayed optimum loses an equally valid leader.",
+    "negative_rejected": true,
+    "result": "Rye+Y scores 330000. Equal products of 12 retain both leaders in a tie.",
+    "values": [
+      330000,
+      [
+        "A",
+        "B"
+      ]
+    ]
+  },
+  "M7": {
+    "claim": "M7.BOUNDARY",
+    "negative": "An ask-above-51 rule fails at 136. Only 5, 51, 52 and 75 are Home fees.",
+    "negative_rejected": true,
+    "result": "Coverage changes G4 at 84 of 179 fees, exactly 52 through 135.",
+    "values": {
+      "asks": 84,
+      "completions": 358,
+      "fees": 179,
+      "home_inputs": [
+        5,
+        51,
+        52,
+        75
+      ],
+      "inclusive": [
+        52,
+        135
+      ],
+      "rye_x": {
+        "135": 332500,
+        "136": 328300,
+        "51": 328300,
+        "52": 332500
+      }
+    }
+  },
+  "M8": {
+    "claim": "M8.CELL",
+    "negative": "B survives the first intersection but is absent in the third world.",
+    "negative_rejected": true,
+    "result": "All pairs overlap, yet there is no winner common to all three worlds.",
+    "values": [
+      true,
+      []
+    ]
+  },
+  "M9": {
+    "claim": "M9.EXPIRY",
+    "negative": "An inclusive deadline would permit current use at the exact expiry instant.",
+    "negative_rejected": true,
+    "result": "Local completion is possible one second before expiry. At and after expiry the receipt is historical.",
+    "values": [
+      [
+        "CONFIRMED",
+        2,
+        0,
+        0
+      ],
+      [
+        "HISTORICAL",
+        2,
+        0,
+        0
+      ],
+      [
+        "HISTORICAL",
+        2,
+        0,
+        0
+      ]
+    ]
+  }
+}

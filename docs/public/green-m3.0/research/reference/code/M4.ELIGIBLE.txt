@@ -1,0 +1,12 @@
+0016
+0017
+0018  def eligible(f,g,key):
+0019      return (valid(g) and f['context']==m.physical(g) and f['field']==key
+0020              and f['measurement']==m.UNITS[key] and c.integer(f['value'],1,1920)
+0021              and f['issued']<=time.time()<f['until'] and f['epoch']<=g['epoch']<f['lease'])
+0022
+0023
+0024  class Press:
+0025      def __init__(self,store,peer,own,records,stock):
+0026          self.store,self.peer,self.own,self.records,self.stock = store,peer,own,records,stock
+0027          self.cache,self.used,self.audit = {},{},[]

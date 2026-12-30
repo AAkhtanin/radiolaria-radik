@@ -1,0 +1,11 @@
+0036          for bit in worlds:
+0037              labels[int(bit)] = 0
+0038      masks = math3_ask.minimal(labels, allowed=1)
+0039      require(masks in ((0,), (1,)), 'separator')
+0040      need = masks == (1,)
+0041      require(need == (not common if goal == 'price_one' else common != possible), 'answer_scope')
+0042      winners = [] if need else common[:1] if goal == 'price_one' else common
+0043      return dict(status='ASK' if need else 'KNOWN', goal=goal, winners=winners,
+0044                  worlds=worlds, common=common, possible=possible, need=need,
+0045                  fields=[FIELD] if need else [], profile=PROFILE, mask=masks[0],
+0046                  projection=digest([PROFILE, model, goal, fact]), permits_action=False)

@@ -1,0 +1,64 @@
+$ bin/lean --version
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+exit 0
+SHA256 d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490 bin/lean
+SHA256 762f86f7f4e90b7fc2e9840d1be8daa788b9059d75e2654f9561ecffab2df85e lib/lean/Init.olean
+SHA256 04ccab51a2efc0cdcc6b7eace543e8ab8b4dbff02cf861d179dbdee72610d0c0 Packing.lean
+SHA256 b0e05f6a64b234f120fafa0f76d6ed06e72992a9ebed2935e1184ad392b4a26c Gutenberg.lean
+SHA256 ca975c257a8f425663c28baa74e9f9dd00c7f8020ee431262fe2f5fee96d0987 RejectGlobal.lean
+SHA256 cd2226493f5f3fc9b328272b233da7b2186fb3916da66b96ef6c012e6eb8c568 RejectStrict.lean
+SHA256 eee1be8b756ec9fce7f226be4e376b94510d162b3e7a170f93854fd6aaf70b67 RejectUpper.lean
+$ bin/lean -o Packing.olean Packing.lean
+'Packing.capacitySpec' depends on axioms: [propext]
+'Packing.capacityAnti' depends on axioms: [propext]
+'Packing.ceilSpec' depends on axioms: [propext]
+'Packing.boxesSpec' depends on axioms: [propext]
+'Packing.filling' depends on axioms: [propext]
+'Packing.billedSpec' depends on axioms: [propext]
+'Packing.tariffMonotone' depends on axioms: [propext]
+'Packing.plateau' does not depend on any axioms
+'Packing.roundingDiffers' does not depend on any axioms
+'Packing.surchargeStep' does not depend on any axioms
+exit 0
+$ bin/lean -o Gutenberg.olean Gutenberg.lean
+'Packing.bookPos' does not depend on any axioms
+'Packing.bookMono' does not depend on any axioms
+'Packing.capacityPos' depends on axioms: [propext]
+'Packing.penaltyMono' does not depend on any axioms
+'Gutenberg.orderMono' depends on axioms: [propext]
+'Gutenberg.rectangle' depends on axioms: [propext]
+'Gutenberg.descend' depends on axioms: [propext]
+'Gutenberg.ascend' depends on axioms: [propext]
+'Gutenberg.strips' does not depend on any axioms
+'Gutenberg.narrow' depends on axioms: [propext]
+'Gutenberg.adjacent' depends on axioms: [propext]
+'Gutenberg.partition' depends on axioms: [propext]
+'Gutenberg.densityBoundary' depends on axioms: [propext]
+'Gutenberg.gap' depends on axioms: [propext]
+'Gutenberg.zh2_02' depends on axioms: [propext]
+'Gutenberg.centConversion' does not depend on any axioms
+'Gutenberg.extremal' does not depend on any axioms
+'Gutenberg.exactLimits' depends on axioms: [propext]
+'Gutenberg.splitWitness' depends on axioms: [propext]
+'Gutenberg.middleAnswer' depends on axioms: [propext]
+'Gutenberg.enoughIff' depends on axioms: [propext]
+'Gutenberg.mustDistinguish' depends on axioms: [propext]
+'Gutenberg.oneBit' depends on axioms: [propext]
+'Gutenberg.counterexamples' does not depend on any axioms
+exit 0
+$ bin/lean RejectGlobal.lean
+RejectGlobal.lean:6:2: error: Tactic `decide` proved that the proposition
+  price 115 179 ≤ 1530 ↔ boxes 115 179 ≤ 8
+is false
+exit 1
+$ bin/lean RejectStrict.lean
+RejectStrict.lean:6:2: error: Tactic `decide` proved that the proposition
+  price 139 142 ≤ 1530 ↔ 139 ≤ 115 ∨ 139 ≤ 139 ∧ boxes 139 142 < 8
+is false
+exit 1
+$ bin/lean RejectUpper.lean
+RejectUpper.lean:6:2: error: Tactic `decide` proved that the proposition
+  price 140 130 * 100 ≤ 153400 ↔ Rule 140 130
+is false
+exit 1
+ZH2_02_OK 4.37.1 Packing 14 Gutenberg 20 false_claims_rejected 3

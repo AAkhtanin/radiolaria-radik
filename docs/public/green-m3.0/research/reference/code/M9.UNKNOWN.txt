@@ -1,0 +1,12 @@
+0304                      and book['sends']==['research'] and len(book['queries'])<=1,'teaching_attempt')
+0305              result.update(reads=len(book['queries']),sends=1)
+0306              if book['state']=='UNKNOWN':
+0307                  require(stage=='pending' and not evidence and not row.get('receipt'),'teaching_hold')
+0308                  status='UNKNOWN'
+0309                  if not book['queries'] and live and t['read']:
+0310                      allow('status')
+0311                  if event.get('status')!='UNKNOWN' or event.get('balance',{}).get('pending')!=2:
+0312                      # Process exited before the usual signed job. The committed
+0313                      # signed operation remains the authoritative reservation.
+0314                      result['event']=digest(state)
+0315                      result['history']=result['history'][-119:]

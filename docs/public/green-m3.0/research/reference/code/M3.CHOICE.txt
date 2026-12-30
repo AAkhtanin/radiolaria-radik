@@ -1,0 +1,12 @@
+0110          if len(cells)==1:
+0111              continue
+0112          extra = sum(len(group) for group in cells.values() if min(group)!=max(group))
+0113          if extra and ('k','b')[i] not in legal:
+0114              continue
+0115          total = costs[i]*len(rows) + costs[1-i]*extra
+0116          worst = costs[i] + costs[1-i]*bool(extra)
+0117          if worst > limit:
+0118              over = True
+0119              continue
+0120          score = (total,worst) if criterion=='mean' else (worst,total)
+0121          choices.append((score,i,field))

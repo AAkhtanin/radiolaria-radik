@@ -1,0 +1,12 @@
+0142          goal='price_all' if l['goal']=='risk' else l['goal']
+0143          e['fields'].append('public.market')
+0144          bit=None
+0145          if self.active:
+0146              e['test']=self.select(goal)
+0147              need=e['test']['need'] or l['goal']=='risk'
+0148          else:
+0149              need=True
+0150              if self.observer:
+0151                  try:
+0152                      e['shadow']=self.observer(deepcopy(l['market']),goal)
+0153                  except RuntimeError:

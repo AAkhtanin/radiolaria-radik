@@ -1,0 +1,12 @@
+0012
+0013  def loss(result,events):
+0014      assert result['prior']==[1,49] and result['events']==events
+0015      wet=len(events)
+0016      assert result['w']==result['n']==wet
+0017      p=F(1+wet,50+wet)
+0018      assert F(*result['p'])==p
+0019      # Direct incurs 365 on DRY, otherwise 425 + delay. Inspect pays 2 exactly once.
+0020      exact=dict(direct=365*(1-p)+500*p,inspect=367*(1-p)+427*p,fallback=F(425))
+0021      actual={k:F(*r['loss']) for k,r in result['rows'].items()}
+0022      assert actual==exact
+0023      assert result['status']=='DECIDED'
