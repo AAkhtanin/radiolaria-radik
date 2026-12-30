@@ -9,7 +9,7 @@ On Mac, **Your message** and **Ask Green** accept a question without an attachme
 
 ## Where are the presentations and screens?
 
-[Download the one-file atlas](Green-M3-Atlas.html)
+[Decision map](https://radiolaria.dev/understand/radik-math-3/map/) · [Presentation library](https://radiolaria.dev/understand/radik-math-3/tours/) · [Download the one-file atlas](Green-M3-Atlas.html)
 
 Save the HTML file using the repository’s download control, then open it in a browser. A repository preview may show the source code. Look for the ten chapters, ZH1 through ZH4, D1 through D4, the G4 negotiation and the 14 screens. The original Evidence ZIP has its own entry point. Extract it in full and open `Green-Preview1/lab/index.html`. See the [milestone index](MILESTONES.md).
 <!-- radik-m3-atlas:end -->

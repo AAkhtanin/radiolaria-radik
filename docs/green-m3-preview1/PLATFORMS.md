@@ -13,7 +13,7 @@
 | Delegate a new task to a live model | Provider and owner session required. No such release trial is claimed here. | Disabled in this profile |
 | Explore the presentations in a browser | Open the offline atlas | Open the same offline atlas |
 
-[Download the one-file atlas](Green-M3-Atlas.html)
+[Decision map](https://radiolaria.dev/understand/radik-math-3/map/) · [Presentation library](https://radiolaria.dev/understand/radik-math-3/tours/) · [Download the one-file atlas](Green-M3-Atlas.html)
 
 Save the HTML file using the repository’s download control, then open it in a browser. A repository preview may show the source code. The historical studies have their own environments. The teaching market uses local roles.
 <!-- radik-m3-atlas:end -->

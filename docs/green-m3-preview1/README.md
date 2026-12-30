@@ -1,7 +1,7 @@
 # Green M3.0 Preview 1
 
 <!-- radik-m3-atlas:start -->
-[Download the one-file atlas](Green-M3-Atlas.html)
+[Decision map](https://radiolaria.dev/understand/radik-math-3/map/) · [Presentation library](https://radiolaria.dev/understand/radik-math-3/tours/) · [Download the one-file atlas](Green-M3-Atlas.html)
 
 The atlas collects ten chapters, eight studies, a G4 negotiation and 14 recorded screens. Save the HTML file using the repository’s download control, then open it in a browser. A repository preview may show the source code. The existing [release guide](MIRRORS.md) also points to the original Evidence ZIP. Open `Green-Preview1/lab/index.html` after extraction.
 

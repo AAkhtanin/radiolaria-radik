@@ -3,7 +3,7 @@
 ## Green M3.0 Preview 1 · Developer Preview
 
 <!-- radik-m3-atlas:start -->
-**Mathematics 3.0** · [Download the one-file atlas](docs/green-m3-preview1/Green-M3-Atlas.html)
+**Mathematics 3.0** · [Decision map](https://radiolaria.dev/understand/radik-math-3/map/) · [Presentation library](https://radiolaria.dev/understand/radik-math-3/tours/) · [Download the one-file atlas](docs/green-m3-preview1/Green-M3-Atlas.html)
 
 Follow a decision through ten chapters. Try eight studies, inspect the G4 negotiation and compare 14 recorded screens. Save the HTML file using the repository’s download control, then open it in a browser. A repository preview may show the source code.
 

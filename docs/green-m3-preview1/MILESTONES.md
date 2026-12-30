@@ -1,7 +1,7 @@
 # Milestones
 
 <!-- radik-m3-atlas:start -->
-[Download the one-file atlas](Green-M3-Atlas.html)
+[Decision map](https://radiolaria.dev/understand/radik-math-3/map/) · [Presentation library](https://radiolaria.dev/understand/radik-math-3/tours/) · [Download the one-file atlas](Green-M3-Atlas.html)
 
 Save the HTML file using the repository’s download control, then open it in a browser. A repository preview may show the source code. Choose the chapter or study by the ID in the table. The 14 screens show the recorded teaching sessions. G4 is the negotiated ranking in the market. The eight studies retain their original ZH and D identifiers.
 <!-- radik-m3-atlas:end -->
@@ -12,25 +12,25 @@ The sequence preserves the prior research milestones. The final row describes th
 
 | Stage | Subject | Claims |
 |---|---|---|
-| M0 | Result binding · [Chapter](history/00.md) · Check whose case produced the result | [M0.BIND](EVIDENCE.md#m0bind), [M0.PROJECTION](EVIDENCE.md#m0projection) |
-| M1 | Sufficient information · [Chapter](history/01.md) · Test the highest and lowest compatible quote | [M1.CELL](EVIDENCE.md#m1cell), [M1.COVER](EVIDENCE.md#m1cover), [M1.DOMAIN](EVIDENCE.md#m1domain), [M1.TARIFF](EVIDENCE.md#m1tariff) |
-| M2 | Compatibility · [Chapter](history/02.md) · Join reports from different owners | [M2.BAG](EVIDENCE.md#m2bag), [M2.JOIN](EVIDENCE.md#m2join), [M2.KEY](EVIDENCE.md#m2key), [M2.TREE](EVIDENCE.md#m2tree) |
-| M3 | Choosing a question · [Chapter](history/03.md) · Choose the first question | [M3.CHOICE](EVIDENCE.md#m3choice), [M3.HITTING](EVIDENCE.md#m3hitting), [M3.WORK](EVIDENCE.md#m3work) |
-| M4 | Continuing from memory · [Chapter](history/04.md) · Check whether a saved fact is still usable | [M4.CELL](EVIDENCE.md#m4cell), [M4.CONFLICT](EVIDENCE.md#m4conflict), [M4.ELIGIBLE](EVIDENCE.md#m4eligible), [M4.FUTURES](EVIDENCE.md#m4futures), [M4.SURCHARGE](EVIDENCE.md#m4surcharge) |
-| M5 | MultiRoot · [Chapter](history/05.md) · Trace a question across independent owners | [M5.ATTEMPT](EVIDENCE.md#m5attempt), [M5.COMMON](EVIDENCE.md#m5common), [M5.SAVE](EVIDENCE.md#m5save), [M5.STOCK](EVIDENCE.md#m5stock) |
-| M6 | Games and risk · [Chapter](history/06.md) · Compare gains, Pareto order and risk · [G4 in the atlas](Green-M3-Atlas.html) | [M6.AVF](EVIDENCE.md#m6avf), [M6.FEEDBACK](EVIDENCE.md#m6feedback), [M6.G4](EVIDENCE.md#m6g4), [M6.PARETO](EVIDENCE.md#m6pareto), [M6.POLICY](EVIDENCE.md#m6policy), [M6.RISK](EVIDENCE.md#m6risk), [M6.STABLE](EVIDENCE.md#m6stable), [M6.SUPPORT](EVIDENCE.md#m6support) |
-| M7 | Integrated market · [Chapter](history/07.md) · Move the fee by one unit · [G4 in the atlas](Green-M3-Atlas.html) | [M7.BOUNDARY](EVIDENCE.md#m7boundary), [M7.COST](EVIDENCE.md#m7cost), [M7.LEDGER](EVIDENCE.md#m7ledger), [M7.MEMORY](EVIDENCE.md#m7memory), [M7.OBJECTIVE](EVIDENCE.md#m7objective), [M7.PLAN](EVIDENCE.md#m7plan), [M7.RECOVER](EVIDENCE.md#m7recover) |
-| M8 | Transfer between domains · [Chapter](history/08.md) · Compare one winner with every winner | [M8.ADAPTER](EVIDENCE.md#m8adapter), [M8.ADAPTIVE](EVIDENCE.md#m8adaptive), [M8.BOUNDS](EVIDENCE.md#m8bounds), [M8.CELL](EVIDENCE.md#m8cell), [M8.DISCLOSURE](EVIDENCE.md#m8disclosure), [M8.MINIMAL](EVIDENCE.md#m8minimal) |
-| M9 | Private candidate · [Chapter](history/09.md) · Recover a receipt or retain the hold | [M9.EXPIRY](EVIDENCE.md#m9expiry), [M9.GATE](EVIDENCE.md#m9gate), [M9.ISSUE](EVIDENCE.md#m9issue), [M9.RETAIN](EVIDENCE.md#m9retain), [M9.UNKNOWN](EVIDENCE.md#m9unknown) |
-| ZH1 | [Printing offers](lab/zh1.html) · [What changes if you need every tied winner?](Green-M3-Atlas.html) | [ZH1-01](EVIDENCE.md#zh1-01) |
-| ZH2 | [Gutenberg](lab/zh2.html) · [At 119 copies, two offers have 96 kg of billable weight. Try 120.](Green-M3-Atlas.html) | [ZH2-01](EVIDENCE.md#zh2-01), [ZH2-02](EVIDENCE.md#zh2-02), [ZH2-03](EVIDENCE.md#zh2-03), [ZH2-04](EVIDENCE.md#zh2-04), [ZH2-05](EVIDENCE.md#zh2-05) |
-| ZH3 | [Morning shift](lab/zh3.html) · [Can 41 confirmed minutes settle the second incident?](Green-M3-Atlas.html) | [ZH3-01](EVIDENCE.md#zh3-01) |
-| ZH4 | [Museum](lab/zh4.html) · [Which museum checks survive a change of policy?](Green-M3-Atlas.html) | [ZH4-01](EVIDENCE.md#zh4-01) |
-| D1 | [Common answers](lab/d1.html) · [How few rows can rule out a common answer?](Green-M3-Atlas.html) | [D1-01](EVIDENCE.md#d1-01) |
-| D2 | [Recovery](lab/d2.html) · [One issuer receipt, three buyer outcomes](Green-M3-Atlas.html) | [D2-01](EVIDENCE.md#d2-01) |
-| D3 | [Penalty units](lab/d3.html) · [Does the penalty use points or a fraction?](Green-M3-Atlas.html) | [D3-01](EVIDENCE.md#d3-01), [D3-02](EVIDENCE.md#d3-02) |
-| D4 | [Twelve filters](lab/d4.html) · [Which facts survive the deadline?](Green-M3-Atlas.html) | [D4-01](EVIDENCE.md#d4-01) |
-| P1 | [Green M3.0 Preview 1 · Mac and Ubuntu developer downloads · Mac walkthroughs](lab/index.html) · [14 screens in the atlas](Green-M3-Atlas.html) | [P1-01](EVIDENCE.md#p1-01), [P1-02](EVIDENCE.md#p1-02), [P1-03](EVIDENCE.md#p1-03) |
+| M0 | Result binding · [Chapter](history/00.md) · Check whose case produced the result · [Map](https://radiolaria.dev/understand/radik-math-3/map/#M0) | [M0.BIND](EVIDENCE.md#m0bind), [M0.PROJECTION](EVIDENCE.md#m0projection) |
+| M1 | Sufficient information · [Chapter](history/01.md) · Test the highest and lowest compatible quote · [Map](https://radiolaria.dev/understand/radik-math-3/map/#M1) | [M1.CELL](EVIDENCE.md#m1cell), [M1.COVER](EVIDENCE.md#m1cover), [M1.DOMAIN](EVIDENCE.md#m1domain), [M1.TARIFF](EVIDENCE.md#m1tariff) |
+| M2 | Compatibility · [Chapter](history/02.md) · Join reports from different owners · [Map](https://radiolaria.dev/understand/radik-math-3/map/#M2) | [M2.BAG](EVIDENCE.md#m2bag), [M2.JOIN](EVIDENCE.md#m2join), [M2.KEY](EVIDENCE.md#m2key), [M2.TREE](EVIDENCE.md#m2tree) |
+| M3 | Choosing a question · [Chapter](history/03.md) · Choose the first question · [Map](https://radiolaria.dev/understand/radik-math-3/map/#M3) | [M3.CHOICE](EVIDENCE.md#m3choice), [M3.HITTING](EVIDENCE.md#m3hitting), [M3.WORK](EVIDENCE.md#m3work) |
+| M4 | Continuing from memory · [Chapter](history/04.md) · Check whether a saved fact is still usable · [Map](https://radiolaria.dev/understand/radik-math-3/map/#M4) | [M4.CELL](EVIDENCE.md#m4cell), [M4.CONFLICT](EVIDENCE.md#m4conflict), [M4.ELIGIBLE](EVIDENCE.md#m4eligible), [M4.FUTURES](EVIDENCE.md#m4futures), [M4.SURCHARGE](EVIDENCE.md#m4surcharge) |
+| M5 | MultiRoot · [Chapter](history/05.md) · Trace a question across independent owners · [Map](https://radiolaria.dev/understand/radik-math-3/map/#M5) | [M5.ATTEMPT](EVIDENCE.md#m5attempt), [M5.COMMON](EVIDENCE.md#m5common), [M5.SAVE](EVIDENCE.md#m5save), [M5.STOCK](EVIDENCE.md#m5stock) |
+| M6 | Games and risk · [Chapter](history/06.md) · Compare gains, Pareto order and risk · [Map](https://radiolaria.dev/understand/radik-math-3/map/#M6) · [G4 presentation](https://radiolaria.dev/understand/radik-math-3/tours/#games) | [M6.AVF](EVIDENCE.md#m6avf), [M6.FEEDBACK](EVIDENCE.md#m6feedback), [M6.G4](EVIDENCE.md#m6g4), [M6.PARETO](EVIDENCE.md#m6pareto), [M6.POLICY](EVIDENCE.md#m6policy), [M6.RISK](EVIDENCE.md#m6risk), [M6.STABLE](EVIDENCE.md#m6stable), [M6.SUPPORT](EVIDENCE.md#m6support) |
+| M7 | Integrated market · [Chapter](history/07.md) · Move the fee by one unit · [Map](https://radiolaria.dev/understand/radik-math-3/map/#M7) · [G4 presentation](https://radiolaria.dev/understand/radik-math-3/tours/#games) | [M7.BOUNDARY](EVIDENCE.md#m7boundary), [M7.COST](EVIDENCE.md#m7cost), [M7.LEDGER](EVIDENCE.md#m7ledger), [M7.MEMORY](EVIDENCE.md#m7memory), [M7.OBJECTIVE](EVIDENCE.md#m7objective), [M7.PLAN](EVIDENCE.md#m7plan), [M7.RECOVER](EVIDENCE.md#m7recover) |
+| M8 | Transfer between domains · [Chapter](history/08.md) · Compare one winner with every winner · [Map](https://radiolaria.dev/understand/radik-math-3/map/#M8) | [M8.ADAPTER](EVIDENCE.md#m8adapter), [M8.ADAPTIVE](EVIDENCE.md#m8adaptive), [M8.BOUNDS](EVIDENCE.md#m8bounds), [M8.CELL](EVIDENCE.md#m8cell), [M8.DISCLOSURE](EVIDENCE.md#m8disclosure), [M8.MINIMAL](EVIDENCE.md#m8minimal) |
+| M9 | Private candidate · [Chapter](history/09.md) · Recover a receipt or retain the hold · [Map](https://radiolaria.dev/understand/radik-math-3/map/#M9) | [M9.EXPIRY](EVIDENCE.md#m9expiry), [M9.GATE](EVIDENCE.md#m9gate), [M9.ISSUE](EVIDENCE.md#m9issue), [M9.RETAIN](EVIDENCE.md#m9retain), [M9.UNKNOWN](EVIDENCE.md#m9unknown) |
+| ZH1 | [Printing offers](lab/zh1.html) · [What changes if you need every tied winner?](https://radiolaria.dev/understand/radik-math-3/tours/#zh1) | [ZH1-01](EVIDENCE.md#zh1-01) |
+| ZH2 | [Gutenberg](lab/zh2.html) · [At 119 copies, two offers have 96 kg of billable weight. Try 120.](https://radiolaria.dev/understand/radik-math-3/tours/#zh2) | [ZH2-01](EVIDENCE.md#zh2-01), [ZH2-02](EVIDENCE.md#zh2-02), [ZH2-03](EVIDENCE.md#zh2-03), [ZH2-04](EVIDENCE.md#zh2-04), [ZH2-05](EVIDENCE.md#zh2-05) |
+| ZH3 | [Morning shift](lab/zh3.html) · [Can 41 confirmed minutes settle the second incident?](https://radiolaria.dev/understand/radik-math-3/tours/#zh3) | [ZH3-01](EVIDENCE.md#zh3-01) |
+| ZH4 | [Museum](lab/zh4.html) · [Which museum checks survive a change of policy?](https://radiolaria.dev/understand/radik-math-3/tours/#zh4) | [ZH4-01](EVIDENCE.md#zh4-01) |
+| D1 | [Common answers](lab/d1.html) · [How few rows can rule out a common answer?](https://radiolaria.dev/understand/radik-math-3/tours/#d1) | [D1-01](EVIDENCE.md#d1-01) |
+| D2 | [Recovery](lab/d2.html) · [One issuer receipt, three buyer outcomes](https://radiolaria.dev/understand/radik-math-3/tours/#d2) | [D2-01](EVIDENCE.md#d2-01) |
+| D3 | [Penalty units](lab/d3.html) · [Does the penalty use points or a fraction?](https://radiolaria.dev/understand/radik-math-3/tours/#d3) | [D3-01](EVIDENCE.md#d3-01), [D3-02](EVIDENCE.md#d3-02) |
+| D4 | [Twelve filters](lab/d4.html) · [Which facts survive the deadline?](https://radiolaria.dev/understand/radik-math-3/tours/#d4) | [D4-01](EVIDENCE.md#d4-01) |
+| P1 | [Green M3.0 Preview 1 · Mac and Ubuntu developer downloads · Mac walkthroughs](lab/index.html) · [14 screens](https://radiolaria.dev/understand/radik-math-3/tours/#screens) | [P1-01](EVIDENCE.md#p1-01), [P1-02](EVIDENCE.md#p1-02), [P1-03](EVIDENCE.md#p1-03) |
 
 ## Green M3.0 Preview 1
 

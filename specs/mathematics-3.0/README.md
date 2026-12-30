@@ -1,7 +1,7 @@
 # Mathematics 3.0 · Green M3.0 Preview 1
 
 <!-- radik-m3-atlas:start -->
-[Download the one-file atlas](../../docs/green-m3-preview1/Green-M3-Atlas.html)
+[Decision map](https://radiolaria.dev/understand/radik-math-3/map/) · [Presentation library](https://radiolaria.dev/understand/radik-math-3/tours/) · [Download the one-file atlas](../../docs/green-m3-preview1/Green-M3-Atlas.html)
 
 Choose a chapter on the map, then open a formula. Follow its identifier into the [evidence ledger](../../docs/green-m3-preview1/EVIDENCE.md) and the matching XML and JSON records below. The atlas also contains the eight presentations, negotiated market and 14 recorded screens. Save the HTML file using the repository’s download control, then open it in a browser. A repository preview may show the source code.
 <!-- radik-m3-atlas:end -->
