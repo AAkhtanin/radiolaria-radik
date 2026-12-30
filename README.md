@@ -2,6 +2,14 @@
 
 ## Green M3.0 Preview 1 · Developer Preview
 
+<!-- radik-m3-atlas:start -->
+**Mathematics 3.0** · [Download the one-file atlas](docs/green-m3-preview1/Green-M3-Atlas.html)
+
+Follow a decision through ten chapters. Try eight studies, inspect the G4 negotiation and compare 14 recorded screens. Save the HTML file using the repository’s download control, then open it in a browser. A repository preview may show the source code.
+
+**Choose a platform.** Both downloads include a local training market. On Ubuntu Desktop, Preview 1 opens only that market. Its launcher disables model calls and external services. On Mac, Home also has a personal message field and provider controls. The published market tests do not establish a live agent reply to an arbitrary new task. [Compare the two clients](docs/green-m3-preview1/PLATFORMS.md).
+<!-- radik-m3-atlas:end -->
+
 A training market has two suppliers. At fee 51, Green can choose without asking a question. At 52, the answer can change the winner. [Try the local lesson](docs/green-m3-preview1/README.md) or [read the two-page guide](docs/public/green-m3.0/Green-M3.0-Preview-1.pdf). The lesson needs no provider account, real order or payment. User input can be multilingual.
 
 **Mac download notice.** This Apple silicon build has no Apple Developer ID distribution signature or notarization. macOS may block it. Keep protections enabled and stop if blocked. A second clean Mac remains untested.

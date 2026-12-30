@@ -1,5 +1,13 @@
 # Green M3.0 Preview 1
 
+<!-- radik-m3-atlas:start -->
+[Download the one-file atlas](Green-M3-Atlas.html)
+
+The atlas collects ten chapters, eight studies, a G4 negotiation and 14 recorded screens. Save the HTML file using the repository’s download control, then open it in a browser. A repository preview may show the source code. The existing [release guide](MIRRORS.md) also points to the original Evidence ZIP. Open `Green-Preview1/lab/index.html` after extraction.
+
+**Choose a platform.** Both downloads include a local training market. On Ubuntu Desktop, Preview 1 opens only that market. Its launcher disables model calls and external services. On Mac, Home also has a personal message field and provider controls. The published market tests do not establish a live agent reply to an arbitrary new task.
+<!-- radik-m3-atlas:end -->
+
 **Developer Preview for Apple silicon and Ubuntu Desktop 26.04.1 x86-64. Green M2.24 remains the stable release.**
 
 [Installation and checksums](PLATFORMS.md) · [Interactive experiments](lab/index.html) · [Release files](MIRRORS.md)

@@ -1,5 +1,19 @@
 # Questions about the developer preview
 
+<!-- radik-m3-atlas:start -->
+## Can I start with my own question?
+
+**Choose a platform.** Both downloads include a local training market. On Ubuntu Desktop, Preview 1 opens only that market. Its launcher disables model calls and external services. On Mac, Home also has a personal message field and provider controls. The published market tests do not establish a live agent reply to an arbitrary new task.
+
+On Mac, **Your message** and **Ask Green** accept a question without an attachment. **New task with files** is a separate form. A personal conversation can include the preceding saved exchange. A blank input does not establish an isolated new case. See the [platform comparison](PLATFORMS.md).
+
+## Where are the presentations and screens?
+
+[Download the one-file atlas](Green-M3-Atlas.html)
+
+Save the HTML file using the repository’s download control, then open it in a browser. A repository preview may show the source code. Look for the ten chapters, ZH1 through ZH4, D1 through D4, the G4 negotiation and the 14 screens. The original Evidence ZIP has its own entry point. Extract it in full and open `Green-Preview1/lab/index.html`. See the [milestone index](MILESTONES.md).
+<!-- radik-m3-atlas:end -->
+
 ## Why does the Mac archive say Private?
 
 The public developer download preserves the exact local teaching build. The original review, interface and bundled guide describe the private test at build time. Their labels remain in place for reproducibility. The [distribution record](MIRRORS.md) describes the developer release. There is no Apple distribution signature or notarization. Keep protections enabled and stop if blocked.

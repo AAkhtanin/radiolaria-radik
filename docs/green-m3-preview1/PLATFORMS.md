@@ -1,5 +1,23 @@
 # Installation and release comparison
 
+<!-- radik-m3-atlas:start -->
+## What opens on each platform?
+
+**Choose a platform.** Both downloads include a local training market. On Ubuntu Desktop, Preview 1 opens only that market. Its launcher disables model calls and external services. On Mac, Home also has a personal message field and provider controls. The published market tests do not establish a live agent reply to an arbitrary new task.
+
+| Task | Apple silicon | Ubuntu Desktop 26.04.1 x86-64 |
+|---|---|---|
+| Reopen a local market case | Available | Available |
+| Type a personal question without a file | Your message → Ask Green | Outside the shipped market window |
+| Start a new independent conversation | Context isolation needs a separate test | Outside this profile |
+| Delegate a new task to a live model | Provider and owner session required. No such release trial is claimed here. | Disabled in this profile |
+| Explore the presentations in a browser | Open the offline atlas | Open the same offline atlas |
+
+[Download the one-file atlas](Green-M3-Atlas.html)
+
+Save the HTML file using the repository’s download control, then open it in a browser. A repository preview may show the source code. The historical studies have their own environments. The teaching market uses local roles.
+<!-- radik-m3-atlas:end -->
+
 | Platform | Version | Status | Archive SHA-256 |
 |---|---|---|---|
 | Apple silicon Mac | Green M3.0 Preview 1 | Developer Preview · no Apple notarization | 0b38228d031d94ec0f86807d74b2407a0c319664b9508b4a7b63a9c6bf64cafa |
