@@ -1,0 +1,61 @@
+  <details id="m9" hidden>
+    <summary><span>Training market</span><span id="m9-tag">Mathematics 3.0</span></summary>
+    <div class="m9-body">
+      <div class="m9-line"><span class="micro">Green M3.0 Preview 1 &nbsp; / &nbsp; Local lesson</span>
+        <button id="m9-toggle" type="button" disabled>Enable market</button></div>
+      <p id="m9-help">Try two mills and two banks. Change the question to see when a missing fact matters. No provider, real order or payment.</p>
+      <p id="m9-message" role="status" aria-live="polite"></p>
+      <div id="m9-content" hidden>
+        <div class="m9-line m9-new" id="m9-new">
+          <strong>New training case</strong>
+          <button type="button" id="m9-no">X cannot serve Rye</button>
+          <button type="button" id="m9-yes">X can serve Rye</button>
+        </div>
+        <div id="m9-current" hidden>
+          <div id="m9-form" class="m9-line">
+            <label>Decision
+              <select id="m9-goal">
+                <option value="g4">Negotiation · G4</option>
+                <option value="price_one">One lowest price</option>
+                <option value="price_all">All lowest prices</option>
+                <option value="risk">Risk review</option>
+              </select>
+            </label>
+            <label>Bank X fee
+              <select id="m9-fee"><option>51</option><option>52</option><option>75</option><option>5</option></select>
+            </label>
+            <button type="button" class="primary" id="m9-plan">Check decision</button>
+          </div>
+          <p id="m9-hint"></p>
+          <section class="m9-outcome" aria-live="polite">
+            <div class="m9-line"><strong id="m9-label" class="micro"></strong><span id="m9-ref"></span></div>
+            <h2 id="m9-answer"></h2>
+            <p id="m9-why"></p>
+            <p id="m9-proof"></p>
+          </section>
+          <div class="m9-line" id="m9-root" hidden>
+            <strong>Owner decision</strong>
+            <button type="button" id="m9-decline">Decline</button>
+            <button type="button" id="m9-approve">Approve 2 training units</button>
+          </div>
+          <div class="m9-line" id="m9-delivery" hidden>
+            <label>Simulate delivery
+              <select id="m9-route"><option value="direct">Normal reply</option><option value="lost">Reply lost after record</option><option value="absent">Interrupted before record (hold may persist)</option></select>
+            </label>
+            <p id="m9-warning" role="status" hidden>Without a processor record the only status check can return empty. Two training units then stay on hold and a new case is blocked. Use a disposable lesson only.</p>
+            <button type="button" class="primary" id="m9-send">Send once</button>
+          </div>
+          <div class="m9-line">
+            <span id="m9-balance"></span>
+            <button type="button" id="m9-status" hidden>Check original status once</button>
+          </div>
+          <p id="m9-receipt"></p>
+        </div>
+        <details id="m9-record">
+          <summary>Saved decisions &amp; receipts</summary>
+          <ol id="m9-history"></ol>
+        </details>
+      </div>
+      <div class="m9-line m9-tail"><span>Two local roles on this Mac · questions may reveal intent</span><button type="button" id="m9-refresh">Read saved state</button></div>
+    </div>
+  </details>

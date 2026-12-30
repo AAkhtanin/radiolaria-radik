@@ -1,0 +1,26 @@
+#m9{max-width:58rem;margin:0 auto 16px;border:1px solid #365644;background:linear-gradient(105deg,#182b20,#111d17);border-radius:10px;padding:0;overflow:hidden}
+#m9>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 20px;margin:0;font:600 17px/1.4 var(--sans);color:var(--light)}
+#m9>summary::before{content:'+';color:var(--mint);font:19px var(--mono)}
+#m9[open]>summary::before{content:'−'}
+#m9>summary>span:first-child{flex:1}
+#m9-tag,#m9-ref,#m9-balance,#m9-receipt{font:12px/1.5 var(--mono);overflow-wrap:anywhere}
+#m9-tag{color:var(--mint)}
+#m9[data-held=yes] #m9-tag,#m9-message,#m9[data-held=yes] #m9-answer{color:var(--amber)}
+#m9 [hidden],#m9[hidden],#m9 p:empty{display:none!important}
+#m9 .m9-body{padding:0 20px 10px}
+#m9 .m9-line{display:flex;align-items:center;gap:8px 12px;padding:10px 0;flex-wrap:wrap}
+#m9 .m9-line>:first-child:not(label){margin-right:auto}
+#m9 .m9-body>.m9-line,#m9-new{border-top:1px solid var(--border)}
+#m9 p{margin:4px 0 10px;max-width:82ch}
+#m9-help,#m9-hint,#m9-proof,#m9-ref,#m9-receipt,#m9 .m9-tail,#m9 label{font-size:13px;color:var(--muted)}
+#m9 button,#m9 select{margin:0;width:auto;min-height:36px;border:1px solid #506854;border-radius:6px;background:#142219;color:var(--light);font:500 14px var(--sans);padding:8px 12px}
+#m9 button.primary,#m9 #m9-approve{color:#14220e;background:var(--mint);border-color:var(--mint);font-weight:600}
+#m9 button:hover:enabled{border-color:var(--mint);filter:brightness(1.15)}
+#m9 label{display:grid;gap:4px}
+#m9-form,#m9-delivery{align-items:end!important}
+#m9 .m9-outcome{padding:4px 16px 7px;background:#0c1710;border-left:3px solid var(--mint);border-radius:3px}
+#m9 .m9-outcome h2{color:var(--mint);font:600 23px/1.35 var(--sans);letter-spacing:-.02em;margin-bottom:7px}
+#m9-history{max-height:17rem;overflow:auto;padding:0;list-style:none}
+#m9-history li{padding:9px 0;border-bottom:1px solid var(--border);font:13px/1.55 var(--mono);overflow-wrap:anywhere}
+#m9-history small{display:block;color:var(--muted);font-size:12px}
+@media(max-width:640px){#m9>summary{padding:12px;font-size:15px}#m9-tag{font-size:11px}#m9 .m9-body{padding:0 12px 10px}#m9 .m9-line{align-items:stretch;flex-direction:column}#m9 .m9-line>*{max-width:100%;width:100%}}

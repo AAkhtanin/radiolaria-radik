@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twelve filters · Green M3.0 Preview 1</title><style>
+:root{--ink:#122e28;--mid:#4d625c;--paper:#f5f5eb;--leaf:#c7ef8e;--line:#bdcbc1;--gold:#fdd77e;--mono:ui-monospace,Menlo,Consolas,monospace}*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:17px/1.5 system-ui,-apple-system,sans-serif}
+a{color:inherit;text-underline-offset:.23em}main,header,footer{width:min(1120px,92%);margin:auto}header{padding:22px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);gap:10px;flex-wrap:wrap}
+header a, .tag, .eyebrow{font:600 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}header a{text-decoration:none}header nav,footer nav{display:flex;gap:16px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.047em;text-wrap:balance}h1{font-size:clamp(43px,6.2vw,77px);max-width:930px;margin:14px 0 18px}h2{font-size:clamp(29px,4vw,46px);margin:8px 0 16px}
+p{max-width:76ch}.hero{padding:clamp(24px,4vw,52px) 0 27px}.intro{font-size:clamp(17px,2vw,21px);max-width:74ch}
+.box{display:grid;grid-template-columns:1fr 1.1fr;border:1px solid var(--ink);border-radius:16px;overflow:hidden;background:#fffef8;margin:0 0 20px}
+.controls,.answer{padding:clamp(18px,3vw,34px);min-width:0}
+fieldset{border:0;margin:0 0 20px;padding:0;min-width:0}fieldset:last-child{margin-bottom:0}legend{font-weight:630;font-size:15px;margin-bottom:8px;padding:0}
+.row{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;font-size:15px;line-height:1.2;border:1px solid #9baba2;border-radius:7px;padding:11px 13px;color:var(--ink);cursor:pointer;background:transparent;min-height:43px}
+button[aria-pressed=true],button:hover{background:var(--ink);color:white;border-color:var(--ink)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ba571e;outline-offset:3px}
+.answer{background:#103b30;color:white;display:flex;flex-direction:column;justify-content:center;gap:15px}
+.answer .tag{color:var(--leaf)}#result{font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-.025em;font-weight:600}#detail{border-top:1px solid #ffffff40;color:#d8eadc;padding-top:15px;font-size:15px}
+.note{font-size:15px;color:var(--mid)}section{margin:42px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.tile{display:flex;align-items:baseline;gap:14px;padding:16px 12px;border-top:1px solid var(--line);text-decoration:none;font-weight:580}.tile:hover,.tile.active{background:#e0efce}.tile .tag{min-width:3em}.tile b{margin-left:auto}
+.capture{margin:16px 0;display:grid;grid-template-columns:1.55fr 1fr;overflow:hidden;background:#10251e;color:#fff;border-radius:16px;align-items:center}
+.capture img{width:100%;display:block;max-height:540px;object-fit:contain}.capture aside{padding:24px;min-width:0}.capture h3{font-size:24px;line-height:1.2;margin:10px 0}.capture .tag{color:var(--leaf)}
+#dots button{min-width:44px}details{border-top:1px solid var(--line);padding:15px 0}summary{cursor:pointer;font-weight:600}dl{display:grid;grid-template-columns:145px 1fr;gap:12px;font-size:15px}dd{margin:0;overflow-wrap:anywhere}dt{font-weight:650}footer{border-top:1px solid;padding:24px 0 42px;font-size:14px}footer p{margin-top:18px}
+@media(max-width:750px){.box,.grid,.capture{grid-template-columns:1fr}.grid{gap:0}.capture aside{padding:18px}dl{display:block}dd{margin:0 0 13px}header{padding:14px 0}.hero{padding-top:25px}.tile{font-size:16px}.tag,.eyebrow,header a{font-size:11px}#dots button{min-width:38px;padding:9px}.controls{padding-bottom:21px}}
+</style></head>
+<body><header><a href="index.html">Radiolaria &nbsp; / &nbsp; Green M3.0</a><nav><a href="#experiments">Milestones</a><a href="#evidence">Evidence</a><a href="#scope">Preview 1</a></nav></header>
+<main><noscript>Enable JavaScript to operate the local controls. The written evidence and platform guide are available in the documentation archive.</noscript>
+<div class="hero"><div class="eyebrow" id="kicker"></div><h1 id="title"></h1><p class="intro" id="intro"></p></div>
+<div class="box"><div id="controls" class="controls"></div><div class="answer" aria-live="polite"><div class="tag" id="state">Result</div><div id="result"></div><p id="why"></p><p id="detail"></p></div></div>
+<p class="note" id="limit"></p>
+<section id="captures"><div class="eyebrow">Recorded sessions · 14 frames</div><h2>What the two machines showed</h2>
+<p>Compare frames 2 and 3. The fee is identical. The supplier gives different answers. Change the coverage above to check both outcomes.</p>
+<div class="capture"><a id="full" target="_blank" rel="noopener"><img id="shot" alt=""></a><aside aria-live="polite"><div class="tag" id="platform"></div><h3 id="caption"></h3><p id="explain"></p></aside></div>
+<div class="row" id="dots"></div><p class="note" style="margin-top:14px">Actual training screens. Cropped and resized, with local identifiers masked. These are separate recorded cases. The controls above replay a calculation and do not operate these windows.</p>
+</section>
+<section id="evidence"><div class="eyebrow">Source records</div><h2>What the evidence covers</h2><div id="records"></div></section>
+<section id="experiments"><div class="eyebrow">Eight interactive milestones</div><h2>Try another question</h2><div class="grid" id="grid"></div></section>
+</main><footer id="scope"><nav><a href="index.html">Market</a><a href="../README.md">Guide</a><a href="../MILESTONES.md">All 19 milestones</a><a href="../EVIDENCE.md">All 64 records</a><a href="../PLATFORMS.md">Platform notes</a></nav><p>Green M3.0 Preview 1 · Local teaching market for developers. Green M2.24 remains stable. The Mac archive has no Developer ID distribution signature or notarization. Keep system protections enabled. Ubuntu requires the tested desktop libraries and a new folder. The installed lesson does not place orders or make real payments.</p></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),cards={},register=o=>cards[o.id]=o, current='D4', bundled=false;
+const records=[{"id":"ZH1-01","stage":"ZH1","title":"Printing offers","kind":"Historical Home and grid","scope":"Two offers, two objectives","statement":"At 146600 cents B can be named. Listing every winner requires checking whether A ties. The Mac recorded one live P01 and seven local decisions. The curator records eight separate local Ubuntu decisions.","formula":"Reducing the cap from 152000 to 151999 cents preserves 8000 ASK outcomes at each cap.","preconditions":"Keep the price grid and alternatives fixed.","counterexample":"One single-answer case changes from KNOWN to ASK. One full-list case changes from ASK to NO_ACTION.","evidence":"Eight Mac rows and the separate 40004-comparison budget sweep.","replay":"Compare both objectives row by row for each cap and each possible price.","revision":"241333927b220c32a4fb5ac000706c9e9ed7ed82","limit":"Historical Ubuntu count by report. A matching total can hide different cases."},{"id":"ZH2-01","stage":"ZH2","title":"Gutenberg packing","kind":"Historical generation and finite calculation","scope":"160 run sizes by 50 densities","statement":"One of three model responses generated 505 bytes of WebAssembly text. The 115-byte module covered 8000 inputs in the historical experiment.","formula":"m=60*210*297*g+110000000 micrograms. c=min(20,floor(11600000000/m)). b=ceil(n/c). t=1+(n-1) mod c. kg=ceil((n*m+400000000*b)/1000000000).","preconditions":"Integer copies n=1..160. Paper g=130..179 g/m^2. Uniform stacks.","counterexample":"Using n mod c as the last box count makes a full final box look empty in 466 cases.","evidence":"Mac Home experiment and separate Ubuntu calculation recorded in the Gutenberg note.","replay":"Run example.py and compare t to the remainder for each pair.","revision":"4a25c732ac18d0ba8d974e3b94b12a79b58de0a1","limit":"Python repeats the arithmetic only. No model, compiler or generated module is invoked here."},{"id":"ZH2-02","stage":"ZH2","title":"The eight-box question","kind":"Prior Lean proof","scope":"Synthetic tariff A.1 in whole euros at a cap of 1530","statement":"The quote fits for 1 to 115 copies and fails for 140 to 160. Between 116 and 139 ask whether eight boxes suffice.","formula":"P=10*n+7+5*b+kg+233*[b>8]. P<=1530 iff n<=115 or (116<=n<=139 and b<=8).","preconditions":"Same packing assumptions as ZH2-01.","counterexample":"119 copies at 96 billable kilograms can cost 1333 or 1571 euros. At 120 copies weight alone settles affordability.","evidence":"Historical Lean proof of the threshold rule. Weight examples are finite checks.","replay":"Run example.py and group each run size by kilogram count. Compare affordability within groups.","revision":"4a25c732ac18d0ba8d974e3b94b12a79b58de0a1","limit":"The proof covers the mathematical rule. Equivalence to the generated module remains outside its scope."},{"id":"ZH2-03","stage":"ZH2","title":"Disclosure by answer","kind":"Finite comparison","scope":"1200 middle-band inputs","statement":"The binary reply leaves more possible densities on 992 inputs and the same number on 208.","formula":"Compare count(g with identical b<=8 answer) to count(g with identical b).","preconditions":"Fixed known run size. Density is the only hidden field.","counterexample":"A binary reply can still leave exactly as few candidates as the box count.","evidence":"Gutenberg answer partitions.","replay":"Run example.py and count candidates separately per n.","revision":"4a25c732ac18d0ba8d974e3b94b12a79b58de0a1","limit":"Counts measure possibilities under a fixed prior set. They do not measure secrecy."},{"id":"ZH2-04","stage":"ZH2","title":"Changing the budget","kind":"Finite comparison","scope":"Distinct adjacent price cuts per run size","statement":"Of 2504 nonconstant cuts, 45 admit only a box threshold, 2264 only a weight threshold and 195 both.","formula":"At the last affordable density, either b or kg or both increase on the next row.","preconditions":"Use monotone packing and tariff A.1.","counterexample":"One fixed field cannot settle every cut.","evidence":"Gutenberg boundary enumeration.","replay":"Run example.py and tally changed coordinates at each adjacent price rise.","revision":"4a25c732ac18d0ba8d974e3b94b12a79b58de0a1","limit":"Threshold selection is a research proposal. A supplier must permit the question."},{"id":"ZH2-05","stage":"ZH2","title":"Repeated answers","kind":"Finite comparison","scope":"One paper across all runs at 1530 euros","statement":"Five groups of paper yield five different last affordable run sizes.","formula":"130-142 -> 139, 143-152 -> 136, 153-164 -> 128, 165-177 -> 120, 178-179 -> 115.","preconditions":"One unchanged density and cap.","counterexample":"Changing the budget to 1582 at n=120 distinguishes 178 from 179.","evidence":"Gutenberg repeated-observation classes.","replay":"Run example.py and group the densities by their last affordable n.","revision":"4a25c732ac18d0ba8d974e3b94b12a79b58de0a1","limit":"Additional observations can split these groups."},{"id":"ZH3-01","stage":"ZH3","title":"Morning shift","kind":"Historical exercise and finite comparison","scope":"Fictional outage records","statement":"41 confirmed minutes can accompany either an open B or a closed B. A confirmation at 00:36 instead of 00:31 gives 46 minutes.","formula":"For a recorded end t, minutes=min(1440,t+10). Test minutes>45.","preconditions":"Count minutes after midnight. Include the missing record separately.","counterexample":"Missing end and confirmed 00:31 both give 41.","evidence":"1891 threshold variants in the separate shift table.","replay":"Enumerate t from 31 to 1920 plus one missing value. Compare status and total independently.","revision":"ed09ddee41c1dcc3d7b88eb42ee6ac6afacd1607","limit":"No provider network was used. The threshold extension is a separate calculation."},{"id":"ZH4-01","stage":"ZH4","title":"Museum","kind":"Sealed exercise","scope":"Synthetic Gemini task with a sealed key","statement":"Changing the rule changes one of twelve outcomes. Two possible worlds share one previous answer. A single moisture check distinguishes them. The facts supporting a decision can change even if its label stays the same.","formula":"P,L,H,M first-question worst totals are (6,6,8,8) for A and (7,8,8,7) for B. With delayed notice P uniquely achieves 7. Requiring both complete labels costs 8.","preconditions":"P pests costs 2, L lacquer 1, H moisture 3, M support 2. Prefer lower first cost in A and P over M in B.","counterexample":"For P=0, L=0 and M=1, a remaining budget of 3 cannot cover the 5 needed after retaining PL. PM needs only moisture for 3. Adding L to PM gives no further saving.","evidence":"Two sealed rounds and the joint Museum analysis.","replay":"Compare minimax totals under each rule. On the changed branch remove one fact at a time from PM to test minimality.","revision":"bc1021c380c1a21b0b74e56f322136fa6740e3f7","limit":"This is a constructed task. The worst-case cost includes the first question."},{"id":"D1-01","stage":"D1","title":"A common recommendation","kind":"Proof by witnesses and finite control","scope":"Finite acceptable answer sets","statement":"If one row allows k choices and the whole family has no common recommendation, at most k+1 rows witness that fact.","formula":"Take the row and for each of its k candidates select one row excluding it. Their intersection is empty.","preconditions":"Fix a finite anchor row with k admissible choices and assume the full intersection is empty. The square uses nonempty rows. For k=0 the anchor alone witnesses an empty intersection.","counterexample":"In the square [ab,ac] / [bc,bc] each row and column has a common letter. All four together have none.","evidence":"The argument works for a finite anchor row. Each of eight binary triples is absent or allows one of three nonempty subsets of two possible answers. Among 65535 tables with at least one triple present, 4928 admit a rule for each of two fixed projections (x,y) and (x,z), but no rule using x alone.","replay":"Intersect each row and column, then intersect the four cells. Repeat the exclusion argument per anchor candidate.","revision":"e6a5f61923ea61dc46dfd1e6bf968a4e89142ec2","limit":"The small enumeration alone does not prove the bound. This criterion concerns naming one acceptable choice."},{"id":"D2-01","stage":"D2","title":"One receipt, three outcomes","kind":"Historical component","scope":"Issuer and buyer views","statement":"The same issuer receipt permits UNKNOWN, PENDING_USE or CONFIRMED on the buyer side.","formula":"Without a local original, a remaining status read decides whether checking is possible. With a saved original, local use can remain unfinished.","preconditions":"Check authority, time and status allowance separately.","counterexample":"An internal CONFIRMED step need not complete its parent.","evidence":"D2 buyer snapshots and recovery comparisons.","replay":"Compare missing, saved and applied originals. For a missing original compare one available read to zero.","revision":"3d1180d37df88ce20723fd8a88ed6fb31fd65823","limit":"Separate hold, charge and result. One listing in two queues was a separate observation with no server changes."},{"id":"D3-01","stage":"D3","title":"Penalty units","kind":"Analysis and historical component","scope":"NAV.04 with normalized b,P in [0,1] and eligibility mask H in {0,1}","statement":"Green subtracts P in score points before scaling by H. Treating P as a fraction of b changes the score by at most one quarter.","formula":"H*b*(1-P)-H*max(0,b-P)=H*min(b,P)*(1-max(b,P)) <= 1/4.","preconditions":"Same values and scale for both formulas.","counterexample":"At H=1 and b=P=1/2 the scores differ by 1/4.","evidence":"In a separate floating-point test, 2533 of 5151 exact mathematical ties remained ties. Comparing penalty rules on the inspected Green path with P=0 gave no winner change.","replay":"Split the formula into b<=P and b>P. Bound x*(1-x) by 1/4.","revision":"74d7e622c42ac36be6ae7a6987aa936bb0cfac48","limit":"The fractional rule is hypothetical. The grid does not establish a product defect."},{"id":"D3-02","stage":"D3","title":"Question price","kind":"Analytical result","scope":"Separate fixed risk policy","statement":"At price 2 the break-even risk weight is 1/15. At price 6 asking is strictly advantageous only between 19/45 and 7/9.","formula":"Ask iff c < min((5+45*w)/4,(19-9*w)/2).","preconditions":"0<=w<=1, fixed choice set.","counterexample":"Equality gives a tie at either endpoint.","evidence":"Joint D3 policy analysis.","replay":"Solve both strict inequalities for each c.","revision":"74d7e622c42ac36be6ae7a6987aa936bb0cfac48","limit":"This policy study does not describe an extra Home control."},{"id":"D4-01","stage":"D4","title":"Twelve filters","kind":"Historical harness","scope":"Separate Water experiment","statement":"At tick 7 a deadline of 8 leaves zero further integer ticks. A snapshot can expire or be superseded.","formula":"Remaining full ticks=max(0,deadline-tick-1). Spent/held/remaining=21/0/19 in ARCHIVED, VERIFYING_ORIGINAL and RECOVERED.","preconditions":"Treat the deadline as exclusive. Compare the same projection of both journals.","counterexample":"Four histories agreed on nine records despite execution indicators 0,1,1,1.","evidence":"Curator replay of four histories. The three separate Mac Risk frames belong to another profile.","replay":"Compare ledger totals, then the nine records, then evidence of computation.","revision":"20537756e75248e3d28c9101918067796c79a95e","limit":"Water is outside ordinary Home. Matching records cannot by themselves reconstruct the number of computations."},{"id":"P1-01","stage":"P1","title":"One price or every tie","kind":"Home walkthrough","scope":"Preview 1 training market","statement":"At fee 75 a fresh case can name Rye+Y for 443. Listing all tied minima needs coverage.","formula":"For two possible states, a single choice belongs to the intersection. Full lists require equal minimizer sets.","preconditions":"Start with no saved coverage. Keep the simulated outcome positive.","counterexample":"With positive coverage already known, a single answer may be Rye+X at the same price.","evidence":"Preview selector contract and the independent price example.","replay":"Follow the first walkthrough in README.md or run example.py.","revision":"1c13b34ce6474a180b54e3c814ab6000bffebc00","limit":"This is an expected lesson result. The calculation authorizes no order."},{"id":"P1-02","stage":"P1","title":"Changing the fee","kind":"Home walkthrough","scope":"Negotiation G4","statement":"At 51 either coverage answer leaves Rye+Y. At 52 the answer selects Rye+X if covered and Rye+Y otherwise.","formula":"W(51,false)=W(51,true). W(52,false)!=W(52,true).","preconditions":"Start fresh. Change only the fee.","counterexample":"A repeat at 52 can reuse an eligible fact and omit a new question.","evidence":"Expected G4 selector cases for unknown and both known states.","replay":"Follow the second walkthrough in README.md. Compare the saved arguments with the next form.","revision":"1c13b34ce6474a180b54e3c814ab6000bffebc00","limit":"G4 uses a different objective from minimum price."},{"id":"P1-03","stage":"P1","title":"A missing reply","kind":"Home walkthrough","scope":"Training Risk at fee 5","statement":"A lost reply can leave two units held. A valid recovery converts the hold to one charge.","formula":"Held/paid progresses 0/0 -> 2/0 -> 0/2. Coverage has a separate free slot.","preconditions":"Original saved by processor. One status read left, with authority still current.","counterexample":"If no status read remains, an unresolved hold can persist. A reserved slot alone cannot establish whether delivery occurred.","evidence":"Preview accounting contract and recovery path.","replay":"Follow the third walkthrough in README.md. Compare history after reopening.","revision":"1c13b34ce6474a180b54e3c814ab6000bffebc00","limit":"Expiry can leave historical evidence without current advice. No real order or payment."}], market=[{"goal":"price_one","fee":5,"coverage":null,"need":true,"winners":[],"worlds":{"0":["Oak+X"],"1":["Rye+X"]}},{"goal":"price_one","fee":5,"coverage":false,"need":false,"winners":["Oak+X"],"worlds":{"0":["Oak+X"]}},{"goal":"price_one","fee":5,"coverage":true,"need":false,"winners":["Rye+X"],"worlds":{"1":["Rye+X"]}},{"goal":"price_one","fee":51,"coverage":null,"need":true,"winners":[],"worlds":{"0":["Rye+Y"],"1":["Rye+X"]}},{"goal":"price_one","fee":51,"coverage":false,"need":false,"winners":["Rye+Y"],"worlds":{"0":["Rye+Y"]}},{"goal":"price_one","fee":51,"coverage":true,"need":false,"winners":["Rye+X"],"worlds":{"1":["Rye+X"]}},{"goal":"price_one","fee":52,"coverage":null,"need":true,"winners":[],"worlds":{"0":["Rye+Y"],"1":["Rye+X"]}},{"goal":"price_one","fee":52,"coverage":false,"need":false,"winners":["Rye+Y"],"worlds":{"0":["Rye+Y"]}},{"goal":"price_one","fee":52,"coverage":true,"need":false,"winners":["Rye+X"],"worlds":{"1":["Rye+X"]}},{"goal":"price_one","fee":75,"coverage":null,"need":false,"winners":["Rye+Y"],"worlds":{"0":["Rye+Y"],"1":["Rye+X","Rye+Y"]}},{"goal":"price_one","fee":75,"coverage":false,"need":false,"winners":["Rye+Y"],"worlds":{"0":["Rye+Y"]}},{"goal":"price_one","fee":75,"coverage":true,"need":false,"winners":["Rye+X"],"worlds":{"1":["Rye+X","Rye+Y"]}},{"goal":"price_all","fee":5,"coverage":null,"need":true,"winners":[],"worlds":{"0":["Oak+X"],"1":["Rye+X"]}},{"goal":"price_all","fee":5,"coverage":false,"need":false,"winners":["Oak+X"],"worlds":{"0":["Oak+X"]}},{"goal":"price_all","fee":5,"coverage":true,"need":false,"winners":["Rye+X"],"worlds":{"1":["Rye+X"]}},{"goal":"price_all","fee":51,"coverage":null,"need":true,"winners":[],"worlds":{"0":["Rye+Y"],"1":["Rye+X"]}},{"goal":"price_all","fee":51,"coverage":false,"need":false,"winners":["Rye+Y"],"worlds":{"0":["Rye+Y"]}},{"goal":"price_all","fee":51,"coverage":true,"need":false,"winners":["Rye+X"],"worlds":{"1":["Rye+X"]}},{"goal":"price_all","fee":52,"coverage":null,"need":true,"winners":[],"worlds":{"0":["Rye+Y"],"1":["Rye+X"]}},{"goal":"price_all","fee":52,"coverage":false,"need":false,"winners":["Rye+Y"],"worlds":{"0":["Rye+Y"]}},{"goal":"price_all","fee":52,"coverage":true,"need":false,"winners":["Rye+X"],"worlds":{"1":["Rye+X"]}},{"goal":"price_all","fee":75,"coverage":null,"need":true,"winners":[],"worlds":{"0":["Rye+Y"],"1":["Rye+X","Rye+Y"]}},{"goal":"price_all","fee":75,"coverage":false,"need":false,"winners":["Rye+Y"],"worlds":{"0":["Rye+Y"]}},{"goal":"price_all","fee":75,"coverage":true,"need":false,"winners":["Rye+X","Rye+Y"],"worlds":{"1":["Rye+X","Rye+Y"]}},{"goal":"g4","fee":5,"coverage":null,"need":false,"winners":["Rye+Y"],"worlds":{"0":["Rye+Y"],"1":["Rye+Y"]}},{"goal":"g4","fee":5,"coverage":false,"need":false,"winners":["Rye+Y"],"worlds":{"0":["Rye+Y"]}},{"goal":"g4","fee":5,"coverage":true,"need":false,"winners":["Rye+Y"],"worlds":{"1":["Rye+Y"]}},{"goal":"g4","fee":51,"coverage":null,"need":false,"winners":["Rye+Y"],"worlds":{"0":["Rye+Y"],"1":["Rye+Y"]}},{"goal":"g4","fee":51,"coverage":false,"need":false,"winners":["Rye+Y"],"worlds":{"0":["Rye+Y"]}},{"goal":"g4","fee":51,"coverage":true,"need":false,"winners":["Rye+Y"],"worlds":{"1":["Rye+Y"]}},{"goal":"g4","fee":52,"coverage":null,"need":true,"winners":[],"worlds":{"0":["Rye+Y"],"1":["Rye+X"]}},{"goal":"g4","fee":52,"coverage":false,"need":false,"winners":["Rye+Y"],"worlds":{"0":["Rye+Y"]}},{"goal":"g4","fee":52,"coverage":true,"need":false,"winners":["Rye+X"],"worlds":{"1":["Rye+X"]}},{"goal":"g4","fee":75,"coverage":null,"need":true,"winners":[],"worlds":{"0":["Rye+Y"],"1":["Rye+X"]}},{"goal":"g4","fee":75,"coverage":false,"need":false,"winners":["Rye+Y"],"worlds":{"0":["Rye+Y"]}},{"goal":"g4","fee":75,"coverage":true,"need":false,"winners":["Rye+X"],"worlds":{"1":["Rye+X"]}}], pictures=["frames/01.webp","frames/02.webp","frames/03.webp","frames/04.webp","frames/05.webp","frames/06.webp","frames/07.webp","frames/08.webp","frames/09.webp","frames/10.webp","frames/11.webp","frames/12.webp","frames/13.webp","frames/14.webp"];
+register({
+  id: 'ZH1',
+  title: 'Who else could win?',
+  intro: 'Two printers compete for a job. At €1,466, B is always among the cheapest. A could match B. Which question did the buyer ask?',
+  type: 'Printing offers',
+  anchor: 'zh1-01',
+  controls: [
+    {name:'goal', label:'Buyer wants', options:[['one','One winner'],['all','Every winner']], initial:'one'},
+    {name:'tie', label:'Does A match B?', options:[['open','Unknown'],['yes','Yes'],['no','No']], initial:'open'}
+  ],
+  compute(v) {
+    const one = v.goal === 'one';
+    const ask = !one && v.tie === 'open';
+    const tied = v.tie === 'yes';
+    return {
+      result: ask ? 'Ask whether A ties' : one ? 'Choose B' : tied ? 'List A and B' : 'List B alone',
+      why: ask ? 'A list containing only B could leave out a winner. One fact settles the list.'
+        : one ? 'B qualifies in both cases. Checking A would add no value to this request.'
+        : tied ? 'A matches B, so the complete answer must include both printers.'
+        : 'The tie has been ruled out. B is the only winner.',
+      detail: 'In a separate budget sweep, reducing the cap from €1,520 to €1,519.99 kept the total at 8,000 requests for clarification. One case gained a question and another lost one.'
+    };
+  },
+  limit: 'One of eight Mac cases used a live model. The other seven and all eight independent Ubuntu cases ran locally. No order was placed.'
+});
+
+register({
+  id: 'ZH2',
+  title: 'One more book changes the question',
+  intro: 'A print run must fit a €1,530 budget. The ninth box adds €233. Try the same billable weight with 119 and 120 copies.',
+  type: 'Gutenberg packing',
+  anchor: 'zh2-02',
+  controls: [
+    {name:'copies', label:'Copies', options:[['119','119'],['120','120']], initial:'119'},
+    {name:'fact', label:'Known fact', options:[['kg','96 billable kg'],['few','At most 8 boxes'],['many','More than 8 boxes']], initial:'kg'}
+  ],
+  compute(v) {
+    const n = Number(v.copies);
+    const rows = [];
+    for (let g = 130; g <= 179; g++) {
+      const mass = 60 * 210 * 297 * g + 110000000;
+      const capacity = Math.min(20, Math.floor(11600000000 / mass));
+      const boxes = Math.ceil(n / capacity);
+      const kg = Math.ceil((n * mass + 400000000 * boxes) / 1000000000);
+      const price = 10 * n + 7 + 5 * boxes + kg + (boxes > 8 ? 233 : 0);
+      if (v.fact === 'kg' ? kg === 96 : v.fact === 'few' ? boxes <= 8 : boxes > 8) rows.push(price);
+    }
+    const low = Math.min(...rows), high = Math.max(...rows);
+    const split = low <= 1530 && high > 1530;
+    const euros = n => '€' + n.toLocaleString('en-US');
+    const range = low === high ? 'The only possible quote is ' + euros(low) : 'Quotes range from ' + euros(low) + ' to ' + euros(high);
+    return {
+      result: split ? 'Ask if eight boxes suffice' : high <= 1530 ? 'Within budget' : 'Over budget',
+      why: split ? 'Eight boxes cost €1,333. Nine cost €1,571. Both shipments weigh 96 billable kg. The extra box and surcharge change the answer.'
+        : range + '. Every matching paper density gives the same budget decision.',
+      detail: rows.length + ' of 50 paper densities match. The calculation checks each whole density from 130 to 179 g/m² under tariff A.1.'
+    };
+  },
+  limit: 'This page repeats the packing arithmetic. The historical experiment tested a generated WebAssembly module on 8,000 inputs. The Lean proof covers the budget rule. The two are separate results.'
+});
+
+register({
+  id: 'ZH3',
+  title: 'Can the morning shift close incident B?',
+  intro: 'The starting log shows 41 confirmed minutes. Change the recovery record for B. Watch what happens to the total and the list of open incidents.',
+  type: 'Morning shift',
+  anchor: 'zh3-01',
+  controls: [
+    {name:'end', label:'B recovery record', options:[['missing','Missing'],['31','00:31'],['35','00:35'],['36','00:36']], initial:'missing'}
+  ],
+  compute(v) {
+    const open = v.end === 'missing';
+    const minutes = open ? 41 : Math.min(1440, Number(v.end) + 10);
+    return {
+      result: minutes + ' minutes · ' + (open ? 'B and D open' : 'Only D open'),
+      why: open ? 'No record confirms recovery for B. Reporting 41 minutes alone tells the next shift too little.'
+        : v.end === '31' ? 'The recovery record closes B. The total stays at 41 minutes, exactly as it was with no record.'
+        : 'Recovery closes B. The confirmed duration now ' + (minutes > 45 ? 'exceeds 45 minutes.' : 'equals 45 minutes and does not exceed the threshold.'),
+      detail: 'For the separate threshold test, ask whether B has a confirmed recovery later than 00:35. The answer here is ' + (minutes > 45 ? 'yes.' : 'no.')
+    };
+  },
+  limit: 'Fictional shift records. The separate calculation covered 1,891 variants, including 00:35. No provider network was involved.'
+});
+
+register({
+  id: 'ZH4',
+  title: 'Which museum checks should survive?',
+  intro: 'The museum changes its rule for an exhibit. Only one of twelve verdicts changes, but two cases need review. Can three units pay for the next checks?',
+  type: 'Museum exercise',
+  anchor: 'zh4-01',
+  controls: [
+    {name:'kept', label:'Facts available', options:[['PL','Pests + lacquer'],['PM','Pests + support'],['PLM','All three']], initial:'PL'}
+  ],
+  compute(v) {
+    const support = v.kept.includes('M');
+    const cost = 3 + (support ? 0 : 2);
+    return {
+      result: support ? '3 units · Enough to finish' : '5 units · Short by 2',
+      why: support ? 'A moisture check costs ' + cost + ' units and settles the decision. Keeping the lacquer result saves nothing more.'
+        : 'The support check costs 2 units and the moisture check costs 3. The old lacquer result cannot replace either one.',
+      detail: 'Pests and lacquer leave three possible situations. Pests and support leave four, yet they make the next decision cheaper.'
+    };
+  },
+  limit: 'Gemini supplied a synthetic exercise with a sealed answer key. This comparison uses P=0, L=0 and M=1 in rule B with permission to check missing facts again.'
+});
+
+register({
+  id: 'D1',
+  title: 'Can one clue be enough?',
+  intro: 'Four cells list acceptable answers. The top row reads {a,b} and {a,c}. Both bottom cells read {b,c}. Pick a clue and look for a letter that works in every remaining cell.',
+  type: 'Proof and finite check',
+  anchor: 'd1-01',
+  controls: [
+    {name: 'clue', label: 'What do you know?', options: [['all', 'No clue'], ['top', 'Top row'], ['bottom', 'Bottom row'], ['left', 'Left column'], ['right', 'Right column']], initial: 'top'}
+  ],
+  compute(v) {
+    const cells = ['ab', 'ac', 'bc', 'bc'];
+    const visible = {all: [0,1,2,3], top: [0,1], bottom: [2,3], left: [0,2], right: [1,3]}[v.clue].map(i => cells[i]);
+    const common = [...'abc'].filter(x => visible.every(s => s.includes(x)));
+    return {
+      result: common.length ? 'You can recommend ' + common.join(' or ') : 'No single answer works',
+      why: 'Possible cells include ' + visible.map(s => '{' + [...s].join(',') + '}').join(' and ') + '. ' + (common.length ? 'Each listed recommendation works in every one.' : 'The first cell offers a or b. The bottom row rules out a. The top right rules out b.'),
+      detail: 'Start with any cell offering k answers. If none works everywhere, one counterexample per answer plus the starting cell suffices. That gives a bound of k + 1 cells.'
+    };
+  },
+  limit: 'The goal is to name one acceptable answer. A separate check found 4,928 of 65,535 nonempty binary tables with two sufficient views whose shared input alone was insufficient.'
+});
+
+register({
+  id: 'D2',
+  title: 'What does the buyer still need?',
+  intro: 'The issuer has the same receipt in every case. Change what the buyer saved and see what the buyer can do next. Assume permission and time are still valid.',
+  type: 'Buyer model and recovery observations',
+  anchor: 'd2-01',
+  controls: [
+    {name: 'buyer', label: 'Buyer history', options: [['read', 'Missing, one read left'], ['held', 'Missing, no reads left'], ['saved', 'Saved locally'], ['used', 'Applied locally']], initial: 'read'}
+  ],
+  compute(v) {
+    const [result, why] = {
+      read: ['UNKNOWN', 'The buyer can ask for the original receipt using the remaining status read. Sending a new order would be a different action.'],
+      held: ['UNKNOWN', 'The buyer has no original and has spent the last status read. A hold can remain unresolved. This says nothing about whether the issuer completed the work.'],
+      saved: ['PENDING_USE', 'The original is available locally. The buyer can continue processing it without another request to the issuer.'],
+      used: ['CONFIRMED', 'The buyer has applied the original. This internal step alone does not establish that the parent case was durably closed.']
+    }[v.buyer];
+    return {
+      result, why,
+      detail: 'The model has three local outcomes. Without a buyer acknowledgement, repeating the same permitted status read still leaves all three possible. The two UNKNOWN examples differ in what action is still available.'
+    };
+  },
+  limit: 'Training Home allowed one status read. A separate Preview recovery test recorded four internal buyer states and three Home views. It counted holds, charges and completed results separately. All amounts were training units.'
+});
+
+register({
+  id: 'D3',
+  title: 'Half a point or half the score?',
+  intro: 'Take a score of 0.5. Green subtracts penalty points and stops at zero. What happens if the same number instead means a fraction of the score?',
+  type: 'Score comparison and separate risk calculation',
+  anchor: 'd3-01',
+  controls: [
+    {name: 'case', label: 'Score example', options: [['half', 'Penalty 0.5'], ['none', 'Penalty 0'], ['off', 'Ineligible, penalty 0.5']], initial: 'half'},
+    {name: 'price', label: 'Separate question cost', options: [['2', '2 units'], ['6', '6 units']], initial: '6'},
+    {name: 'weight', label: 'Risk weight', options: [['0/1', '0'], ['1/15', '1/15'], ['19/45', '19/45'], ['1/2', '1/2'], ['7/9', '7/9'], ['1/1', '1']], initial: '1/2'}
+  ],
+  compute(v) {
+    const h = v.case === 'off' ? 0 : 1;
+    const p = v.case === 'none' ? 0 : 0.5;
+    const points = h * Math.max(0, 0.5 - p);
+    const fraction = h * 0.5 * (1 - p);
+    const [n,d] = v.weight.split('/').map(Number);
+    const margin = Math.min(5*d + 45*n, 38*d - 18*n) - 4*d*Number(v.price);
+    const choice = margin === 0 ? 'Asking ties the best immediate choice.' : margin > 0 ? 'Asking is strictly better.' : 'An immediate choice is better.';
+    return {
+      result: 'Score gap of ' + (fraction - points) + (fraction > points ? ' · maximum' : ''),
+      why: 'Subtracting points gives ' + points + '. The fractional rule gives ' + fraction + '. ' + (!h ? 'An ineligible option receives zero under both rules.' : p ? 'For eligible scores and penalties between 0 and 1, only two halves give the largest gap.' : 'The inspected Green path had zero penalty and no change of winner.'),
+      detail: 'Separate risk study at cost ' + v.price + ' and weight ' + (n === 0 ? '0' : n === d ? '1' : v.weight) + '. ' + choice + (v.price === '6' ? ' Asking wins strictly between 19/45 and 7/9.' : ' Asking wins strictly above 1/15.')
+    };
+  },
+  limit: 'The fractional rule is hypothetical. A separate floating-point test preserved 2,533 of 5,151 exact ties. The risk calculation uses a fixed policy described in D3-02. These are not extra Home controls.'
+});
+
+register({
+  id: 'D4',
+  title: 'Twelve filters',
+  intro: 'A saved answer has a deadline of tick 8. Try a later tick or a new revision. Then compare the ledger at three stages of the Water experiment.',
+  type: 'Time rule and recorded Water histories',
+  anchor: 'd4-01',
+  controls: [
+    {name: 'tick', label: 'Current tick', options: [['6', '6'], ['7', '7'], ['8', '8']], initial: '7'},
+    {name: 'revision', label: 'Revision', options: [['same', 'Same'], ['new', 'Changed']], initial: 'same'},
+    {name: 'stage', label: 'Ledger example', options: [['archive', 'Archived'], ['check', 'Verifying original'], ['ready', 'Recovered']], initial: 'check'}
+  ],
+  compute(v) {
+    const tick = Number(v.tick);
+    const remaining = Math.max(0, 8 - tick - 1);
+    const stage = {
+      archive: 'An archived record preserves history.',
+      check: 'An interrupted check could leave the charge recorded with no way to resume verification in a new process.',
+      ready: 'Recovery produced a result.'
+    }[v.stage];
+    return {
+      result: tick >= 8 ? 'Expired' : v.revision === 'new' ? 'Superseded' : 'Time and revision checks pass',
+      why: (tick >= 8 ? 'Tick 8 is already outside the window.' : 'The answer is within its time window. It has ' + remaining + (remaining === 1 ? ' further full tick' : ' further full ticks') + ' before expiry.') + (v.revision === 'new' ? ' The saved revision no longer matches.' : ' The revision still matches.'),
+      detail: 'Separate ledger example. 21 spent, 0 held, 19 left. ' + stage + ' In four replays the same nine records appeared in both journals combined. A calculation started in only three of the four.'
+    };
+  },
+  limit: 'The two checks alone cannot establish current usability. The ledger examples come from a separate Water test harness. Ordinary Home did not expose Water. Its recovery demonstration used Risk.'
+});
+
+register({
+ id:'P1',title:'When does one more question matter?',type:'Local market · Recorded calculation',anchor:'p1-01',
+ intro:'Rye and Oak are printers. X and Y can process a job. Only one fact is missing. Can X serve Rye? Change the fee from 51 to 52 and see when the buyer needs an answer.',
+ controls:[{name:'fee',label:'Bank X fee in training units',options:['5','51','52','75'].map(s=>[s,s]),initial:'51'},
+ {name:'goal',label:'Decision',options:[['g4','Negotiate · G4'],['price_one','One lowest price'],['price_all','All lowest prices']],initial:'g4'},
+ {name:'coverage',label:'What the buyer knows',options:[['null','Unknown'],['false','X cannot serve Rye'],['true','X can serve Rye']],initial:'null'}],
+ compute(v){
+ const row=market.find(r=>String(r.fee)===v.fee&&r.goal===v.goal&&String(r.coverage)===v.coverage);
+ const cost=s=>(s.includes('Rye')?365:425)+(s.includes('X')?Number(v.fee):75)+3;
+ const fmt=ss=>ss.map(s=>s.replace('+',' + ')+' · '+cost(s)).join(' and ');
+ let why=row.need?'The remaining possibilities require different answers. Ask once about coverage.':v.coverage!=='null'?'The buyer already knows the coverage fact. No new question is needed.':v.goal==='price_one'?'A single winner works in both cases, even if another offer can tie.':'Both possible coverage answers lead to the same recommendation.';
+ const detail=Object.entries(row.worlds).map(([k,w])=>(k==='1'?'With coverage, ':'Without coverage, ')+fmt(w)+'.').join(' ');
+ return {result:row.need?'Can X serve Rye?':fmt(row.winners),why,detail,state:row.need?'Ask for one fact':'Ready to recommend'};
+ },
+ limit:'G4 compares the participants’ gains. Lowest price uses a different objective. Prices include a search cost of 3 units. Try fee 75 with unknown coverage, then switch between one and all lowest prices. These 36 outcomes come from a finite check. A recommendation does not authorize an order.'
+});
+const scenes=[
+ ['Mac','51 · No question','Y wins in both possible cases. The recommendation is 443.'],
+ ['Mac','52 · X cannot serve Rye','Green asked once. Y remains the answer at 443.'],
+ ['Ubuntu','52 · X can serve Rye','X is available. The sum is 365 + 52 + 3, or 420.'],
+ ['Ubuntu','52 · A repeat','The same case reused its coverage receipt. The free question count stayed at one.'],
+ ['Ubuntu','75 · Name one winner','Y at 443 is enough. A second winner would still leave this answer valid.'],
+ ['Ubuntu','75 · Name all winners','A positive coverage answer adds X. Both offers cost 443.'],
+ ['Mac','75 · Two minimum prices','With the same positive fact, the Mac also lists both pairs.'],
+ ['Mac','Decline after a free check','The owner declined the paid step. One free coverage question had already been answered.'],
+ ['Mac','Two declines · One receipt','In another case, the second decline followed reuse of the first free receipt. No paid step was sent.'],
+ ['Mac','A reply goes missing','Two training units are held. One original status check remains available.'],
+ ['Mac','The original arrives','Two units settled once. The saved answer is for Risk at fee 5. The new form shows G4 at 51.'],
+ ['Ubuntu','Reopen a recovered case','The original is present and the two units have settled. No second paid request was needed.'],
+ ['Mac','No read left','No original was found. Two units remain on hold. Keep the case open for review.'],
+ ['Ubuntu','The hold survives','Reopening the missing-record case preserves the unresolved hold. The buyer cannot infer completion.']
+];
+function elem(tag,txt){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e}
+function link(href,txt){let a=elem('a',txt);a.href=href;return a}
+function choose(parent,options,first,call){
+ const group=elem('div');group.className='row';
+ for(const [key,name] of options){const b=elem('button',name);b.type='button';b.setAttribute('aria-pressed',String(key===first));
+ b.onclick=()=>{for(const other of group.children)other.setAttribute('aria-pressed',String(other===b));call(key)};group.append(b)}
+ parent.append(group)
+}
+function render(){
+ const cid=bundled?(cards[location.hash.substring(1).toUpperCase()]?.id||'P1'):current;
+ const c=cards[cid];document.title=c.title+' · Green M3.0';$('title').textContent=c.title;$('kicker').textContent=cid+'  /  '+c.type;$('intro').textContent=c.intro;$('limit').textContent=c.limit;
+ const v=Object.fromEntries(c.controls.map(f=>[f.name,f.initial]));
+ const refresh=()=>{const a=c.compute(v);for(const field of ['result','why','detail'])$(field).textContent=a[field];$('state').textContent=a.state||'Result'};
+ for(const id of ['grid','controls','records','dots'])$(id).replaceChildren();
+ for(const f of c.controls){const g=elem('fieldset');g.append(elem('legend',f.label));choose(g,f.options,f.initial,k=>{v[f.name]=k;refresh()});$('controls').append(g)}
+ refresh();
+ $('captures').hidden=cid!=='P1';
+ if(cid==='P1'){
+ const show=i=>{const [os,title,text]=scenes[i];$('platform').textContent=os+' / '+(i+1)+' of 14';$('shot').src=pictures[i];$('shot').alt=os+' · '+title+'. '+text;$('caption').textContent=title;$('explain').textContent=text;if(!bundled)$('full').href=pictures[i]};
+ choose($('dots'),scenes.map((x,i)=>[i,String(i+1)]),0,show);show(0);
+ const p=elem('p','In each four-case Risk series, a single issuer snapshot was compatible with three Home views and four internal buyer states. One view could hide whether an internal check had already succeeded. Across 16 comparable pairs, both systems agreed on 13 decision and accounting fields. Eight pairs used different numbers of status reads.');p.style.marginBottom='18px';$('records').append(p)
+ }
+ for(const r of records.filter(r=>r.stage===cid)){
+ const item=elem('details');item.append(elem('summary',r.id+' · '+r.title));const dl=elem('dl');
+ for(const k of ['kind','scope','statement','formula','preconditions','counterexample','evidence','replay','revision','limit'])dl.append(elem('dt',k.charAt(0).toUpperCase()+k.slice(1)),elem('dd',r[k]));
+ item.append(dl);if(!bundled)item.append(link('../EVIDENCE.md#'+r.id.toLowerCase().replaceAll('.',''),'Read the evidence entry'));$('records').append(item)
+ }
+ for(const card of Object.values(cards)){if(card.id==='P1'&&cid==='P1')continue;
+ const a=link(bundled?'#'+card.id:(card.id==='P1'?'index':card.id.toLowerCase())+'.html','');a.className='tile'+(card.id===cid?' active':'');const label=elem('span',card.id);label.className='tag';a.append(label,elem('span',card.title),elem('b','↗'));$('grid').append(a)}
+}
+let last='P1';
+function route(){const id=location.hash.slice(1).toUpperCase();if(bundled&&Object.hasOwn(cards,id)){last=id;render();window.scrollTo(0,0)}else if(!location.hash&&last!=='P1'){last='P1';render();window.scrollTo(0,0)}}
+render();if(bundled){last=cards[location.hash.slice(1).toUpperCase()]?.id||'P1';addEventListener('hashchange',route)}
+</script></body></html>

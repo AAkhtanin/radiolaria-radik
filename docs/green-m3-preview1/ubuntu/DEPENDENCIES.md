@@ -1,0 +1,7 @@
+# Qualified environment
+
+Tested on Ubuntu Desktop 26.04.1 LTS x86-64 in a GNOME Wayland session. The launcher uses /bin/sh, system coreutils and /usr/bin/python3 in isolated mode. CPython 3.14.4, glibc 2.43, SQLite 3.46.1, GTK 3, WebKitGTK and JavaScriptCoreGTK API 4.1, PyGObject, GI typelibs and Ubuntu Python packages are required. See packages.tsv for observed package versions and ABI.json for exact checks. Use tar and gzip for extraction and GNU patch for a source build. The packages listed are the directly relevant system packages, not the complete Ubuntu dependency graph.
+
+Run `./Green --check` before opening. This verifies platform, Python, five binary fingerprints, eight installed package trees, the code inventory, scope and review. A matching Ubuntu version number alone does not ensure compatibility. Missing or changed files, an unsupported interpreter or an incompatible ABI can stop startup. The GUI also needs a working display, typelibs and WebKit sandbox. The check alone does not open a window or test every transitive library.
+
+Stop on any error. Keep the original files and request a newly qualified build for the current environment. Do not downgrade system libraries, change permissions, disable isolation or edit pins to pass a check. There is no bundled Python, wheel set or automatic installer. Node, Lean, Rattle and Docker are unnecessary to run this lesson. There is no live model, remote service, Water, order or payment access from this Home.

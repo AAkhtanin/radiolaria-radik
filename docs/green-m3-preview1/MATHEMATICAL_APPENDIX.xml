@@ -1,0 +1,835 @@
+<?xml version='1.0' encoding='utf-8'?>
+<appendix version="Green M3.0 Preview 1" archive="Green-M3.0-Preview-1-Mac-arm64.zip" bytes="39792850" revision="1c13b34ce6474a180b54e3c814ab6000bffebc00" build="916fb08f50a0c31be42329a2664e9dfb2547c71a0992af4480b4884656adc4ab" sha256="0b38228d031d94ec0f86807d74b2407a0c319664b9508b4a7b63a9c6bf64cafa" prior_xml_sha256="e45059548d92d3fd210213b70e3b5d184e3bc2584107013d25421831003bfe17" prior_json_sha256="57e51067659e71d6f48e649a646f7bbd7380a54c82ee88876732729b922d868d" status="Developer Preview" ubuntu_archive="Green-M3.0-Preview1-Ubuntu-amd64.tar.gz" ubuntu_bytes="3201161" ubuntu_revision="d05a5a6de87110a5552ba7c67fdc8cae74a05917" ubuntu_build="d559d84f1947fb35ac9f37690f6ddc33daef38244254c07486007a72ab7b73e5" ubuntu_sha256="88d000c51b329607bd2d3e12529bf8446fb73c83be877e39e622511f72966db1" ubuntu_source="Green-M3.0-Preview1-Ubuntu-source.tar.gz" ubuntu_source_bytes="3176617" ubuntu_source_sha256="dafdd6cade21376f424df219d765037723c46d3b7d86a603f1d15db20ff323bf">
+  <claim id="M0.BIND" stage="M0">
+    <title>One saved result, one diagnostic</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>A.1 estimate adapter</scope>
+    <statement>The estimate adapter invokes a local observer only on its first matching buyer, case and result sequence while the profile is current.</statement>
+    <formula>observe =&gt; attached AND context=(buyer,case,sequence) AND records=[] AND profile_ok AND now&lt;valid</formula>
+    <preconditions>The teaching harness supplies the observer and validated saved result. The destination, rates, currency, carton and version match.</preconditions>
+    <counterexample>Change the case while keeping the buyer and quantity. No comparison should run.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. A second call with a previous observation records a restriction.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>The expiry check precedes the observe call. The local table can already have been assembled. A diagnostic has no order authority.</limit>
+  </claim>
+  <claim id="M0.PROJECTION" stage="M0">
+    <title>Permission before projection</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>Print and seating study</scope>
+    <statement>The parent checks access and the complete scope before calling the adapter that emits local rows.</statement>
+    <formula>emit =&gt; empty_log AND allow=true AND requested_scope=bound_scope AND type(revision)=int</formula>
+    <preconditions>An in-process adapter supplies the projections.</preconditions>
+    <counterexample>Change the revision or deny access. The adapter must remain unused.</counterexample>
+    <evidence>finite illustration. Only the first approved request for the bound revision is evaluated.</evidence>
+    <replay>Use the rc2 reference case. Two deliveries to the same parent cause at most one adapter evaluation.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>This guard assumes trusted upstream binding.</limit>
+  </claim>
+  <claim id="M1.CELL" stage="M1">
+    <title>Sufficient information for a threshold</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>A.1 local observer</scope>
+    <statement>A threshold is decided exactly when every compatible complete row gives the same Boolean answer.</statement>
+    <formula>C(v)={w : projection(w)=v}. L=min T(C(v)). H=max T(C(v)). yes iff H&lt;=B. no iff L&gt;B. ambiguous iff L&lt;=B&lt;H</formula>
+    <preconditions>All 8000 rows are verified and the projection profile matches.</preconditions>
+    <counterexample>At B=H a strict upper comparison would miss a valid yes.</counterexample>
+    <evidence>finite enumeration. 2504 nonconstant thresholds. Cartons alone 45, weight alone 2264, either alone 195.</evidence>
+    <replay>Use the rc2 reference case. At n=30 the range is 33600 through 34700. A ceiling of 34100 is ambiguous from n alone.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>An incomplete table cannot support a definite answer.</limit>
+  </claim>
+  <claim id="M1.COVER" stage="M1">
+    <title>Verification of both endpoints</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>A.1 local map</scope>
+    <statement>Every recorded cell has its claimed size, bounds all its rows and attains each endpoint.</statement>
+    <formula>count(v)=|C(v)| AND all w in C(v) satisfy L(v)&lt;=T(w)&lt;=H(v) AND {L(v),H(v)} subset T(C(v))</formula>
+    <preconditions>Admitted identifiers occur once, and the ordered reference plans match.</preconditions>
+    <counterexample>Enlarging an upper endpoint by one may still bound every amount but fails attainment.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. At a singleton amount both endpoints are attained by the same row.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>This tests the recorded finite domain only.</limit>
+  </claim>
+  <claim id="M1.DOMAIN" stage="M1">
+    <title>Exact packing domain</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>A.1 finite packing</scope>
+    <statement>Every admitted copy count and paper density has one encoded stack plan in the reference enumeration.</statement>
+    <formula>m=37422*g+1100000 tenths of a milligram. C=min(20,floor(116000000/m)). b=ceil(n/C). k=ceil((n*m+4000000*b)/10000000). t=1+((n-1) mod C). q=b-1. code=320*C+16*t+b</formula>
+    <preconditions>A.1 with 60 A4 sheets per copy, a 110 g cover, one upright stack per carton, 20 copies by height. Compare shipment tariff and stack code separately.</preconditions>
+    <counterexample>Changing the assumed capacity without updating the profile must fail the reference check.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. n=139 and g=130 give C=19, q=7, t=6 and code=6184.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>This encoding is specific to the fixed packing profile.</limit>
+  </claim>
+  <claim id="M1.TARIFF" stage="M1">
+    <title>Inclusive amount test</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>A.1 budget comparison</scope>
+    <statement>The supplement starts at the ninth box. Gross mass is rounded up once for the shipment.</statement>
+    <formula>T(n,b,k)=1000*n+700+500*b+100*k+23300*[b&gt;8]. fits=(T&lt;=B)</formula>
+    <preconditions>The supplied b and k are for the same shipment. The fixed surcharge of later experiments is zero.</preconditions>
+    <counterexample>Applying the extra 23300 at exactly eight boxes changes the answer incorrectly.</counterexample>
+    <evidence>finite illustration. 8,000 packing rows checked. For 139 copies at 130 g/m2, 8 boxes and 87 started kg cost 152400 cents.</evidence>
+    <replay>Use the rc2 reference case. 139 copies, 8 boxes and 87 started kg cost 152400 cents. A limit of 153000 leaves 600 cents.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>This calculation carries no permission to spend.</limit>
+  </claim>
+  <claim id="M2.BAG" stage="M2">
+    <title>Integer lifts with fixed margins</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>Finite counted relations</scope>
+    <statement>Counted projections must admit a common table of nonnegative integer multiplicities. Two or more solutions form one reported class.</statement>
+    <formula>sum_{x in J with projection_i(x)=r} z(x)=m_i(r). z(x) in N including 0. reported=min(2,number of feasible z)</formula>
+    <preconditions>Counted inputs agree on shared margins. Inconsistent margins already imply zero solutions.</preconditions>
+    <counterexample>Matching totals alone do not guarantee a feasible joint table.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. Two binary one-column margins each equal to (1,1) allow both diagonal and off-diagonal unit tables.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Over 128 supported cells or a depleted work allowance yields unknown.</limit>
+  </claim>
+  <claim id="M2.JOIN" stage="M2">
+    <title>Existence, coverage and uniqueness</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>Finite set relations</scope>
+    <statement>Every exact realization is a subset of the natural join. The join itself is exact only when every supplied row extends. Uniqueness then requires each joint tuple to be indispensable.</statement>
+    <formula>J=join_i R_i. s_i(r)=|{x in J : projection_i(x)=r}|. exists=(|J|&gt;0). covered=all s_i(r)&gt;0. unique=covered AND every x in J has some i with s_i(projection_i(x))=1</formula>
+    <preconditions>The supplied relations are complete projections with set semantics.</preconditions>
+    <counterexample>A nonempty join can still omit a supplied row. Testing size alone is insufficient.</counterexample>
+    <evidence>finite illustration. All three column comparisons agree, but no triple satisfies all relations.</evidence>
+    <replay>Use the rc2 reference case. For binary AB and BC equality and AC inequality, all shared columns agree but J is empty.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>The empty set can be a unique exact realization without an existing tuple when every input is empty.</limit>
+  </claim>
+  <claim id="M2.KEY" stage="M2">
+    <title>Delivery versus multiplicity</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>Print and seating study</scope>
+    <statement>The receiver counts identical redelivery once and rejects conflicting values under a single local row key.</statement>
+    <formula>id=(edge,source,key). rows(id)=1 for matching repeats. unequal values for one id =&gt; unknown</formula>
+    <preconditions>Roles, units and release flags pass validation before row use.</preconditions>
+    <counterexample>Reusing one identifier with changed contents must stop the report.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. Two independent row identifiers for the same value give multiplicity two under bag semantics.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Set projection collapses equal values even across different sources.</limit>
+  </claim>
+  <claim id="M2.TREE" stage="M2">
+    <title>Counting extensions without listing the product</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>Finite join trees</scope>
+    <statement>Separator messages count the ways each local row can be extended through the other branches.</statement>
+    <formula>m(i,j,s)=sum over r in R_i with r|ij=s of product over k in N(i) except j of m(k,i,r|ki). support_i(r)=product over k in N(i) of m(k,i,r|ki)</formula>
+    <preconditions>The graph is a tree and nodes containing each column form a connected subtree. The empty product is one.</preconditions>
+    <counterexample>Disconnecting the nodes of a repeated column violates the running intersection check.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. Two compatible rows on one independent branch and three on another give six extensions of the central row.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Cyclic schemas require a different computation.</limit>
+  </claim>
+  <claim id="M3.CHOICE" stage="M3">
+    <title>Conditional first question</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>A.1 finite conditional budget</scope>
+    <statement>Each legal first question is charged on all compatible rows. Only its mixed answer classes need the other question.</statement>
+    <formula>N=|R|. E_i=sum of sizes of mixed classes under field i. mean_i=c_i+c_j*E_i/N. worst_i=c_i+c_j*[E_i&gt;0]. mean mode minimizes (N*mean_i,worst_i,i). minimax minimizes (worst_i,N*mean_i,i).</formula>
+    <preconditions>Use all density rows with equal weight. Mixed classes require permission for both fields. Worst fee must fit the remaining allowance.</preconditions>
+    <counterexample>The cheapest first question can need a second field on most answers.</counterexample>
+    <evidence>finite illustration. 30 copies, equal density weights. Ask started kg at 34099 cents and boxes at 34100.</evidence>
+    <replay>Use the rc2 reference case. For 30 copies and fees (1,5), allowance 6, mean mode asks k at 34099 cents and b at 34100.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>No response probabilities or charges for wall time enter this score.</limit>
+  </claim>
+  <claim id="M3.HITTING" stage="M3">
+    <title>Minimal sufficient field sets</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>Three-bit selector control</scope>
+    <statement>Every pair of worlds with opposite labels must differ in at least one visible field.</statement>
+    <formula>D(i,j)=(i XOR j) AND allowed. S sufficient iff S intersects every D(i,j) with label(i)=0 and label(j)=1. Keep inclusion-minimal S.</formula>
+    <preconditions>Only allowed bits may be selected.</preconditions>
+    <counterexample>If the only difference is forbidden there is no sufficient subset.</counterexample>
+    <evidence>finite enumeration. 2504 nonconstant thresholds. Cartons alone 45, weight alone 2264, either alone 195.</evidence>
+    <replay>Use the rc2 reference case. Labels 0 and 1 only at indices 0 and 3 admit either mask 1 or mask 2 alone when all bits are allowed.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Static sufficiency does not determine the least expensive adaptive strategy.</limit>
+  </claim>
+  <claim id="M3.WORK" stage="M3">
+    <title>Choice versus observation</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>A.1 teaching budget handler</scope>
+    <statement>The selective branch can stop or request one field. The other modes group all missing fields, including when the observer proposes stopping.</statement>
+    <formula>missing={b,k} minus visible. control_work=missing. select_work={i} for a chosen field i, otherwise empty. spent_next=spent+cost(fields)</formula>
+    <preconditions>The request must still be live, allowed and affordable.</preconditions>
+    <counterexample>Observer failure must preserve the fixed field list.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. When n alone implies yes, a selective decision asks nothing while the fixed route can still request b and k together.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>A grouped read is one request for two fields. This is a local teaching path.</limit>
+  </claim>
+  <claim id="M4.CELL" stage="M4">
+    <title>Cache the range, reconsider the goal</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>A.1 continuation</scope>
+    <statement>Only successfully computed endpoint pairs are kept under the physical inputs and specific evidence. The ceiling is applied again.</statement>
+    <formula>cache_key=H(grid,physical(grant),search,{key:H(fact) for visible keys}). cache_value=(L,H_max)</formula>
+    <preconditions>The local saved range must have the expected key and pass the owner check. Reuse across revisions requires memo enabled.</preconditions>
+    <counterexample>Losing b must change the key even when the copy count stays unchanged.</counterexample>
+    <evidence>finite illustration. With two boxes, 34100 cents suffices. Withdrawing that fact reopens the question.</evidence>
+    <replay>Use the rc2 reference case. For n=30 and b=2 the interval [33600,34100] answers yes at 34100 but still needs information at 34099.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>A cache hit is neither a new grant nor a reset of prior expense.</limit>
+  </claim>
+  <claim id="M4.CONFLICT" stage="M4">
+    <title>Separate inconsistency from exhausted search</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>A.1 consistency</scope>
+    <statement>An admitted partial assignment must extend to at least one physical row. An exhausted test cannot justify calling the assignment impossible.</statement>
+    <formula>R(F)={w in R_n : all supplied coordinates match F}. checked AND R(F)=empty =&gt; conflict. unfinished =&gt; search.</formula>
+    <preconditions>Only currently usable facts enter this physical query.</preconditions>
+    <counterexample>Do not convert an exhausted search into a definite no.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. At n=30, b=3 and k=19 each occur separately but never together. Removing the stale b allows k=19.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>An empty cell remains empty under additional restrictions on the same domain. A changed physical revision or removal of a premise needs a fresh test.</limit>
+  </claim>
+  <claim id="M4.ELIGIBLE" stage="M4">
+    <title>When an observation survives revision</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>A.1 memory</scope>
+    <statement>The field value must have the right physical context and unit and remain valid by both time and revision.</statement>
+    <formula>eligible iff valid(g) AND context(f)=physical(g) AND key and unit match AND value(f) is an integer in [1,1920] AND issued(f)&lt;=now&lt;until(f) AND epoch(f)&lt;=epoch(g)&lt;lease(f)</formula>
+    <preconditions>Prior recovery separately checks reuse permission, the source and a strictly earlier epoch. The current context includes the stock revision.</preconditions>
+    <counterexample>At the lease endpoint equality already rules out use.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. Changing only a ceiling need not change the stock. Changing the stock invalidates a previous measurement even at the same weight.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>An eligible observation gives no independent permission to ask again.</limit>
+  </claim>
+  <claim id="M4.FUTURES" stage="M4">
+    <title>Equivalence under permitted continuations</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>Finite continuation experiment</scope>
+    <statement>States can share a class only if their present outputs and every permitted continuation agree in the specified observation model.</statement>
+    <formula>P0=labels(observation). Pnext(s)=label(P(s),[(out(s,a),P(next(s,a))) or disabled for each a]).</formula>
+    <preconditions>Deterministic labelled transitions and a fixed observer. Disabled events have their own marker.</preconditions>
+    <counterexample>Current-output equality alone can merge distinct futures.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. Two identical current answers must split if one next check can ask a question and the other cannot.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Adding new observable events or a new audience can invalidate an earlier equivalence.</limit>
+  </claim>
+  <claim id="M4.SURCHARGE" stage="M4">
+    <title>Fixed surcharge and residual ceiling</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>A.1 memory with fixed surcharge</scope>
+    <statement>After a compatible interval is established, translate the amount threshold by the fixed surcharge.</statement>
+    <formula>B_eff=B-extra. yes iff H&lt;=B_eff. no iff L&gt;B_eff. otherwise the answer depends on the remaining rows.</formula>
+    <preconditions>The surcharge is fixed independently of the physical packing. All base prices are positive.</preconditions>
+    <counterexample>A contradictory physical pair must still stop before the zero-budget shortcut.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. When extra=B, even the cheapest positive order exceeds the ceiling.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>The fixed and observation routes can acquire more data for comparison.</limit>
+  </claim>
+  <claim id="M5.ATTEMPT" stage="M5">
+    <title>Unresolved attempts retain their charge</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>MultiRoot teaching buyer</scope>
+    <statement>A buyer cannot start another question when its ledger still lacks evidence on an earlier attempt.</statement>
+    <formula>pending=count(attempts)-count(non_null_evidence). enqueue requires pending=0 AND field in allow AND sum(charges)+fee(field)&lt;=cap</formula>
+    <preconditions>The buyer also verifies the current grant and send right inside its local transaction.</preconditions>
+    <counterexample>Treating absent evidence as a negative reply could authorize an extra request.</counterexample>
+    <evidence>finite illustration. One pending unit blocks a second request costing five even under a six-unit cap.</evidence>
+    <replay>Use the rc2 reference case. A pending charge of 1 under cap 6 blocks a new charge of 5 even though the total would fit.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>The local ledger records an attempt. It cannot establish remote execution by itself.</limit>
+  </claim>
+  <claim id="M5.COMMON" stage="M5">
+    <title>A common question tree for adjacent ceilings</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>Two-owner A.1 policy</scope>
+    <statement>Paired policies stop together or ask the same permitted field for every possible answer. Padding a determined case is disallowed.</statement>
+    <formula>Pair=(T-1,T). Both decided =&gt; (0,0,stop). Exactly one decided =&gt; infeasible. Otherwise minimize (c_f*N+sum_g total_g,c_f+max_g worst_g,f) over feasible common fields.</formula>
+    <preconditions>Nonempty compatible rows, immediate stopping, allowed fields, c_b=1 and c_k=5 with enough allowance in the example. The recurrence charges each density row once per ceiling.</preconditions>
+    <counterexample>If only one threshold is resolved, asking a filler question violates immediate stopping.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. For n=30 and T=34100, the common k policy costs 250 per 50-row population. The two-ceiling total is 500 versus 250+50=300 ordinarily.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Identical field sequences protect only the specified paired observation. Answers, time and other prior knowledge can matter.</limit>
+  </claim>
+  <claim id="M5.SAVE" stage="M5">
+    <title>Separate receipt from authority to close</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>MultiRoot teaching buyer</scope>
+    <statement>When a new decision is definite, losing the right to save leaves the case revoked without issuing a completion boundary.</statement>
+    <formula>step in {yes,no} AND save=false =&gt; close(revoked), no new completion marker</formula>
+    <preconditions>The owner checks the case and evaluates available evidence before finalization.</preconditions>
+    <counterexample>A definite price answer alone cannot authorize saving.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. A valid reply may remain chargeable after finalization rights are withdrawn.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Previous acknowledgments of already closed cases use a separate path.</limit>
+  </claim>
+  <claim id="M5.STOCK" stage="M5">
+    <title>Capacity is per resource owner</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>Reduced stock trace check</scope>
+    <statement>A two-portion stock can satisfy one two-portion reservation. Duplicate order identifiers are excluded from the owner ledger.</statement>
+    <formula>held_j=sum_{i&lt;=j} 2*[result_i=RESERVED]. free_j=2-held_j. 0&lt;=held_j&lt;=2.</formula>
+    <preconditions>Initial stock is two portions, identifiers are distinct and this exercise has no release events.</preconditions>
+    <counterexample>Counting both buyers as successful on one owner exceeds capacity.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. Two competing buyers of the same stock have at most one reservation. Two independent stocks can each serve one.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>The reduced trace checker does not establish general distributed serializability.</limit>
+  </claim>
+  <claim id="M6.AVF" stage="M6">
+    <title>Advisory ranking after eligibility</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M6 AVF reference</scope>
+    <statement>Rank eligible question groups by their best losses. A masked candidate with displayed score zero cannot win or confer permission.</statement>
+    <formula>v_q=min_policy loss(q,policy). s_q=2^(-number of distinct v strictly below v_q) for eligible q</formula>
+    <preconditions>This ranking fixture includes one expired reuse candidate</preconditions>
+    <counterexample>Unmasking the expired candidate contradicts the reference ordering even if its score stays zero.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. Three distinct eligible losses give scores 1, 1/2 and 1/4. Expired reuse is masked with score zero.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>This is the checked AVF projection for this experiment. No generic score calibration or permission follows.</limit>
+  </claim>
+  <claim id="M6.FEEDBACK" stage="M6">
+    <title>One retained packaging observation</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M6 separate packaging experiment</scope>
+    <statement>An admitted earlier wet report changes the next decision under a fixed illustrative update rule.</statement>
+    <formula>p=(1+n)/(50+n). Direct=365+135p. Inspect=367+60p. Fallback=425</formula>
+    <preconditions>One linked observation, no other changed terms, inspection costs 2</preconditions>
+    <counterexample>Do not count an unbound historical item or count one receipt twice.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. At n=0 direct minus inspection is -1/2. At n=1 it is 16/17 and inspection wins.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>A controlled dependency on history does not establish empirical causation or enter the Home market menu.</limit>
+  </claim>
+  <claim id="M6.G4" stage="M6">
+    <title>Negotiated leader with a floor</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>M6 and M7 finite market reference</scope>
+    <statement>G4 retains all highest products on the eligible Pareto front. Gains of zero and one have identical multiplicative weight.</statement>
+    <formula>G4(a)=product_i max(1,g_i(a)). Leaders=argmax over eligible nondominated a</formula>
+    <preconditions>Individually rational deals and a fixed teaching unit</preconditions>
+    <counterexample>Scores for gain pairs (2,6) and (3,4) tie. Display order cannot authorize one.</counterexample>
+    <evidence>finite illustration. Rye+Y scores 330000. Equal products of 12 retain both leaders in a tie.</evidence>
+    <replay>Use the rc2 reference case. Rye+Y has gains 110, 50 and 60 for participants and zero for the other roles. Its score is 330000.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>An advisory rule with a floor depends on gain scale. It grants no authority.</limit>
+  </claim>
+  <claim id="M6.PARETO" stage="M6">
+    <title>Feasible deals and Pareto order</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M6 arithmetic reproduced by M7 finite reference</scope>
+    <statement>Remove any individually rational deal that another eligible deal improves for one role without hurting any role.</statement>
+    <formula>Use fixed role order (Buyer,Rye,Oak,Y,X). g_Buyer=V-p-f, g_chosen_mill=p-c, g_chosen_bank=f-e, all unused roles have gain 0. a dominates b iff g(a)≥g(b) componentwise and g(a)≠g(b).</formula>
+    <preconditions>Ready visible posted offers, compatibility, search plus price plus fee within budget, gains nonnegative</preconditions>
+    <counterexample>Two different deals with equal gain vectors do not dominate each other.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. With X fee 5 and Oak price 425, buyer gain is 120. Buyer utility is 117 after search cost 3.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Search is also paid outside the agreement. This reference applies only to the posted menu.</limit>
+  </claim>
+  <claim id="M6.POLICY" stage="M6">
+    <title>Price of a contingent question</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M6 risk laboratory, J only in the admitted Home example</scope>
+    <statement>Choose a complete contingent policy before the signal and include the inquiry fee once in each realized loss.</statement>
+    <formula>L=loss(state,action(signal))+fee. P(L)=(1-p)P(L given favorable)+p P(L given adverse)</formula>
+    <preconditions>X cannot serve Rye. Y costs 75. One optional signal and prescribed late fallback. Processor ALERT excludes Oak+X. The example uses the fixed teaching likelihoods and a late penalty of 25.</preconditions>
+    <counterexample>Adding Oak+X after processor ALERT changes the admissible policy count.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. At p=1/20 and X fee 5 the mean criterion chooses Oak+X directly. J buys the processor signal for 2 and recommends Rye+Y on ALERT.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>A positive compatibility fact is outside this fallback contract. No posting occurs.</limit>
+  </claim>
+  <claim id="M6.RISK" stage="M6">
+    <title>Upper-tail decision loss</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M6 rational risk reference</scope>
+    <statement>The risk criterion combines average loss with the average of the upper loss tail. An atom on the boundary contributes only the required mass.</statement>
+    <formula>E=sum_x p_x x. C_a=min_t[t+sum_x p_x max(0,x-t)/(1-a)]. J=E+w(C_a-E)</formula>
+    <preconditions>Normalized rational masses, probabilities hypothetical</preconditions>
+    <counterexample>Taking the full worst atom as the whole tail gives 100 and fails the split-tail identity.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. Loss 0 with mass 19/20 and 100 with mass 1/20 gives E=5, C=50, J=65/4.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>No probability calibration or realized performance claim.</limit>
+  </claim>
+  <claim id="M6.STABLE" stage="M6">
+    <title>Unilateral deviations and partial evidence</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M6 Strong GT finite reference</scope>
+    <statement>One profitable deviation disproves stability. Missing alternatives prevent a positive certificate unless the relevant comparison is complete.</statement>
+    <formula>d_i=max(0,max_a[u_i(a,s_-i)-u_i(s)]). Stable iff all d_i=0 and coverage is complete</formula>
+    <preconditions>Finite two-player reference with two moves each</preconditions>
+    <counterexample>Omit a deviation from DD and expect UNESTABLISHED.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. In the displayed dilemma DD is stable with payoffs (1,1), although CC yields (3,3).</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>No coalition or mixed-strategy claim.</limit>
+  </claim>
+  <claim id="M6.SUPPORT" stage="M6">
+    <title>Classifying choices across admissible markets</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M6 local teaching component</scope>
+    <statement>A claim about every completion requires the intersection of its outcomes.</statement>
+    <formula>N=intersection_w A(w), P=union_w A(w), I=U minus P</formula>
+    <preconditions>One unobserved coverage field, Boolean evidence, completed join</preconditions>
+    <counterexample>Opposite Boolean facts imply CONFLICT, never vacuous certainty.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. At fee 5 the G4 leader is Rye+Y for either answer, but the first-choice mill depends on coverage.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>No classification on an incomplete join.</limit>
+  </claim>
+  <claim id="M7.BOUNDARY" stage="M7">
+    <title>Two switches in the G4 question</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>M7 laboratory sweep and restricted Home illustration</scope>
+    <statement>In the fixed fee sweep the presence of Rye+X changes the negotiated winner only inside an integer interval.</statement>
+    <formula>S_X=50*(185-f)*max(1,f-2), S_Y=330000. S_X&gt;S_Y iff 52&lt;=f&lt;=135 for integer X fees 2 through 180 and compatible Rye.</formula>
+    <preconditions>Posted base menu with Y fee 75 and search 3. Oak+Y scores 225000. Oak+X scores 75*(125-f)*max(1,f-2) when eligible, with f&lt;=122. Both fall below Rye+Y.</preconditions>
+    <counterexample>A monotone ask-above-51 rule incorrectly asks at 136.</counterexample>
+    <evidence>local component replay. Two received coverage states across 179 integer fees. The calculation requests coverage on 84 fees from 52 through 135 inclusive. Home checked 51 and 52 on one fresh installation, not 135 or 136.</evidence>
+    <replay>Use the rc2 reference case. Scores at 51,52,135,136 are 328300,332500,332500,328300 for Rye+X. Coverage matters at 84 of 179 fees.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Only 51 and 52 of these four boundary points are Home inputs. The upper switch is a laboratory result.</limit>
+  </claim>
+  <claim id="M7.COST" stage="M7">
+    <title>Cost counters from paired runs</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>M7 archived comparison, checked again in M9</scope>
+    <statement>Count Work programs, native attempts and paid inquiries separately. The active mode reduced the first two counts while keeping all fourteen paid inquiries.</statement>
+    <formula>reduction=100(A-C)/A. Confirmed cases plus pending cases equal issued cases</formula>
+    <preconditions>Archived M7 comparison, billing simulated with teaching units</preconditions>
+    <counterexample>Treating all 12 issuer records as 12 buyer confirmations overstates confirmed cases.</counterexample>
+    <evidence>local component replay. Control and active used 105 and 74 programs, 276 and 214 native attempts, 14 and 14 paid teaching sends. Each mode retained five pending attempts.</evidence>
+    <replay>Use the rc2 reference case. Control A and observation B each used 105 programs and 276 native attempts. Active C used 74 and 214, down 29.52 and 22.46 percent respectively. Each arm sent 14 paid inquiries and closed with 9 confirmed and 5 unresolved cases holding 10 units.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Zero reduction in paid sends. No measured provider cost or fresh installer speedup follows.</limit>
+  </claim>
+  <claim id="M7.LEDGER" stage="M7">
+    <title>Pending and confirmed accounting</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M7 buyer accounting</scope>
+    <statement>A local inquiry allocates units once, and observation moves the same allocation from pending to confirmed.</statement>
+    <formula>A=H+C=sum_i cost_i≤2. H sums pending rows, C sums observed rows</formula>
+    <preconditions>Coverage cost 0 and processor cost 2</preconditions>
+    <counterexample>Two entries for one field fail the uniqueness check even if one costs zero.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. A lost processor answer gives H=2,C=0. A valid original gives H=0,C=2.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>The bound is per case. An unresolved outcome does not imply a refund.</limit>
+  </claim>
+  <claim id="M7.MEMORY" stage="M7">
+    <title>Scope of a saved response</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M7 local evidence linkage</scope>
+    <statement>A previous coverage fact can be reused only after its request and evidence match the current grant and stored attempt.</statement>
+    <formula>reuse requires observed row AND equal case, version, grant, ticket, request reference and expiry AND enabled reuse</formula>
+    <preconditions>Existing valid permission, domain and local terms</preconditions>
+    <counterexample>A mismatched version invalidates reuse even when the Boolean value is unchanged.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. A change of goal can reuse the coverage bit while recomputing the new decision.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>A retained price or previous processor signal cannot replace the new market terms.</limit>
+  </claim>
+  <claim id="M7.OBJECTIVE" stage="M7">
+    <title>The goal determines the useful question</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M7 single-field selector</scope>
+    <statement>A shared minimizer suffices for one minimum. All minimizers and G4 require the same complete leader set across worlds.</statement>
+    <formula>ASK(one) iff intersection W_b is empty. ASK(all or G4) iff intersection W_b differs from union W_b</formula>
+    <preconditions>Two mills and two banks, one possible missing fact</preconditions>
+    <counterexample>Returning only Rye+Y for ALL loses an equal winner in one completion.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. At fee 75 the minimum is 443. Rye+Y always wins and Rye+X joins the tie only with coverage. ONE can skip the question. ALL needs the fact.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>A sufficient answer does not authorize dispatch. In the one-minimum tie at 75, the active mode changed the single recommendation from Rye+X to Rye+Y while preserving optimality.</limit>
+  </claim>
+  <claim id="M7.PLAN" stage="M7">
+    <title>From decision to a Work program</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M7 integrated local buyer</scope>
+    <statement>Active selection queries coverage only when needed for the answer or required by the separate risk contract. A full planning Work still runs.</statement>
+    <formula>need=selector.need OR goal=risk. Planning input=market with admitted bit when needed, otherwise partial market</formula>
+    <preconditions>Current terms, active mode, separately checked evidence</preconditions>
+    <counterexample>Treating risk as only a price comparison can omit a required fact.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. G4 at 51 can skip coverage. At 52 an initial plan needs it, while a subsequent permitted use can reuse it.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>A skipped question does not imply a saved paid request or fewer remote model calls.</limit>
+  </claim>
+  <claim id="M7.RECOVER" stage="M7">
+    <title>One status query for an unknown result</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M7 local status path</scope>
+    <statement>Only an unresolved case with current read permission and no prior query can begin a status read. The recorded query precedes exchange.</statement>
+    <formula>can_query=UNKNOWN AND read_allowed AND query_count=0</formula>
+    <preconditions>Existing issued operation and valid underlying terms</preconditions>
+    <counterexample>A status read cannot create another paid attempt.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. An empty first read leaves the operation unresolved. A second request reaches EXHAUSTED in this handler.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>No guarantee that a missing answer eventually becomes available.</limit>
+  </claim>
+  <claim id="M8.ADAPTER" stage="M8">
+    <title>Single-field deployment adapter</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M8 adapter used by local Home</scope>
+    <statement>The market supplies a verified coverage bit or both completions. It uses the finite selector at zero fee for this one field.</statement>
+    <formula>rows={(b,leaders_b)}. price=[0], allowance=0. ONE only for price_one, otherwise ALL</formula>
+    <preconditions>Two named mills and banks, visible and ready with only one possible unknown</preconditions>
+    <counterexample>Reject incomplete coverage instead of reporting a guaranteed winner.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. A free question may still be required on a fresh case even with zero inquiry budget.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>The price of this field is separate from the two-unit processor signal.</limit>
+  </claim>
+  <claim id="M8.ADAPTIVE" stage="M8">
+    <title>Worst-case price of an adaptive question</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>M8 adaptive selector</scope>
+    <statement>Each useful field partitions the remaining rows. Prefer the least worst-case total price, then the cheapest first question, then the lowest index.</statement>
+    <formula>V(C)=0 if resolved. Otherwise V(C)=min_j [p_j+max_v V(C restricted to j=v)] over available splits with every child solvable. No such split gives UNRESOLVED. Among ties minimize (p_j,j).</formula>
+    <preconditions>Complete relation, finite approved prices, unknown rows remain possible</preconditions>
+    <counterexample>A field with even one unresolved child cannot guarantee a complete response.</counterexample>
+    <evidence>finite enumeration. Exact selector on 16 rows reaches paths acd and ae at costs 3 and 4.</evidence>
+    <replay>Use the rc2 reference case. An exact reading and a sufficient band both costing 1 tie on price. With equal first prices the lower index wins.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>No depth or disclosure objective appears in this tie order. In the 16-row constrained example, the selector reaches depth 3 at worst cost 4. Another tree attains depth 2 at the same cost.</limit>
+  </claim>
+  <claim id="M8.BOUNDS" stage="M8">
+    <title>Abstention and search limits</title>
+    <kind>Prior reference / IMPLEMENTED</kind>
+    <scope>M8 finite selector</scope>
+    <statement>State exhaustion, missing information, conflict and a known price above allowance have distinct outcomes.</statement>
+    <formula>rows≤128, fields≤8, winners per row≤32, visited cells≤8192. LIMIT iff computed finite V exceeds allowance</formula>
+    <preconditions>Well-typed input, complete flag reflects caller evidence</preconditions>
+    <counterexample>Treating a truncated search as evidence that no solution exists confuses distinct states.</counterexample>
+    <evidence>source inspection. The underlying source was inspected privately. This entry gives the reference revision only. The mathematical statement is scoped to the recorded assumptions.</evidence>
+    <replay>Use the rc2 reference case. A one-bit split costing 1 with budget 0 yields LIMIT if the search completes. A zero search cap instead yields INCOMPLETE on a nonempty relation.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Invalid schemas can raise validation errors. No action authority is emitted.</limit>
+  </claim>
+  <claim id="M8.CELL" stage="M8">
+    <title>A common winner over the full cell</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>M8 finite selector</scope>
+    <statement>ONE needs a common winner across every consistent row. ALL needs equality of the entire winner sets.</statement>
+    <formula>ONE: intersection_i W_i is nonempty. ALL: every W_i=W_1. Every W_i empty implies NO_ACTION first</formula>
+    <preconditions>Complete relation, empty set represents refusal</preconditions>
+    <counterexample>A pairwise overlap test would accept this three-row cell incorrectly.</counterexample>
+    <evidence>finite illustration. All pairs overlap, yet there is no winner common to all three worlds.</evidence>
+    <replay>Use the rc2 reference case. AB, BC and AC have pairwise overlap but no common winner. ONE remains OPEN.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>An empty input relation yields CONFLICT separately.</limit>
+  </claim>
+  <claim id="M8.DISCLOSURE" stage="M8">
+    <title>What a sequence reveals</title>
+    <kind>Prior reference / PARTIAL</kind>
+    <scope>M8 synthetic replay on the packaged selector</scope>
+    <statement>The same final action can cover several worlds distinguished by a complete sequence of permitted answers.</statement>
+    <formula>U(f)=count of nonempty classes of f having exactly one member</formula>
+    <preconditions>Fixed public geometry and deterministic selector, observed answers available</preconditions>
+    <counterexample>Equating price with disclosure predicts identical class sizes in the two threshold experiments.</counterexample>
+    <evidence>local component replay. In a 12-position synthetic example, output alone distinguished 4 singletons and the sequence distinguished 9. An equal-price example left 1 or 32 raw possibilities.</evidence>
+    <replay>Use the rc2 reference case. Final answers give 4 singleton classes. Complete paths give 9. Separately, equal-price threshold fields can leave either 1 or 32 readings per class.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Both profiles are outside the ordinary training menu. This measures class sizes, not an empirical privacy probability.</limit>
+  </claim>
+  <claim id="M8.MINIMAL" stage="M8">
+    <title>Static sufficient field sets</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>M8 static reference</scope>
+    <statement>A field set suffices when every cell induced by its values already has a valid answer under the requested mode.</statement>
+    <formula>valid(S) iff every cell of projection_S is resolved. Keep S iff valid(S) and no proper subset is valid</formula>
+    <preconditions>Checked complete relation and at most eight fields</preconditions>
+    <counterexample>A forbidden field cannot belong to a returned mask.</counterexample>
+    <evidence>finite enumeration. 2504 nonconstant thresholds. Cartons alone 45, weight alone 2264, either alone 195.</evidence>
+    <replay>Use the rc2 reference case. For two different unique winners separated by one permitted bit the only minimal mask is 1.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Minimal by inclusion does not imply minimum price or adaptive optimality.</limit>
+  </claim>
+  <claim id="M9.EXPIRY" stage="M9">
+    <title>A receipt survives the right boundary</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>M9 rc2 local history</scope>
+    <statement>When a verified receipt has settled and a parent calculation is unfinished, the remaining permission determines whether it can be used locally.</statement>
+    <formula>T=issued+518400. For an otherwise valid pending use, now&lt;T permits local completion and now≥T projects HISTORICAL with no advice</formula>
+    <preconditions>Current clock and consistent case, operation, work, head and receipt</preconditions>
+    <counterexample>A fresh payment or a new external status read for this settled case would violate the recovery rule.</counterexample>
+    <evidence>installed Home. At minus one second local completion succeeded. At zero and plus one the receipt was historical. All six direct and switch trials kept two settled units, one simulated send and zero reads.</evidence>
+    <replay>Use the rc2 reference case. At T-1 completion is possible once. At T and T+1 the display retains 2 settled and 0 held, with no current winner.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>A completed calculation that later expires is a separate EXPIRED path. No clock rollback guarantee.</limit>
+  </claim>
+  <claim id="M9.GATE" stage="M9">
+    <title>Explicit Home admission</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>M9 Home training panel</scope>
+    <statement>A new market is off. An initial view offers only activation. Planning accepts a closed list of fees and goals.</statement>
+    <formula>f in {5,51,52,75}. goal in {g4,price_one,price_all,risk}. risk implies f=5</formula>
+    <preconditions>Current panel stamp for state-changing commands, exact field schema</preconditions>
+    <counterexample>136 is outside this menu even though the separate reference evaluates it.</counterexample>
+    <evidence>installed Home. From a fresh off state, 51 skipped and 52 asked. A quote profile was refused before reaching the market selector.</evidence>
+    <replay>Use the rc2 reference case. A fresh G4 plan can skip coverage at 5 and 51, and needs it at 52 and 75. The fee 75 also gives the minimum-price tie when X serves Rye.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Only market.single_coverage.v1 under the local teaching handler. No evidence of model transport.</limit>
+  </claim>
+  <claim id="M9.ISSUE" stage="M9">
+    <title>Approval binds one local inquiry</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>M9 local buyer</scope>
+    <statement>Before handing off the request, the buyer commits a unique pending attempt and records that the permission was used.</statement>
+    <formula>amount=2 AND approved AND permit=scope AND at≤now&lt;until AND no existing processor attempt for this case</formula>
+    <preconditions>The exact approved plan and current grant are rechecked in the local transaction</preconditions>
+    <counterexample>After a plan revision, an earlier authorization cannot authorize the revised proposal.</counterexample>
+    <evidence>installed Home. In the approved local risk scenario one authorization led to one simulated transmission. No purchase or live request.</evidence>
+    <replay>Use the rc2 reference case. An interrupted exchange can leave a pending amount even though no final advice was produced.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>No general distributed transaction guarantee. No provider or money moves.</limit>
+  </claim>
+  <claim id="M9.RETAIN" stage="M9">
+    <title>Retention on explicit case switch</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>M9 rc2 local history</scope>
+    <statement>A verified historical summary or an interrupted free observation can survive the case switch in the buyer control record.</statement>
+    <formula>Retain the last projected row on a case switch only for HISTORICAL or a matching interrupted free question, with case, event, status, receipt and paid amount matching the old state and held=0.</formula>
+    <preconditions>Settled historical case or matching interrupted free request</preconditions>
+    <counterexample>A different receipt reference fails the retention check.</counterexample>
+    <evidence>installed Home. After a case switch and reopen the original receipt remained in the history window. Both tested interrupted free requests remained visible.</evidence>
+    <replay>Use the rc2 reference case. An old settled receipt remains visible after a new plan and restart within the history window.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Display retention is bounded. The record gives no authority to reuse expired advice.</limit>
+  </claim>
+  <claim id="M9.UNKNOWN" stage="M9">
+    <title>No inference from silence</title>
+    <kind>Prior reference / VERIFIED</kind>
+    <scope>M9 local buyer projection</scope>
+    <statement>An operation without an observed receipt retains its full reservation. A new case is blocked while the result is unknown.</statement>
+    <formula>UNKNOWN implies held=2 and paid=0. Status requires an enabled live case, read permission and no prior query</formula>
+    <preconditions>One original processor request and a valid pending record</preconditions>
+    <counterexample>Absence of a status record cannot authorize another issue.</counterexample>
+    <evidence>installed Home. One read restored a lost original. An empty read left two units held. Expired unanswered cases retained two units with zero status reads.</evidence>
+    <replay>Use the rc2 reference case. An empty read leaves two units held. Expiry before any read leaves the count at zero.</replay>
+    <revision>9accd8836f8a123869fb264a102d27665a470ffd</revision>
+    <limit>Turning the panel off preserves the obligation. Eventual recovery is not guaranteed.</limit>
+  </claim>
+  <claim id="ZH1-01" stage="ZH1">
+    <title>Printing offers</title>
+    <kind>Historical Home and grid</kind>
+    <scope>Two offers, two objectives</scope>
+    <statement>At 146600 cents B can be named. Listing every winner requires checking whether A ties. The Mac recorded one live P01 and seven local decisions. The curator records eight separate local Ubuntu decisions.</statement>
+    <formula>Reducing the cap from 152000 to 151999 cents preserves 8000 ASK outcomes at each cap.</formula>
+    <preconditions>Keep the price grid and alternatives fixed.</preconditions>
+    <counterexample>One single-answer case changes from KNOWN to ASK. One full-list case changes from ASK to NO_ACTION.</counterexample>
+    <evidence>Eight Mac rows and the separate 40004-comparison budget sweep.</evidence>
+    <replay>Compare both objectives row by row for each cap and each possible price.</replay>
+    <revision>241333927b220c32a4fb5ac000706c9e9ed7ed82</revision>
+    <limit>Historical Ubuntu count by report. A matching total can hide different cases.</limit>
+  </claim>
+  <claim id="ZH2-01" stage="ZH2">
+    <title>Gutenberg packing</title>
+    <kind>Historical generation and finite calculation</kind>
+    <scope>160 run sizes by 50 densities</scope>
+    <statement>One of three model responses generated 505 bytes of WebAssembly text. The 115-byte module covered 8000 inputs in the historical experiment.</statement>
+    <formula>m=60*210*297*g+110000000 micrograms. c=min(20,floor(11600000000/m)). b=ceil(n/c). t=1+(n-1) mod c. kg=ceil((n*m+400000000*b)/1000000000).</formula>
+    <preconditions>Integer copies n=1..160. Paper g=130..179 g/m^2. Uniform stacks.</preconditions>
+    <counterexample>Using n mod c as the last box count makes a full final box look empty in 466 cases.</counterexample>
+    <evidence>Mac Home experiment and separate Ubuntu calculation recorded in the Gutenberg note.</evidence>
+    <replay>Run example.py and compare t to the remainder for each pair.</replay>
+    <revision>4a25c732ac18d0ba8d974e3b94b12a79b58de0a1</revision>
+    <limit>Python repeats the arithmetic only. No model, compiler or generated module is invoked here.</limit>
+  </claim>
+  <claim id="ZH2-02" stage="ZH2">
+    <title>The eight-box question</title>
+    <kind>Prior Lean proof</kind>
+    <scope>Synthetic tariff A.1 in whole euros at a cap of 1530</scope>
+    <statement>The quote fits for 1 to 115 copies and fails for 140 to 160. Between 116 and 139 ask whether eight boxes suffice.</statement>
+    <formula>P=10*n+7+5*b+kg+233*[b&gt;8]. P&lt;=1530 iff n&lt;=115 or (116&lt;=n&lt;=139 and b&lt;=8).</formula>
+    <preconditions>Same packing assumptions as ZH2-01.</preconditions>
+    <counterexample>119 copies at 96 billable kilograms can cost 1333 or 1571 euros. At 120 copies weight alone settles affordability.</counterexample>
+    <evidence>Historical Lean proof of the threshold rule. Weight examples are finite checks.</evidence>
+    <replay>Run example.py and group each run size by kilogram count. Compare affordability within groups.</replay>
+    <revision>4a25c732ac18d0ba8d974e3b94b12a79b58de0a1</revision>
+    <limit>The proof covers the mathematical rule. Equivalence to the generated module remains outside its scope.</limit>
+  </claim>
+  <claim id="ZH2-03" stage="ZH2">
+    <title>Disclosure by answer</title>
+    <kind>Finite comparison</kind>
+    <scope>1200 middle-band inputs</scope>
+    <statement>The binary reply leaves more possible densities on 992 inputs and the same number on 208.</statement>
+    <formula>Compare count(g with identical b&lt;=8 answer) to count(g with identical b).</formula>
+    <preconditions>Fixed known run size. Density is the only hidden field.</preconditions>
+    <counterexample>A binary reply can still leave exactly as few candidates as the box count.</counterexample>
+    <evidence>Gutenberg answer partitions.</evidence>
+    <replay>Run example.py and count candidates separately per n.</replay>
+    <revision>4a25c732ac18d0ba8d974e3b94b12a79b58de0a1</revision>
+    <limit>Counts measure possibilities under a fixed prior set. They do not measure secrecy.</limit>
+  </claim>
+  <claim id="ZH2-04" stage="ZH2">
+    <title>Changing the budget</title>
+    <kind>Finite comparison</kind>
+    <scope>Distinct adjacent price cuts per run size</scope>
+    <statement>Of 2504 nonconstant cuts, 45 admit only a box threshold, 2264 only a weight threshold and 195 both.</statement>
+    <formula>At the last affordable density, either b or kg or both increase on the next row.</formula>
+    <preconditions>Use monotone packing and tariff A.1.</preconditions>
+    <counterexample>One fixed field cannot settle every cut.</counterexample>
+    <evidence>Gutenberg boundary enumeration.</evidence>
+    <replay>Run example.py and tally changed coordinates at each adjacent price rise.</replay>
+    <revision>4a25c732ac18d0ba8d974e3b94b12a79b58de0a1</revision>
+    <limit>Threshold selection is a research proposal. A supplier must permit the question.</limit>
+  </claim>
+  <claim id="ZH2-05" stage="ZH2">
+    <title>Repeated answers</title>
+    <kind>Finite comparison</kind>
+    <scope>One paper across all runs at 1530 euros</scope>
+    <statement>Five groups of paper yield five different last affordable run sizes.</statement>
+    <formula>130-142 -&gt; 139, 143-152 -&gt; 136, 153-164 -&gt; 128, 165-177 -&gt; 120, 178-179 -&gt; 115.</formula>
+    <preconditions>One unchanged density and cap.</preconditions>
+    <counterexample>Changing the budget to 1582 at n=120 distinguishes 178 from 179.</counterexample>
+    <evidence>Gutenberg repeated-observation classes.</evidence>
+    <replay>Run example.py and group the densities by their last affordable n.</replay>
+    <revision>4a25c732ac18d0ba8d974e3b94b12a79b58de0a1</revision>
+    <limit>Additional observations can split these groups.</limit>
+  </claim>
+  <claim id="ZH3-01" stage="ZH3">
+    <title>Morning shift</title>
+    <kind>Historical exercise and finite comparison</kind>
+    <scope>Fictional outage records</scope>
+    <statement>41 confirmed minutes can accompany either an open B or a closed B. A confirmation at 00:36 instead of 00:31 gives 46 minutes.</statement>
+    <formula>For a recorded end t, minutes=min(1440,t+10). Test minutes&gt;45.</formula>
+    <preconditions>Count minutes after midnight. Include the missing record separately.</preconditions>
+    <counterexample>Missing end and confirmed 00:31 both give 41.</counterexample>
+    <evidence>1891 threshold variants in the separate shift table.</evidence>
+    <replay>Enumerate t from 31 to 1920 plus one missing value. Compare status and total independently.</replay>
+    <revision>ed09ddee41c1dcc3d7b88eb42ee6ac6afacd1607</revision>
+    <limit>No provider network was used. The threshold extension is a separate calculation.</limit>
+  </claim>
+  <claim id="ZH4-01" stage="ZH4">
+    <title>Museum</title>
+    <kind>Sealed exercise</kind>
+    <scope>Synthetic Gemini task with a sealed key</scope>
+    <statement>Changing the rule changes one of twelve outcomes. Two possible worlds share one previous answer. A single moisture check distinguishes them. The facts supporting a decision can change even if its label stays the same.</statement>
+    <formula>P,L,H,M first-question worst totals are (6,6,8,8) for A and (7,8,8,7) for B. With delayed notice P uniquely achieves 7. Requiring both complete labels costs 8.</formula>
+    <preconditions>P pests costs 2, L lacquer 1, H moisture 3, M support 2. Prefer lower first cost in A and P over M in B.</preconditions>
+    <counterexample>For P=0, L=0 and M=1, a remaining budget of 3 cannot cover the 5 needed after retaining PL. PM needs only moisture for 3. Adding L to PM gives no further saving.</counterexample>
+    <evidence>Two sealed rounds and the joint Museum analysis.</evidence>
+    <replay>Compare minimax totals under each rule. On the changed branch remove one fact at a time from PM to test minimality.</replay>
+    <revision>bc1021c380c1a21b0b74e56f322136fa6740e3f7</revision>
+    <limit>This is a constructed task. The worst-case cost includes the first question.</limit>
+  </claim>
+  <claim id="D1-01" stage="D1">
+    <title>A common recommendation</title>
+    <kind>Proof by witnesses and finite control</kind>
+    <scope>Finite acceptable answer sets</scope>
+    <statement>If one row allows k choices and the whole family has no common recommendation, at most k+1 rows witness that fact.</statement>
+    <formula>Take the row and for each of its k candidates select one row excluding it. Their intersection is empty.</formula>
+    <preconditions>Fix a finite anchor row with k admissible choices and assume the full intersection is empty. The square uses nonempty rows. For k=0 the anchor alone witnesses an empty intersection.</preconditions>
+    <counterexample>In the square [ab,ac] / [bc,bc] each row and column has a common letter. All four together have none.</counterexample>
+    <evidence>The argument works for a finite anchor row. Each of eight binary triples is absent or allows one of three nonempty subsets of two possible answers. Among 65535 tables with at least one triple present, 4928 admit a rule for each of two fixed projections (x,y) and (x,z), but no rule using x alone.</evidence>
+    <replay>Intersect each row and column, then intersect the four cells. Repeat the exclusion argument per anchor candidate.</replay>
+    <revision>e6a5f61923ea61dc46dfd1e6bf968a4e89142ec2</revision>
+    <limit>The small enumeration alone does not prove the bound. This criterion concerns naming one acceptable choice.</limit>
+  </claim>
+  <claim id="D2-01" stage="D2">
+    <title>One receipt, three outcomes</title>
+    <kind>Historical component</kind>
+    <scope>Issuer and buyer views</scope>
+    <statement>The same issuer receipt permits UNKNOWN, PENDING_USE or CONFIRMED on the buyer side.</statement>
+    <formula>Without a local original, a remaining status read decides whether checking is possible. With a saved original, local use can remain unfinished.</formula>
+    <preconditions>Check authority, time and status allowance separately.</preconditions>
+    <counterexample>An internal CONFIRMED step need not complete its parent.</counterexample>
+    <evidence>D2 buyer snapshots and recovery comparisons.</evidence>
+    <replay>Compare missing, saved and applied originals. For a missing original compare one available read to zero.</replay>
+    <revision>3d1180d37df88ce20723fd8a88ed6fb31fd65823</revision>
+    <limit>Separate hold, charge and result. One listing in two queues was a separate observation with no server changes.</limit>
+  </claim>
+  <claim id="D3-01" stage="D3">
+    <title>Penalty units</title>
+    <kind>Analysis and historical component</kind>
+    <scope>NAV.04 with normalized b,P in [0,1] and eligibility mask H in {0,1}</scope>
+    <statement>Green subtracts P in score points before scaling by H. Treating P as a fraction of b changes the score by at most one quarter.</statement>
+    <formula>H*b*(1-P)-H*max(0,b-P)=H*min(b,P)*(1-max(b,P)) &lt;= 1/4.</formula>
+    <preconditions>Same values and scale for both formulas.</preconditions>
+    <counterexample>At H=1 and b=P=1/2 the scores differ by 1/4.</counterexample>
+    <evidence>In a separate floating-point test, 2533 of 5151 exact mathematical ties remained ties. Comparing penalty rules on the inspected Green path with P=0 gave no winner change.</evidence>
+    <replay>Split the formula into b&lt;=P and b&gt;P. Bound x*(1-x) by 1/4.</replay>
+    <revision>74d7e622c42ac36be6ae7a6987aa936bb0cfac48</revision>
+    <limit>The fractional rule is hypothetical. The grid does not establish a product defect.</limit>
+  </claim>
+  <claim id="D3-02" stage="D3">
+    <title>Question price</title>
+    <kind>Analytical result</kind>
+    <scope>Separate fixed risk policy</scope>
+    <statement>At price 2 the break-even risk weight is 1/15. At price 6 asking is strictly advantageous only between 19/45 and 7/9.</statement>
+    <formula>Ask iff c &lt; min((5+45*w)/4,(19-9*w)/2).</formula>
+    <preconditions>0&lt;=w&lt;=1, fixed choice set.</preconditions>
+    <counterexample>Equality gives a tie at either endpoint.</counterexample>
+    <evidence>Joint D3 policy analysis.</evidence>
+    <replay>Solve both strict inequalities for each c.</replay>
+    <revision>74d7e622c42ac36be6ae7a6987aa936bb0cfac48</revision>
+    <limit>This policy study does not describe an extra Home control.</limit>
+  </claim>
+  <claim id="D4-01" stage="D4">
+    <title>Twelve filters</title>
+    <kind>Historical harness</kind>
+    <scope>Separate Water experiment</scope>
+    <statement>At tick 7 a deadline of 8 leaves zero further integer ticks. A snapshot can expire or be superseded.</statement>
+    <formula>Remaining full ticks=max(0,deadline-tick-1). Spent/held/remaining=21/0/19 in ARCHIVED, VERIFYING_ORIGINAL and RECOVERED.</formula>
+    <preconditions>Treat the deadline as exclusive. Compare the same projection of both journals.</preconditions>
+    <counterexample>Four histories agreed on nine records despite execution indicators 0,1,1,1.</counterexample>
+    <evidence>Curator replay of four histories. The three separate Mac Risk frames belong to another profile.</evidence>
+    <replay>Compare ledger totals, then the nine records, then evidence of computation.</replay>
+    <revision>20537756e75248e3d28c9101918067796c79a95e</revision>
+    <limit>Water is outside ordinary Home. Matching records cannot by themselves reconstruct the number of computations.</limit>
+  </claim>
+  <claim id="P1-01" stage="P1">
+    <title>One price or every tie</title>
+    <kind>Home walkthrough</kind>
+    <scope>Preview 1 training market</scope>
+    <statement>At fee 75 a fresh case can name Rye+Y for 443. Listing all tied minima needs coverage.</statement>
+    <formula>For two possible states, a single choice belongs to the intersection. Full lists require equal minimizer sets.</formula>
+    <preconditions>Start with no saved coverage. Keep the simulated outcome positive.</preconditions>
+    <counterexample>With positive coverage already known, a single answer may be Rye+X at the same price.</counterexample>
+    <evidence>Preview selector contract and the independent price example.</evidence>
+    <replay>Follow the first walkthrough in README.md or run example.py.</replay>
+    <revision>1c13b34ce6474a180b54e3c814ab6000bffebc00</revision>
+    <limit>This is an expected lesson result. The calculation authorizes no order.</limit>
+  </claim>
+  <claim id="P1-02" stage="P1">
+    <title>Changing the fee</title>
+    <kind>Home walkthrough</kind>
+    <scope>Negotiation G4</scope>
+    <statement>At 51 either coverage answer leaves Rye+Y. At 52 the answer selects Rye+X if covered and Rye+Y otherwise.</statement>
+    <formula>W(51,false)=W(51,true). W(52,false)!=W(52,true).</formula>
+    <preconditions>Start fresh. Change only the fee.</preconditions>
+    <counterexample>A repeat at 52 can reuse an eligible fact and omit a new question.</counterexample>
+    <evidence>Expected G4 selector cases for unknown and both known states.</evidence>
+    <replay>Follow the second walkthrough in README.md. Compare the saved arguments with the next form.</replay>
+    <revision>1c13b34ce6474a180b54e3c814ab6000bffebc00</revision>
+    <limit>G4 uses a different objective from minimum price.</limit>
+  </claim>
+  <claim id="P1-03" stage="P1">
+    <title>A missing reply</title>
+    <kind>Home walkthrough</kind>
+    <scope>Training Risk at fee 5</scope>
+    <statement>A lost reply can leave two units held. A valid recovery converts the hold to one charge.</statement>
+    <formula>Held/paid progresses 0/0 -&gt; 2/0 -&gt; 0/2. Coverage has a separate free slot.</formula>
+    <preconditions>Original saved by processor. One status read left, with authority still current.</preconditions>
+    <counterexample>If no status read remains, an unresolved hold can persist. A reserved slot alone cannot establish whether delivery occurred.</counterexample>
+    <evidence>Preview accounting contract and recovery path.</evidence>
+    <replay>Follow the third walkthrough in README.md. Compare history after reopening.</replay>
+    <revision>1c13b34ce6474a180b54e3c814ab6000bffebc00</revision>
+    <limit>Expiry can leave historical evidence without current advice. No real order or payment.</limit>
+  </claim>
+</appendix>
