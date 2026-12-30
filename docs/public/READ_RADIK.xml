@@ -2,6 +2,19 @@
 <radik_handoff version="4.0" status="green_station_preview_reading_map" as_of="2026-11-22" language="en">
   <title>Read Radik: application, runtime, installation, source and evidence</title>
   <entry url="https://gitlab.com/radiolaria/radik/-/raw/main/docs/public/READ_RADIK.xml" />
+  <developer_preview tag="green-m3.0-preview1" stable="green-m2.24" language="en" scope="Local Home M9 training market">
+    <guide url="https://github.com/AAkhtanin/radiolaria-radik/blob/green-m3.0-preview1/docs/public/green-m3.0/README.md" />
+    <milestones url="https://github.com/AAkhtanin/radiolaria-radik/blob/green-m3.0-preview1/docs/green-m3-preview1/MILESTONES.md" count="19" />
+    <mathematics url="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview1/specs/mathematics-3.0/index.json" records="64">
+      <appendix url="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview1/docs/green-m3-preview1/MATHEMATICAL_APPENDIX.xml" />
+      <manifest url="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview1/docs/green-m3-preview1/MACHINE_MANIFEST.json" />
+      <compact xml="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview1/docs/green-m3-preview1/CLAIMS.xml" json="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview1/docs/green-m3-preview1/CLAIMS.json" />
+    </mathematics>
+    <research url="https://github.com/AAkhtanin/radiolaria-radik/blob/green-m3.0-preview1/docs/public/green-m3.0/research/README.md" />
+    <evidence url="https://github.com/AAkhtanin/radiolaria-radik/blob/green-m3.0-preview1/docs/green-m3-preview1/EVIDENCE.md" />
+    <notice>Apple silicon distribution has no Developer ID signature or notarization. Stop if macOS blocks launch.</notice>
+    <release url="https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m3.0-preview1" />
+  </developer_preview>
   <overview>
     <radiolaria>Radiolaria provides the reference kernel and runtime: the machinery that connects model proposals, admitted program work, local decisions and retained evidence.</radiolaria>
     <radik>Radik is the interactive application built on that machinery. A user brings a question and selected files, follows the work and inspects the saved outcome.</radik>

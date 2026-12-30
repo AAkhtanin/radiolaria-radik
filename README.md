@@ -1,5 +1,20 @@
 # Radik · What changes the decision?
 
+## Green M3.0 Preview 1 · Developer Preview
+
+A training market has two suppliers. At fee 51, Green can choose without asking a question. At 52, the answer can change the winner. [Try the local lesson](docs/green-m3-preview1/README.md) or [read the two-page guide](docs/public/green-m3.0/Green-M3.0-Preview-1.pdf). The lesson needs no provider account, real order or payment. User input can be multilingual.
+
+**Mac download notice.** This Apple silicon build has no Apple Developer ID distribution signature or notarization. macOS may block it. Keep protections enabled and stop if blocked. A second clean Mac remains untested.
+
+| Platform | Read first | Files |
+|---|---|---|
+| Apple silicon | [Mac setup](docs/green-m3-preview1/PLATFORMS.md#mac-setup) · Earlier private review labels remain visible | [Mac ZIP](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview-1-Mac-arm64.zip) · [Source supplement](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Mac-source.zip) |
+| Ubuntu Desktop 26.04.1 x86-64 | [Desktop requirements](docs/green-m3-preview1/ubuntu/DEPENDENCIES.md) · [Setup](docs/green-m3-preview1/ubuntu/README.md) | [Ubuntu application](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Ubuntu-amd64.tar.gz) · [Ubuntu source](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Ubuntu-source.tar.gz) |
+
+[Preview release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m3.0-preview1) · [SHA256SUMS](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/SHA256SUMS) · [Source and licenses](docs/public/green-m3.0/SOURCE.md) · [FAQ](docs/green-m3-preview1/FAQ.md) · **[Stable Green M2.24](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m2.24)**
+
+**Explore offline.** [Download the Evidence ZIP](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Evidence-EN.zip), extract the complete archive and open `Green-Preview1/lab/index.html` in a browser. The repository may display HTML as source. [Choose an experiment](docs/public/green-m3.0/README.md) · [19 milestones](docs/green-m3-preview1/MILESTONES.md) · [Evidence](docs/green-m3-preview1/EVIDENCE.md) · [Research files](docs/public/green-m3.0/research/README.md) · [Mathematics 3.0](specs/mathematics-3.0/README.md)
+
 Radik lets people share a task while each person decides what to share and which actions to allow. Follow a decision back to the inputs it used. When something changes, see which parts of the work you can keep.
 
 A team needs three practice sessions. Every schedule fails. One meeting moves by half an hour, and all three sessions fit. When the team reopens the case, it finds [one booking for all three](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/12.md).
@@ -134,6 +149,8 @@ e3f8b77166f3ca70a3b91eea7db07f8fab5913e2586c383f42d537341ce1d7a4
 ```
 
 ## One entry for your AI assistant
+
+For Green M3.0 Preview 1, pair the [mathematical appendix](docs/green-m3-preview1/MATHEMATICAL_APPENDIX.xml) with the [machine manifest](docs/green-m3-preview1/MACHINE_MANIFEST.json). Use the [compact index](specs/mathematics-3.0/index.json) to check file identities and the [reader](docs/green-m3-preview1/READER.md) to interpret each claim.
 
 For Green 21.3, start with the [player guide](docs/public/online-pizzeria-21-3/README.md) and [source notes](source/online-pizzeria-21-3/README.md). For the 22 November preview, give your assistant **[READ_RADIK.xml](https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/READ_RADIK.xml)** and ask it to follow the reading map. It connects the application, installation guide, architecture, preview browser source, reference kernel, recorded examples and Stage01–08 history.
 

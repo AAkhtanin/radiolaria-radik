@@ -1,5 +1,7 @@
 # Radik product roadmap
 
+**Green M3.0 Preview 1** · [19 milestones](../green-m3-preview1/MILESTONES.md) · [Research and evidence](green-m3.0/README.md) · [Mathematics 3.0](../../specs/mathematics-3.0/README.md). The earlier roadmap entries follow in their original context.
+
 **Mac Pilot published — 18 November 2026.** [Download the release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/mac-pilot-20261118) at source revision [`772c61f7`](https://github.com/AAkhtanin/radiolaria-radik/tree/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793). Choose `Radik_Mac_Pilot_772c61f7.tar.gz` from Assets, extract it and open `START_HERE_RU.txt`.
 
 **Next check: installation on another Mac, that user's own account and their first task.** The [owner-run record](MAC_PILOT_OWNER_RUN_20261118.md) shows installation and a completed informational task on the author's Mac. The checked environment is Apple Silicon, macOS 26.5.2 and the exact Homebrew CPython 3.14.5 build identified by preflight.
