@@ -1,0 +1,15 @@
+Radik is distributed under the GNU Affero General Public License, version 3.
+See LICENSE for the complete terms. The running application contains its source.
+The accompanying Green M3.0 Preview 2 Mac source supplement contains the changed
+source files and an offline comparison tool.
+
+CPython 3.14.5 is supplied by Astral Python Build Standalone, release 20260602.
+The original notices and licenses are in support/cpython/licenses and in the
+standard library's LICENSE.txt. See support/runtime-provenance.json for the
+upstream files and verified SHA-256 values. These paths are relative to
+Mac_client/candidate in the application archive. The executable is unmodified.
+
+Library wheels in Mac_client/candidate/support/wheels and linux-drs/wheels
+retain their original distribution metadata and license texts. The Mac installer
+uses the Mac wheels offline. See DEPENDENCIES.tsv for the full file list of
+wheels and the runtime identifiers.
