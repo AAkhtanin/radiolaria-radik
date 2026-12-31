@@ -1,0 +1,7 @@
+# Green M3.0 Preview 2 for Ubuntu
+
+31 December 2026. This Ubuntu edition includes Personal Green, the local PB-47 rehearsal and a separate M9 Training workspace. Changes since Preview 1 include independent conversations, file review and export, a local executor, optional model sessions, strict response checks, cancellation and recovery. The training dependency profile reflects the reviewed SQLite update. Keep earlier installations intact for their histories.
+
+Personal Green starts in Home. The model connection is optional and requires an eligible account, explicit consent and provider availability. Offline tests of this package use simulated service exchanges. No live model answer is certified for this exact archive. The shop rehearsal cannot list a service in a public directory, accept an external order or take payment. A demonstration between specially prepared computers does not establish independent onboarding.
+
+Radik and the Ubuntu changes are provided under the GNU Affero General Public License version 3. See LICENSE. The matching source archive includes the build scripts and source changes for this edition. THIRD_PARTY_NOTICES.txt preserves the original notices. References there to an upstream tag, CPython 3.14.5, bundled wheels and an installer describe the upstream kit. This edition uses the Ubuntu interpreter, libraries and packages listed in DEPENDENCIES.md, packages.tsv and LOCAL-DEPENDENCIES.tsv. It distributes no interpreter, system package, wheel or separately compiled native library.
