@@ -1,6 +1,25 @@
 # Radik · What changes the decision?
 
-## Green M3.0 Preview 1 · Developer Preview
+## Green M3.0 Preview 2 · Personal Green
+
+Both platforms open Personal Green in Home. Write a question in your language, review a file or keep a local draft. Open the training market separately. Model access is optional and can use plan allowance or credits. Tests used controlled responses. A live answer remains unverified for these exact downloads.
+
+**Before downloading.** The Mac ZIP has no Apple Developer ID distribution signature or notarization. macOS may block it. Keep protections enabled and stop if blocked. Ubuntu requires a specific desktop and dependency profile. Keep previous installations in place.
+
+| System | Start here | Application |
+| --- | --- | --- |
+| Apple silicon | [Install and reopen](docs/green-m3-preview2/mac/INSTALL.md) | [Mac ZIP](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview2/Green-M3.0-Preview2-Mac-arm64.zip) |
+| Ubuntu Desktop 26.04.1 amd64 | [Requirements](docs/green-m3-preview2/ubuntu/DEPENDENCIES.md) · [Run Green](docs/green-m3-preview2/ubuntu/README.md) | [Ubuntu archive](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview2/Green-M3.0-Preview2-Ubuntu-amd64.tar.gz) |
+
+[Release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m3.0-preview2) · [Checksums and source packages](docs/green-m3-preview2/RELEASE.md) · [FAQ](docs/green-m3-preview2/FAQ.md) · [Changes](docs/green-m3-preview2/CHANGELOG.md) · [Milestones](docs/green-m3-preview2/MILESTONES.md) · [Release tracker](https://github.com/AAkhtanin/radiolaria-radik/milestone/3)
+
+**One order, one missing reply.** A print shop confirmed a booking for 24 books. After a restart the buyer recovered the original receipt. [Read the 18 events](docs/green-m3-preview2/MR01/MR01.md) or [download the interactive account](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview2/Green-M3.0-Preview2-Evidence-EN.zip). The trial used two preconfigured engineering builds. These downloads include local exercises. They do not enroll a new storefront in the external directory.
+
+[What was verified](docs/green-m3-preview2/EVIDENCE.md) · [Compare platforms](docs/green-m3-preview2/PLATFORMS.md) · [Earlier training release](docs/green-m3-preview1/README.md)
+
+## Previous versions
+
+### Green M3.0 Preview 1 · Developer Preview
 
 <!-- radik-m3-atlas:start -->
 **Mathematics 3.0** · [Decision map](https://radiolaria.dev/understand/radik-math-3/map/) · [Presentation library](https://radiolaria.dev/understand/radik-math-3/tours/) · [Download the one-file atlas](docs/green-m3-preview1/Green-M3-Atlas.html)

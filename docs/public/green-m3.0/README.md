@@ -1,3 +1,9 @@
+# Green M3.0 Preview 2 · Personal Green
+
+[Read the release guide](../../green-m3-preview2/README.md) · [Platform requirements](../../green-m3-preview2/PLATFORMS.md) · [Booking recovery](../../green-m3-preview2/MR01/MR01.md) · [Milestones](../../green-m3-preview2/MILESTONES.md)
+
+The interactive studies and historical training downloads below describe Preview 1.
+
 # Green M3.0 Preview 1 · Explore the decision
 
 Try three fees in the [local market lesson](../../green-m3-preview1/README.md). Compare how the question changes when you need to name **every** winner. The [two-page overview](Green-M3.0-Preview-1.pdf) explains what you can reproduce and which observations came from earlier experiments.

@@ -1,5 +1,7 @@
 # Radik · Questions about Green M2.24
 
+**Looking for Personal Green?** Start with the [Preview 2 FAQ](docs/green-m3-preview2/FAQ.md) and [platform comparison](docs/green-m3-preview2/PLATFORMS.md).
+
 **Looking for Green M3.0 Preview 1?** See the [Preview FAQ](docs/green-m3-preview1/FAQ.md), [platform requirements](docs/green-m3-preview1/PLATFORMS.md) and [training lesson](docs/green-m3-preview1/README.md). The answers below cover the stable Green M2.24 release.
 
 [Radik](README.md) · [Downloads](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m2.24) · [Mac guide](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/MAC.md) · [24 chapters](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/README.md)
