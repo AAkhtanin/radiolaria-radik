@@ -1,54 +1,61 @@
 # Radik · What changes the decision?
 
+**Radik is a workspace for shared decisions.** Each person chooses what to share and which actions to approve. In Green, Radik’s interface, you can reopen a task and trace a result back to the inputs that shaped it.
+
+**A print shop accepted an order for 24 books. The buyer missed the first reply.** After a restart, the buyer still saw the funds on hold. Would you send the order again? [Replay the 18 events](https://radiolaria.dev/understand/radik-math-3/mr01/MR01.html) to see how the buyer recovered the original receipt with a single lookup.
+
+[How it works](https://github.com/AAkhtanin/radiolaria-radik/wiki/how-it-works) · [First conversation](https://github.com/AAkhtanin/radiolaria-radik/wiki/use-radik) · [FAQ](https://github.com/AAkhtanin/radiolaria-radik/wiki/faq) · [Try Mathematics 3.0](https://radiolaria.dev/understand/radik-math-3/map/) · [Guide for engineers](https://github.com/AAkhtanin/radiolaria-radik/wiki/engineer-start) · [Reading index for AI](docs/public/START-HERE.xml)
+
+## Choose a release
+
+| What you want to do | Where to start |
+| --- | --- |
+| Work with personal conversations, drafts and files on Mac or Ubuntu | [Green M3.0 Preview 2](docs/green-m3-preview2/README.md) · Developer preview · [Preview 2 FAQ](docs/green-m3-preview2/FAQ.md) |
+| Use the stable Mac release and explore Mathematics 2.0 | [Green M2.24](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m2.24) · [M2.24 FAQ](M224-FAQ.md) |
+| Open the original training market or revisit a recorded exercise | [Preview 1 guide](docs/green-m3-preview1/README.md) · [Previous versions](#previous-versions) |
+
 ## Green M3.0 Preview 2 · Personal Green
 
-Both platforms open Personal Green in Home. Write a question in your language, review a file or keep a local draft. Open the training market separately. Model access is optional and can use plan allowance or credits. Tests used controlled responses. A live answer remains unverified for these exact downloads.
-
-**Before downloading.** The Mac ZIP has no Apple Developer ID distribution signature or notarization. macOS may block it. Keep protections enabled and stop if blocked. Ubuntu requires a specific desktop and dependency profile. Keep previous installations in place.
+**Before downloading.** The Mac ZIP has no Apple Developer ID distribution signature or notarization. If macOS blocks launch, stop and leave protections enabled. Ubuntu requires the tested desktop and dependency profile. Compare the archive’s SHA-256 with the published checksum. Use a fresh private folder and keep older installations with their histories.
 
 | System | Start here | Application |
 | --- | --- | --- |
 | Apple silicon | [Install and reopen](docs/green-m3-preview2/mac/INSTALL.md) | [Mac ZIP](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview2/Green-M3.0-Preview2-Mac-arm64.zip) |
 | Ubuntu Desktop 26.04.1 amd64 | [Requirements](docs/green-m3-preview2/ubuntu/DEPENDENCIES.md) · [Run Green](docs/green-m3-preview2/ubuntu/README.md) | [Ubuntu archive](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview2/Green-M3.0-Preview2-Ubuntu-amd64.tar.gz) |
 
-[Release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m3.0-preview2) · [Checksums and source packages](docs/green-m3-preview2/RELEASE.md) · [FAQ](docs/green-m3-preview2/FAQ.md) · [Changes](docs/green-m3-preview2/CHANGELOG.md) · [Milestones](docs/green-m3-preview2/MILESTONES.md) · [Release tracker](https://github.com/AAkhtanin/radiolaria-radik/milestone/3)
+**First run.** In Home, start a conversation, write a draft in your language and save it locally. Quit Green and reopen the same workspace. Return to the draft. No model account is needed. The M9 training market opens separately and retains its Preview 1 lesson label on Ubuntu.
 
-**One order, one missing reply.** A print shop confirmed a booking for 24 books. After a restart the buyer recovered the original receipt. [Read the 18 events](docs/green-m3-preview2/MR01/MR01.md) or [download the interactive account](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview2/Green-M3.0-Preview2-Evidence-EN.zip). The trial used two preconfigured engineering builds. These downloads include local exercises. They do not enroll a new storefront in the external directory.
+Connecting a model is optional and may consume credits or plan allowance. We used simulated provider responses to test these builds. The earlier live replies came from other builds.
 
-[What was verified](docs/green-m3-preview2/EVIDENCE.md) · [Compare platforms](docs/green-m3-preview2/PLATFORMS.md) · [Earlier training release](docs/green-m3-preview1/README.md)
+[Preview 2 release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m3.0-preview2) · [Checksums and source packages](docs/green-m3-preview2/RELEASE.md) · [Compare platforms](docs/green-m3-preview2/PLATFORMS.md) · [Changes](docs/green-m3-preview2/CHANGELOG.md) · [Milestones](docs/green-m3-preview2/MILESTONES.md) · [Release tracker](https://github.com/AAkhtanin/radiolaria-radik/milestone/3)
 
-## Previous versions
+## What the experiments show
 
-### Green M3.0 Preview 1 · Developer Preview
+**One order, one missing reply.** The two-computer MR01 trial used preconfigured engineering builds and training funds. The seller recorded one booking. No real payment or model call took place. The downloads include local exercises. They do not enroll a new shop in the shared directory.
 
-<!-- radik-m3-atlas:start -->
-**Mathematics 3.0** · [Decision map](https://radiolaria.dev/understand/radik-math-3/map/) · [Presentation library](https://radiolaria.dev/understand/radik-math-3/tours/) · [Download the one-file atlas](docs/green-m3-preview1/Green-M3-Atlas.html)
+[Field report](docs/green-m3-preview2/MR01/MR01.md) · [Event data](docs/green-m3-preview2/MR01/MR01.json) · [Offline replay ZIP](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview2/Green-M3.0-Preview2-Evidence-EN.zip) · [What the downloads were tested for](docs/green-m3-preview2/EVIDENCE.md)
 
-Follow a decision through ten chapters. Try eight studies, inspect the G4 negotiation and compare 14 recorded screens. Save the HTML file using the repository’s download control, then open it in a browser. A repository preview may show the source code.
+**Mathematics 3.0.** In the G4 training market, can supplier X serve Rye? At a bank fee of 51, Rye and Y win regardless of the answer. At 52, the answer can change the winner. [Change the fee](https://radiolaria.dev/understand/radik-math-3/#training-market), explore [eight interactive studies](https://radiolaria.dev/understand/radik-math-3/tours/) or check the [64 research records](https://radiolaria.dev/understand/radik-math-3/evidence/). The original calculations and recorded screens belong to Preview 1.
 
-**Choose a platform.** Both downloads include a local training market. On Ubuntu Desktop, Preview 1 opens only that market. Its launcher disables model calls and external services. On Mac, Home also has a personal message field and provider controls. The published market tests do not establish a live agent reply to an arbitrary new task. [Compare the two clients](docs/green-m3-preview1/PLATFORMS.md).
-<!-- radik-m3-atlas:end -->
+## One case closes. Which one?
 
-A training market has two suppliers. At fee 51, Green can choose without asking a question. At 52, the answer can change the winner. [Try the local lesson](docs/green-m3-preview1/README.md) or [read the two-page guide](docs/public/green-m3.0/Green-M3.0-Preview-1.pdf). The lesson needs no provider account, real order or payment. User input can be multilingual.
+In our Radik × Rattle study, two reports arrive. One says a reply passed validation. The other says it was saved. Swap the reports and exactly one case still closes. The wrong one.
 
-**Mac download notice.** This Apple silicon build has no Apple Developer ID distribution signature or notarization. macOS may block it. Keep protections enabled and stop if blocked. A second clean Mac remains untested.
+[Explore the study](docs/public/rattle-r6/README.md) · [Read the two functions](docs/public/rattle-r6/example/minimal/src/lib.rt) · [Read the eight-page brief](docs/public/rattle-r6/Radik-Rattle-Brief.pdf) · [Run the local checks](docs/public/rattle-r6/README.md#try-it)
 
-| Platform | Read first | Files |
-|---|---|---|
-| Apple silicon | [Mac setup](docs/green-m3-preview1/PLATFORMS.md#mac-setup) · Earlier private review labels remain visible | [Mac ZIP](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview-1-Mac-arm64.zip) · [Source supplement](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Mac-source.zip) |
-| Ubuntu Desktop 26.04.1 x86-64 | [Desktop requirements](docs/green-m3-preview1/ubuntu/DEPENDENCIES.md) · [Setup](docs/green-m3-preview1/ubuntu/README.md) | [Ubuntu application](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Ubuntu-amd64.tar.gz) · [Ubuntu source](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Ubuntu-source.tar.gz) |
+The second experiment keeps the right reply but uses a check from a rolled-back attempt. [Follow the four attempts](docs/public/rattle-r6/attempt/README.md) or give your model the [research appendix](docs/public/rattle-r6/Research-Appendix.xml) and [machine manifest](docs/public/rattle-r6/Machine-Manifest.json).
 
-[Preview release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m3.0-preview1) · [SHA256SUMS](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/SHA256SUMS) · [Source and licenses](docs/public/green-m3.0/SOURCE.md) · [FAQ](docs/green-m3-preview1/FAQ.md) · **[Stable Green M2.24](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m2.24)**
+## One entry for your AI assistant
 
-**Explore offline.** [Download the Evidence ZIP](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Evidence-EN.zip), extract the complete archive and open `Green-Preview1/lab/index.html` in a browser. The repository may display HTML as source. [Choose an experiment](docs/public/green-m3.0/README.md) · [19 milestones](docs/green-m3-preview1/MILESTONES.md) · [Evidence](docs/green-m3-preview1/EVIDENCE.md) · [Research files](docs/public/green-m3.0/research/README.md) · [Mathematics 3.0](specs/mathematics-3.0/README.md)
+Start with [START-HERE.xml](https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/main/docs/public/START-HERE.xml). Match the release tag and platform to the question. The index separates installation instructions, release checks, the MR01 field trial and the mathematical claims.
 
-Radik lets people share a task while each person decides what to share and which actions to allow. Follow a decision back to the inputs it used. When something changes, see which parts of the work you can keep.
-
-A team needs three practice sessions. Every schedule fails. One meeting moves by half an hour, and all three sessions fit. When the team reopens the case, it finds [one booking for all three](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/12.md).
+[Preview 2 file inventory](docs/green-m3-preview2/RELEASE-FILES.json) · [Test observations](docs/green-m3-preview2/observations.json) · [Radiolaria reference kernel](https://github.com/AAkhtanin/hedgehog-os)
 
 ## [Green M2.24 · Mathematics 2.0](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/README.md)
 
-**[Explore the decision map](https://radiolaria.dev/understand/radik-math/#map)** · **[Download for Apple silicon](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/Green-M2.24-Mac-arm64.zip)** · [Mac guide](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/MAC.md) · [All files](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m2.24) · [FAQ](M224-FAQ.md)
+A team needs three practice sessions. Every schedule fails. One meeting moves by half an hour, and all three sessions fit. When the team reopens the case, it finds [one booking for all three](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/12.md).
+
+**[Explore the decision map](https://radiolaria.dev/understand/radik-math/#map)** · **[Download for Apple silicon](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/Green-M2.24-Mac-arm64.zip)** · [Mac guide](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/MAC.md) · [All files](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m2.24) · [M2.24 FAQ](M224-FAQ.md)
 
 **Try it offline.** Set up one item in Home, the workspace in Radik. Compare the same request with two units in stock and an empty shelf. Quit and run `Record.command`. Reopen the case, then repeat the check. You can do this without an account or a model call.
 
@@ -61,13 +68,40 @@ A team needs three practice sessions. Every schedule fails. One meeting moves by
 | Try your own data | [Item editor](https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/source/green-m2.24/mac/Mac_client/candidate/app/home_supplier_authoring.py) · [Domain packages](https://github.com/AAkhtanin/radiolaria-radik/blob/00dfe1963f0b43af90467b33aebbb2e01491dbb9/source/green-m2.24/mac/Mac_client/candidate/app/home_domain_package.py) |
 | Run a local service | [Debian and Owner](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/PLATFORMS.md) · [Installation tests](https://github.com/AAkhtanin/radiolaria-radik/blob/green-m2.24/docs/public/green-m2.24/history/24.md) · [Checksums](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m2.24/SHA256SUMS) |
 
-## One case closes. Which one?
+## Previous versions
 
-Two reports arrive. One says a reply passed validation. The other says it was saved. Swap the reports and exactly one case still closes. The wrong one.
+Use the instructions for the package you have. The archives below preserve the conditions of each exercise.
 
-[Explore the study](docs/public/rattle-r6/README.md) · [Read the two functions](docs/public/rattle-r6/example/minimal/src/lib.rt) · [Read the eight-page brief](docs/public/rattle-r6/Radik-Rattle-Brief.pdf) · [Run the local checks](docs/public/rattle-r6/README.md#try-it)
+<details>
+<summary>Preview 1 · Original market, research files and offline atlas</summary>
 
-The second experiment keeps the right reply but uses a check from a rolled-back attempt. [Follow the four attempts](docs/public/rattle-r6/attempt/README.md) or give your model the [research appendix](docs/public/rattle-r6/Research-Appendix.xml) and [machine manifest](docs/public/rattle-r6/Machine-Manifest.json).
+### Green M3.0 Preview 1 · Developer Preview
+
+<!-- radik-m3-atlas:start -->
+**Mathematics 3.0** · [Decision map](https://radiolaria.dev/understand/radik-math-3/map/) · [Presentation library](https://radiolaria.dev/understand/radik-math-3/tours/) · [Download the one-file atlas](docs/green-m3-preview1/Green-M3-Atlas.html)
+
+Follow a decision through ten chapters. Try eight studies, inspect the G4 negotiation and compare 14 recorded screens. Save the HTML file using the repository’s download control, then open it in a browser. A repository preview may show the source code.
+
+**Preview 1 platforms.** Both downloads include a local training market. On Ubuntu Desktop, Preview 1 opens only that market. Its launcher disables model calls and external services. On Mac, Home also has a personal message field and provider controls. The published market tests do not establish a live agent reply to an arbitrary new task. [Compare the two clients](docs/green-m3-preview1/PLATFORMS.md).
+<!-- radik-m3-atlas:end -->
+
+A training market has two suppliers. At fee 51, Green can choose without asking a question. At 52, the answer can change the winner. [Try the local lesson](docs/green-m3-preview1/README.md) or [read the two-page guide](docs/public/green-m3.0/Green-M3.0-Preview-1.pdf). The lesson needs no provider account, real order or payment. User input can be multilingual.
+
+**Mac download notice.** This Apple silicon build has no Apple Developer ID distribution signature or notarization. macOS may block it. Keep protections enabled and stop if blocked. A second clean Mac remains untested.
+
+| Platform | Read first | Files |
+|---|---|---|
+| Apple silicon | [Mac setup](docs/green-m3-preview1/PLATFORMS.md#mac-setup) · Earlier private review labels remain visible | [Mac ZIP](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview-1-Mac-arm64.zip) · [Source supplement](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Mac-source.zip) |
+| Ubuntu Desktop 26.04.1 x86-64 | [Desktop requirements](docs/green-m3-preview1/ubuntu/DEPENDENCIES.md) · [Setup](docs/green-m3-preview1/ubuntu/README.md) | [Ubuntu application](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Ubuntu-amd64.tar.gz) · [Ubuntu source](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Ubuntu-source.tar.gz) |
+
+[Preview release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m3.0-preview1) · [SHA256SUMS](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/SHA256SUMS) · [Source and licenses](docs/public/green-m3.0/SOURCE.md) · [Preview 1 FAQ](docs/green-m3-preview1/FAQ.md) · **[Stable Green M2.24](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m2.24)**
+
+**Explore offline.** [Download the Evidence ZIP](https://github.com/AAkhtanin/radiolaria-radik/releases/download/green-m3.0-preview1/Green-M3.0-Preview1-Evidence-EN.zip), extract the complete archive and open `Green-Preview1/lab/index.html` in a browser. The repository may display HTML as source. [Choose an experiment](docs/public/green-m3.0/README.md) · [19 milestones](docs/green-m3-preview1/MILESTONES.md) · [Evidence](docs/green-m3-preview1/EVIDENCE.md) · [Research files](docs/public/green-m3.0/research/README.md) · [Mathematics 3.0](specs/mathematics-3.0/README.md)
+
+</details>
+
+<details>
+<summary>R8, Online Pizzeria, Station and earlier shared exercises</summary>
 
 ## Earlier release · [Green R8-RC3 en.1 for Mac and Linux ARM64](https://github.com/AAkhtanin/radiolaria-radik/blob/green-r8-rc3-en.1/docs/public/green-r8-rc3/README.md)
 
@@ -83,13 +117,9 @@ Find a seller through the public directory, request a signed price and reopen th
 
 Extract the full 21.3-r05 archive into a new folder. Open `Mac_client → Open Green.command` and keep Terminal open.
 
-**Radik is an interactive application built on the Radiolaria reference kernel.** Bring a question and the files it depends on. Follow the model contributions, local work and decisions behind the saved outcome.
+**Green** is the browser workspace in version 21.3. **Liquid Transfer Station** is a domain application with synthetic instrument readings, investigation cases and inspectable work.
 
-[Commercial licensing, pilot integrations and R&D collaboration](https://radiolaria.dev/about/#commercial-licensing).
-
-**Green** is the browser workspace. **Liquid Transfer Station** is a domain application with synthetic instrument readings, investigation cases and inspectable work. Both are available in Green 21.3.
-
-**[Earlier Green + Station preview (22 November)](https://github.com/AAkhtanin/radiolaria-radik/releases/download/mac-green-station-preview-20261122/Radik_Green_Station_Mac_Preview_20261122.tar.gz)** · **[22 November installation guide](https://github.com/AAkhtanin/radiolaria-radik/wiki/green-station-mac-preview)** · **[Wiki](https://github.com/AAkhtanin/radiolaria-radik/wiki)** · **[FAQ](https://github.com/AAkhtanin/radiolaria-radik/wiki/faq)**
+**[Earlier Green + Station preview (22 November)](https://github.com/AAkhtanin/radiolaria-radik/releases/download/mac-green-station-preview-20261122/Radik_Green_Station_Mac_Preview_20261122.tar.gz)** · **[22 November installation guide](https://github.com/AAkhtanin/radiolaria-radik/wiki/green-station-mac-preview)** · **[Wiki](https://github.com/AAkhtanin/radiolaria-radik/wiki)** · **[Station FAQ · November 2026](https://github.com/AAkhtanin/radiolaria-radik/wiki/faq#what-are-green-and-liquid-transfer-station)**
 
 For the 22 November preview, extract its archive and open `Radik Green Station/OPEN_RADIK.command`. CPython 3.14.5 and the required dependencies are included. Green opens first; **Liquid Transfer Station** opens the station, and **Open Green cockpit** returns to the same draft.
 
@@ -97,7 +127,7 @@ For the 22 November preview, extract its archive and open `Radik Green Station/O
 
 Use the same Mac release for all three installations. One player opens **Create room** and shares the code. Two players choose **Join with code**. Each chooses a seat as customer, bank or pizzeria with its kitchen. The game uses training funds. Each owner approves their own actions.
 
-[Current game and live role instructions for 21.3](docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md) · [Three-Mac field purchase and one-Mac live rehearsal, with answers and receipts](docs/public/evidence/green-field-and-live/README.md)
+[Game and live role instructions for 21.3](docs/public/online-pizzeria-21-3/ONLINE_GAME_EN.md) · [Three-Mac field purchase and one-Mac live rehearsal, with answers and receipts](docs/public/evidence/green-field-and-live/README.md)
 
 [21.2 pizzeria guide](docs/public/online-pizzeria-21-2/pizzeria.md) · [21.2 bank guide](docs/public/online-pizzeria-21-2/bank.md) · [21.2 customer guide](docs/public/online-pizzeria-21-2/customer.md)
 
@@ -135,6 +165,43 @@ A live customer selected one mushroom pizza and three lemonades in a local three
 
 [Read the checkpoint and its three entry points](docs/public/evidence/network-19-typed-cart/README.md) · [Explore the live responses](docs/public/evidence/network-19-typed-cart/checkout.html) · [Machine-readable report](docs/public/evidence/network-19-typed-cart/REPORT.xml)
 
+</details>
+
+<details>
+<summary>November 2026 Mac preview and reading maps for earlier releases</summary>
+
+## Earlier Mac preview — 22 November 2026
+
+The package was checked on **Apple Silicon, macOS 26.5.2 (25F84), Chrome 157.0.8103.80**. The local check covered launch, workspace creation, two selected files, draft retention across navigation, updating synthetic telemetry and orderly shutdown, with **zero model attempts**.
+
+The planned checks at that point were live sign-in, submission through **Send**, a complete connected station investigation on this package, then installation and a first task on a second physical Mac.
+
+| Entry | Use it for |
+| --- | --- |
+| [Release and installer](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/mac-green-station-preview-20261122) | Download the complete Mac package |
+| [Use Radik](https://github.com/AAkhtanin/radiolaria-radik/wiki/use-radik) | Prepare a question, review files and follow the outcome |
+| [Recorded exhibition](https://github.com/AAkhtanin/radiolaria-radik/archive/389d6450995855e472f5913d927601adf2ab3465.zip) | Extract and open `exhibitions/liquid-transfer-station/index.html`; no new model requests |
+| [Engineer start](https://github.com/AAkhtanin/radiolaria-radik/wiki/engineer-start) | Follow the source and evidence for each version |
+| [READ_RADIK.xml · Station archive](https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/READ_RADIK.xml) | 22 November reading map for the preview, its source and earlier evidence |
+| [Release curator XML](https://github.com/AAkhtanin/radiolaria-radik/releases/download/mac-green-station-preview-20261122/green-station-curator.xml) | Inspect the exact package, station inventory and recorded checks |
+| [Roadmap](https://github.com/AAkhtanin/radiolaria-radik/wiki/roadmap) | See the next acceptance checks and planned expansion |
+
+**Source:** [`8622a8b`](https://github.com/AAkhtanin/radiolaria-radik/tree/8622a8b0cd17d65a7615db559a37fa9a557577e1), tag `mac-green-station-preview-20261122`. The default `main` branch is the documentation entry. The release asset supplies the installable runtime; the pinned preview tree supplies its source.
+
+Installer SHA-256:
+
+```text
+e3f8b77166f3ca70a3b91eea7db07f8fab5913e2586c383f42d537341ce1d7a4
+```
+
+For Green M3.0 Preview 1, pair the [mathematical appendix](docs/green-m3-preview1/MATHEMATICAL_APPENDIX.xml) with the [machine manifest](docs/green-m3-preview1/MACHINE_MANIFEST.json). Use the [compact index](specs/mathematics-3.0/index.json) to check file identities and the [reader](docs/green-m3-preview1/READER.md) to interpret each claim.
+
+For Green 21.3, start with the [player guide](docs/public/online-pizzeria-21-3/README.md) and [source notes](source/online-pizzeria-21-3/README.md). For the 22 November preview, give your assistant **[READ_RADIK.xml](https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/READ_RADIK.xml)** and ask it to follow the reading map. It connects the application, installation guide, architecture, preview browser source, reference kernel, recorded examples and Stage01–08 history.
+
+The map explains which documents to read and which questions to trace through the code. It keeps implementation, observed runs and planned work attached to their versions. The linked source and evidence provide the detail behind each claim.
+
+</details>
+
 ## Understand the architecture
 
 Follow one task through useful computation, independent owner decisions and retained evidence. The illustrated note connects the architecture to a recorded bank settlement and a proposed enterprise reporting application.
@@ -151,43 +218,11 @@ Follow one task through useful computation, independent owner decisions and reta
 
 These examples have separate evidence records. The [version map](https://github.com/AAkhtanin/radiolaria-radik/wiki/evidence-and-status) identifies what was observed in each one.
 
-## Earlier Mac preview — 22 November 2026
-
-The package was checked on **Apple Silicon, macOS 26.5.2 (25F84), Chrome 157.0.8103.80**. The local check covered launch, workspace creation, two selected files, draft retention across navigation, updating synthetic telemetry and orderly shutdown, with **zero model attempts**.
-
-The next acceptance checks are live sign-in, submission through **Send**, a complete connected station investigation on this package, then installation and a first task on a second physical Mac.
-
-| Entry | Use it for |
-| --- | --- |
-| [Release and installer](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/mac-green-station-preview-20261122) | Download the complete Mac package |
-| [Use Radik](https://github.com/AAkhtanin/radiolaria-radik/wiki/use-radik) | Prepare a question, review files and follow the outcome |
-| [Recorded exhibition](https://github.com/AAkhtanin/radiolaria-radik/archive/389d6450995855e472f5913d927601adf2ab3465.zip) | Extract and open `exhibitions/liquid-transfer-station/index.html`; no new model requests |
-| [Engineer start](https://github.com/AAkhtanin/radiolaria-radik/wiki/engineer-start) | Follow the source and evidence for each version |
-| [READ_RADIK.xml — start here with an AI assistant](https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/READ_RADIK.xml) | 22 November reading map for the preview, its source and earlier evidence |
-| [Release curator XML](https://github.com/AAkhtanin/radiolaria-radik/releases/download/mac-green-station-preview-20261122/green-station-curator.xml) | Inspect the exact package, station inventory and recorded checks |
-| [Roadmap](https://github.com/AAkhtanin/radiolaria-radik/wiki/roadmap) | See the next acceptance checks and planned expansion |
-
-**Source:** [`8622a8b`](https://github.com/AAkhtanin/radiolaria-radik/tree/8622a8b0cd17d65a7615db559a37fa9a557577e1), tag `mac-green-station-preview-20261122`. The default `main` branch is the documentation entry. The release asset supplies the installable runtime; the pinned preview tree supplies its source.
-
-Installer SHA-256:
-
-```text
-e3f8b77166f3ca70a3b91eea7db07f8fab5913e2586c383f42d537341ce1d7a4
-```
-
-## One entry for your AI assistant
-
-For Green M3.0 Preview 1, pair the [mathematical appendix](docs/green-m3-preview1/MATHEMATICAL_APPENDIX.xml) with the [machine manifest](docs/green-m3-preview1/MACHINE_MANIFEST.json). Use the [compact index](specs/mathematics-3.0/index.json) to check file identities and the [reader](docs/green-m3-preview1/READER.md) to interpret each claim.
-
-For Green 21.3, start with the [player guide](docs/public/online-pizzeria-21-3/README.md) and [source notes](source/online-pizzeria-21-3/README.md). For the 22 November preview, give your assistant **[READ_RADIK.xml](https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/d45533dfb1a15542032ce5201af0b181abcce328/docs/public/READ_RADIK.xml)** and ask it to follow the reading map. It connects the application, installation guide, architecture, preview browser source, reference kernel, recorded examples and Stage01–08 history.
-
-The map explains which documents to read and which questions to trace through the code. It keeps implementation, observed runs and planned work attached to their versions. The linked source and evidence provide the detail behind each claim.
-
 ## Architecture and earlier evidence
 
 [How it works](https://github.com/AAkhtanin/radiolaria-radik/wiki/how-it-works) · [Authority and data](https://github.com/AAkhtanin/radiolaria-radik/wiki/authority-and-data) · [Memory and time](https://github.com/AAkhtanin/radiolaria-radik/wiki/memory-and-time) · [Work and branching](https://github.com/AAkhtanin/radiolaria-radik/wiki/work-and-branching)
 
-The 17 November terminal run, 18 November Mac Pilot and Stage01–08 records remain historical evidence with their own versions. Their installation requirements and measurements apply to those releases. The current Green package starts with the download above.
+The 17 November terminal run, 18 November Mac Pilot and Stage01–08 records remain historical evidence with their own versions. Their installation requirements and measurements apply to those releases.
 
 <details>
 <summary>Read the preserved terminal-pilot and Stage08 documentation</summary>
@@ -210,7 +245,7 @@ The subject of a task comes from the user. The current capabilities set the boun
 - [Authority, data and permission](https://github.com/AAkhtanin/radiolaria-radik/wiki/authority-and-data)
 - [Memory and time](https://github.com/AAkhtanin/radiolaria-radik/wiki/memory-and-time)
 - [Roadmap](https://github.com/AAkhtanin/radiolaria-radik/wiki/roadmap)
-- [Engineer and LLM reading map](https://github.com/AAkhtanin/radiolaria-radik/wiki/engineer-start)
+- [Historical engineer and LLM reading map](https://github.com/AAkhtanin/radiolaria-radik/wiki/engineer-start)
 - [Evidence and full application history](https://github.com/AAkhtanin/radiolaria-radik/wiki/evidence-and-status)
 - [Mac Pilot source, 18 November](https://github.com/AAkhtanin/radiolaria-radik/tree/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac)
 - [Interactive source baseline, 17 November](https://github.com/AAkhtanin/radiolaria-radik/tree/e8537504264f5ea8fa5d38d5895e6cad533c64cd)
@@ -285,5 +320,7 @@ Follow `START_HERE_RU.txt` for the environment check, installation, your own log
 See [LICENSE](LICENSE). Existing attribution and evidence authorship are retained.
 
 </details>
+
+[Commercial licensing, pilot integrations and R&D collaboration](https://radiolaria.dev/about/#commercial-licensing).
 
 See [LICENSE](LICENSE). Existing licensing, attribution and evidence authorship are retained.

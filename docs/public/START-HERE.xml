@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<radik_reading_index schema_version="1" as_of="2027-01-01" language="en">
+  <scope>Choose the release tag that matches the installation. Keep the platform, build and test conditions with each result.</scope>
+  <developer_preview tag="green-m3.0-preview2" name="Green M3.0 Preview 2">
+    <scope>Personal Green opens in Home on Apple silicon and Ubuntu Desktop amd64. Local drafts and the separate M9 training market require no model account. The Ubuntu lesson retains its Preview 1 label.</scope>
+    <requirements>The Mac archive has no Apple Developer ID distribution signature or notarization. Stop if macOS blocks launch. Ubuntu tests used Desktop 26.04.1 amd64 with a specific dependency profile.</requirements>
+    <source role="guide" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview2/docs/green-m3-preview2/README.md" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview2/docs/green-m3-preview2/README.md" />
+    <source role="platforms" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview2/docs/green-m3-preview2/PLATFORMS.md" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview2/docs/green-m3-preview2/PLATFORMS.md" />
+    <source role="mac_install" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview2/docs/green-m3-preview2/mac/INSTALL.md" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview2/docs/green-m3-preview2/mac/INSTALL.md" />
+    <source role="ubuntu_install" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview2/docs/green-m3-preview2/ubuntu/README.md" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview2/docs/green-m3-preview2/ubuntu/README.md" />
+    <source role="faq" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview2/docs/green-m3-preview2/FAQ.md" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview2/docs/green-m3-preview2/FAQ.md" />
+    <source role="files_and_checksums" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview2/docs/green-m3-preview2/RELEASE-FILES.json" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview2/docs/green-m3-preview2/RELEASE-FILES.json" />
+    <release_checks>
+      <scope>Both packages used simulated provider responses in tests. Live 01 used earlier private builds. A live model reply remains unverified for either exact Preview 2 download.</scope>
+      <source role="test_report" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview2/docs/green-m3-preview2/EVIDENCE.md" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview2/docs/green-m3-preview2/EVIDENCE.md" />
+      <source role="observations" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview2/docs/green-m3-preview2/observations.json" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview2/docs/green-m3-preview2/observations.json" />
+    </release_checks>
+    <field_trial id="MR01" events="18" date="2026-12-31">
+      <scope>Two preconfigured engineering builds recovered one booking after a withheld reply. No model call or real payment occurred. The public record summarizes the trial. Signed originals remain private. The downloads do not offer self-service storefront enrollment.</scope>
+      <source role="report" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview2/docs/green-m3-preview2/MR01/MR01.md" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview2/docs/green-m3-preview2/MR01/MR01.md" />
+      <source role="events" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview2/docs/green-m3-preview2/MR01/MR01.json" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview2/docs/green-m3-preview2/MR01/MR01.json" />
+    </field_trial>
+  </developer_preview>
+  <stable tag="green-m2.24" name="Green M2.24">
+    <source role="guide" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m2.24/docs/public/green-m2.24/README.md" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m2.24/docs/public/green-m2.24/README.md" />
+    <source role="mac_install" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m2.24/docs/public/green-m2.24/MAC.md" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m2.24/docs/public/green-m2.24/MAC.md" />
+  </stable>
+  <research tag="green-m3.0-preview1" name="Mathematics 3.0" records="64">
+    <scope>Match the appendix and manifest by claim ID. Preserve the distinction between a model proof, a finite check and an observed run. Preview 1 installation instructions apply to that earlier release.</scope>
+    <source role="mathematical_appendix" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview1/docs/green-m3-preview1/MATHEMATICAL_APPENDIX.xml" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview1/docs/green-m3-preview1/MATHEMATICAL_APPENDIX.xml" />
+    <source role="machine_manifest" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview1/docs/green-m3-preview1/MACHINE_MANIFEST.json" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview1/docs/green-m3-preview1/MACHINE_MANIFEST.json" />
+    <source role="research_evidence" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview1/docs/green-m3-preview1/EVIDENCE.md" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview1/docs/green-m3-preview1/EVIDENCE.md" />
+  </research>
+  <archive name="Green and Liquid Transfer Station" date="2026-11-22">
+    <scope>The current_release field in READ_RADIK.xml refers to the November 2026 package. Use that map only for historical context.</scope>
+    <source role="historical_map" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/2b8f596725b65d71dacdc0b5305d1da5a75d5e16/docs/public/READ_RADIK.xml" gitlab="https://gitlab.com/radiolaria/radik/-/raw/28c4da4437a0a3aa822b0c9d93b55eb63ae4ef7d/docs/public/READ_RADIK.xml" />
+  </archive>
+</radik_reading_index>
