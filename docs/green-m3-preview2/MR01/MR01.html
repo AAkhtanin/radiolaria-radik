@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One booking, one recovery · Radiolaria</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5ef;color:#122c23;font:16px/1.52 system-ui,sans-serif;margin:0}main{max-width:970px;margin:auto;padding:28px 22px 56px}header,.row,.stats,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:16px;border-bottom:1px solid #becfc2}b,button{font-weight:670}small,header,summary,.tag{font-size:12px;letter-spacing:.055em;text-transform:uppercase}h1{font:normal clamp(36px,6vw,64px)/1.04 Georgia,serif;letter-spacing:-.038em;max-width:790px;margin:32px 0 16px}p{max-width:755px;margin:10px 0 20px}section{background:#103b30;color:#fff;padding:clamp(16px,4vw,32px);border-radius:18px;margin:24px 0 16px}section small{color:#bce1cb}h2{font-size:26px;line-height:1.2;margin:12px 0;letter-spacing:-.02em}input{width:100%;accent-color:#c6f795;cursor:pointer;margin:18px 0 6px}button{font:inherit;font-size:14px;cursor:pointer;color:inherit;background:transparent;border:1px solid #668e7f;padding:8px 13px;border-radius:20px}button[aria-pressed=true]{color:#103b30;background:#d7ffab}button:disabled{opacity:.48}button:focus-visible,input:focus-visible{outline:3px solid #fff}#bar{display:flex;height:20px;border-radius:5px;overflow:hidden;background:#426057;margin-top:18px}#bar i:nth-child(1),.free{background:#b4e7ce}#bar i:nth-child(2),.pending{background:#f5bf59}#bar i:nth-child(3),.committed{background:#b6c6ff}#legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:8px 0 16px}#legend i{display:inline-block;border-radius:50%;width:9px;height:9px;margin-right:6px}.stats{margin:22px 0;align-items:stretch;display:grid;grid-template-columns:repeat(4,1fr)}.stats div{border-top:1px solid #acc0b5;padding-top:8px}.stats b{font:36px Georgia,serif;display:block}summary{font-weight:700;cursor:pointer}details{border-top:1px solid #becfc2;padding:16px 0}code{overflow-wrap:anywhere}li{margin-bottom:4px}.muted{color:#48685c;font-size:14px}#note{min-height:3.15em;margin:0}.controls{justify-content:flex-start;gap:7px}#evt{font-variant-numeric:tabular-nums}#names{font-size:14px}footer{font-size:13px;color:#48685c} @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.controls button{padding:7px 11px}.row{gap:6px}main{padding:20px 14px}#note{min-height:5em}header{font-size:10px}#legend{gap:7px}}@media print{body{background:white}section{print-color-adjust:exact}button,input{display:none}}
+</style>
+<main><header><b>Radiolaria &nbsp; / &nbsp; Green</b><span>Field report &nbsp; MR01 &nbsp; · &nbsp; 31 Dec 2026</span></header>
+<h1>The reply never arrived. Would you book twice?</h1>
+<p>A Mac needed 550 books and had 526. A print shop on a Dell running Ubuntu confirmed one slot for the remaining 24 books. We deliberately held back the reply after the shop recorded the booking. Then we restarted Home on the Mac.</p>
+<div class="stats"><div><b>24</b>books</div><div><b>97.20</b>GAME EUR total</div><div><b>1</b>slot held</div><div><b>0</b>payments</div></div>
+<section><div class="row"><small id="evt">Recorded case</small><small>Mac · buyer ledger</small></div>
+<div aria-live="polite"><h2 id="title">The buyer did not know the outcome</h2><p id="note">Home kept the reservation until it could verify the original receipt.</p></div>
+<div id="bar" aria-hidden="true"><i></i><i></i><i></i></div><div id="legend"></div>
+<div class="controls"><button data-i="0">Start</button><button data-i="10">Missing reply</button><button data-i="11">Restart</button><button data-i="12">Read original</button><button data-i="17">Close</button></div>
+<input id="slide" aria-label="Recorded event" type="range" min="0" max="17" value="10" step="1">
+<div class="row"><button id="prev" aria-label="Previous event">←</button><span id="names">Recorded events</span><button id="next" aria-label="Next event">→</button></div></section>
+<p class="muted">Explore all 18 recorded events. The bar divides a training balance of 100.00 GAME EUR into available, reserved and committed amounts. No money moved. This offline replay sends no orders.</p>
+<h2>One command to book. One request to read.</h2>
+<p>The seller stored a single receipt. After restart the buyer asked for that receipt without booking again. After the case closed, the operator compared the two copies. All 1,550 bytes matched. At close, 2.80 remained available, 97.20 was committed, and 0.00 was paid.</p>
+<details><summary>Compare the five documents</summary><ol id="docs"></ol><small>Original receipt · SHA-256</small><p><code id="digest"></code></p><p class="muted">The signed seller report and the operator’s signed comparison list matching digests for every document. The receipt’s signature and digest were checked separately. Private records stay with the participants.</p></details>
+<details><summary>What the trial established</summary><p>Two physical machines used one shared external directory. The buyer used Home. The seller used local owner commands in an engineering build. The seller withdrew the listing after both sides saved the outcome. A subsequent search found no match.</p><p>This was one authorized training run with no model calls. It does not establish unrestricted public ordering, equivalent graphical interfaces, or recovery from every possible failure.</p></details><footer>Radiolaria · MR01 · Reconstructed from the buyer’s journal and the participants’ signed reports.</footer></main>
+<script type="application/json" id="data">{
+  "automatic_resends": 0,
+  "books_in_stock": 526,
+  "books_required": 550,
+  "currency": "GAME_EUR",
+  "date": "2026-12-31",
+  "directory": "Shared external DRS",
+  "documents": [
+    {
+      "digest_match": true,
+      "kind": "QUOTE_REQUEST"
+    },
+    {
+      "digest_match": true,
+      "kind": "QUOTE"
+    },
+    {
+      "digest_match": true,
+      "kind": "HOLD_ONE_SLOT"
+    },
+    {
+      "digest_match": true,
+      "kind": "READ_ORIGINAL"
+    },
+    {
+      "digest_match": true,
+      "kind": "SLOT_HELD"
+    }
+  ],
+  "events": [
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "LOCAL_SHORTFALL",
+      "sequence": 1
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "PROFILE_CHECK",
+      "sequence": 2
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "QUOTE_REQUESTED",
+      "sequence": 3
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "DELIVERY_STATUS",
+      "sequence": 4
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "POLL_CLAIMED",
+      "sequence": 5
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "OFFER_VERIFIED",
+      "sequence": 6
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "OWNER_ACCEPTED",
+      "sequence": 7
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "RESERVED",
+      "sequence": 8
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "SEND_CLAIMED",
+      "sequence": 9
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "DELIVERY_STATUS",
+      "sequence": 10
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "UNKNOWN",
+      "sequence": 11
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "RESTARTED",
+      "sequence": 12
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "READ_ONLY",
+      "sequence": 13
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "DELIVERY_STATUS",
+      "sequence": 14
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "AWAITING_ORIGINAL",
+      "sequence": 15
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "POLL_CLAIMED",
+      "sequence": 16
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "VERIFIED",
+      "sequence": 17
+    },
+    {
+      "amounts": {
+        "committed": 9720,
+        "free": 280,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "CLOSED",
+      "sequence": 18
+    }
+  ],
+  "hold_commands": 1,
+  "machines": [
+    "Mac buyer in Home",
+    "Dell Ubuntu seller with local owner commands"
+  ],
+  "model_calls": 0,
+  "opening_minor": 10000,
+  "payments_minor": 0,
+  "quantity": 24,
+  "read_commands": 1,
+  "receipt_bytes": 1550,
+  "receipt_sha256": "1a75bd756804fb0608ecfedda394c7fb86348aacf0fdb0cf8953009232bd0286",
+  "schema": "radiolaria.mr01.public-summary.v1",
+  "scope": "One field trial with two engineering clients, using training units. Derived data only.",
+  "seller_slots_held": 1,
+  "total_minor": 9720,
+  "unit": "hundredth of a GAME EUR",
+  "withdrawn": true
+}
+</script><script>
+const $=id=>document.getElementById(id),d=JSON.parse($("data").textContent),s=$("slide"),rows=d.events;
+const titles=["24 books short","Check the participants","Ask for a quote","Check delivery","Look for a reply","Verify the quote","Approve the terms","Reserve 97.20","Send the booking command once","Check delivery","The buyer did not know the outcome","Reopen Home","Request the original receipt","Check the read request","Wait for the receipt","Collect the response","Verify the receipt","Close the case"];
+const notes=["The target was 550 books. The buyer had 526.","Check the authorization and the two parties for this case.","Request a price for the complete lot of 24.","Delivery alone cannot establish a booking.","Check for the seller’s price.","The offer covers all 24 books for 97.20 GAME EUR.","The buyer accepts the verified quote.","Set the amount aside before sending the command.","The buyer issues the only booking command in this case.","The seller’s result has yet to reach the buyer.","The shop confirmed one slot and held back the reply. The buyer kept 97.20 reserved.","Home recovered the same case and reservation. It sent no automatic repeat order.","The buyer asks what happened to the original command. This request cannot book another slot.","The reservation stays in place while the result is unknown.","A missing answer still cannot tell the buyer whether the booking succeeded.","The buyer retrieves the response for the original case.","The buyer verifies the seller’s receipt before changing the ledger.","The reservation becomes a commitment. No payment has been made."];
+function view(i){s.value=i;const a=rows[i].amounts;$("evt").textContent='Event '+(i+1)+' / 18';$("title").textContent=titles[i];$("note").textContent=notes[i];$("names").textContent='Paid '+(a.payment/100).toFixed(2);$("legend").replaceChildren();["free","pending","committed"].forEach((k,j)=>{const l=document.createElement("span"),dot=document.createElement("i");dot.className=k;l.append(dot,["Available","Reserved","Committed"][j]+" "+(a[k]/100).toFixed(2));$("legend").append(l);$("bar").children[j].style.width=a[k]/100+"%"});document.querySelectorAll("[data-i]").forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.i)===i));$("prev").disabled=i===0;$("next").disabled=i===17}
+s.oninput=()=>view(+s.value);$("prev").onclick=()=>view(+s.value-1);$("next").onclick=()=>view(+s.value+1);document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>view(+b.dataset.i));d.documents.forEach(v=>{const a=document.createElement("li");a.textContent=v.kind+" · "+(v.digest_match?"Digests match":"Review required");$("docs").append(a)});$("digest").textContent=d.receipt_sha256;view(10);
+</script></html>

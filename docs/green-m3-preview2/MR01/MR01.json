@@ -1,0 +1,230 @@
+{
+  "automatic_resends": 0,
+  "books_in_stock": 526,
+  "books_required": 550,
+  "currency": "GAME_EUR",
+  "date": "2026-12-31",
+  "directory": "Shared external DRS",
+  "documents": [
+    {
+      "digest_match": true,
+      "kind": "QUOTE_REQUEST"
+    },
+    {
+      "digest_match": true,
+      "kind": "QUOTE"
+    },
+    {
+      "digest_match": true,
+      "kind": "HOLD_ONE_SLOT"
+    },
+    {
+      "digest_match": true,
+      "kind": "READ_ORIGINAL"
+    },
+    {
+      "digest_match": true,
+      "kind": "SLOT_HELD"
+    }
+  ],
+  "events": [
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "LOCAL_SHORTFALL",
+      "sequence": 1
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "PROFILE_CHECK",
+      "sequence": 2
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "QUOTE_REQUESTED",
+      "sequence": 3
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "DELIVERY_STATUS",
+      "sequence": 4
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "POLL_CLAIMED",
+      "sequence": 5
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "OFFER_VERIFIED",
+      "sequence": 6
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 10000,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "OWNER_ACCEPTED",
+      "sequence": 7
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "RESERVED",
+      "sequence": 8
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "SEND_CLAIMED",
+      "sequence": 9
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "DELIVERY_STATUS",
+      "sequence": 10
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "UNKNOWN",
+      "sequence": 11
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "RESTARTED",
+      "sequence": 12
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "READ_ONLY",
+      "sequence": 13
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "DELIVERY_STATUS",
+      "sequence": 14
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "AWAITING_ORIGINAL",
+      "sequence": 15
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "POLL_CLAIMED",
+      "sequence": 16
+    },
+    {
+      "amounts": {
+        "committed": 0,
+        "free": 280,
+        "payment": 0,
+        "pending": 9720
+      },
+      "event": "VERIFIED",
+      "sequence": 17
+    },
+    {
+      "amounts": {
+        "committed": 9720,
+        "free": 280,
+        "payment": 0,
+        "pending": 0
+      },
+      "event": "CLOSED",
+      "sequence": 18
+    }
+  ],
+  "hold_commands": 1,
+  "machines": [
+    "Mac buyer in Home",
+    "Dell Ubuntu seller with local owner commands"
+  ],
+  "model_calls": 0,
+  "opening_minor": 10000,
+  "payments_minor": 0,
+  "quantity": 24,
+  "read_commands": 1,
+  "receipt_bytes": 1550,
+  "receipt_sha256": "1a75bd756804fb0608ecfedda394c7fb86348aacf0fdb0cf8953009232bd0286",
+  "schema": "radiolaria.mr01.public-summary.v1",
+  "scope": "One field trial with two engineering clients, using training units. Derived data only.",
+  "seller_slots_held": 1,
+  "total_minor": 9720,
+  "unit": "hundredth of a GAME EUR",
+  "withdrawn": true
+}
