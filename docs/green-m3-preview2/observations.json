@@ -1,0 +1,49 @@
+{
+  "version": "Green M3.0 Preview 2",
+  "tag": "green-m3.0-preview2",
+  "channel": "Developer Preview",
+  "stable": "Green M2.24",
+  "provider": "Live response untested for both application archives. Controlled service simulations only.",
+  "external_storefront_enrollment": false,
+  "platforms": {
+    "macOS arm64": {
+      "sha256": "2f07c11955920a0d5607e8c51f378861696b01ea32f66eea02a7e8ea77c7ad7c",
+      "build": "98c7b8b06cdcd91eacf1c943a88a288f51c03d9d3808f30e1a84b4c6540221a5",
+      "members": 1362,
+      "apple_developer_id": false,
+      "apple_notarized": false,
+      "clean_second_mac": false,
+      "clock_simulation": {
+        "sends": 125,
+        "seconds": 36000
+      },
+      "print_club": "Fixed local calculation only",
+      "first_open": {
+        "original_tables_preserved": 30,
+        "added_empty_tables": 5
+      }
+    },
+    "Ubuntu Desktop 26.04.1 amd64": {
+      "sha256": "94f6c665e67ad30d51fa54e3467bfbd5b2375270c7784b823bb46e962397cb5e",
+      "component_profile": "Exact match required",
+      "members": 1290,
+      "clock_simulation": {
+        "sends": 103,
+        "seconds": 8100
+      },
+      "print_club": "Local rehearsal with simulated buyer and seller decision"
+    }
+  },
+  "field_trial": {
+    "file": "MR01/MR01.json",
+    "scope": "Engineering builds only",
+    "events": 18,
+    "book_count": 24,
+    "bookings": 1,
+    "repeat_bookings": 0,
+    "receipt_bytes": 1550,
+    "original_reads": 1,
+    "model_calls": 0,
+    "amount_paid": 0
+  }
+}
