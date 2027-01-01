@@ -6,6 +6,8 @@
 
 [How it works](https://github.com/AAkhtanin/radiolaria-radik/wiki/how-it-works) · [First conversation](https://github.com/AAkhtanin/radiolaria-radik/wiki/use-radik) · [FAQ](https://github.com/AAkhtanin/radiolaria-radik/wiki/faq) · [Try Mathematics 3.0](https://radiolaria.dev/understand/radik-math-3/map/) · [Guide for engineers](https://github.com/AAkhtanin/radiolaria-radik/wiki/engineer-start) · [Reading index for AI](docs/public/START-HERE.xml)
 
+**Explore the history** · [All releases and source snapshots](docs/public/RELEASES.md) · [Experiments and milestones](docs/public/MILESTONES.md) · [The pizza order on three Macs](docs/public/MILESTONES.md#the-pizzeria)
+
 ## Choose a release
 
 | What you want to do | Where to start |
@@ -27,7 +29,7 @@
 
 Connecting a model is optional and may consume credits or plan allowance. We used simulated provider responses to test these builds. The earlier live replies came from other builds.
 
-[Preview 2 release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m3.0-preview2) · [Checksums and source packages](docs/green-m3-preview2/RELEASE.md) · [Compare platforms](docs/green-m3-preview2/PLATFORMS.md) · [Changes](docs/green-m3-preview2/CHANGELOG.md) · [Milestones](docs/green-m3-preview2/MILESTONES.md) · [Release tracker](https://github.com/AAkhtanin/radiolaria-radik/milestone/3)
+[Preview 2 release](https://github.com/AAkhtanin/radiolaria-radik/releases/tag/green-m3.0-preview2) · [Checksums and source packages](docs/green-m3-preview2/RELEASE.md) · [Compare platforms](docs/green-m3-preview2/PLATFORMS.md) · [Changes](docs/green-m3-preview2/CHANGELOG.md) · [Preview 2 milestones](docs/green-m3-preview2/MILESTONES.md) · [Release tracker](https://github.com/AAkhtanin/radiolaria-radik/milestone/3)
 
 ## What the experiments show
 
@@ -70,7 +72,7 @@ A team needs three practice sessions. Every schedule fails. One meeting moves by
 
 ## Previous versions
 
-Use the instructions for the package you have. The archives below preserve the conditions of each exercise.
+[Browse all releases](docs/public/RELEASES.md) to match a package to its guide and source. If you remember the story, [find the experiment](docs/public/MILESTONES.md). The sections below keep the original downloads and instructions together.
 
 <details>
 <summary>Preview 1 · Original market, research files and offline atlas</summary>

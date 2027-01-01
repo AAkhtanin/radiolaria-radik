@@ -1,6 +1,6 @@
 # Radik Green
 
-**Archived field guide for Green 21.1.** For the current Apple Silicon installer and room-code play, start with the [Green 21.3 guide](../online-pizzeria-21-3/README.md). The [Green 21.2 player guides](../online-pizzeria-21-2/README.md#choose-your-player-guide) cover that earlier release.
+**Archived field guide · Green 21.1-field.2.** These steps use the 21.1 kit. For room codes, see [Green 21.2 player guides](../online-pizzeria-21-2/README.md#choose-your-player-guide) or the [Green 21.3 guide](../online-pizzeria-21-3/README.md). For Personal Green, [choose a release](../RELEASES.md).
 
 Open an investigation at a simulated pumping station, work through a stock-count question, or play a buyer, a bank or a pizzeria in a shared world. Green runs on your Mac. The pizzeria also owns its kitchen.
 
@@ -22,6 +22,6 @@ Ordinary game purchases use training currency and need no model account. A parti
 
 ## Two engineering checkpoints
 
-The three-role field release shows two rounds, a change of prices and bank fees, recovery after lost replies, and a rotation of all three seats. The release rehearsal used **one physical Mac and a remote VPS**. The upcoming three-Mac field test has its own blank result sheet.
+The three-role field release shows two rounds, a change of prices and bank fees, recovery after lost replies, and a rotation of all three seats. The release rehearsal used **one physical Mac and a remote VPS**. The blank result sheet belongs to the original field plan. [The later three-Mac purchase](../evidence/green-21-2-field-drs/README.md) used Green 21.2. [Compare the experiments](../MILESTONES.md#the-pizzeria).
 
 In the Station–Workshop experiment, the station needed a 35-minute appointment. A separate owner authorized the workshop to have a model supply missing code. Two local Hosts examined the same module and each parent used the result of its own child operation. The station accepted the signed offer for minutes **95–130**. [View both checkpoints, source commits and downloads](checkpoints.md)

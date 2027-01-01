@@ -1,6 +1,6 @@
 # Organize a three-player room
 
-**Archived field guide for Green 21.1.** For the current Apple Silicon installer and room-code play, start with the [Green 21.3 guide](../online-pizzeria-21-3/README.md). The [Green 21.2 player guides](../online-pizzeria-21-2/README.md#choose-your-player-guide) cover that earlier release.
+**Archived field guide · Green 21.1-field.2.** These steps use the 21.1 kit. For room codes, see [Green 21.2 player guides](../online-pizzeria-21-2/README.md#choose-your-player-guide) or the [Green 21.3 guide](../online-pizzeria-21-3/README.md). For Personal Green, [choose a release](../RELEASES.md).
 
 One of the three participants can operate the VPS and also choose any game role. The organizer arranges connectivity and sends personal invitations. The bank owner activates the tariff, the seller accepts it and the buyer confirms each exact basket in their respective Green windows.
 

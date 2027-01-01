@@ -1,6 +1,6 @@
 # Download Radik Green for Mac
 
-**Archived field guide for Green 21.1.** For the current Apple Silicon installer and room-code play, start with the [Green 21.3 guide](../online-pizzeria-21-3/README.md). The [Green 21.2 player guides](../online-pizzeria-21-2/README.md#choose-your-player-guide) cover that earlier release.
+**Archived field guide · Green 21.1-field.2.** These steps use the 21.1 kit. For room codes, see [Green 21.2 player guides](../online-pizzeria-21-2/README.md#choose-your-player-guide) or the [Green 21.3 guide](../online-pizzeria-21-3/README.md). For Personal Green, [choose a release](../RELEASES.md).
 
 **Online Pizzeria 21.1-field.2** includes the three-player online game, Oil Station, Warehouse and the ordinary Green task editor. All three players download the same file.
 
@@ -40,4 +40,4 @@ The first part of the output should match the 64-character SHA-256 above. The re
 
 ## What has been exercised
 
-Three installations on one physical Mac played through a real Linux VPS. After the players changed seats, the second room accepted a new order. Independent verification counted 30 distinct Ed25519 signatures across the two rounds. First download on the visitors’ Macs, play across three physical devices and a fresh model-authored price proposal remain field checks. [Field release XML](downloads/FIELD_REPORT.xml) · [Two-round field sheet](downloads/FIELD_SHEET_EN.md) · [Published checkpoints and presentation](checkpoints.md)
+Three installations on one physical Mac played through a real Linux VPS. After the players changed seats, the second room accepted a new order. Independent verification counted 30 distinct Ed25519 signatures across the two rounds. The 21.1 rehearsal left the first visitor downloads, play on three physical devices and live price advice open. [The later three-Mac purchase](../evidence/green-21-2-field-drs/README.md) used Green 21.2. [Compare the experiments](../MILESTONES.md#the-pizzeria). [Field release XML](downloads/FIELD_REPORT.xml) · [Two-round field sheet](downloads/FIELD_SHEET_EN.md) · [Published checkpoints and presentation](checkpoints.md)

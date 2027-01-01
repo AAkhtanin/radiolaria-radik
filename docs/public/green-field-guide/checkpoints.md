@@ -1,5 +1,7 @@
 # Engineering checkpoints
 
+**Green 21.1 and earlier work.** The two rounds below ran on one Mac. [The later three-Mac purchase](../evidence/green-21-2-field-drs/README.md) used Green 21.2. [Compare the experiments](../MILESTONES.md#the-pizzeria).
+
 ## Online Pizzeria · three seats, two rooms
 
 One Mac ran three separate Green installations as customer, bank and pizzeria. A Linux VPS hosted the directory and relay. The pizzeria ran its own kitchen. The rehearsal used signed room admissions and mutually authenticated TLS connections. Each amount below is in GAME EUR.
@@ -14,7 +16,7 @@ Round A closed with two debits and two kitchen tickets. The same order and ticke
 
 In a separate interruption check the customer explicitly left an unresolved order. The bank had one debit and the kitchen had no ticket. For play, check the original bank outcome while still in the room.
 
-[Download the English field XML](downloads/FIELD_REPORT.xml) · [Read the field test sheet](downloads/FIELD_SHEET_EN.md) · [Field guide on GitLab](https://github.com/AAkhtanin/radiolaria-radik/blob/2224d1b76d1ba13c151ab587f0cdc99f0ce93171/docs/public/online-pizzeria-field/README.md) · [Source and release commit](https://github.com/AAkhtanin/radiolaria-radik/commit/2224d1b76d1ba13c151ab587f0cdc99f0ce93171) · [Pinned installer commit](https://github.com/AAkhtanin/radiolaria-radik/commit/e6c0452e4f59b62cc601518a030846eef9879972)
+[Download the English field XML](downloads/FIELD_REPORT.xml) · [Read the field test sheet](downloads/FIELD_SHEET_EN.md) · [Field guide on GitHub](https://github.com/AAkhtanin/radiolaria-radik/blob/2224d1b76d1ba13c151ab587f0cdc99f0ce93171/docs/public/online-pizzeria-field/README.md) · [Source and release commit](https://github.com/AAkhtanin/radiolaria-radik/commit/2224d1b76d1ba13c151ab587f0cdc99f0ce93171) · [Pinned installer commit](https://github.com/AAkhtanin/radiolaria-radik/commit/e6c0452e4f59b62cc601518a030846eef9879972)
 
 ## Station → Workshop · who could authorize code authorship?
 

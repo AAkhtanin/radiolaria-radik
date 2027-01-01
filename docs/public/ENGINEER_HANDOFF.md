@@ -1,5 +1,7 @@
 # Radik: interactive application engineering handoff
 
+> **Historical engineering guide · 17–18 November 2026.** The installer and open questions below belong to the Mac Pilot. For Personal Green, use [Engineer start](https://github.com/AAkhtanin/radiolaria-radik/wiki/engineer-start) or [the reading index](START-HERE.xml). [Browse all releases](RELEASES.md) · [Explore recorded experiments](MILESTONES.md).
+
 **Documentation V03 + Mac Pilot update · 18 November 2026.** This handoff starts from the published Mac Pilot and preserves the 17 November source-reading map and earlier acceptance evidence. New observations are identified by their own date and source.
 
 ## Product and implementation
@@ -29,7 +31,7 @@ For a specific review concern, begin with the [question-to-mechanism index](http
 
 For the installed pilot, begin with [`pilot/mac/README.md`](https://gitlab.com/radiolaria/radik/-/blob/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac/README.md), [`SOURCE_EXPORT.json`](https://gitlab.com/radiolaria/radik/-/blob/772c61f72d2fe0d1c6f1df4ab149e32d8f2a8793/pilot/mac/SOURCE_EXPORT.json), `INSTALL` and `RUN` in that same pinned tree. The package's application files are under `pilot/mac/app/`. This tree has a different layout from the earlier preview. The following source route deliberately retains the **17 November preview pin** for its recorded observations; do not mechanically substitute the pilot hash into old `app/...` URLs.
 
-1. [Current preview](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md), then [task intake and terminal](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/local_interactive_preview.py).
+1. [17 November terminal preview](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md), then [task intake and terminal](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/local_interactive_preview.py).
 2. [Task specification](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/task_spec.py), including profile and meaning scope.
 3. [Role contexts and consumption](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/dynamic_roles.py), [transport](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/openai_plan_transport.py) and [prepared dispatch](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/prepared_dispatch.py).
 4. [AVF, route Root and BSEP](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/app/dynamic_semantics.py).
@@ -70,7 +72,7 @@ The stages below are application milestones, distinct from reference Gates and U
 | **Stage07: acquire a missing finite PURE capability** | A missing capability can be generated, independently admitted and consumed by the same task; a later task can rediscover and readmit it. [Capability dossier](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage07_pure_capability_passage/v01/actual_acceptance_01/README.md) |
 | **Stage08: connect the finite minimal stand** | Bring role reasoning, selective change, peer evidence, PURE capability, composition and a permission-bound SAVE into the integrated profile. [Composite acceptance](https://gitlab.com/radiolaria/radik/-/blob/5ab152aff5417f159b93a2bd6edb70b63fc072d9/review/stage08_full_minimal_stand_passage/v01/actual_acceptance_01/README.md) |
 | **FULL03: measure one optimization separately** | Reuse a guarded historical digest projection within its valid live scope while preserving fresh checks. [Accepted measurement](https://gitlab.com/radiolaria/radik/-/blob/5acff8196504ed0b5a6aaa8f4692cd8779696456/review/stage08_full_minimal_stand_passage/v01/perf_carrier_full03_acceptance_01/README.md) |
-| **Local interactive preview: enter a task of your own** | A terminal entry path over the existing application, with chosen documents, live events, result inspection, history and normal exit. [Current preview](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md) |
+| **Local interactive preview: enter a task of your own** | A terminal entry path over the existing application, with chosen documents, live events, result inspection, history and normal exit. [17 November terminal preview](https://gitlab.com/radiolaria/radik/-/blob/e8537504264f5ea8fa5d38d5895e6cad533c64cd/docs/local_interactive_preview.md) |
 | **Mac Pilot published, 18 November 2026** | A versioned installable asset, 12 dependency wheels, installation-owned authorization and repeated-session entry. [Release](https://gitlab.com/radiolaria/radik/-/releases/mac-pilot-20261118) · [owner-Mac task record](MAC_PILOT_OWNER_RUN_20261118.md). The next check is another Mac with its user's own account and first task. |
 
 ## Evidence baseline

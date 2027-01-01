@@ -1,5 +1,7 @@
 # Explore Oil Station, Warehouse and New task
 
+**Archived field guide · Green 21.1-field.2.** The screenshots and launcher belong to this kit. [Choose a release](../RELEASES.md) or [explore the experiments](../MILESTONES.md).
+
 Open **Mac_client → Open Green.command** from your extracted copy of Green. The first page is **Green workspace**. The station simulator, the warehouse recording and the file editor work without a game invitation, an external directory or a model account. Choose **Green home** to move between them. If you have joined a pizza game, **Green home** changes the screen. **Leave world** closes the shared round for all three players once a seated player leaves successfully.
 
 ## Reproduce a local incident in Oil Station

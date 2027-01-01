@@ -31,6 +31,11 @@
     <source role="machine_manifest" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview1/docs/green-m3-preview1/MACHINE_MANIFEST.json" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview1/docs/green-m3-preview1/MACHINE_MANIFEST.json" />
     <source role="research_evidence" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/green-m3.0-preview1/docs/green-m3-preview1/EVIDENCE.md" gitlab="https://gitlab.com/radiolaria/radik/-/raw/green-m3.0-preview1/docs/green-m3-preview1/EVIDENCE.md" />
   </research>
+  <history through="2026-12-31">
+    <scope>Find the experiment by question. Check the release, number of physical machines and test conditions in its original record. Use the revision table to locate a source snapshot on each mirror.</scope>
+    <source role="experiments" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/main/docs/public/MILESTONES.md" gitlab="https://gitlab.com/radiolaria/radik/-/raw/main/docs/public/MILESTONES.md"/>
+    <source role="release_history" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/main/docs/public/RELEASES.md" gitlab="https://gitlab.com/radiolaria/radik/-/raw/main/docs/public/RELEASES.md"/>
+  </history>
   <archive name="Green and Liquid Transfer Station" date="2026-11-22">
     <scope>The current_release field in READ_RADIK.xml refers to the November 2026 package. Use that map only for historical context.</scope>
     <source role="historical_map" github="https://raw.githubusercontent.com/AAkhtanin/radiolaria-radik/2b8f596725b65d71dacdc0b5305d1da5a75d5e16/docs/public/READ_RADIK.xml" gitlab="https://gitlab.com/radiolaria/radik/-/raw/28c4da4437a0a3aa822b0c9d93b55eb63ae4ef7d/docs/public/READ_RADIK.xml" />
